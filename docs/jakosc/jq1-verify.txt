@@ -1,0 +1,29 @@
+# npm run verify na gałęzi JQ1 (przed commitem), 2026-11-28T15:47:19Z; pełny log skrócony do nagłówków i podsumowania
+> oczko@1.0.1 verify
+> npm run typecheck && npm run typecheck:testy && npm run lint && npm run jakosc:kontrole && npm test
+> oczko@1.0.1 typecheck
+> tsc --noEmit
+> oczko@1.0.1 typecheck:testy
+> tsc -p tsconfig.testy.json
+> oczko@1.0.1 lint
+> eslint src/dane
+> oczko@1.0.1 jakosc:kontrole
+> node scripts/jakosc/kontrole-repo.mjs && node scripts/asc/kontrola-wycofane.mjs && node scripts/jakosc/sprawdz-workflowy.mjs && node scripts/jakosc/licencje.mjs && node scripts/jakosc/licencje-generuj.mjs --check && node --no-warnings docs/architektura/narzedzia/sprawdz-schemat.mjs && node docs/architektura/narzedzia/kontrola-negatywna/mutanty-schematu.mjs && node docs/architektura/narzedzia/sprawdz-porty.mjs && node docs/monetyzacja/limit-test.mjs && node docs/monetyzacja/dostep-test.mjs && node docs/architektura/eksperymenty/e1/scal-test.mjs && node docs/architektura/eksperymenty/e1/mutanty-scal.mjs && node docs/jakosc/narzedzia/mutanty-e1.mjs && node docs/architektura/eksperymenty/e1/kontrola-adr.mjs docs/adr --min 21 && node docs/architektura/narzedzia/granice-test/obejscia.mjs && node docs/architektura/narzedzia/granice.mjs src && node docs/architektura/narzedzia/granice.mjs app --domena ../src/domena && node docs/brd/narzedzia/kontrola-brd.mjs docs/brd --zgodnosc=tests/wektory/brd.json && node docs/jakosc/narzedzia/tabela-08.mjs --check docs/jakosc/e4/tabela-08.md && node docs/jakosc/narzedzia/linie-kryteriow.mjs --check && node scripts/natywne/kontrola-swift.mjs && node --experimental-strip-types --no-warnings scripts/natywne/generuj-stale.mjs --check && npm run -s i18n:kod
+ADR: 37, błędy: 0
+plików testów: 555, zależnych od poprawek: 344, błędów: 0
+kontrola Swift: 0 błędów
+błędy: 0, uwagi: 1358; języki: bg, cs, da, de, el, en, es, es-419, et, fi, fr, hr, hu, id, it, ja, ko, lt, lv, ms, nb, nl, pl, pt, pt-BR, ro, ru, sk, sl, sr, sv, tr, uk, vi, zh-Hant; kluczy w źródle: 948
+> oczko@1.0.1 test
+> jest
+Test Suites: 777 passed, 777 total
+Tests:       8607 passed, 8607 total
+KOD_WYJSCIA=0
+...
+PASS iOS tests/ekrany/miary.test.ts
+
+Test Suites: 777 passed, 777 total
+Tests:       8607 passed, 8607 total
+Snapshots:   0 total
+Time:        239.874 s
+Ran all test suites.
+KOD_WYJSCIA=0
