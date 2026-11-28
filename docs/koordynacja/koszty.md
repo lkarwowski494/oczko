@@ -196,3 +196,4 @@ Przegląd 28.11 11:35: sesje opus (ZK1 6,61, RS1 8,33, PR1 9,37, AR1 13,20) — 
 | ES1 | 07 fix | 10 | ? (nieodczytany) | ~20 | 17:57 → 17:57 → 18:04 → 18:25 → 18:30 | 0 | scenariusze e2e 1.0.2 |
 | MS2 | 08 fix | 2 | 0,56 | 11 | 18:27 → 18:27 → 18:33 → 18:36 → 18:40 | 0 | scalenie kandydata |
 | FX3 | 08 fix | 3 | 0,78 | 15 | 21:40 → 21:40 → 21:48 → 21:54 → 21:56 | 0 | pasek ofert |
+| ES2 | 07 fix | 6 | 3,84 | 32 | 21:31 → 21:31 → 21:37 → 21:55 → 22:05 | 0 | druga partia scenariuszy + scalenie FX3 |
