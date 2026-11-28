@@ -1,16 +1,16 @@
 # Różnica 1.0.2 względem ba89f648
 
-Baza: `ba89f64823be470995e837d76a7e822a94e2c329` · głowa: `42021a84025a547222ae1b62a446e4c7dfb843a1` · wersja docelowa: `1.0.2` · skrypt: `node scripts/wydanie/roznica-wersji.mjs` (test: `tests/wydanie/roznica-wersji.test.ts`)
+Baza: `ba89f64823be470995e837d76a7e822a94e2c329` · głowa: `8b08052c4ef195ae86a1c463d6c601c61f1db2eb` · wersja docelowa: `1.0.2` · skrypt: `node scripts/wydanie/roznica-wersji.mjs` (test: `tests/wydanie/roznica-wersji.test.ts`)
 
-## Wynik: NARUSZENIA (1)
+## Wynik: OK — różnica poza dokumentacją dotyczy tylko pól wersji
 
-- tests/wydanie/asc-metadane.test.ts: zmiana poza polami wersji i dokumentami wydania
 
 ## Pliki (git diff --name-status)
 
 ```
 M	app.json
 M	docs/decyzje.md
+A	docs/wydanie/1-0-2-roznica.md
 A	docs/wydanie/lista-1-0-2.md
 D	docs/wydanie/metadane/co-nowego-1-0-1.store.json
 A	docs/wydanie/metadane/co-nowego-1-0-2.store.json
@@ -55,6 +55,7 @@ M	tests/wydanie/roznica-wersji.test.ts
 ```
  app.json                                         |  2 +-
  docs/decyzje.md                                  |  3 +
+ docs/wydanie/1-0-2-roznica.md                    | 74 +++++++++++++++++++
  docs/wydanie/lista-1-0-2.md                      | 78 ++++++++++++++++++++
  docs/wydanie/metadane/co-nowego-1-0-1.store.json | 94 ------------------------
  docs/wydanie/metadane/co-nowego-1-0-2.store.json | 94 ++++++++++++++++++++++++
@@ -70,5 +71,5 @@ M	tests/wydanie/roznica-wersji.test.ts
  tests/wydanie/eula-w-opisie.test.ts              |  2 +-
  tests/wydanie/metadane-przeklad.test.ts          |  2 +-
  tests/wydanie/roznica-wersji.test.ts             | 18 ++---
- 17 files changed, 323 insertions(+), 171 deletions(-)
+ 18 files changed, 397 insertions(+), 171 deletions(-)
 ```
