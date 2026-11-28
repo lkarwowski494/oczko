@@ -465,3 +465,4 @@ Na innym koncie: sesje, przypomnienia i koszty ze starego konta nie są widoczne
 | 28.11 20:46 | M9 (kontrola E2) | Jakość · iOS **46176830318** na 1e899a31: in_progress (start 18:37, e2e od ~19:04). Kontrola 21:30. | iOS |
 | 28.11 21:35 | M9 (kontrola E2) | **Jakość · iOS 46176830318 (1e899a31): failure** (koniec 21:02) → KO-255, ES2 (07 fix, sonnet). Zgoda na build przesuwa się na 29.11. | ES2 |
 | 28.11 21:32 | M9 | **ES2 start** session_01T66VBvGn6HJohyFUoxngFk. Kontrola 22:45. Następny wolny: P-1169, KO-256. | ES2 |
+| 28.11 21:42 | ES2, M9 | ES2 zad. 1: 22 z 114 czerwonych w 1. podejściu (ES1: 97); iPad zielony; (a) 3, (b) R4 pasek Pro ucięty → FX3, (c) 2 maszyna/Word, (d) 6 wad scenariuszy; znane od DG3 102/108/111/120/121 w diagnozie. **Scen. 100 zielony; panel ZA1: rozjazd N=1 po cofnięciu → hipoteza ZA1 potwierdzona, obrona działa.** KO-256 → FX3. | ES2, FX3 |
