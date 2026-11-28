@@ -462,3 +462,4 @@ Na innym koncie: sesje, przypomnienia i koszty ze starego konta nie są widoczne
 | 28.11 18:28 | M9 | **MS2 start** session_01T66VBwNhpWKhrEzuY8s7Q1. ES1 jeszcze pcha dokumenty — MS2 dociągnie najnowsze ES1. Następny wolny: P-1165, KO-255. | MS2 |
 | 28.11 18:40 | MS2, M9 | **MS2 1e899a31 przyjęta** (19 commitów 4e41611a..1e899a31 noreply, 0 trailerów; konflikt tylko decyzje.md; verify 8618 kod 0 wg sesji). **Integracja ff → 1e899a31 = kandydat 1.0.2** (kod + tłumaczenia + bramka JQ1 + wersja WY3 + scenariusze ES1 + regresje FX2) → Jakość · iOS rusza (wieczór). Doba ≈ 128 USD (ES1 nieodczytany). | iOS 1e899a31 → zgoda właściciela |
 | 28.11 20:46 | M9 (kontrola E2) | Jakość · iOS **46176830318** na 1e899a31: in_progress (start 18:37, e2e od ~19:04). Kontrola 21:30. | iOS |
+| 28.11 21:35 | M9 (kontrola E2) | **Jakość · iOS 46176830318 (1e899a31): failure** (koniec 21:02) → KO-255, ES2 (07 fix, sonnet). Zgoda na build przesuwa się na 29.11. | ES2 |
