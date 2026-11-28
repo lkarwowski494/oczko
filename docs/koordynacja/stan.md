@@ -120,6 +120,7 @@ Na innym koncie: sesje, przypomnienia i koszty ze starego konta nie są widoczne
 ## Sesje
 | Litera | ID | Rola, tryb | Gałąź @ SHA | Kontekst % | Koszt USD | Stan |
 |---|---|---|---|---|---|---|
+| FX2 | session_01T66VBxCm3wiNyftq7CmV3b | 08 fix (sonnet) — R1 karta Dziś w_trakcie, R2 Wpisz numer rzędu (KO-253) | claude/fx2-regresje-1-0-2-2026-11-28 od 3706f1f5 | 0 | 0 | start 18:05 28.11; polecenie `polecenia/FX2.md` @ e6a39fda; pula P-1161…1163; pułap 4 USD (STOP 5,2) |
 | ES1 | session_01T66VBz63nWVjvXPEgJcBN4 | 07 fix (opus) — czerwone e2e 1.0.2: diagnoza i scenariusze (KO-252) | claude/es1-e2e-1-0-2-2026-11-28 od 3706f1f5 | 0 | 0 | start 17:57 28.11; polecenie `polecenia/ES1.md` @ 83afdd8f; pula P-1157…1160; pułap 10 USD (STOP 13) |
 | WY3 | session_01T66VByBRDHW6VxdJ8vnZjG | 10 build (sonnet) — wersja 1.0.2, What's New, wejścia testflight, kroki właściciela (KO-251) | claude/wy3-wydanie-1-0-2-2026-11-28 @ 3706f1f5 | 31 | 4,61 | **przyjęta 16:25 = kandydat na build 1.0.2, zarchiwizowana**; start 16:05 28.11; polecenie `polecenia/WY3.md` @ 8bfc6ede; pula P-1154…1156; pułap 5 USD (STOP 6,5) |
 | JQ1 | session_01T66VByB39gnUGgtNpmEnGU | 07 fix JAK-19 (opus) — bramka scenariuszy przed buildem 1.0.2 (KO-248) | claude/jq1-bramka-1-0-2-2026-11-28 @ ba89f648 | ~14 | ~4 (deklaracja) | **przyjęta 16:05, zarchiwizowana**; start 15:36 28.11; polecenie `polecenia/JQ1.md` @ a84e1dbf; pula P-1150…1153; pułap 10 USD (STOP 13) |
@@ -452,3 +453,4 @@ Na innym koncie: sesje, przypomnienia i koszty ze starego konta nie są widoczne
 | 28.11 18:00 | M9 (kontrola E2) | **Jakość · iOS 46158712047 (4e41611a): failure** (17:27) — build, swift-test, zegarek, iPad zielone; e2e iPhone cz. 1, 3, 4 (i cz. 2) z porażkami; KO-252 → ES1 (07 fix od 3706f1f5). | ES1 |
 | 28.11 17:57 | M9 | **ES1 start** session_01T66VBz63nWVjvXPEgJcBN4. Właściciel: wpis EN w „Knitting is My Yoga” czeka na zatwierdzenie administratora (warsztat eb536af). Następny wolny: P-1161, KO-253. Kontrola 19:00. | ES1 |
 | 28.11 18:10 | ES1, M9 | ES1 zad. 1: 97 porażek w 1. podejściu — 93 skutek ZM-21 (74 we wspólnym podprzepływie projekt-roboczy.yaml:9), 2 wady scenariuszy (PU-112, PU-138), **R1 regresja** (karta „Dziś” w trybie w_trakcie), **R2** pytanie (Wpisz numer rzędu) → KO-253 A; FX2 (08) od 3706f1f5. Uwaga P2 ES1: klasyfikacja „własnej asercji licznika” w ponowieniu nie widzi podprzepływów (32 porażki ponowione) — do kolejki 08 po 1.0.2. | ES1, FX2 |
+| 28.11 18:05 | M9 | **FX2 start** session_01T66VBxCm3wiNyftq7CmV3b. Następny wolny: P-1164, KO-254. | ES1, FX2 |
