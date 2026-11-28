@@ -25,6 +25,9 @@ tags:
 - extendedWaitUntil: { visible: { id: "ustawienia" }, timeout: 20000 }
 - assertNotVisible: { id: "przewodnik" }
 - takeScreenshot: 92-ustawienia-po-pokaz
+# ES1 (P-1158, wada scenariusza; run 46158712047 step-031, stała od DG3): „Show ›” przewija Ustawienia do pokazanego wiersza, a „Back” (`nav-wstecz`)
+# leży w ScrollView Ustawień (src/ekrany/Ustawienia.tsx:93-94) — poza ekranem. Przewinięcie do góry przed stuknięciem; teza PU-112 (jedno „Back” → „Today”) bez zmian.
+- scrollUntilVisible: { element: { id: "nav-wstecz" }, direction: UP, timeout: 30000 }
 - tapOn: { id: "nav-wstecz" } # jedno stuknięcie: „Today”, nie druga kopia Ustawień
 - extendedWaitUntil: { visible: { id: "dzis-karta" }, timeout: 20000 }
 - assertNotVisible: { id: "ustawienia" }

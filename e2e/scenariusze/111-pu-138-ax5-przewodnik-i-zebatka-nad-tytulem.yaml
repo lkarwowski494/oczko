@@ -22,6 +22,9 @@ tags:
 - scrollUntilVisible: { element: { id: "przewodnik-f-kontynuuj" }, direction: DOWN, timeout: 150000, centerElement: true } # AX5: lista ~19 ekranów, przebieg 43851148385 przewinął 3,5 z 14 tys. pt w 34 s
 - tapOn: { id: "przewodnik-f-kontynuuj" }
 - extendedWaitUntil: { visible: { id: "przewodnik-f-kontynuuj-opis" }, timeout: 10000 }
+# ES1 (P-1158, wada scenariusza; run 46158712047 step-019, stała od DG3): przy AX5 opis zajmuje ponad ekran, a „Show ›” leży pod nim poza ekranem —
+# przewinięcie do „Show ›” przed asercją położenia (asercja „pod opisem” zostaje).
+- scrollUntilVisible: { element: { id: "przewodnik-f-kontynuuj-pokaz" }, direction: DOWN, timeout: 60000 }
 - assertVisible: { id: "przewodnik-f-kontynuuj-pokaz", below: { id: "przewodnik-f-kontynuuj-opis" } }
 - takeScreenshot: 111-przewodnik-rozwiniety-ax5
 - tapOn: { id: "nav-wstecz" }
