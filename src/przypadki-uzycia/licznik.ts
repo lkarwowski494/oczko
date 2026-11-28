@@ -191,7 +191,7 @@ export function dodajLicznik(z: Zaleznosci, w: { czescId: string; rodzaj: Rodzaj
         if (!c) return blad('bledne_dane');
         if (liczbaLubNull(c, 'usunieto_ms') !== null) return blad('niedozwolone_przejscie');
         const licznikId = z.id.nowy();
-        const znaczenie = await znaczenieNowegoLicznika(tx, tekst(c, 'projekt_id')); // ZM-21: znaczenie jawnie, nie z DEFAULT
+        const znaczenie = await znaczenieNowegoLicznika(tx, tekst(c, 'projekt_id'), w.rodzaj); // ZM-21: znaczenie jawnie, nie z DEFAULT
         await tx.run(
           `INSERT INTO licznik (id, czesc_id, nazwa, rodzaj, znaczenie, krok, kolejnosc, zmieniono_ms)
            VALUES (?, ?, ?, ?, ?, ?, (SELECT coalesce(max(kolejnosc), 0) + 1 FROM licznik WHERE czesc_id = ?), ?)`,

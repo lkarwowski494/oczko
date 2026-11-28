@@ -58,6 +58,7 @@ Wygenerowano: `node docs/jakosc/narzedzia/tabela-08.mjs --wynik docs/jakosc/e4/t
 | 2 dane: port bazy, migracje, repozytoria, archiwum, kopie | `tests/dane/fx1-krok-icloud.test.ts` | zielony (główny zestaw) | 1 | — | `src/przypadki-uzycia/licznik` | Z07-22 |
 | 2 dane: port bazy, migracje, repozytoria, archiwum, kopie | `tests/dane/fx1-live-activity-start.test.ts` | zielony (główny zestaw) | 1 | — | `src/domena/porty`<br>`src/przypadki-uzycia/ekran-blokady`<br>`src/przypadki-uzycia/licznik` | Z07-22 |
 | 2 dane: port bazy, migracje, repozytoria, archiwum, kopie | `tests/dane/fx1-podpowiedz-odczyt.test.ts` | zielony (główny zestaw) | 1 | NFR-WYD-001 | `src/przypadki-uzycia/podpowiedz` | — |
+| 2 dane: port bazy, migracje, repozytoria, archiwum, kopie | `tests/dane/fx2-oczka-znaczenie.test.ts` | zielony (główny zestaw) | 2 | BR-LIC-006 | `src/przypadki-uzycia/licznik` | Z07-22 |
 | 2 dane: port bazy, migracje, repozytoria, archiwum, kopie | `tests/dane/icloud-dwa-urzadzenia.test.ts` | zielony (główny zestaw) | 26 | BR-DAN-002, BR-DAN-002/S1, BR-DAN-002/S3, NFR-DAN-003, P-110, P-220, P-440, P-442, P-444 | `src/dane/repozytoria/icloud`<br>`src/domena/icloud/kontrakt`<br>`src/domena/porty`<br>`src/przypadki-uzycia/licznik`<br>`src/przypadki-uzycia/projekt`<br>`src/przypadki-uzycia/synchronizacja` | Z07-22 |
 | 2 dane: port bazy, migracje, repozytoria, archiwum, kopie | `tests/dane/icloud-ostatnia-udana.test.ts` | zielony (główny zestaw) | 3 | BR-DAN-011/S1, P-335 | `src/dane/repozytoria/ustawienia`<br>`src/platforma/icloud-atrapa`<br>`src/przypadki-uzycia/synchronizacja` | — |
 | 2 dane: port bazy, migracje, repozytoria, archiwum, kopie | `tests/dane/icloud-rodzaj-urzadzenia.test.ts` | zielony (główny zestaw) | 2 | P-247 | `src/domena/stany`<br>`src/przypadki-uzycia/licznik`<br>`src/przypadki-uzycia/synchronizacja` | Z07-22 |
@@ -186,6 +187,7 @@ Wygenerowano: `node docs/jakosc/narzedzia/tabela-08.mjs --wynik docs/jakosc/e4/t
 | 4 ekrany (po adapterach platformy, krok 3) | `tests/ekrany/dzianina-geometria.test.ts` | zielony (główny zestaw) | 8 | P-619 | `src/ekrany/dzianina-geometria` | — |
 | 4 ekrany (po adapterach platformy, krok 3) | `tests/ekrany/dzianina.test.tsx` | zielony (główny zestaw) | 4 | — | `src/ekrany/Dzianina` | — |
 | 4 ekrany (po adapterach platformy, krok 3) | `tests/ekrany/dzis-kafel-dodaj-wzor.test.tsx` | zielony (główny zestaw) | 6 | BR-LIC-001/S2, P-588, P-842 | `src/ekrany/Dzis` | — |
+| 4 ekrany (po adapterach platformy, krok 3) | `tests/ekrany/dzis-karta-w-trakcie-fx2.test.tsx` | zielony (główny zestaw) | 4 | — | `src/ekrany/Dzis`<br>`src/ekrany/wspolne` | Z07-22 |
 | 4 ekrany (po adapterach platformy, krok 3) | `tests/ekrany/dzis-kontynuuj-blad-miejsca.test.tsx` | zielony (główny zestaw) | 2 | — | `src/ekrany/Dzis` | — |
 | 4 ekrany (po adapterach platformy, krok 3) | `tests/ekrany/dzis-plus-etykieta.test.tsx` | zielony (główny zestaw) | 4 | P-606 | `src/ekrany/Dzis`<br>`src/ekrany/wspolne` | Z07-22 |
 | 4 ekrany (po adapterach platformy, krok 3) | `tests/ekrany/dzis-rownowaznosc-plus.test.tsx` | zielony (główny zestaw) | 5 | BR-LIC-001/S2, BR-ZAK-006, KP-10, RD-17 | `src/dane/migracje/migruj`<br>`src/domena/porty`<br>`src/ekrany/Aplikacja`<br>`src/i18n/i18n`<br>`src/i18n/slowniki`<br>`src/kompozycja/licznik` | ER-68, Z07-22 |
@@ -315,6 +317,7 @@ Wygenerowano: `node docs/jakosc/narzedzia/tabela-08.mjs --wynik docs/jakosc/e4/t
 | 4 ekrany (po adapterach platformy, krok 3) | `tests/ekrany/niezawodnosc-kamien.test.tsx` | zielony (główny zestaw) | 2 | P-080, P-191 | `src/kompozycja/Kontekst` | — |
 | 4 ekrany (po adapterach platformy, krok 3) | `tests/ekrany/obraz-karty-098.test.tsx` | zielony (główny zestaw) | 5 | — | `src/ekrany/ObrazKarty`<br>`src/ekrany/Ukonczenie`<br>`src/ekrany/wspolne`<br>`src/i18n/format`<br>`src/i18n/i18n`<br>`src/i18n/slowniki` | Z07-22 |
 | 4 ekrany (po adapterach platformy, krok 3) | `tests/ekrany/obraz-karty.test.tsx` | zielony (główny zestaw) | 4 | BR-PRJ-015, P-191, P-219 | `src/ekrany/ObrazKarty`<br>`src/ekrany/Ukonczenie`<br>`src/ekrany/wspolne` | Z07-22 |
+| 4 ekrany (po adapterach platformy, krok 3) | `tests/ekrany/oczka-liczba-fx2.test.tsx` | zielony (główny zestaw) | 2 | — | `src/ekrany/Dzis`<br>`src/ekrany/Licznik`<br>`src/ekrany/wspolne` | Z07-22 |
 | 4 ekrany (po adapterach platformy, krok 3) | `tests/ekrany/odrzuc-zmiany-formularz.test.tsx` | zielony (główny zestaw) | 16 | — | `src/kompozycja/preferencje` | — |
 | 4 ekrany (po adapterach platformy, krok 3) | `tests/ekrany/oferty-panel-e2e.test.tsx` | zielony (główny zestaw) | 2 | — | `src/ekrany/Oferty` | Z07-22 |
 | 4 ekrany (po adapterach platformy, krok 3) | `tests/ekrany/oferty-powrot-z-okna.test.tsx` | zielony (główny zestaw) | 4 | KP-13 | `src/domena/porty` | Z07-22 |
@@ -559,4 +562,4 @@ Wygenerowano: `node docs/jakosc/narzedzia/tabela-08.mjs --wynik docs/jakosc/e4/t
 | 9 ? | `tests/domena/zm25-podpowiedz-termin.test.ts` | zielony (główny zestaw) | 4 | — | `src/domena/podpowiedz` | — |
 | 9 ? | `tests/domena/zm27-aktywnosc.test.ts` | zielony (główny zestaw) | 3 | — | `src/konfiguracja` | — |
 
-Razem plików testów: 555; zależnych od poprawek: 344.
+Razem plików testów: 558; zależnych od poprawek: 347.
