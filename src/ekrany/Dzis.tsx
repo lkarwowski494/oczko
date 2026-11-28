@@ -118,7 +118,7 @@ export function Dzis(p: PropsDzis): React.ReactElement {
         </Text>);
   const elLiczba = (<View>
             <Liczba wartosc={String(liczba)} styl={st.liczba} pt={tokeny.typografia.liczbaKarty.pt} jezyk={p.jezyk} maxFontSizeMultiplier={tokeny.typografia.liczbaKarty.maxSkala} testID="dzis-wartosc" />
-            <Text style={st.kartaPodpis}>{oczka ? t('licznik.jednostka_oczka', { count: liczba }) : pierwszy ? t('licznik.jednostka', { count: liczba }) : t('dzis.gotowe', { count: liczba })}</Text>
+            <Text style={st.kartaPodpis}>{oczka ? t('licznik.jednostka_oczka', { count: liczba }) : s.znaczenie === 'w_trakcie' ? t('licznik.jednostka_w_trakcie') : pierwszy ? t('licznik.jednostka', { count: liczba }) : t('dzis.gotowe', { count: liczba })}</Text>
           </View>);
   const elPlus = !zawczasu && (
             <Pressable accessibilityRole="button" accessibilityLabel={etykietaPlus} {...hakiDotyku?.('dzis-plus')} onPress={zglosNacisniecie ? () => { zglosNacisniecie('dzis-plus'); void plus(); } : () => void plus()} style={ax3 ? st.plusAx3 : st.plus} testID="dzis-plus">
