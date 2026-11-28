@@ -48,10 +48,10 @@ tags:
       - eraseText: 40
       - inputText: "Sleeve chart"
       - assertVisible: { id: "wzor-nazwa-pole", text: "Sleeve chart" }
-- pressKey: Enter
-- assertVisible: { id: "formularz-zapisz" }
-- tapOn: { id: "formularz-zapisz" }
+- pressKey: Enter # P-1166 (ES2, bx30): Enter w polu nazwy = naKoniec={zapisz} (WzorGrupa.tsx:104, kod jak v1.0.1) — zapisuje i zamyka arkusz, „Save” nie istnieje
 - extendedWaitUntil: { notVisible: { id: "wzor-nazwa-pole" }, timeout: 20000 }
+- assertNotVisible: { id: "formularz-zapisz" }
+- waitForAnimationToEnd
 - assertVisible: "Sleeve chart"
 - assertNotVisible: "Test pattern"
 - takeScreenshot: 109-tytul-sleeve-chart

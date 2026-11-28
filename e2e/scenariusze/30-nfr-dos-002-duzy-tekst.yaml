@@ -44,7 +44,7 @@ tags:
       - assertVisible: { id: "wpisz-wartosc-pole", text: "12345" }
 - assertVisible: { id: "formularz-zapisz" }
 - tapOn: { id: "formularz-zapisz" }
-- assertVisible: { id: "licznik-wartosc", text: "12[ ,.  ]?345" }
+- assertVisible: { id: "licznik-wartosc", text: "12[ ,.  ]?346" } # ZM-21 (P-1165, ES2): wpis 12345 w „rząd w trakcie” = skończone, pokazane 12346 (zrzut step-051)
 - assertVisible: { id: "licznik-plus" }
 - takeScreenshot: 30-ax5-liczba-5-cyfr
 # M1-audytor-generalny-205 (04-studio-projektowe-003, SP-07): pasek licznika pod wzorem przy AX5 — „−1” i „+1” mają limity skali jak licznik

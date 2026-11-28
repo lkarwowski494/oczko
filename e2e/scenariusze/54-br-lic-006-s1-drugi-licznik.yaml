@@ -26,7 +26,7 @@ tags:
 - tapOn: { id: "projekt-dodaj-licznik" }
 - assertVisible: { id: "formularz-nazwa-licznika" }
 - tapOn: { id: "wybor-rodzaj-oczka" } # wyjątek P-404: testID zamiast tekstu
-- assertVisible: { text: "Stitches", selected: true }
+- assertVisible: { text: "Stitches.*", selected: true } # P-1165 (ES2): etykieta radio „Stitches. For example, a chain or casting on.” (hierarchia step-050)
 - takeScreenshot: 54-nowy-licznik-oczka
 - tapOn: { id: "formularz-zapisz" }
 - extendedWaitUntil: { visible: { id: "projekt-dodaj" }, timeout: 20000 }

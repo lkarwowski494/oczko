@@ -1,0 +1,9 @@
+ES2 · npm run verify na stanie plików 1e899a31 + poprawki scenariuszy e2e i dokumenty ES2, 2026-11-28 (Node v22.23.5)
+SHA bazowy: 1e899a31 (kod aplikacji nietknięty: git diff --exit-code 1e899a31 -- src app modules = 0)
+Komenda: npm ci (kod 0), potem npm run verify = typecheck && typecheck:testy && lint && jakosc:kontrole && npm test
+Kod wyjścia: 0
+Test Suites: 780 passed, 780 total
+Tests:       8618 passed, 8618 total
+Snapshots:   0 total
+Time:        206.133 s, estimated 213 s
+Uwaga: pierwszy przebieg (przed zachowaniem numerów linii scenariuszy) miał 7 testów czerwonych w tests/jakosc/przypadki-uzycia.test.ts i bramka-przypadki-uzycia.test.ts — katalog PU wskazuje linie scenariuszy; poprawki przepisane bez zmiany liczby linii, drugi przebieg zielony.

@@ -20,11 +20,11 @@ tags:
 - assertVisible: { id: "projekt-dodaj-licznik" }
 - tapOn: { id: "projekt-dodaj-licznik" }
 - assertVisible: { id: "formularz-nazwa-licznika" }
+- tapOn: { id: "dodaj-licznik-krok-2" } # ekran: formularz/[rodzaj] # P-1166 (ES2, zrzut step-053): klawiatura zasłania „Krok” po wpisie nazwy — „+2” przed wpisem
+- assertVisible: { id: "dodaj-licznik-krok-2", selected: true }
 - tapOn: { id: "formularz-nazwa-licznika" }
 - inputText: "Step two"
 - assertVisible: "Step two"
-- tapOn: { id: "dodaj-licznik-krok-2" } # ekran: formularz/[rodzaj]
-- assertVisible: { id: "dodaj-licznik-krok-2", selected: true }
 - tapOn: { id: "formularz-zapisz" }
 - extendedWaitUntil: { visible: { id: "projekt-dodaj" }, timeout: 20000 }
 - tapOn: "Step two.*"
