@@ -1,0 +1,6 @@
+npm run verify — MS2 (KO-254), HEAD przed zapisem tego pliku: ca4c585f, 2026-11-28
+wejścia: ES1 9c1c74f5 (gałąź es1 bez nowszych commitów), FX2 daadba88
+kod wyjścia: 0
+wszystkie kontrole OK (typecheck, typecheck:testy, lint, jakosc:kontrole)
+Test Suites: 780 passed, 780 total
+Tests:       8618 passed, 8618 total
