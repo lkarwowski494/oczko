@@ -101,7 +101,8 @@ export function Oferty({ stan: s, t, adresy, naKup, naPrzywroc, naZrealizujKod, 
     cena: { ...typografiaDzianiny.tytul, color: k.tekst },
     podpis: { ...typografiaDzianiny.mala, color: k.tekst2 },
     bez: { ...typografiaDzianiny.tresc2, color: k.tekst2 },
-    wierszTekstowych: { flexDirection: duzyTekst ? 'column' : 'row', justifyContent: 'space-between', gap: odstep.s },
+    // FX3 (U5, docs/design/1-0-2.md): trzy przyciski tekstowe nie mieszczą się w jednym wierszu przy 402 pt (EN, DE…) — ostatni przechodzi do drugiego wiersza zamiast wyjść poza ekran.
+    wierszTekstowych: { flexDirection: duzyTekst ? 'column' : 'row', flexWrap: duzyTekst ? 'nowrap' : 'wrap', justifyContent: 'space-between', gap: odstep.s },
   });
   return (
     <Arkusz tytul={t('oferty.tytul')} testID="oferty-ekran" zamknij={{ etykieta: t('wspolne.zamknij'), naZamknij, testID: 'oferty-zamknij' }} przyciski={
