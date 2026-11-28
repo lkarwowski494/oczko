@@ -442,3 +442,4 @@ Na innym koncie: sesje, przypomnienia i koszty ze starego konta nie są widoczne
 | 28.11 15:40 | LO1, M9 | **LO1 3d7f639a przyjęta** (28 kluczy × 33 języki, 2 z Treningu, przegląd 3 recenzentów, 9 poprawek; testy i18n „po fali” przywrócone dosłownie — diff z c52360d1^ pusty; oczekujace pusta). Scalenie po końcu iOS. LO1 **7,15 USD**. KO-248 → JQ1 (07 JAK-19). Doba ≈ 110 USD. | iOS 4e41611a, JQ1 |
 | 28.11 15:37 | M9 | **JQ1 start** session_01T66VByB39gnUGgtNpmEnGU. Następny wolny: P-1154, KO-249. | iOS, JQ1 |
 | 28.11 15:45 | JQ1, M9 | JQ1: protokół F 1241 nie istnieje (61 pozycji F otwartych) — bramka 1.0.2 czerwona bez niego → pytanie do właściciela (A/B/C). Numer buildu: KO-249 (1251 bez wysyłki, 1261 z wysyłką). | odpowiedź właściciela |
+| 28.11 15:50 | właściciel, M9 | Właściciel: „a” → **KO-250** protokół F 1241 wg A; przekazane JQ1 z cytatem. | JQ1, iOS |
