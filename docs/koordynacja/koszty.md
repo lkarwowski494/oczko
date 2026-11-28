@@ -191,3 +191,4 @@ Przegląd 28.11 11:35: sesje opus (ZK1 6,61, RS1 8,33, PR1 9,37, AR1 13,20) — 
 | MS1+FX1 | 08 fix | 5+4 | 3,51 | 26 | 14:33 → 14:33 → 14:50 → 15:12 → 15:15 | 0 | scalenie + poprawki recenzji |
 | LO1 | 09 build | 6 | 7,15 | 27 | 15:14 → 15:14 → 15:33 → 15:35 → 15:40 | 0 | fala tłumaczeń 1.0.2 |
 | JQ1 | 07 fix | 10 | ~4 (deklaracja) | ~14 | 15:36 → 15:36 → 15:50 → 16:03 → 16:05 | 4 min odpowiedź właściciela | JAK-19 1.0.2 |
+| WY3 | 10 build | 5 | 4,61 | 31 | 16:05 → 16:05 → 16:15 → 16:20 → 16:25 | 0 | wersja 1.0.2, What's New |
