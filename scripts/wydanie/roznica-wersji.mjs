@@ -17,8 +17,8 @@ const POLA_WERSJI = [
   { plik: 'package-lock.json', sciezka: ['version'] },
   { plik: 'package-lock.json', sciezka: ['packages', '', 'version'] },
 ];
-// Poza polami wersji dozwolone: test wersji (zmiana oczekiwanej wartości), ten skrypt i jego test, dokumenty wydania (docs/wydanie/, w tym plik „What’s New” w metadane/), testy „What’s New” (co-nowego-1-0-2; wyłączenie z listy plików w metadane-przeklad i eula-w-opisie), docs/sztafeta.md i docs/decyzje.md.
-const DOZWOLONE = [/^tests\/jakosc\/wersja-wydania\.test\.ts$/, /^docs\/wydanie\//, /^tests\/wydanie\/co-nowego-1-0-[12]\.test\.ts$/, /^tests\/wydanie\/metadane-przeklad\.test\.ts$/, /^tests\/wydanie\/eula-w-opisie\.test\.ts$/, /^docs\/sztafeta\.md$/, /^docs\/decyzje\.md$/, new RegExp(`^${TEN_PLIK.replace(/[.]/g, '\\.')}$`), new RegExp(`^${TEST_PLIK.replace(/[.]/g, '\\.')}$`)];
+// Poza polami wersji dozwolone: test wersji (zmiana oczekiwanej wartości), ten skrypt i jego test, dokumenty wydania (docs/wydanie/, w tym plik „What’s New” w metadane/), testy „What’s New” (co-nowego-1-0-2; wyłączenie z listy plików w metadane-przeklad i eula-w-opisie; asc-metadane: kontrola P-300 bez releaseNotes, P-1155), docs/sztafeta.md i docs/decyzje.md.
+const DOZWOLONE = [/^tests\/jakosc\/wersja-wydania\.test\.ts$/, /^docs\/wydanie\//, /^tests\/wydanie\/co-nowego-1-0-[12]\.test\.ts$/, /^tests\/wydanie\/metadane-przeklad\.test\.ts$/, /^tests\/wydanie\/eula-w-opisie\.test\.ts$/, /^tests\/wydanie\/asc-metadane\.test\.ts$/, /^docs\/sztafeta\.md$/, /^docs\/decyzje\.md$/, new RegExp(`^${TEN_PLIK.replace(/[.]/g, '\\.')}$`), new RegExp(`^${TEST_PLIK.replace(/[.]/g, '\\.')}$`)];
 
 const ustaw = (o, sciezka, w) => {
   const k = structuredClone(o);
