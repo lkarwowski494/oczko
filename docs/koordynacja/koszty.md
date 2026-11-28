@@ -193,3 +193,5 @@ Przegląd 28.11 11:35: sesje opus (ZK1 6,61, RS1 8,33, PR1 9,37, AR1 13,20) — 
 | JQ1 | 07 fix | 10 | ~4 (deklaracja) | ~14 | 15:36 → 15:36 → 15:50 → 16:03 → 16:05 | 4 min odpowiedź właściciela | JAK-19 1.0.2 |
 | WY3 | 10 build | 5 | 4,61 | 31 | 16:05 → 16:05 → 16:15 → 16:20 → 16:25 | 0 | wersja 1.0.2, What's New |
 | FX2 | 08 fix | 4 | 2,21 | 21 | 18:05 → 18:05 → 18:10 → 18:18 → 18:25 | 0 | R1, R3 (R2 cofnięte) |
+| ES1 | 07 fix | 10 | ? (nieodczytany) | ~20 | 17:57 → 17:57 → 18:04 → 18:25 → 18:30 | 0 | scenariusze e2e 1.0.2 |
+| MS2 | 08 fix | 2 | 0,56 | 11 | 18:27 → 18:27 → 18:33 → 18:36 → 18:40 | 0 | scalenie kandydata |
