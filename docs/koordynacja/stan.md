@@ -120,7 +120,7 @@ Na innym koncie: sesje, przypomnienia i koszty ze starego konta nie są widoczne
 ## Sesje
 | Litera | ID | Rola, tryb | Gałąź @ SHA | Kontekst % | Koszt USD | Stan |
 |---|---|---|---|---|---|---|
-| FX3 | session_01T66VByPie69kH7xAXe7onp | 08 fix (sonnet) — R4 pasek ofert Pro ucięty (KO-256) | claude/fx3-pasek-pro-2026-11-28 od 1e899a31 | 0 | 0 | start 21:40 28.11; polecenie `polecenia/FX3.md` @ 64044a21; pula P-1169…1170; pułap 3 USD (STOP 3,9) |
+| FX3 | session_01T66VByPie69kH7xAXe7onp | 08 fix (sonnet) — R4 pasek ofert Pro ucięty (KO-256) | claude/fx3-pasek-pro-2026-11-28 @ efdd079e | 15 | 0,78 | **przyjęta 21:56 (ES2 scala), zarchiwizowana**; start 21:40 28.11; polecenie `polecenia/FX3.md` @ 64044a21; pula P-1169…1170; pułap 3 USD (STOP 3,9) |
 | ES2 | session_01T66VBvGn6HJohyFUoxngFk | 07 fix (sonnet) — czerwone e2e na kandydacie 1e899a31, druga partia (KO-255) | claude/es2-e2e-1-0-2-2026-11-28 od 1e899a31 | 0 | 0 | start 21:31 28.11; polecenie `polecenia/ES2.md` @ bd8e781f; pula P-1165…1168; pułap 6 USD (STOP 7,8) |
 | MS2 | session_01T66VBwNhpWKhrEzuY8s7Q1 | 08 fix (sonnet) — scalenie ES1+FX2 = kandydat 1.0.2 (KO-254) | claude/ms2-kandydat-1-0-2-2026-11-28 @ 1e899a31 | 11 | 0,56 | **przyjęta 18:40, integracja ff → 1e899a31, zarchiwizowana**; start 18:27 28.11; polecenie `polecenia/MS2.md` @ a554c8e1; pula P-1164; pułap 2 USD (STOP 2,6) |
 | FX2 | session_01T66VBxCm3wiNyftq7CmV3b | 08 fix (sonnet) — R1 karta Dziś w_trakcie, R2 Wpisz numer rzędu (KO-253) | claude/fx2-regresje-1-0-2-2026-11-28 @ daadba88 | 21 | 2,21 | **przyjęta 18:25 (scalenie z ES1), zarchiwizowana**; start 18:05 28.11; polecenie `polecenia/FX2.md` @ e6a39fda; pula P-1161…1163; pułap 4 USD (STOP 5,2) |
@@ -468,3 +468,4 @@ Na innym koncie: sesje, przypomnienia i koszty ze starego konta nie są widoczne
 | 28.11 21:32 | M9 | **ES2 start** session_01T66VBvGn6HJohyFUoxngFk. Kontrola 22:45. Następny wolny: P-1169, KO-256. | ES2 |
 | 28.11 21:42 | ES2, M9 | ES2 zad. 1: 22 z 114 czerwonych w 1. podejściu (ES1: 97); iPad zielony; (a) 3, (b) R4 pasek Pro ucięty → FX3, (c) 2 maszyna/Word, (d) 6 wad scenariuszy; znane od DG3 102/108/111/120/121 w diagnozie. **Scen. 100 zielony; panel ZA1: rozjazd N=1 po cofnięciu → hipoteza ZA1 potwierdzona, obrona działa.** KO-256 → FX3. | ES2, FX3 |
 | 28.11 21:41 | M9 | **FX3 start** session_01T66VByPie69kH7xAXe7onp. Następny wolny: P-1171, KO-257. | ES2, FX3 |
+| 28.11 21:56 | FX3, M9 | **FX3 efdd079e przyjęta** (1 commit noreply; diff przeczytany: `flexWrap: duzyTekst ? nowrap : wrap` w pasku ofert; test 33/36 czerwone → 36/36; verify 8654 kod 0 wg sesji). **0,78 USD**. ES2 scala FX3 przed przekazaniem → jedno ff integracji i jeden przebieg iOS. | ES2 |
