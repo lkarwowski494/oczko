@@ -1,0 +1,4 @@
+FX3 (KO-256, P-1169) — npm run verify, kod 0, 2026-11-28 22:49 (Europe/Warsaw)
+Testy: 781 zestawów, 8654 testów zielonych; typecheck, typecheck:testy, lint, jakosc:kontrole: OK
+Test Suites: 781 passed, 781 total
+Tests:       8654 passed, 8654 total

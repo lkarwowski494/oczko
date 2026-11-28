@@ -320,6 +320,7 @@ Wygenerowano: `node docs/jakosc/narzedzia/tabela-08.mjs --wynik docs/jakosc/e4/t
 | 4 ekrany (po adapterach platformy, krok 3) | `tests/ekrany/oczka-liczba-fx2.test.tsx` | zielony (główny zestaw) | 2 | — | `src/ekrany/Dzis`<br>`src/ekrany/Licznik`<br>`src/ekrany/wspolne` | Z07-22 |
 | 4 ekrany (po adapterach platformy, krok 3) | `tests/ekrany/odrzuc-zmiany-formularz.test.tsx` | zielony (główny zestaw) | 16 | — | `src/kompozycja/preferencje` | — |
 | 4 ekrany (po adapterach platformy, krok 3) | `tests/ekrany/oferty-panel-e2e.test.tsx` | zielony (główny zestaw) | 2 | — | `src/ekrany/Oferty` | Z07-22 |
+| 4 ekrany (po adapterach platformy, krok 3) | `tests/ekrany/oferty-pasek-wasko-fx3.test.tsx` | zielony (główny zestaw) | 2 | — | `src/ekrany/Oferty`<br>`src/ekrany/motyw`<br>`src/ekrany/wspolne`<br>`src/i18n/i18n`<br>`src/i18n/jezyki`<br>`src/i18n/slowniki` | Z07-22 |
 | 4 ekrany (po adapterach platformy, krok 3) | `tests/ekrany/oferty-powrot-z-okna.test.tsx` | zielony (główny zestaw) | 4 | KP-13 | `src/domena/porty` | Z07-22 |
 | 4 ekrany (po adapterach platformy, krok 3) | `tests/ekrany/oferty-trasa.test.tsx` | zielony (główny zestaw) | 9 | KP-07, P-330 | `src/domena/porty` | Z07-22 |
 | 4 ekrany (po adapterach platformy, krok 3) | `tests/ekrany/oferty.test.tsx` | zielony (główny zestaw) | 15 | KP-03, KP-04, KP-08, KP-09, KP-14, P-054, P-065, P-089, P-403, P-563, R-118, R-124 | `src/domena/porty`<br>`src/ekrany/Oferty`<br>`src/ekrany/wspolne` | Z07-05, Z07-22 |
@@ -562,4 +563,4 @@ Wygenerowano: `node docs/jakosc/narzedzia/tabela-08.mjs --wynik docs/jakosc/e4/t
 | 9 ? | `tests/domena/zm25-podpowiedz-termin.test.ts` | zielony (główny zestaw) | 4 | — | `src/domena/podpowiedz` | — |
 | 9 ? | `tests/domena/zm27-aktywnosc.test.ts` | zielony (główny zestaw) | 3 | — | `src/konfiguracja` | — |
 
-Razem plików testów: 558; zależnych od poprawek: 347.
+Razem plików testów: 559; zależnych od poprawek: 348.
