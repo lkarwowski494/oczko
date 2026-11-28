@@ -1,0 +1,2 @@
+Protokół F buildu 1241 przed App Review (61 PU klasy F, katalog z tagu v1.0.1-b1241): zielona
+KOD_WYJSCIA=0
