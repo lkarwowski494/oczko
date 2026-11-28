@@ -17,7 +17,10 @@ async function zapiszZ<T>(f: () => Promise<WynikEkranu<T>>, naBlad: (powod: stri
 }
 
 export type PropsFormularzaWartosci = {
+  /** `obecna` = zapisana liczba skończonych rzędów. */
   stan: { obecna: number };
+  /** Co pokazuje duża liczba na liczniku (F-09). „w_trakcie”: pole to rząd dzierganego (skończone + 1), zapis = wpis − 1, więc licznik pokazuje dokładnie wpisaną liczbę (BR-LIC-017/S1). */
+  znaczenie?: 'skonczone' | 'w_trakcie';
   t: Tlumacz;
   /** Język wpisu: separator tysięcy i cyfry regionu (BR-LIC-017, ER-43). */
   jezyk: string;
@@ -28,21 +31,24 @@ export type PropsFormularzaWartosci = {
   /** Wartości różne od tych z otwarcia arkusza („Discard changes?”, M1-020). */
   naZmiane?(zmieniony: boolean): void;
 };
-export function FormularzWartosci({ stan, t, jezyk, tekstLimitu, naZapisz, naAnuluj, naZmiane }: PropsFormularzaWartosci): React.ReactElement {
-  const [tekst, ustaw] = useState(String(stan.obecna));
-  useZglosZmiane(naZmiane, tekst !== String(stan.obecna));
+export function FormularzWartosci({ stan, znaczenie = 'skonczone', t, jezyk, tekstLimitu, naZapisz, naAnuluj, naZmiane }: PropsFormularzaWartosci): React.ReactElement {
+  const wTrakcie = znaczenie === 'w_trakcie';
+  const poczatek = String(wTrakcie ? stan.obecna + 1 : stan.obecna);
+  const [tekst, ustaw] = useState(poczatek);
+  useZglosZmiane(naZmiane, tekst !== poczatek);
   const [blad, ustawBlad] = useState<'wartosc' | 'limit' | null>(null);
-  const n = parsujCalkowita(tekst, jezyk);
+  const wpis = parsujCalkowita(tekst, jezyk);
+  const n = wpis !== null && wTrakcie && wpis < 1 ? null : wpis; // „rząd w trakcie”: numer rzędu ≥ 1 (wpis 1 → 0 skończonych, bez wartości ujemnych)
   const zapisz = () => {
     if (n === null) { ustawBlad('wartosc'); return; }
     ustawBlad(null);
-    void zapiszZ(() => naZapisz(n), (powod) => ustawBlad(powod === 'limit' ? 'limit' : 'wartosc'));
+    void zapiszZ(() => naZapisz(wTrakcie ? n - 1 : n), (powod) => ustawBlad(powod === 'limit' ? 'limit' : 'wartosc'));
   };
   return (
     <Arkusz tytul={t('formularz.wpisz_tytul')} formularz={{ t, naZapisz: zapisz, naAnuluj }}>
       <Tresc>{t('formularz.wpisz_opis')}</Tresc>
       <Pole etykieta={t('formularz.wpisz_pole')} wartosc={tekst} naZmiane={ustaw} liczbowe testID="wpisz-wartosc-pole" />
-      {n !== null && <Tresc podpis>{t('formularz.wpisz_podglad', { n: n + 1 })}</Tresc>}
+      {n !== null && <Tresc podpis>{t('formularz.wpisz_podglad', { n: wTrakcie ? n : n + 1 })}</Tresc>}
       {blad && <Komunikat tekst={blad === 'limit' ? tekstLimitu : t('licznik.wpisz_blad_format', { przyklad: formatujLiczbe(1000, jezyk) })} />}
     </Arkusz>
   );
