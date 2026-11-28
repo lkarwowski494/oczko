@@ -108,7 +108,10 @@ describe('dane i mapowanie lokalizacji (pliki *.store.json → App Store Connect
     expect(en['en-US'].promoText).toContain('crafting days');
     expect(en['en-US'].subtitle).toBe('Knit & crochet, no account');
     expect(d).toMatch(/knitting and crochet/);
-    expect(JSON.stringify(en)).not.toMatch(/Apple Watch|\bwatch(OS)?\b|Lock Screen|iCloud|\btrial\b|\$|USD/i);
+    // WY3 (KO-251, P-1154): „What’s New” 1.0.2 opisuje „−1” i „+2” na ekranie blokady i zegarku (funkcje kodu 1.0.2), więc kontrola P-300 dotyczy pól strony produktu, nie releaseNotes.
+    const bezNotatek = Object.fromEntries(Object.entries(en).map(([k, v]) => [k, Object.fromEntries(Object.entries(v as Record<string, unknown>).filter(([f]) => f !== 'releaseNotes'))]));
+    expect(JSON.stringify(bezNotatek)).not.toMatch(/Apple Watch|\bwatch(OS)?\b|Lock Screen|iCloud|\btrial\b|\$|USD/i);
+    expect(JSON.stringify(en)).not.toMatch(/iCloud|\btrial\b|\$|USD/i);
   });
   test('adresy: pochodne od docs/wydanie/adres-strony.json; w en.store.json te same', () => {
     const a = json('docs/wydanie/adres-strony.json'); const ad = json(`${MET}/adresy.json`);

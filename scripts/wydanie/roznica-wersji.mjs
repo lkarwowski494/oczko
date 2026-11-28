@@ -1,14 +1,14 @@
-// Dowód WY1 (KO-203, P-1040): różnica względem bazowego commita wydania (domyślnie a830eb21 = tag v1.0.0-b1221) dotyczy wyłącznie pól wersji
+// Dowód WY1 (KO-203, P-1040) i WY3 (KO-251, P-1154): różnica względem bazowego commita wydania (WY1: a830eb21 = tag v1.0.0-b1221; WY3: ba89f648 = kod 1.0.2 po JQ1) dotyczy wyłącznie pól wersji
 // (app.json expo.version, package.json version, package-lock.json version × 2), testu wersji i dokumentów w docs/wydanie/.
 // Kod aplikacji (app/, src/, modules/, targets/, plugins/, locales/, assets/, e2e/, cloudkit/, .github/, scripts/ poza tym plikiem) ma być bajt w bajt identyczny.
-// Użycie: node scripts/wydanie/roznica-wersji.mjs [--baza <ref>] [--wersja 1.0.1] [--zapis <plik.md>]   Wyjście: 0 zgodne, 1 naruszenia, 2 zły argument.
+// Użycie: node scripts/wydanie/roznica-wersji.mjs [--baza <ref>] [--wersja 1.0.2] [--zapis <plik.md>]   Wyjście: 0 zgodne, 1 naruszenia, 2 zły argument.
 import { execFileSync } from 'node:child_process';
 import { writeFileSync } from 'node:fs';
 import { isDeepStrictEqual } from 'node:util';
 import { fileURLToPath } from 'node:url';
 
-export const BAZA_DOMYSLNA = 'a830eb21';
-export const WERSJA_DOMYSLNA = '1.0.1';
+export const BAZA_DOMYSLNA = 'ba89f648';
+export const WERSJA_DOMYSLNA = '1.0.2';
 const TEN_PLIK = 'scripts/wydanie/roznica-wersji.mjs';
 const TEST_PLIK = 'tests/wydanie/roznica-wersji.test.ts';
 const POLA_WERSJI = [
@@ -17,8 +17,8 @@ const POLA_WERSJI = [
   { plik: 'package-lock.json', sciezka: ['version'] },
   { plik: 'package-lock.json', sciezka: ['packages', '', 'version'] },
 ];
-// Poza polami wersji dozwolone: test wersji (zmiana oczekiwanej wartości), ten skrypt i jego test, dokumenty wydania, protokół F buildu 1221 (kopia z PF1, P-1009: kontrola 3 bramki przypadków) oraz testy „What’s New” (co-nowego-1-0-1; wyłączenie z listy plików w metadane-przeklad i eula-w-opisie).
-const DOZWOLONE = [/^tests\/jakosc\/wersja-wydania\.test\.ts$/, /^docs\/wydanie\//, /^docs\/jakosc\/test-fizyczny\/1221\.md$/, /^tests\/wydanie\/co-nowego-1-0-1\.test\.ts$/, /^tests\/wydanie\/metadane-przeklad\.test\.ts$/, /^tests\/wydanie\/eula-w-opisie\.test\.ts$/, /^docs\/sztafeta\.md$/, /^docs\/decyzje\.md$/, new RegExp(`^${TEN_PLIK.replace(/[.]/g, '\\.')}$`), new RegExp(`^${TEST_PLIK.replace(/[.]/g, '\\.')}$`)];
+// Poza polami wersji dozwolone: test wersji (zmiana oczekiwanej wartości), ten skrypt i jego test, dokumenty wydania (docs/wydanie/, w tym plik „What’s New” w metadane/), testy „What’s New” (co-nowego-1-0-2; wyłączenie z listy plików w metadane-przeklad i eula-w-opisie), docs/sztafeta.md i docs/decyzje.md.
+const DOZWOLONE = [/^tests\/jakosc\/wersja-wydania\.test\.ts$/, /^docs\/wydanie\//, /^tests\/wydanie\/co-nowego-1-0-[12]\.test\.ts$/, /^tests\/wydanie\/metadane-przeklad\.test\.ts$/, /^tests\/wydanie\/eula-w-opisie\.test\.ts$/, /^docs\/sztafeta\.md$/, /^docs\/decyzje\.md$/, new RegExp(`^${TEN_PLIK.replace(/[.]/g, '\\.')}$`), new RegExp(`^${TEST_PLIK.replace(/[.]/g, '\\.')}$`)];
 
 const ustaw = (o, sciezka, w) => {
   const k = structuredClone(o);
@@ -68,7 +68,7 @@ function main() {
   const linie = [];
   const stat = git('diff', '--stat', `${pelnaBaza}..HEAD`).trimEnd();
   const wersjeLinii = git('diff', '-U0', '--no-color', `${pelnaBaza}..HEAD`, '--', 'app.json', 'package.json', 'package-lock.json', 'tests/jakosc/wersja-wydania.test.ts').split('\n').filter((l) => /^[+-][^+-]/.test(l));
-  linie.push(`# Różnica 1.0.1 względem ${baza} (v1.0.0-b1221)`, '', `Baza: \`${pelnaBaza}\` · głowa: \`${glowa}\` · wersja docelowa: \`${wersja}\` · skrypt: \`node ${TEN_PLIK}\` (test: \`${TEST_PLIK}\`)`, '',
+  linie.push(`# Różnica ${wersja} względem ${baza}`, '', `Baza: \`${pelnaBaza}\` · głowa: \`${glowa}\` · wersja docelowa: \`${wersja}\` · skrypt: \`node ${TEN_PLIK}\` (test: \`${TEST_PLIK}\`)`, '',
     `## Wynik: ${naruszenia.length ? `NARUSZENIA (${naruszenia.length})` : 'OK — różnica poza dokumentacją dotyczy tylko pól wersji'}`, '', ...naruszenia.map((n) => `- ${n}`), '',
     '## Pliki (git diff --name-status)', '', '```', ...pliki.map(([f, s]) => `${s}\t${f}`), '```', '',
     '## Linie wersji (app.json, package.json, package-lock.json, test wersji; git diff -U0)', '', '```', ...wersjeLinii, '```', '', '## git diff --stat', '', '```', stat, '```', '');
