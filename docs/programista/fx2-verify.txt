@@ -1,0 +1,6 @@
+npm run verify — FX2 (KO-253), HEAD przed zapisem tego pliku: 8ce172f8, 2026-11-28
+kod wyjścia: 0
+wszystkie kontrole OK
+zgodność brd.json: OK (199 wektorów, bez strat zapisu, schemat spełniony)
+Test Suites: 780 passed, 780 total
+Tests:       8618 passed, 8618 total
