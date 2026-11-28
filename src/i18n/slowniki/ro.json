@@ -101,7 +101,18 @@
     "dzianina_a11y_cel_other": "{{czesc}}: {{count}} din {{cel}} rânduri terminate, {{sesja}} în această sesiune",
     "dzianina_a11y_cel_przyp_one": "{{czesc}}: {{count}} din {{cel}} rânduri terminate, {{sesja}} în această sesiune, urmează {{przypomnienie}} la rândul {{n}}",
     "dzianina_a11y_cel_przyp_few": "{{czesc}}: {{count}} din {{cel}} rânduri terminate, {{sesja}} în această sesiune, urmează {{przypomnienie}} la rândul {{n}}",
-    "dzianina_a11y_cel_przyp_other": "{{czesc}}: {{count}} din {{cel}} rânduri terminate, {{sesja}} în această sesiune, urmează {{przypomnienie}} la rândul {{n}}"
+    "dzianina_a11y_cel_przyp_other": "{{czesc}}: {{count}} din {{cel}} rânduri terminate, {{sesja}} în această sesiune, urmează {{przypomnienie}} la rândul {{n}}",
+    "menu_ustawienia": "Setări numărător",
+    "plus2_podpis": "rândurile {{od}}–{{do}} terminate",
+    "plus2_oczka": "ochiurile {{od}}–{{do}}",
+    "plus2_etykieta": "Adaugă 2 rânduri, rândurile {{od}} și {{do}} sunt terminate",
+    "podpowiedz_czas": "{{count}} min fără +1",
+    "podpowiedz_pytanie": "ai terminat rândul {{n}}?",
+    "podpowiedz_etykieta": "Adaugă rând. Fără +1 de {{count}} min. Ai terminat rândul {{n}}?",
+    "menu_zdejmij_blokada": "Elimină de pe ecranul de blocare",
+    "menu_zdejmij_blokada_opis": "Revine când numeri din nou.",
+    "menu_zdejmij_blokada_stoper": "Cronometrul rulează în continuare.",
+    "zdjeto_z_blokady_a11y": "Eliminat de pe ecranul de blocare"
   },
   "limit": {
     "zawczasu_one": "Nu mai ai zile de lucru de mână gratuite în {{miesiac}}. Numărarea e oprită până la {{data}}. Rândul tău ({{count}}) și restul se păstrează.",
@@ -162,6 +173,9 @@
     "minus_a11y": "Elimină rândul",
     "teraz": "Acum rândul {{n}}",
     "podpis_plus": "atinge când ai terminat rândul {{n}}",
+    "plus2": "+2 rânduri",
+    "teraz_dwa": "Acum rândurile {{od}}–{{do}}",
+    "stuknij_dwa": "atinge când le-ai terminat",
     "zrobione_one": "{{count}} rând terminat",
     "zrobione_few": "{{count}} rânduri terminate",
     "zrobione_other": "{{count}} de rânduri terminate",
@@ -375,7 +389,16 @@
     "wloczka_wiersz_a11y_one": "{{nazwa}}, {{count}} ghem în stocul de fire",
     "wloczka_wiersz_a11y_few": "{{nazwa}}, {{count}} gheme în stocul de fire",
     "wloczka_wiersz_a11y_other": "{{nazwa}}, {{count}} de gheme în stocul de fire",
-    "blad_zapisu": "Modificările nu au putut fi salvate"
+    "blad_zapisu": "Modificările nu au putut fi salvate",
+    "krok": "Pas",
+    "krok_opis": "Cât adaugă o atingere. −1 scade mereu 1.",
+    "podpowiedz_plus": "Atenționează-mă dacă uit +1",
+    "podpowiedz_prog": "După atât timp fără +1",
+    "podpowiedz_minuty_one": "{{count}} min",
+    "podpowiedz_minuty_few": "{{count}} min",
+    "podpowiedz_minuty_other": "{{count}} min",
+    "podpowiedz_opis": "Cât timp numărătorul e deschis, butonul +1 iese în evidență, iar telefonul vibrează o dată. Cel mult o dată pe rând.",
+    "rodzaj_oczka_opis": "De exemplu, un ochi liber sau montarea ochiurilor."
   },
   "ukonczenie": {
     "udostepnij": "Distribuie",
@@ -564,7 +587,9 @@
     "kafel_rodzina_tytul": "Pentru familie",
     "kafel_rodzina_opis": "Îl poți partaja cu familia prin Partajare familială.",
     "kafel_dane_tytul": "Datele rămân ale tale",
-    "kafel_dane_opis": "Proiectele, modelele și istoricul rămân, cu sau fără Pro."
+    "kafel_dane_opis": "Proiectele, modelele și istoricul rămân, cu sau fără Pro.",
+    "zrealizuj_kod": "Valorifică codul",
+    "kod_bez_sieci": "Este necesară o conexiune la internet."
   },
   "uczciwe": {
     "tytul": "Prima ta zi de lucru de mână s-a terminat",
@@ -619,7 +644,13 @@
     "blad": "Nu a mers. Datele tale nu s-au schimbat.",
     "eksport_gotowy_tytul": "Export gata",
     "zastapiono_tytul": "Date înlocuite",
-    "zastapiono_wroc": "Pentru a reveni, deschideți acel fișier în Oczko și alegeți Înlocuiți."
+    "zastapiono_wroc": "Pentru a reveni, deschideți acel fișier în Oczko și alegeți Înlocuiți.",
+    "konflikt_z_ekranu_blokady": "de pe ecranul de blocare",
+    "konflikt_z_zegarka": "de pe Apple Watch",
+    "konflikt_z_aplikacji": "din aplicație",
+    "konflikt_a11y_zrodlo_one": "Păstrează {{count}} rând {{zrodlo}}, {{godzina}}",
+    "konflikt_a11y_zrodlo_few": "Păstrează {{count}} rânduri {{zrodlo}}, {{godzina}}",
+    "konflikt_a11y_zrodlo_other": "Păstrează {{count}} de rânduri {{zrodlo}}, {{godzina}}"
   },
   "stan_danych": {
     "tytul": "Date și sincronizare",
@@ -1001,7 +1032,8 @@
     "wyjdz_zostan": "Rămâneți",
     "wyjdz_potwierdz": "Ieșiți fără salvare",
     "miejsce_tytul": "Dispozitivul este aproape plin",
-    "miejsce_opis": "Este posibil ca evidențierile și desenele adăugate să nu fie salvate. Eliberați spațiu înainte să desenați."
+    "miejsce_opis": "Este posibil ca evidențierile și desenele adăugate să nu fie salvate. Eliberați spațiu înainte să desenați.",
+    "podpowiedz_tekst": "Modelul e scris ca text? Lipește-l într-o notiță — butonul „Notiță” de pe numărător."
   },
   "udostepnij": {
     "tytul": "Adaugă în Oczko",

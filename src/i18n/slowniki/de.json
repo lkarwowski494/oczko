@@ -82,7 +82,18 @@
     "dzianina_a11y_cel_one": "{{czesc}}: {{count}} von {{cel}} Reihen fertig, {{sesja}} in dieser Sitzung",
     "dzianina_a11y_cel_other": "{{czesc}}: {{count}} von {{cel}} Reihen fertig, {{sesja}} in dieser Sitzung",
     "dzianina_a11y_cel_przyp_one": "{{czesc}}: {{count}} von {{cel}} Reihen fertig, {{sesja}} in dieser Sitzung, als Nächstes {{przypomnienie}} in Reihe {{n}}",
-    "dzianina_a11y_cel_przyp_other": "{{czesc}}: {{count}} von {{cel}} Reihen fertig, {{sesja}} in dieser Sitzung, als Nächstes {{przypomnienie}} in Reihe {{n}}"
+    "dzianina_a11y_cel_przyp_other": "{{czesc}}: {{count}} von {{cel}} Reihen fertig, {{sesja}} in dieser Sitzung, als Nächstes {{przypomnienie}} in Reihe {{n}}",
+    "menu_ustawienia": "Zählereinstellungen",
+    "plus2_podpis": "Reihen {{od}}–{{do}} fertig",
+    "plus2_oczka": "Maschen {{od}}–{{do}}",
+    "plus2_etykieta": "2 Reihen hinzufügen, Reihen {{od}} und {{do}} fertig",
+    "podpowiedz_czas": "{{count}} min ohne +1",
+    "podpowiedz_pytanie": "Reihe {{n}} fertig?",
+    "podpowiedz_etykieta": "Reihe hinzufügen. Seit {{count}} min kein +1. Reihe {{n}} fertig?",
+    "menu_zdejmij_blokada": "Vom Sperrbildschirm entfernen",
+    "menu_zdejmij_blokada_opis": "Kommt zurück, sobald du wieder zählst.",
+    "menu_zdejmij_blokada_stoper": "Die Stoppuhr läuft weiter.",
+    "zdjeto_z_blokady_a11y": "Vom Sperrbildschirm entfernt"
   },
   "limit": {
     "zawczasu_one": "Keine freien Handarbeitstage mehr im {{miesiac}}. Zählen pausiert bis {{data}}. Deine {{count}} Reihe und alles andere bleiben erhalten.",
@@ -140,6 +151,9 @@
     "minus_a11y": "Reihe entfernen",
     "teraz": "Jetzt Reihe {{n}}",
     "podpis_plus": "tippen, wenn Reihe {{n}} fertig ist",
+    "plus2": "+2 Reihen",
+    "teraz_dwa": "Jetzt Reihen {{od}}–{{do}}",
+    "stuknij_dwa": "tippen, wenn sie fertig sind",
     "zrobione_one": "{{count}} Reihe fertig",
     "zrobione_other": "{{count}} Reihen fertig",
     "wstrzymane": "Zählen pausiert",
@@ -336,7 +350,15 @@
     "wloczka_pusto": "Dein Garnvorrat ist noch leer. Füge zuerst das Garn hinzu, das du verwendest, und wähle es dann hier aus.",
     "wloczka_wiersz_a11y_one": "{{nazwa}}, {{count}} Knäuel in deinem Garnvorrat",
     "wloczka_wiersz_a11y_other": "{{nazwa}}, {{count}} Knäuel in deinem Garnvorrat",
-    "blad_zapisu": "Änderungen konnten nicht gespeichert werden"
+    "blad_zapisu": "Änderungen konnten nicht gespeichert werden",
+    "krok": "Schritt",
+    "krok_opis": "Wie viel ein Tipp addiert. −1 zieht immer 1 ab.",
+    "podpowiedz_plus": "Hinweis, wenn ich +1 vergesse",
+    "podpowiedz_prog": "Nach so langer Zeit ohne +1",
+    "podpowiedz_minuty_one": "{{count}} min",
+    "podpowiedz_minuty_other": "{{count}} min",
+    "podpowiedz_opis": "Solange der Zähler offen ist, wird die +1-Taste hervorgehoben und dein Telefon vibriert einmal. Höchstens einmal pro Reihe.",
+    "rodzaj_oczka_opis": "Zum Beispiel Luftmasche oder Anschlag."
   },
   "ukonczenie": {
     "udostepnij": "Teilen",
@@ -503,7 +525,9 @@
     "kafel_rodzina_tytul": "Für deine Familie",
     "kafel_rodzina_opis": "Du kannst es über die Familienfreigabe mit deiner Familie teilen.",
     "kafel_dane_tytul": "Deine Daten gehören dir",
-    "kafel_dane_opis": "Projekte, Anleitungen und Verlauf bleiben, mit Pro oder ohne."
+    "kafel_dane_opis": "Projekte, Anleitungen und Verlauf bleiben, mit Pro oder ohne.",
+    "zrealizuj_kod": "Code einlösen",
+    "kod_bez_sieci": "Eine Internetverbindung ist erforderlich."
   },
   "uczciwe": {
     "tytul": "Dein erster Handarbeitstag ist geschafft",
@@ -551,7 +575,12 @@
     "blad": "Das hat nicht geklappt. Deine Daten sind unverändert.",
     "eksport_gotowy_tytul": "Export bereit",
     "zastapiono_tytul": "Daten ersetzt",
-    "zastapiono_wroc": "Um zurückzukehren, öffne diese Datei in Oczko und wähle „Ersetzen“."
+    "zastapiono_wroc": "Um zurückzukehren, öffne diese Datei in Oczko und wähle „Ersetzen“.",
+    "konflikt_z_ekranu_blokady": "vom Sperrbildschirm",
+    "konflikt_z_zegarka": "von der Apple Watch",
+    "konflikt_z_aplikacji": "aus der App",
+    "konflikt_a11y_zrodlo_one": "{{count}} Reihe {{zrodlo}}, {{godzina}} behalten",
+    "konflikt_a11y_zrodlo_other": "{{count}} Reihen {{zrodlo}}, {{godzina}} behalten"
   },
   "stan_danych": {
     "tytul": "Daten und Sync",
@@ -913,7 +942,8 @@
     "wyjdz_zostan": "Bleiben",
     "wyjdz_potwierdz": "Ohne Speichern verlassen",
     "miejsce_tytul": "Dein Gerät ist fast voll",
-    "miejsce_opis": "Neue Hervorhebungen und Zeichnungen werden eventuell nicht gespeichert. Gib Speicherplatz frei, bevor du zeichnest."
+    "miejsce_opis": "Neue Hervorhebungen und Zeichnungen werden eventuell nicht gespeichert. Gib Speicherplatz frei, bevor du zeichnest.",
+    "podpowiedz_tekst": "Anleitung als Text? Füge sie in eine Notiz ein — mit der Taste „Notiz“ am Zähler."
   },
   "udostepnij": {
     "tytul": "Zu Oczko hinzufügen",

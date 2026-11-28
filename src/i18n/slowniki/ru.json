@@ -120,7 +120,18 @@
     "dzianina_a11y_cel_przyp_one": "{{czesc}}: {{count}} из {{cel}} рядов готово, {{sesja}} за эту сессию, далее: {{przypomnienie}} в ряду {{n}}",
     "dzianina_a11y_cel_przyp_few": "{{czesc}}: {{count}} из {{cel}} рядов готово, {{sesja}} за эту сессию, далее: {{przypomnienie}} в ряду {{n}}",
     "dzianina_a11y_cel_przyp_many": "{{czesc}}: {{count}} из {{cel}} рядов готово, {{sesja}} за эту сессию, далее: {{przypomnienie}} в ряду {{n}}",
-    "dzianina_a11y_cel_przyp_other": "{{czesc}}: {{count}} из {{cel}} рядов готово, {{sesja}} за эту сессию, далее: {{przypomnienie}} в ряду {{n}}"
+    "dzianina_a11y_cel_przyp_other": "{{czesc}}: {{count}} из {{cel}} рядов готово, {{sesja}} за эту сессию, далее: {{przypomnienie}} в ряду {{n}}",
+    "menu_ustawienia": "Настройки счётчика",
+    "plus2_podpis": "ряды {{od}}–{{do}} готовы",
+    "plus2_oczka": "петли {{od}}–{{do}}",
+    "plus2_etykieta": "Добавить 2 ряда, ряды {{od}} и {{do}} готовы",
+    "podpowiedz_czas": "{{count}} мин без +1",
+    "podpowiedz_pytanie": "ряд {{n}} готов?",
+    "podpowiedz_etykieta": "Добавить ряд. Без +1 {{count}} мин. Ряд {{n}} готов?",
+    "menu_zdejmij_blokada": "Убрать с экрана блокировки",
+    "menu_zdejmij_blokada_opis": "Вернётся, когда снова начнёте считать.",
+    "menu_zdejmij_blokada_stoper": "Секундомер продолжит работать.",
+    "zdjeto_z_blokady_a11y": "Убрано с экрана блокировки"
   },
   "limit": {
     "zawczasu_one": "Бесплатные дни рукоделия на {{miesiac}} закончились. Счёт приостановлен до {{data}}. Ваш {{count}} ряд и всё остальное сохранены.",
@@ -184,6 +195,9 @@
     "minus_a11y": "Убрать ряд",
     "teraz": "Сейчас ряд {{n}}",
     "podpis_plus": "нажмите, когда ряд {{n}} готов",
+    "plus2": "+2 ряда",
+    "teraz_dwa": "Сейчас ряды {{od}}–{{do}}",
+    "stuknij_dwa": "нажмите, когда готовы",
     "zrobione_one": "{{count}} ряд готов",
     "zrobione_few": "{{count}} ряда готово",
     "zrobione_many": "{{count}} рядов готово",
@@ -414,7 +428,17 @@
     "wloczka_wiersz_a11y_few": "{{nazwa}}, {{count}} мотка в запасе пряжи",
     "wloczka_wiersz_a11y_many": "{{nazwa}}, {{count}} мотков в запасе пряжи",
     "wloczka_wiersz_a11y_other": "{{nazwa}}, {{count}} мотка в запасе пряжи",
-    "blad_zapisu": "Не удалось сохранить изменения"
+    "blad_zapisu": "Не удалось сохранить изменения",
+    "krok": "Шаг",
+    "krok_opis": "Сколько добавляет одно нажатие. −1 всегда вычитает 1.",
+    "podpowiedz_plus": "Подсказка, если забыли +1",
+    "podpowiedz_prog": "Если нет +1 в течение",
+    "podpowiedz_minuty_one": "{{count}} мин",
+    "podpowiedz_minuty_few": "{{count}} мин",
+    "podpowiedz_minuty_many": "{{count}} мин",
+    "podpowiedz_minuty_other": "{{count}} мин",
+    "podpowiedz_opis": "Пока счётчик открыт, кнопка +1 выделяется, и телефон один раз вибрирует. Не чаще раза за ряд.",
+    "rodzaj_oczka_opis": "Например, воздушные петли или набор петель."
   },
   "ukonczenie": {
     "udostepnij": "Поделиться",
@@ -625,7 +649,9 @@
     "kafel_rodzina_tytul": "Для семьи",
     "kafel_rodzina_opis": "Вы можете поделиться Pro с семьёй через «Семейный доступ».",
     "kafel_dane_tytul": "Данные остаются у вас",
-    "kafel_dane_opis": "Проекты, описания и история остаются — с Pro или без него."
+    "kafel_dane_opis": "Проекты, описания и история остаются — с Pro или без него.",
+    "zrealizuj_kod": "Активировать код",
+    "kod_bez_sieci": "Требуется подключение к интернету."
   },
   "uczciwe": {
     "tytul": "Ваш первый день рукоделия завершён",
@@ -687,7 +713,14 @@
     "blad": "Не получилось. Ваши данные не изменились.",
     "eksport_gotowy_tytul": "Экспорт готов",
     "zastapiono_tytul": "Данные заменены",
-    "zastapiono_wroc": "Чтобы вернуть их, откройте этот файл в Oczko и выберите «Заменить»."
+    "zastapiono_wroc": "Чтобы вернуть их, откройте этот файл в Oczko и выберите «Заменить».",
+    "konflikt_z_ekranu_blokady": "с экрана блокировки",
+    "konflikt_z_zegarka": "с Apple Watch",
+    "konflikt_z_aplikacji": "из приложения",
+    "konflikt_a11y_zrodlo_one": "Оставить {{count}} ряд {{zrodlo}}, {{godzina}}",
+    "konflikt_a11y_zrodlo_few": "Оставить {{count}} ряда {{zrodlo}}, {{godzina}}",
+    "konflikt_a11y_zrodlo_many": "Оставить {{count}} рядов {{zrodlo}}, {{godzina}}",
+    "konflikt_a11y_zrodlo_other": "Оставить {{count}} ряда {{zrodlo}}, {{godzina}}"
   },
   "stan_danych": {
     "tytul": "Данные и синхронизация",
@@ -1089,7 +1122,8 @@
     "wyjdz_zostan": "Остаться",
     "wyjdz_potwierdz": "Выйти без сохранения",
     "miejsce_tytul": "Память устройства почти заполнена",
-    "miejsce_opis": "Новые выделения и рисунки могут не сохраниться. Освободите место, прежде чем рисовать."
+    "miejsce_opis": "Новые выделения и рисунки могут не сохраниться. Освободите место, прежде чем рисовать.",
+    "podpowiedz_tekst": "Описание записано текстом? Вставьте его в заметку — кнопка «Заметка» на счётчике."
   },
   "udostepnij": {
     "tytul": "Добавить в Oczko",

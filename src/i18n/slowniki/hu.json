@@ -82,7 +82,18 @@
     "dzianina_a11y_cel_one": "{{czesc}}: {{count}} / {{cel}} sor kész, {{sesja}} ebben a munkamenetben",
     "dzianina_a11y_cel_other": "{{czesc}}: {{count}} / {{cel}} sor kész, {{sesja}} ebben a munkamenetben",
     "dzianina_a11y_cel_przyp_one": "{{czesc}}: {{count}} / {{cel}} sor kész, {{sesja}} ebben a munkamenetben, következő {{przypomnienie}} {{n}}. sornál",
-    "dzianina_a11y_cel_przyp_other": "{{czesc}}: {{count}} / {{cel}} sor kész, {{sesja}} ebben a munkamenetben, következő {{przypomnienie}} {{n}}. sornál"
+    "dzianina_a11y_cel_przyp_other": "{{czesc}}: {{count}} / {{cel}} sor kész, {{sesja}} ebben a munkamenetben, következő {{przypomnienie}} {{n}}. sornál",
+    "menu_ustawienia": "Sorszámláló beállításai",
+    "plus2_podpis": "{{od}}–{{do}}. sor kész",
+    "plus2_oczka": "{{od}}–{{do}}. szem",
+    "plus2_etykieta": "2 sor hozzáadása, {{od}}. és {{do}}. sor kész",
+    "podpowiedz_czas": "{{count}} min +1 nélkül",
+    "podpowiedz_pytanie": "{{n}}. sor kész?",
+    "podpowiedz_etykieta": "Sor hozzáadása. {{count}} min óta nincs +1. Kész a(z) {{n}}. sor?",
+    "menu_zdejmij_blokada": "Eltávolítás a zárolási képernyőről",
+    "menu_zdejmij_blokada_opis": "Visszakerül, ha újra számolsz.",
+    "menu_zdejmij_blokada_stoper": "A stopper tovább fut.",
+    "zdjeto_z_blokady_a11y": "Eltávolítva a zárolási képernyőről"
   },
   "limit": {
     "zawczasu_one": "Nincs több ingyenes alkotónap ebben a hónapban: {{miesiac}}. A számlálás eddig szünetel: {{data}}. A(z) {{count}} sor és minden más megmarad.",
@@ -140,6 +151,9 @@
     "minus_a11y": "Sor eltávolítása",
     "teraz": "Most: {{n}}. sor",
     "podpis_plus": "koppints, ha a(z) {{n}}. sor kész",
+    "plus2": "+2 sor",
+    "teraz_dwa": "Most: {{od}}–{{do}}. sor",
+    "stuknij_dwa": "koppints, ha kész",
     "zrobione_one": "{{count}} sor kész",
     "zrobione_other": "{{count}} sor kész",
     "wstrzymane": "Számlálás szünetel",
@@ -336,7 +350,15 @@
     "wloczka_pusto": "Még nincs fonal a fonalkészletében. Előbb adja hozzá a használt fonalat, aztán válassza ki itt.",
     "wloczka_wiersz_a11y_one": "{{nazwa}}, {{count}} gombolyag a fonalkészletében",
     "wloczka_wiersz_a11y_other": "{{nazwa}}, {{count}} gombolyag a fonalkészletében",
-    "blad_zapisu": "Nem sikerült menteni a módosításokat"
+    "blad_zapisu": "Nem sikerült menteni a módosításokat",
+    "krok": "Lépés",
+    "krok_opis": "Ennyit ad hozzá egy koppintás. A −1 mindig 1-et von le.",
+    "podpowiedz_plus": "Szólj, ha elfelejtem a +1-et",
+    "podpowiedz_prog": "Ennyi idő után +1 nélkül",
+    "podpowiedz_minuty_one": "{{count}} min",
+    "podpowiedz_minuty_other": "{{count}} min",
+    "podpowiedz_opis": "Amíg a sorszámláló nyitva van, a +1 gomb kiemelkedik, és a telefon egyszer rezeg. Soronként legfeljebb egyszer.",
+    "rodzaj_oczka_opis": "Például láncszem vagy szemfelszedés."
   },
   "ukonczenie": {
     "udostepnij": "Megosztás",
@@ -503,7 +525,9 @@
     "kafel_rodzina_tytul": "A családodnak",
     "kafel_rodzina_opis": "Megoszthatod a családoddal a Családi megosztáson keresztül.",
     "kafel_dane_tytul": "Adataid nálad maradnak",
-    "kafel_dane_opis": "Projektek, leírások és előzmények megmaradnak, Pro-val vagy anélkül."
+    "kafel_dane_opis": "Projektek, leírások és előzmények megmaradnak, Pro-val vagy anélkül.",
+    "zrealizuj_kod": "Kód beváltása",
+    "kod_bez_sieci": "Internetkapcsolat szükséges."
   },
   "uczciwe": {
     "tytul": "Megvan az első alkotónapod",
@@ -551,7 +575,12 @@
     "blad": "Ez nem sikerült. Az adataid változatlanok.",
     "eksport_gotowy_tytul": "Az exportálás kész",
     "zastapiono_tytul": "Adatok lecserélve",
-    "zastapiono_wroc": "A visszaálláshoz nyissa meg azt a fájlt az Oczko alkalmazásban, és válassza a Csere lehetőséget."
+    "zastapiono_wroc": "A visszaálláshoz nyissa meg azt a fájlt az Oczko alkalmazásban, és válassza a Csere lehetőséget.",
+    "konflikt_z_ekranu_blokady": "a zárolási képernyőről",
+    "konflikt_z_zegarka": "az Apple Watchról",
+    "konflikt_z_aplikacji": "az appból",
+    "konflikt_a11y_zrodlo_one": "{{count}} sor megtartása {{zrodlo}}, {{godzina}}",
+    "konflikt_a11y_zrodlo_other": "{{count}} sor megtartása {{zrodlo}}, {{godzina}}"
   },
   "stan_danych": {
     "tytul": "Adatok és szinkronizálás",
@@ -913,7 +942,8 @@
     "wyjdz_zostan": "Maradok",
     "wyjdz_potwierdz": "Kilépés mentés nélkül",
     "miejsce_tytul": "Az eszköz tárhelye majdnem megtelt",
-    "miejsce_opis": "Előfordulhat, hogy az új kiemelések és rajzok nem lesznek mentve. Rajzolás előtt szabadítson fel helyet."
+    "miejsce_opis": "Előfordulhat, hogy az új kiemelések és rajzok nem lesznek mentve. Rajzolás előtt szabadítson fel helyet.",
+    "podpowiedz_tekst": "Megvan a leírás szövegként? Illeszd be egy jegyzetbe – a számláló „Jegyzet” gombjával."
   },
   "udostepnij": {
     "tytul": "Hozzáadás az Oczkóhoz",

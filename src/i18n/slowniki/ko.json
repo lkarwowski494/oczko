@@ -63,7 +63,18 @@
     "dzianina_a11y_other": "{{czesc}}: {{count}}단 완료, 이번 세션 {{sesja}}단",
     "dzianina_a11y_przyp_other": "{{czesc}}: {{count}}단 완료, 이번 세션 {{sesja}}단, 다음 {{przypomnienie}}: {{n}}단",
     "dzianina_a11y_cel_other": "{{czesc}}: {{cel}}단 중 {{count}}단 완료, 이번 세션 {{sesja}}단",
-    "dzianina_a11y_cel_przyp_other": "{{czesc}}: {{cel}}단 중 {{count}}단 완료, 이번 세션 {{sesja}}단, 다음 {{przypomnienie}}: {{n}}단"
+    "dzianina_a11y_cel_przyp_other": "{{czesc}}: {{cel}}단 중 {{count}}단 완료, 이번 세션 {{sesja}}단, 다음 {{przypomnienie}}: {{n}}단",
+    "menu_ustawienia": "카운터 설정",
+    "plus2_podpis": "{{od}}–{{do}}단 완료",
+    "plus2_oczka": "{{od}}–{{do}}코",
+    "plus2_etykieta": "2단 추가, {{od}}단과 {{do}}단 완료",
+    "podpowiedz_czas": "+1 없이 {{count}}분",
+    "podpowiedz_pytanie": "{{n}}단을 끝냈나요?",
+    "podpowiedz_etykieta": "1단 추가. {{count}}분 동안 +1이 없습니다. {{n}}단을 끝냈나요?",
+    "menu_zdejmij_blokada": "잠금 화면에서 제거",
+    "menu_zdejmij_blokada_opis": "다시 세면 돌아옵니다.",
+    "menu_zdejmij_blokada_stoper": "스톱워치는 계속 작동합니다.",
+    "zdjeto_z_blokady_a11y": "잠금 화면에서 제거되었습니다"
   },
   "limit": {
     "zawczasu_other": "{{miesiac}}의 무료 뜨개한 날을 모두 사용했습니다. {{data}}까지 카운트가 일시 중지됩니다. 기록된 {{count}}단과 나머지 모든 데이터는 그대로 보존됩니다.",
@@ -118,6 +129,9 @@
     "minus_a11y": "단 제거",
     "teraz": "지금 {{n}}단",
     "podpis_plus": "{{n}}단을 끝내면 누르세요",
+    "plus2": "+2단",
+    "teraz_dwa": "지금 {{od}}–{{do}}단",
+    "stuknij_dwa": "끝내면 누르세요",
     "zrobione_other": "{{count}}단 완료",
     "wstrzymane": "카운트 일시 중지",
     "zachowane": "단 기록은 보존됩니다.",
@@ -297,7 +311,14 @@
     "wloczka_opis": "사용할 실을 선택하세요. 완성하면 Oczko가 사용한 볼 수를 묻고 보유 실에서 차감합니다.",
     "wloczka_pusto": "보유 실이 아직 없습니다. 사용 중인 실을 먼저 추가한 다음 여기에서 선택하세요.",
     "wloczka_wiersz_a11y_other": "{{nazwa}}, 보유량 {{count}}볼",
-    "blad_zapisu": "변경 사항을 저장하지 못했습니다"
+    "blad_zapisu": "변경 사항을 저장하지 못했습니다",
+    "krok": "증가량",
+    "krok_opis": "한 번 누를 때 더해지는 수. −1은 항상 1을 뺍니다.",
+    "podpowiedz_plus": "+1을 잊으면 살짝 알려 주기",
+    "podpowiedz_prog": "+1 없이 이 시간이 지나면",
+    "podpowiedz_minuty_other": "{{count}}분",
+    "podpowiedz_opis": "카운터가 열려 있는 동안 +1 버튼이 눈에 띄고 휴대폰이 한 번 진동합니다. 단마다 최대 한 번입니다.",
+    "rodzaj_oczka_opis": "예: 사슬뜨기, 코잡기."
   },
   "ukonczenie": {
     "udostepnij": "공유",
@@ -442,7 +463,9 @@
     "kafel_rodzina_tytul": "가족을 위해",
     "kafel_rodzina_opis": "가족 공유로 가족과 함께 사용할 수 있습니다.",
     "kafel_dane_tytul": "데이터는 그대로 내 것",
-    "kafel_dane_opis": "Pro 여부와 관계없이 프로젝트, 도안, 기록은 그대로 남습니다."
+    "kafel_dane_opis": "Pro 여부와 관계없이 프로젝트, 도안, 기록은 그대로 남습니다.",
+    "zrealizuj_kod": "코드 사용",
+    "kod_bez_sieci": "인터넷 연결이 필요합니다."
   },
   "uczciwe": {
     "tytul": "첫 뜨개한 날을 마쳤습니다",
@@ -483,7 +506,11 @@
     "blad": "작동하지 않았습니다. 데이터는 변경되지 않았습니다.",
     "eksport_gotowy_tytul": "내보내기 준비 완료",
     "zastapiono_tytul": "데이터 대체 완료",
-    "zastapiono_wroc": "되돌리려면 Oczko에서 해당 파일을 열고 대체를 선택하세요."
+    "zastapiono_wroc": "되돌리려면 Oczko에서 해당 파일을 열고 대체를 선택하세요.",
+    "konflikt_z_ekranu_blokady": "잠금 화면",
+    "konflikt_z_zegarka": "Apple Watch",
+    "konflikt_z_aplikacji": "앱",
+    "konflikt_a11y_zrodlo_other": "{{zrodlo}}, {{godzina}}의 {{count}}단 유지"
   },
   "stan_danych": {
     "tytul": "데이터 및 동기화",
@@ -825,7 +852,8 @@
     "wyjdz_zostan": "머무르기",
     "wyjdz_potwierdz": "저장하지 않고 나가기",
     "miejsce_tytul": "기기의 저장 공간이 거의 다 찼습니다",
-    "miejsce_opis": "새로 추가하는 형광펜 표시와 그림이 저장되지 않을 수 있습니다. 그리기 전에 저장 공간을 확보하세요."
+    "miejsce_opis": "새로 추가하는 형광펜 표시와 그림이 저장되지 않을 수 있습니다. 그리기 전에 저장 공간을 확보하세요.",
+    "podpowiedz_tekst": "도안이 텍스트인가요? 메모에 붙여 넣으세요 — 카운터의 “메모” 버튼입니다."
   },
   "udostepnij": {
     "tytul": "Oczko에 추가",

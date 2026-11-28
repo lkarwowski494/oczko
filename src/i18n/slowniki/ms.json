@@ -63,7 +63,18 @@
     "dzianina_a11y_other": "{{czesc}}: {{count}} baris siap, {{sesja}} dalam sesi ini",
     "dzianina_a11y_przyp_other": "{{czesc}}: {{count}} baris siap, {{sesja}} dalam sesi ini, seterusnya {{przypomnienie}} pada baris {{n}}",
     "dzianina_a11y_cel_other": "{{czesc}}: {{count}} daripada {{cel}} baris siap, {{sesja}} dalam sesi ini",
-    "dzianina_a11y_cel_przyp_other": "{{czesc}}: {{count}} daripada {{cel}} baris siap, {{sesja}} dalam sesi ini, seterusnya {{przypomnienie}} pada baris {{n}}"
+    "dzianina_a11y_cel_przyp_other": "{{czesc}}: {{count}} daripada {{cel}} baris siap, {{sesja}} dalam sesi ini, seterusnya {{przypomnienie}} pada baris {{n}}",
+    "menu_ustawienia": "Tetapan pembilang",
+    "plus2_podpis": "baris {{od}}–{{do}} siap",
+    "plus2_oczka": "gelungan {{od}}–{{do}}",
+    "plus2_etykieta": "Tambah 2 baris, baris {{od}} dan {{do}} siap",
+    "podpowiedz_czas": "{{count}} min tanpa +1",
+    "podpowiedz_pytanie": "baris {{n}} siap?",
+    "podpowiedz_etykieta": "Tambah baris. Tiada +1 selama {{count}} min. Baris {{n}} siap?",
+    "menu_zdejmij_blokada": "Alih keluar daripada Skrin Kunci",
+    "menu_zdejmij_blokada_opis": "Ia muncul semula apabila anda mengira lagi.",
+    "menu_zdejmij_blokada_stoper": "Jam randik terus berjalan.",
+    "zdjeto_z_blokady_a11y": "Dialih keluar daripada Skrin Kunci"
   },
   "limit": {
     "zawczasu_other": "Tiada hari berkraf percuma lagi pada {{miesiac}}. Pengiraan dijeda sehingga {{data}}. {{count}} baris anda dan semua yang lain disimpan.",
@@ -118,6 +129,9 @@
     "minus_a11y": "Buang baris",
     "teraz": "Kini baris {{n}}",
     "podpis_plus": "ketik apabila baris {{n}} siap",
+    "plus2": "+2 baris",
+    "teraz_dwa": "Kini baris {{od}}–{{do}}",
+    "stuknij_dwa": "ketik apabila siap",
     "zrobione_other": "{{count}} baris siap",
     "wstrzymane": "Pengiraan dijeda",
     "zachowane": "Baris anda disimpan.",
@@ -297,7 +311,14 @@
     "wloczka_opis": "Pilih apa yang anda gunakan. Apabila selesai, Oczko bertanya berapa gegelung yang anda gunakan dan menolaknya daripada simpanan benang anda.",
     "wloczka_pusto": "Belum ada benang dalam simpanan benang anda. Tambah benang yang anda gunakan dahulu, kemudian pilihnya di sini.",
     "wloczka_wiersz_a11y_other": "{{nazwa}}, {{count}} gegelung dalam simpanan benang anda",
-    "blad_zapisu": "Tidak dapat menyimpan perubahan anda"
+    "blad_zapisu": "Tidak dapat menyimpan perubahan anda",
+    "krok": "Langkah",
+    "krok_opis": "Jumlah yang ditambah oleh satu ketikan. −1 sentiasa menolak 1.",
+    "podpowiedz_plus": "Tegur saya jika terlupa +1",
+    "podpowiedz_prog": "Selepas tanpa +1 selama ini",
+    "podpowiedz_minuty_other": "{{count}} min",
+    "podpowiedz_opis": "Semasa pembilang dibuka, butang +1 menonjol dan telefon anda bergetar sekali. Paling banyak sekali bagi setiap baris.",
+    "rodzaj_oczka_opis": "Contohnya, kait tali air atau mula mata kait."
   },
   "ukonczenie": {
     "udostepnij": "Kongsi",
@@ -442,7 +463,9 @@
     "kafel_rodzina_tytul": "Untuk keluarga anda",
     "kafel_rodzina_opis": "Anda boleh berkongsi dengan keluarga anda melalui “Family Sharing”.",
     "kafel_dane_tytul": "Data anda kekal milik anda",
-    "kafel_dane_opis": "Projek, corak dan sejarah kekal, dengan atau tanpa Pro."
+    "kafel_dane_opis": "Projek, corak dan sejarah kekal, dengan atau tanpa Pro.",
+    "zrealizuj_kod": "Tebus kod",
+    "kod_bez_sieci": "Sambungan internet diperlukan."
   },
   "uczciwe": {
     "tytul": "Hari berkraf pertama anda selesai",
@@ -483,7 +506,11 @@
     "blad": "Tidak berjaya. Data anda tidak berubah.",
     "eksport_gotowy_tytul": "Eksport sedia",
     "zastapiono_tytul": "Data diganti",
-    "zastapiono_wroc": "Untuk kembali, buka fail itu dalam Oczko dan pilih Ganti."
+    "zastapiono_wroc": "Untuk kembali, buka fail itu dalam Oczko dan pilih Ganti.",
+    "konflikt_z_ekranu_blokady": "dari Skrin Kunci",
+    "konflikt_z_zegarka": "dari Apple Watch",
+    "konflikt_z_aplikacji": "dari apl",
+    "konflikt_a11y_zrodlo_other": "Simpan {{count}} baris {{zrodlo}}, {{godzina}}"
   },
   "stan_danych": {
     "tytul": "Data dan segerak",
@@ -825,7 +852,8 @@
     "wyjdz_zostan": "Kekal",
     "wyjdz_potwierdz": "Tinggalkan tanpa simpan",
     "miejsce_tytul": "Peranti anda hampir penuh",
-    "miejsce_opis": "Serlahan dan lukisan yang anda tambah mungkin tidak disimpan. Kosongkan sedikit ruang sebelum anda melukis."
+    "miejsce_opis": "Serlahan dan lukisan yang anda tambah mungkin tidak disimpan. Kosongkan sedikit ruang sebelum anda melukis.",
+    "podpowiedz_tekst": "Corak ditulis sebagai teks? Tampalkannya ke dalam nota — butang “Nota” pada pembilang."
   },
   "udostepnij": {
     "tytul": "Tambah ke Oczko",

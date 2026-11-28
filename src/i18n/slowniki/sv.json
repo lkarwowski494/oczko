@@ -82,7 +82,18 @@
     "dzianina_a11y_cel_one": "{{czesc}}: {{count}} av {{cel}} varv klara, {{sesja}} i den här sessionen",
     "dzianina_a11y_cel_other": "{{czesc}}: {{count}} av {{cel}} varv klara, {{sesja}} i den här sessionen",
     "dzianina_a11y_cel_przyp_one": "{{czesc}}: {{count}} av {{cel}} varv klara, {{sesja}} i den här sessionen, nästa {{przypomnienie}} vid varv {{n}}",
-    "dzianina_a11y_cel_przyp_other": "{{czesc}}: {{count}} av {{cel}} varv klara, {{sesja}} i den här sessionen, nästa {{przypomnienie}} vid varv {{n}}"
+    "dzianina_a11y_cel_przyp_other": "{{czesc}}: {{count}} av {{cel}} varv klara, {{sesja}} i den här sessionen, nästa {{przypomnienie}} vid varv {{n}}",
+    "menu_ustawienia": "Räknarinställningar",
+    "plus2_podpis": "varv {{od}}–{{do}} klara",
+    "plus2_oczka": "maskor {{od}}–{{do}}",
+    "plus2_etykieta": "Lägg till 2 varv, varv {{od}} och {{do}} klara",
+    "podpowiedz_czas": "{{count}} min utan +1",
+    "podpowiedz_pytanie": "varv {{n}} klart?",
+    "podpowiedz_etykieta": "Lägg till varv. Inget +1 på {{count}} min. Är varv {{n}} klart?",
+    "menu_zdejmij_blokada": "Ta bort från låsskärmen",
+    "menu_zdejmij_blokada_opis": "Det kommer tillbaka när du räknar igen.",
+    "menu_zdejmij_blokada_stoper": "Stoppuret fortsätter gå.",
+    "zdjeto_z_blokady_a11y": "Borttaget från låsskärmen"
   },
   "limit": {
     "zawczasu_one": "Inga gratis handarbetsdagar kvar i {{miesiac}}. Räkningen är pausad till {{data}}. Ditt {{count}} varv och allt annat finns kvar.",
@@ -140,6 +151,9 @@
     "minus_a11y": "Ta bort varv",
     "teraz": "Nu varv {{n}}",
     "podpis_plus": "tryck när varv {{n}} är klart",
+    "plus2": "+2 varv",
+    "teraz_dwa": "Nu varv {{od}}–{{do}}",
+    "stuknij_dwa": "tryck när de är klara",
     "zrobione_one": "{{count}} varv klart",
     "zrobione_other": "{{count}} varv klara",
     "wstrzymane": "Räkningen är pausad",
@@ -336,7 +350,15 @@
     "wloczka_pusto": "Du har inget garn i garnlagret än. Lägg först till garnet du använder och välj det sedan här.",
     "wloczka_wiersz_a11y_one": "{{nazwa}}, {{count}} nystan i ditt garnlager",
     "wloczka_wiersz_a11y_other": "{{nazwa}}, {{count}} nystan i ditt garnlager",
-    "blad_zapisu": "Kunde inte spara ändringarna"
+    "blad_zapisu": "Kunde inte spara ändringarna",
+    "krok": "Steg",
+    "krok_opis": "Hur mycket ett tryck lägger till. −1 drar alltid bort 1.",
+    "podpowiedz_plus": "Knuffa mig om jag glömmer +1",
+    "podpowiedz_prog": "Efter så länge utan +1",
+    "podpowiedz_minuty_one": "{{count}} min",
+    "podpowiedz_minuty_other": "{{count}} min",
+    "podpowiedz_opis": "Medan räknaren är öppen framhävs +1-knappen och telefonen vibrerar en gång. Högst en gång per varv.",
+    "rodzaj_oczka_opis": "Till exempel luftmaskor eller att lägga upp."
   },
   "ukonczenie": {
     "udostepnij": "Dela",
@@ -503,7 +525,9 @@
     "kafel_rodzina_tytul": "För din familj",
     "kafel_rodzina_opis": "Du kan dela det med din familj via Familjedelning.",
     "kafel_dane_tytul": "Dina data är dina",
-    "kafel_dane_opis": "Projekt, mönster och historik finns kvar, med eller utan Pro."
+    "kafel_dane_opis": "Projekt, mönster och historik finns kvar, med eller utan Pro.",
+    "zrealizuj_kod": "Lös in kod",
+    "kod_bez_sieci": "En internetanslutning krävs."
   },
   "uczciwe": {
     "tytul": "Din första handarbetsdag är klar",
@@ -551,7 +575,12 @@
     "blad": "Det gick inte. Dina data är oförändrade.",
     "eksport_gotowy_tytul": "Exporten är klar",
     "zastapiono_tytul": "Data har ersatts",
-    "zastapiono_wroc": "Öppna den filen i Oczko och välj Ersätt för att gå tillbaka."
+    "zastapiono_wroc": "Öppna den filen i Oczko och välj Ersätt för att gå tillbaka.",
+    "konflikt_z_ekranu_blokady": "från låsskärmen",
+    "konflikt_z_zegarka": "från Apple Watch",
+    "konflikt_z_aplikacji": "från appen",
+    "konflikt_a11y_zrodlo_one": "Behåll {{count}} varv {{zrodlo}}, {{godzina}}",
+    "konflikt_a11y_zrodlo_other": "Behåll {{count}} varv {{zrodlo}}, {{godzina}}"
   },
   "stan_danych": {
     "tytul": "Data och synk",
@@ -913,7 +942,8 @@
     "wyjdz_zostan": "Stanna",
     "wyjdz_potwierdz": "Lämna utan att spara",
     "miejsce_tytul": "Enheten är nästan full",
-    "miejsce_opis": "Markeringar och teckningar som du lägger till kanske inte sparas. Frigör utrymme innan du ritar."
+    "miejsce_opis": "Markeringar och teckningar som du lägger till kanske inte sparas. Frigör utrymme innan du ritar.",
+    "podpowiedz_tekst": "Har du mönstret som text? Klistra in det i en anteckning – knappen ”Anteckning” på räknaren."
   },
   "udostepnij": {
     "tytul": "Lägg till i Oczko",

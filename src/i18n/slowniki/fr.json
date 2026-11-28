@@ -101,7 +101,18 @@
     "dzianina_a11y_cel_other": "{{czesc}} : {{count}} sur {{cel}} rangs terminés, {{sesja}} cette session",
     "dzianina_a11y_cel_przyp_one": "{{czesc}} : {{count}} sur {{cel}} rangs terminés, {{sesja}} cette session, prochain : {{przypomnienie}} au rang {{n}}",
     "dzianina_a11y_cel_przyp_many": "{{czesc}} : {{count}} sur {{cel}} rangs terminés, {{sesja}} cette session, prochain : {{przypomnienie}} au rang {{n}}",
-    "dzianina_a11y_cel_przyp_other": "{{czesc}} : {{count}} sur {{cel}} rangs terminés, {{sesja}} cette session, prochain : {{przypomnienie}} au rang {{n}}"
+    "dzianina_a11y_cel_przyp_other": "{{czesc}} : {{count}} sur {{cel}} rangs terminés, {{sesja}} cette session, prochain : {{przypomnienie}} au rang {{n}}",
+    "menu_ustawienia": "Réglages du compteur",
+    "plus2_podpis": "rangs {{od}}–{{do}} faits",
+    "plus2_oczka": "mailles {{od}}–{{do}}",
+    "plus2_etykieta": "Ajouter 2 rangs, rangs {{od}} et {{do}} terminés",
+    "podpowiedz_czas": "{{count}} min sans +1",
+    "podpowiedz_pytanie": "rang {{n}} terminé ?",
+    "podpowiedz_etykieta": "Ajouter un rang. Pas de +1 depuis {{count}} min. Rang {{n}} terminé ?",
+    "menu_zdejmij_blokada": "Retirer de l’écran verrouillé",
+    "menu_zdejmij_blokada_opis": "Revient quand vous recomptez.",
+    "menu_zdejmij_blokada_stoper": "Le chronomètre continue.",
+    "zdjeto_z_blokady_a11y": "Retiré de l’écran verrouillé"
   },
   "limit": {
     "zawczasu_one": "Plus aucun jour d’ouvrage gratuit en {{miesiac}}. Le comptage est en pause jusqu’au {{data}}. Votre {{count}} rang et tout le reste sont conservés.",
@@ -162,6 +173,9 @@
     "minus_a11y": "Retirer un rang",
     "teraz": "Rang {{n}} en cours",
     "podpis_plus": "touchez quand le rang {{n}} est terminé",
+    "plus2": "+2 rangs",
+    "teraz_dwa": "Rangs {{od}}–{{do}} en cours",
+    "stuknij_dwa": "touchez une fois finis",
     "zrobione_one": "{{count}} rang fait",
     "zrobione_many": "{{count}} rangs faits",
     "zrobione_other": "{{count}} rangs faits",
@@ -375,7 +389,16 @@
     "wloczka_wiersz_a11y_one": "{{nazwa}}, {{count}} pelote dans votre stock de fils",
     "wloczka_wiersz_a11y_many": "{{nazwa}}, {{count}} de pelotes dans votre stock de fils",
     "wloczka_wiersz_a11y_other": "{{nazwa}}, {{count}} pelotes dans votre stock de fils",
-    "blad_zapisu": "Impossible d’enregistrer vos modifications"
+    "blad_zapisu": "Impossible d’enregistrer vos modifications",
+    "krok": "Incrément",
+    "krok_opis": "Ce qu’ajoute une touche. −1 retire toujours 1.",
+    "podpowiedz_plus": "Me prévenir si j’oublie +1",
+    "podpowiedz_prog": "Après ce temps sans +1",
+    "podpowiedz_minuty_one": "{{count}} min",
+    "podpowiedz_minuty_many": "{{count}} min",
+    "podpowiedz_minuty_other": "{{count}} min",
+    "podpowiedz_opis": "Quand le compteur est ouvert, le bouton +1 se met en avant et le téléphone vibre une fois. Une fois par rang au maximum.",
+    "rodzaj_oczka_opis": "Par exemple, une maille en l’air ou le montage des mailles."
   },
   "ukonczenie": {
     "udostepnij": "Partager",
@@ -564,7 +587,9 @@
     "kafel_rodzina_tytul": "Pour votre famille",
     "kafel_rodzina_opis": "Vous pouvez le partager avec votre famille grâce à Partage familial.",
     "kafel_dane_tytul": "Vos données restent à vous",
-    "kafel_dane_opis": "Projets, modèles et historique restent, avec ou sans Pro."
+    "kafel_dane_opis": "Projets, modèles et historique restent, avec ou sans Pro.",
+    "zrealizuj_kod": "Utiliser un code",
+    "kod_bez_sieci": "Une connexion à internet est nécessaire."
   },
   "uczciwe": {
     "tytul": "Votre premier jour d’ouvrage est terminé",
@@ -619,7 +644,13 @@
     "blad": "Cela n’a pas fonctionné. Vos données sont inchangées.",
     "eksport_gotowy_tytul": "Export prêt",
     "zastapiono_tytul": "Données remplacées",
-    "zastapiono_wroc": "Pour revenir en arrière, ouvrez ce fichier dans Oczko et choisissez Remplacer."
+    "zastapiono_wroc": "Pour revenir en arrière, ouvrez ce fichier dans Oczko et choisissez Remplacer.",
+    "konflikt_z_ekranu_blokady": "de l’écran verrouillé",
+    "konflikt_z_zegarka": "d’Apple Watch",
+    "konflikt_z_aplikacji": "de l’app",
+    "konflikt_a11y_zrodlo_one": "Garder {{count}} rang {{zrodlo}}, {{godzina}}",
+    "konflikt_a11y_zrodlo_many": "Garder {{count}} de rangs {{zrodlo}}, {{godzina}}",
+    "konflikt_a11y_zrodlo_other": "Garder {{count}} rangs {{zrodlo}}, {{godzina}}"
   },
   "stan_danych": {
     "tytul": "Données et synchronisation",
@@ -1001,7 +1032,8 @@
     "wyjdz_zostan": "Rester",
     "wyjdz_potwierdz": "Quitter sans enregistrer",
     "miejsce_tytul": "Votre appareil est presque plein",
-    "miejsce_opis": "Les surlignages et dessins que vous ajoutez pourraient ne pas être enregistrés. Libérez de l’espace avant de dessiner."
+    "miejsce_opis": "Les surlignages et dessins que vous ajoutez pourraient ne pas être enregistrés. Libérez de l’espace avant de dessiner.",
+    "podpowiedz_tekst": "Explications écrites en texte ? Collez-les dans une note : le bouton « Note » du compteur."
   },
   "udostepnij": {
     "tytul": "Ajouter à Oczko",

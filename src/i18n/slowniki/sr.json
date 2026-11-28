@@ -101,7 +101,18 @@
     "dzianina_a11y_cel_other": "{{czesc}}: {{count}} од {{cel}} редова готово, {{sesja}} у овој сесији",
     "dzianina_a11y_cel_przyp_one": "{{czesc}}: {{count}} од {{cel}} редова готово, {{sesja}} у овој сесији, следеће: {{przypomnienie}} у реду {{n}}",
     "dzianina_a11y_cel_przyp_few": "{{czesc}}: {{count}} од {{cel}} редова готово, {{sesja}} у овој сесији, следеће: {{przypomnienie}} у реду {{n}}",
-    "dzianina_a11y_cel_przyp_other": "{{czesc}}: {{count}} од {{cel}} редова готово, {{sesja}} у овој сесији, следеће: {{przypomnienie}} у реду {{n}}"
+    "dzianina_a11y_cel_przyp_other": "{{czesc}}: {{count}} од {{cel}} редова готово, {{sesja}} у овој сесији, следеће: {{przypomnienie}} у реду {{n}}",
+    "menu_ustawienia": "Подешавања бројача",
+    "plus2_podpis": "редови {{od}}–{{do}} готови",
+    "plus2_oczka": "петље {{od}}–{{do}}",
+    "plus2_etykieta": "Додај 2 реда, редови {{od}} и {{do}} готови",
+    "podpowiedz_czas": "{{count}} мин без +1",
+    "podpowiedz_pytanie": "ред {{n}} готов?",
+    "podpowiedz_etykieta": "Додај ред. Без +1 {{count}} мин. Ред {{n}} готов?",
+    "menu_zdejmij_blokada": "Уклони са закључаног екрана",
+    "menu_zdejmij_blokada_opis": "Враћа се кад поново бројите.",
+    "menu_zdejmij_blokada_stoper": "Штоперица и даље ради.",
+    "zdjeto_z_blokady_a11y": "Уклоњено са закључаног екрана"
   },
   "limit": {
     "zawczasu_one": "Нема више бесплатних дана ручног рада за {{miesiac}}. Бројање је паузирано до {{data}}. Ваш {{count}} ред и све остало остају сачувани.",
@@ -162,6 +173,9 @@
     "minus_a11y": "Уклони ред",
     "teraz": "Сад ред {{n}}",
     "podpis_plus": "додирните кад завршите ред {{n}}",
+    "plus2": "+2 реда",
+    "teraz_dwa": "Сад редови {{od}}–{{do}}",
+    "stuknij_dwa": "додирните кад завршите",
     "zrobione_one": "{{count}} ред готов",
     "zrobione_few": "{{count}} реда готова",
     "zrobione_other": "{{count}} редова готово",
@@ -375,7 +389,16 @@
     "wloczka_wiersz_a11y_one": "{{nazwa}}, {{count}} клупко у залихи",
     "wloczka_wiersz_a11y_few": "{{nazwa}}, {{count}} клупка у залихи",
     "wloczka_wiersz_a11y_other": "{{nazwa}}, {{count}} клубака у залихи",
-    "blad_zapisu": "Није могуће сачувати измене"
+    "blad_zapisu": "Није могуће сачувати измене",
+    "krok": "Корак",
+    "krok_opis": "Колико додаје један додир. −1 увек одузима 1.",
+    "podpowiedz_plus": "Подсказка ако заборавим +1",
+    "podpowiedz_prog": "После толико без +1",
+    "podpowiedz_minuty_one": "{{count}} мин",
+    "podpowiedz_minuty_few": "{{count}} мин",
+    "podpowiedz_minuty_other": "{{count}} мин",
+    "podpowiedz_opis": "Док је бројач отворен, дугме +1 се истиче, а телефон једном завибрира. Највише једном по реду.",
+    "rodzaj_oczka_opis": "На пример ланчић или наметање петљи."
   },
   "ukonczenie": {
     "udostepnij": "Подели",
@@ -564,7 +587,9 @@
     "kafel_rodzina_tytul": "За вашу породицу",
     "kafel_rodzina_opis": "Можете га делити са породицом помоћу функције „Family Sharing”.",
     "kafel_dane_tytul": "Ваши подаци остају ваши",
-    "kafel_dane_opis": "Пројекти, мустре и историја остају и са Pro и без њега."
+    "kafel_dane_opis": "Пројекти, мустре и историја остају и са Pro и без њега.",
+    "zrealizuj_kod": "Искористи код",
+    "kod_bez_sieci": "Потребна је интернет веза."
   },
   "uczciwe": {
     "tytul": "Ваш први дан ручног рада је завршен",
@@ -619,7 +644,13 @@
     "blad": "То није успело. Ваши подаци су непромењени.",
     "eksport_gotowy_tytul": "Извоз спреман",
     "zastapiono_tytul": "Подаци су замењени",
-    "zastapiono_wroc": "Да бисте се вратили, отворите ту датотеку у апликацији Oczko и изаберите Замени."
+    "zastapiono_wroc": "Да бисте се вратили, отворите ту датотеку у апликацији Oczko и изаберите Замени.",
+    "konflikt_z_ekranu_blokady": "са закључаног екрана",
+    "konflikt_z_zegarka": "са уређаја Apple Watch",
+    "konflikt_z_aplikacji": "из апликације",
+    "konflikt_a11y_zrodlo_one": "Задржи {{count}} ред {{zrodlo}}, {{godzina}}",
+    "konflikt_a11y_zrodlo_few": "Задржи {{count}} реда {{zrodlo}}, {{godzina}}",
+    "konflikt_a11y_zrodlo_other": "Задржи {{count}} редова {{zrodlo}}, {{godzina}}"
   },
   "stan_danych": {
     "tytul": "Подаци и синхронизација",
@@ -1001,7 +1032,8 @@
     "wyjdz_zostan": "Остани",
     "wyjdz_potwierdz": "Изађи без чувања",
     "miejsce_tytul": "Уређај је скоро пун",
-    "miejsce_opis": "Истицања и цртежи које додате можда неће бити сачувани. Ослободите мало простора пре цртања."
+    "miejsce_opis": "Истицања и цртежи које додате можда неће бити сачувани. Ослободите мало простора пре цртања.",
+    "podpowiedz_tekst": "Мустра записана као текст? Налепите је у белешку — дугме „Белешка“ на бројачу."
   },
   "udostepnij": {
     "tytul": "Додај у Oczko",

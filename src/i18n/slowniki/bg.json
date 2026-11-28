@@ -82,7 +82,18 @@
     "dzianina_a11y_cel_one": "{{czesc}}: {{count}} от {{cel}} реда готови, {{sesja}} в тази сесия",
     "dzianina_a11y_cel_other": "{{czesc}}: {{count}} от {{cel}} реда готови, {{sesja}} в тази сесия",
     "dzianina_a11y_cel_przyp_one": "{{czesc}}: {{count}} от {{cel}} реда готови, {{sesja}} в тази сесия, следва {{przypomnienie}} на ред {{n}}",
-    "dzianina_a11y_cel_przyp_other": "{{czesc}}: {{count}} от {{cel}} реда готови, {{sesja}} в тази сесия, следва {{przypomnienie}} на ред {{n}}"
+    "dzianina_a11y_cel_przyp_other": "{{czesc}}: {{count}} от {{cel}} реда готови, {{sesja}} в тази сесия, следва {{przypomnienie}} на ред {{n}}",
+    "menu_ustawienia": "Настройки на брояча",
+    "plus2_podpis": "редове {{od}}–{{do}} готови",
+    "plus2_oczka": "бримки {{od}}–{{do}}",
+    "plus2_etykieta": "Добави 2 реда, редове {{od}} и {{do}} са готови",
+    "podpowiedz_czas": "{{count}} мин без +1",
+    "podpowiedz_pytanie": "ред {{n}} готов?",
+    "podpowiedz_etykieta": "Добави ред. Без +1 от {{count}} мин. Ред {{n}} готов?",
+    "menu_zdejmij_blokada": "Махни от заключения екран",
+    "menu_zdejmij_blokada_opis": "Връща се, когато броите отново.",
+    "menu_zdejmij_blokada_stoper": "Хронометърът продължава да върви.",
+    "zdjeto_z_blokady_a11y": "Махнато от заключения екран"
   },
   "limit": {
     "zawczasu_one": "Няма безплатни дни за ръкоделие през {{miesiac}}. Броенето е на пауза до {{data}}. Вашият {{count}} ред и всичко друго се пазят.",
@@ -140,6 +151,9 @@
     "minus_a11y": "Премахни ред",
     "teraz": "Сега ред {{n}}",
     "podpis_plus": "докоснете, когато ред {{n}} е готов",
+    "plus2": "+2 реда",
+    "teraz_dwa": "Сега редове {{od}}–{{do}}",
+    "stuknij_dwa": "докоснете, когато са готови",
     "zrobione_one": "{{count}} ред готов",
     "zrobione_other": "{{count}} реда готови",
     "wstrzymane": "Броенето е на пауза",
@@ -336,7 +350,15 @@
     "wloczka_pusto": "Запасът ви от прежда е още празен. Първо добавете преждата, която използвате, после я изберете тук.",
     "wloczka_wiersz_a11y_one": "{{nazwa}}, {{count}} кълбо в запаса ви",
     "wloczka_wiersz_a11y_other": "{{nazwa}}, {{count}} кълба в запаса ви",
-    "blad_zapisu": "Промените не можаха да се запазят"
+    "blad_zapisu": "Промените не можаха да се запазят",
+    "krok": "Стъпка",
+    "krok_opis": "Колко добавя едно докосване. −1 винаги изважда 1.",
+    "podpowiedz_plus": "Подсказвай ми, ако забравя +1",
+    "podpowiedz_prog": "След толкова без +1",
+    "podpowiedz_minuty_one": "{{count}} мин",
+    "podpowiedz_minuty_other": "{{count}} мин",
+    "podpowiedz_opis": "Докато броячът е отворен, бутонът +1 се откроява и телефонът ви вибрира веднъж. Най-много веднъж на ред.",
+    "rodzaj_oczka_opis": "Например въздушна бримка или набиране на бримки."
   },
   "ukonczenie": {
     "udostepnij": "Сподели",
@@ -503,7 +525,9 @@
     "kafel_rodzina_tytul": "За семейството",
     "kafel_rodzina_opis": "Можете да го споделите със семейството си чрез Family Sharing.",
     "kafel_dane_tytul": "Данните остават ваши",
-    "kafel_dane_opis": "Проекти, модели и история остават — с Pro или без."
+    "kafel_dane_opis": "Проекти, модели и история остават — с Pro или без.",
+    "zrealizuj_kod": "Използвай код",
+    "kod_bez_sieci": "Нужна е връзка с интернет."
   },
   "uczciwe": {
     "tytul": "Първият ви ден за ръкоделие е изпълнен",
@@ -551,7 +575,12 @@
     "blad": "Не се получи. Данните ви са непроменени.",
     "eksport_gotowy_tytul": "Експортът е готов",
     "zastapiono_tytul": "Данните са заменени",
-    "zastapiono_wroc": "За да се върнете, отворете този файл в Oczko и изберете „Замени“."
+    "zastapiono_wroc": "За да се върнете, отворете този файл в Oczko и изберете „Замени“.",
+    "konflikt_z_ekranu_blokady": "от заключения екран",
+    "konflikt_z_zegarka": "от Apple Watch",
+    "konflikt_z_aplikacji": "от приложението",
+    "konflikt_a11y_zrodlo_one": "Запази {{count}} ред {{zrodlo}}, {{godzina}}",
+    "konflikt_a11y_zrodlo_other": "Запази {{count}} реда {{zrodlo}}, {{godzina}}"
   },
   "stan_danych": {
     "tytul": "Данни и синхронизация",
@@ -913,7 +942,8 @@
     "wyjdz_zostan": "Остани",
     "wyjdz_potwierdz": "Изход без запазване",
     "miejsce_tytul": "Паметта на устройството е почти пълна",
-    "miejsce_opis": "Открояванията и рисунките, които добавите, може да не бъдат запазени. Освободете място, преди да рисувате."
+    "miejsce_opis": "Открояванията и рисунките, които добавите, може да не бъдат запазени. Освободете място, преди да рисувате.",
+    "podpowiedz_tekst": "Моделът е написан като текст? Поставете го в бележка — бутонът „Бележка“ на брояча."
   },
   "udostepnij": {
     "tytul": "Добави към Oczko",

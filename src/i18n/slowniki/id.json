@@ -63,7 +63,18 @@
     "dzianina_a11y_other": "{{czesc}}: {{count}} baris selesai, {{sesja}} di sesi ini",
     "dzianina_a11y_przyp_other": "{{czesc}}: {{count}} baris selesai, {{sesja}} di sesi ini, berikutnya {{przypomnienie}} di baris {{n}}",
     "dzianina_a11y_cel_other": "{{czesc}}: {{count}} dari {{cel}} baris selesai, {{sesja}} di sesi ini",
-    "dzianina_a11y_cel_przyp_other": "{{czesc}}: {{count}} dari {{cel}} baris selesai, {{sesja}} di sesi ini, berikutnya {{przypomnienie}} di baris {{n}}"
+    "dzianina_a11y_cel_przyp_other": "{{czesc}}: {{count}} dari {{cel}} baris selesai, {{sesja}} di sesi ini, berikutnya {{przypomnienie}} di baris {{n}}",
+    "menu_ustawienia": "Pengaturan penghitung",
+    "plus2_podpis": "baris {{od}}–{{do}} selesai",
+    "plus2_oczka": "tusuk {{od}}–{{do}}",
+    "plus2_etykieta": "Tambah 2 baris, baris {{od}} dan {{do}} selesai",
+    "podpowiedz_czas": "{{count}} mnt tanpa +1",
+    "podpowiedz_pytanie": "baris {{n}} selesai?",
+    "podpowiedz_etykieta": "Tambah baris. Tanpa +1 selama {{count}} menit. Baris {{n}} selesai?",
+    "menu_zdejmij_blokada": "Lepas dari Layar Kunci",
+    "menu_zdejmij_blokada_opis": "Muncul lagi saat Anda menghitung lagi.",
+    "menu_zdejmij_blokada_stoper": "Stopwatch tetap berjalan.",
+    "zdjeto_z_blokady_a11y": "Dilepas dari Layar Kunci"
   },
   "limit": {
     "zawczasu_other": "Hari berkarya gratis di {{miesiac}} sudah habis. Penghitungan dijeda hingga {{data}}. {{count}} baris Anda dan semua data lain tetap tersimpan.",
@@ -118,6 +129,9 @@
     "minus_a11y": "Hapus baris",
     "teraz": "Kini baris {{n}}",
     "podpis_plus": "ketuk saat baris {{n}} selesai",
+    "plus2": "+2 baris",
+    "teraz_dwa": "Kini baris {{od}}–{{do}}",
+    "stuknij_dwa": "ketuk saat selesai",
     "zrobione_other": "{{count}} baris selesai",
     "wstrzymane": "Penghitungan dijeda",
     "zachowane": "Baris Anda tetap tersimpan.",
@@ -297,7 +311,14 @@
     "wloczka_opis": "Pilih yang Anda gunakan. Saat Anda selesai, Oczko menanyakan berapa gulung yang Anda pakai dan menguranginya dari stok benang Anda.",
     "wloczka_pusto": "Stok benang Anda masih kosong. Tambahkan dulu benang yang Anda gunakan, lalu pilih di sini.",
     "wloczka_wiersz_a11y_other": "{{nazwa}}, {{count}} gulung di stok benang Anda",
-    "blad_zapisu": "Tidak dapat menyimpan perubahan Anda"
+    "blad_zapisu": "Tidak dapat menyimpan perubahan Anda",
+    "krok": "Langkah",
+    "krok_opis": "Jumlah tambahan per ketukan. −1 selalu mengurangi 1.",
+    "podpowiedz_plus": "Beri isyarat jika saya lupa +1",
+    "podpowiedz_prog": "Setelah selama ini tanpa +1",
+    "podpowiedz_minuty_other": "{{count}} mnt",
+    "podpowiedz_opis": "Saat penghitung terbuka, tombol +1 menonjol dan ponsel Anda bergetar sekali. Paling banyak sekali per baris.",
+    "rodzaj_oczka_opis": "Misalnya tusuk rantai atau cast on."
   },
   "ukonczenie": {
     "udostepnij": "Bagikan",
@@ -442,7 +463,9 @@
     "kafel_rodzina_tytul": "Untuk keluarga",
     "kafel_rodzina_opis": "Anda dapat membagikannya ke keluarga lewat Keluarga Berbagi.",
     "kafel_dane_tytul": "Data tetap milik Anda",
-    "kafel_dane_opis": "Proyek, pola, dan riwayat tetap ada, dengan atau tanpa Pro."
+    "kafel_dane_opis": "Proyek, pola, dan riwayat tetap ada, dengan atau tanpa Pro.",
+    "zrealizuj_kod": "Tukarkan kode",
+    "kod_bez_sieci": "Diperlukan koneksi internet."
   },
   "uczciwe": {
     "tytul": "Hari berkarya pertama Anda selesai",
@@ -483,7 +506,11 @@
     "blad": "Gagal. Data Anda tidak berubah.",
     "eksport_gotowy_tytul": "Ekspor siap",
     "zastapiono_tytul": "Data diganti",
-    "zastapiono_wroc": "Untuk kembali, buka file itu di Oczko dan pilih Ganti."
+    "zastapiono_wroc": "Untuk kembali, buka file itu di Oczko dan pilih Ganti.",
+    "konflikt_z_ekranu_blokady": "dari Layar Kunci",
+    "konflikt_z_zegarka": "dari Apple Watch",
+    "konflikt_z_aplikacji": "dari aplikasi",
+    "konflikt_a11y_zrodlo_other": "Pertahankan {{count}} baris {{zrodlo}}, {{godzina}}"
   },
   "stan_danych": {
     "tytul": "Data dan sinkronisasi",
@@ -825,7 +852,8 @@
     "wyjdz_zostan": "Tetap",
     "wyjdz_potwierdz": "Keluar tanpa menyimpan",
     "miejsce_tytul": "Perangkat Anda hampir penuh",
-    "miejsce_opis": "Sorotan dan coretan yang Anda tambahkan mungkin tidak tersimpan. Kosongkan sebagian ruang sebelum menggambar."
+    "miejsce_opis": "Sorotan dan coretan yang Anda tambahkan mungkin tidak tersimpan. Kosongkan sebagian ruang sebelum menggambar.",
+    "podpowiedz_tekst": "Pola sudah berbentuk teks? Tempel ke catatan — tombol “Catatan” di penghitung."
   },
   "udostepnij": {
     "tytul": "Tambah ke Oczko",

@@ -120,7 +120,18 @@
     "dzianina_a11y_cel_przyp_one": "{{czesc}}: {{count}} iš {{cel}} eilių baigta, {{sesja}} per šią sesiją, toliau: {{przypomnienie}} {{n}}-oje eilėje",
     "dzianina_a11y_cel_przyp_few": "{{czesc}}: {{count}} iš {{cel}} eilių baigta, {{sesja}} per šią sesiją, toliau: {{przypomnienie}} {{n}}-oje eilėje",
     "dzianina_a11y_cel_przyp_many": "{{czesc}}: {{count}} iš {{cel}} eilių baigta, {{sesja}} per šią sesiją, toliau: {{przypomnienie}} {{n}}-oje eilėje",
-    "dzianina_a11y_cel_przyp_other": "{{czesc}}: {{count}} iš {{cel}} eilių baigta, {{sesja}} per šią sesiją, toliau: {{przypomnienie}} {{n}}-oje eilėje"
+    "dzianina_a11y_cel_przyp_other": "{{czesc}}: {{count}} iš {{cel}} eilių baigta, {{sesja}} per šią sesiją, toliau: {{przypomnienie}} {{n}}-oje eilėje",
+    "menu_ustawienia": "Skaitiklio nustatymai",
+    "plus2_podpis": "eilės {{od}}–{{do}} atliktos",
+    "plus2_oczka": "akys {{od}}–{{do}}",
+    "plus2_etykieta": "Pridėti 2 eiles, eilės {{od}} ir {{do}} atliktos",
+    "podpowiedz_czas": "{{count}} min. be +1",
+    "podpowiedz_pytanie": "{{n}} eilė baigta?",
+    "podpowiedz_etykieta": "Pridėti eilę. Be +1 jau {{count}} min. Ar {{n}} eilė baigta?",
+    "menu_zdejmij_blokada": "Pašalinti iš užrakinimo ekrano",
+    "menu_zdejmij_blokada_opis": "Grįš, kai vėl skaičiuosite.",
+    "menu_zdejmij_blokada_stoper": "Chronometras toliau veikia.",
+    "zdjeto_z_blokady_a11y": "Pašalinta iš užrakinimo ekrano"
   },
   "limit": {
     "zawczasu_one": "{{miesiac}}: nemokamų rankdarbio dienų nebėra. Skaičiavimas sustabdytas iki {{data}}. Jūsų {{count}} eilė ir visa kita išsaugota.",
@@ -184,6 +195,9 @@
     "minus_a11y": "Pašalinti eilę",
     "teraz": "Dabar {{n}} eilė",
     "podpis_plus": "palieskite, kai {{n}} eilė baigta",
+    "plus2": "+2 eilės",
+    "teraz_dwa": "Dabar eilės {{od}}–{{do}}",
+    "stuknij_dwa": "palieskite, kai baigtos",
     "zrobione_one": "{{count}} eilė atlikta",
     "zrobione_few": "{{count}} eilės atliktos",
     "zrobione_many": "{{count}} eilės atlikta",
@@ -414,7 +428,17 @@
     "wloczka_wiersz_a11y_few": "{{nazwa}}, siūlų atsargose {{count}} kamuoliukai",
     "wloczka_wiersz_a11y_many": "{{nazwa}}, siūlų atsargose {{count}} kamuoliuko",
     "wloczka_wiersz_a11y_other": "{{nazwa}}, siūlų atsargose {{count}} kamuoliukų",
-    "blad_zapisu": "Nepavyko išsaugoti pakeitimų"
+    "blad_zapisu": "Nepavyko išsaugoti pakeitimų",
+    "krok": "Žingsnis",
+    "krok_opis": "Kiek prideda vienas palietimas. −1 visada atima 1.",
+    "podpowiedz_plus": "Užuomina, jei pamiršiu +1",
+    "podpowiedz_prog": "Po tiek laiko be +1",
+    "podpowiedz_minuty_one": "{{count}} min.",
+    "podpowiedz_minuty_few": "{{count}} min.",
+    "podpowiedz_minuty_many": "{{count}} min.",
+    "podpowiedz_minuty_other": "{{count}} min.",
+    "podpowiedz_opis": "Kol skaitiklis atidarytas, mygtukas +1 išsiskiria, o telefonas vieną kartą suvibruoja. Daugiausia vieną kartą per eilę.",
+    "rodzaj_oczka_opis": "Pavyzdžiui, oro akis arba akių uždėjimas."
   },
   "ukonczenie": {
     "udostepnij": "Dalintis",
@@ -625,7 +649,9 @@
     "kafel_rodzina_tytul": "Jūsų šeimai",
     "kafel_rodzina_opis": "Galite juo dalytis su šeima naudodami „Family Sharing“.",
     "kafel_dane_tytul": "Jūsų duomenys lieka jūsų",
-    "kafel_dane_opis": "Projektai, aprašymai ir istorija lieka su Pro ar be jo."
+    "kafel_dane_opis": "Projektai, aprašymai ir istorija lieka su Pro ar be jo.",
+    "zrealizuj_kod": "Panaudoti kodą",
+    "kod_bez_sieci": "Reikalingas interneto ryšys."
   },
   "uczciwe": {
     "tytul": "Jūsų pirmoji rankdarbio diena baigta",
@@ -687,7 +713,14 @@
     "blad": "Nepavyko. Jūsų duomenys nepakito.",
     "eksport_gotowy_tytul": "Eksportas paruoštas",
     "zastapiono_tytul": "Duomenys pakeisti",
-    "zastapiono_wroc": "Norėdami grįžti, atidarykite tą failą programoje Oczko ir pasirinkite „Pakeisti“."
+    "zastapiono_wroc": "Norėdami grįžti, atidarykite tą failą programoje Oczko ir pasirinkite „Pakeisti“.",
+    "konflikt_z_ekranu_blokady": "iš užrakinimo ekrano",
+    "konflikt_z_zegarka": "iš Apple Watch",
+    "konflikt_z_aplikacji": "iš programėlės",
+    "konflikt_a11y_zrodlo_one": "Palikti {{count}} eilę {{zrodlo}}, {{godzina}}",
+    "konflikt_a11y_zrodlo_few": "Palikti {{count}} eilės {{zrodlo}}, {{godzina}}",
+    "konflikt_a11y_zrodlo_many": "Palikti {{count}} eilės {{zrodlo}}, {{godzina}}",
+    "konflikt_a11y_zrodlo_other": "Palikti {{count}} eilių {{zrodlo}}, {{godzina}}"
   },
   "stan_danych": {
     "tytul": "Duomenys ir sinchronizavimas",
@@ -1089,7 +1122,8 @@
     "wyjdz_zostan": "Likti",
     "wyjdz_potwierdz": "Išeiti neišsaugojus",
     "miejsce_tytul": "Įrenginio atmintis beveik pilna",
-    "miejsce_opis": "Pridėti žymėjimai ir piešiniai gali būti neišsaugoti. Prieš piešdami atlaisvinkite vietos."
+    "miejsce_opis": "Pridėti žymėjimai ir piešiniai gali būti neišsaugoti. Prieš piešdami atlaisvinkite vietos.",
+    "podpowiedz_tekst": "Aprašymas tekstu? Įklijuokite jį į pastabą — skaitiklio mygtukas „Pastaba“."
   },
   "udostepnij": {
     "tytul": "Pridėti prie Oczko",

@@ -1,0 +1,6 @@
+LO1 (KO-247) — fala 09 build 5, 28 kluczy 1.0.2 × 33 języki; 2026-11-28
+Komenda: npm run verify  → kod wyjścia 0
+Jest: Test Suites 777 passed, 777 total; Tests 8607 passed, 8607 total (287,9 s)
+sprawdz-i18n --zrodlo en: błędy 0; slownik.mjs --slowniki: błędy 0
+sprawdz-i18n ... --oczekujace ... --krytyczne ... --przeglad ... --wydanie: kod 0
+npx jest tests/i18n tests/adaptery: 62 zestawy, 1936 testów

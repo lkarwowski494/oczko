@@ -82,7 +82,18 @@
     "dzianina_a11y_cel_one": "{{czesc}}: {{cel}} sıradan {{count}} tamamlandı, bu oturumda {{sesja}}",
     "dzianina_a11y_cel_other": "{{czesc}}: {{cel}} sıradan {{count}} tamamlandı, bu oturumda {{sesja}}",
     "dzianina_a11y_cel_przyp_one": "{{czesc}}: {{cel}} sıradan {{count}} tamamlandı, bu oturumda {{sesja}}, sonraki {{przypomnienie}} {{n}}. sırada",
-    "dzianina_a11y_cel_przyp_other": "{{czesc}}: {{cel}} sıradan {{count}} tamamlandı, bu oturumda {{sesja}}, sonraki {{przypomnienie}} {{n}}. sırada"
+    "dzianina_a11y_cel_przyp_other": "{{czesc}}: {{cel}} sıradan {{count}} tamamlandı, bu oturumda {{sesja}}, sonraki {{przypomnienie}} {{n}}. sırada",
+    "menu_ustawienia": "Sayaç ayarları",
+    "plus2_podpis": "sıra {{od}}–{{do}} tamam",
+    "plus2_oczka": "ilmek {{od}}–{{do}}",
+    "plus2_etykieta": "2 sıra ekle, sıra {{od}} ve {{do}} tamam",
+    "podpowiedz_czas": "{{count}} dk +1 yok",
+    "podpowiedz_pytanie": "sıra {{n}} tamam mı?",
+    "podpowiedz_etykieta": "Sıra ekle. {{count}} dk +1 yok. Sıra {{n}} tamam mı?",
+    "menu_zdejmij_blokada": "Kilit Ekranı’ndan kaldır",
+    "menu_zdejmij_blokada_opis": "Tekrar saydığınızda geri gelir.",
+    "menu_zdejmij_blokada_stoper": "Kronometre çalışmaya devam eder.",
+    "zdjeto_z_blokady_a11y": "Kilit Ekranı’ndan kaldırıldı"
   },
   "limit": {
     "zawczasu_one": "Ücretsiz el işi günü kalmadı ({{miesiac}}). Sayım şu tarihe kadar durdu: {{data}}. {{count}} sıranız ve diğer her şey saklanıyor.",
@@ -140,6 +151,9 @@
     "minus_a11y": "Sırayı kaldır",
     "teraz": "Şimdi sıra {{n}}",
     "podpis_plus": "{{n}}. sıra bitince dokunun",
+    "plus2": "+2 sıra",
+    "teraz_dwa": "Şimdi sıra {{od}}–{{do}}",
+    "stuknij_dwa": "bitince dokunun",
     "zrobione_one": "{{count}} sıra tamam",
     "zrobione_other": "{{count}} sıra tamam",
     "wstrzymane": "Sayım durdu",
@@ -336,7 +350,15 @@
     "wloczka_pusto": "İplik stokunuzda henüz iplik yok. Önce kullandığınız ipliği ekleyin, sonra burada seçin.",
     "wloczka_wiersz_a11y_one": "{{nazwa}}, iplik stokunuzda {{count}} yumak",
     "wloczka_wiersz_a11y_other": "{{nazwa}}, iplik stokunuzda {{count}} yumak",
-    "blad_zapisu": "Değişiklikleriniz kaydedilemedi"
+    "blad_zapisu": "Değişiklikleriniz kaydedilemedi",
+    "krok": "Adım",
+    "krok_opis": "Bir dokunuşun ne kadar eklediği. −1 her zaman 1 çıkarır.",
+    "podpowiedz_plus": "+1’i unutursam ipucu ver",
+    "podpowiedz_prog": "Bu süre +1 olmazsa",
+    "podpowiedz_minuty_one": "{{count}} dk",
+    "podpowiedz_minuty_other": "{{count}} dk",
+    "podpowiedz_opis": "Sayaç açıkken +1 düğmesi öne çıkar ve telefonunuz bir kez titrer. Sıra başına en fazla bir kez.",
+    "rodzaj_oczka_opis": "Örneğin zincir ilmek veya ilmek atma."
   },
   "ukonczenie": {
     "udostepnij": "Paylaş",
@@ -503,7 +525,9 @@
     "kafel_rodzina_tytul": "Aileniz için",
     "kafel_rodzina_opis": "Aile İçi Paylaşım ile ailenizle paylaşabilirsiniz.",
     "kafel_dane_tytul": "Verileriniz sizde kalır",
-    "kafel_dane_opis": "Projeler, tarifler ve geçmiş, Pro ile de Pro olmadan da kalır."
+    "kafel_dane_opis": "Projeler, tarifler ve geçmiş, Pro ile de Pro olmadan da kalır.",
+    "zrealizuj_kod": "Kodu kullan",
+    "kod_bez_sieci": "İnternet bağlantısı gerekli."
   },
   "uczciwe": {
     "tytul": "İlk el işi gününüz tamam",
@@ -551,7 +575,12 @@
     "blad": "Olmadı. Verileriniz değişmedi.",
     "eksport_gotowy_tytul": "Dışa aktarma hazır",
     "zastapiono_tytul": "Veriler yenisiyle değiştirildi",
-    "zastapiono_wroc": "Geri dönmek için o dosyayı Oczko’da açın ve Değiştir’i seçin."
+    "zastapiono_wroc": "Geri dönmek için o dosyayı Oczko’da açın ve Değiştir’i seçin.",
+    "konflikt_z_ekranu_blokady": "Kilit Ekranı’ndan",
+    "konflikt_z_zegarka": "Apple Watch’tan",
+    "konflikt_z_aplikacji": "uygulamadan",
+    "konflikt_a11y_zrodlo_one": "{{zrodlo}} gelen {{count}} sırayı tut, {{godzina}}",
+    "konflikt_a11y_zrodlo_other": "{{zrodlo}} gelen {{count}} sırayı tut, {{godzina}}"
   },
   "stan_danych": {
     "tytul": "Veri ve eşitleme",
@@ -913,7 +942,8 @@
     "wyjdz_zostan": "Kal",
     "wyjdz_potwierdz": "Kaydetmeden çık",
     "miejsce_tytul": "Cihazınız neredeyse dolu",
-    "miejsce_opis": "Ekleyeceğiniz vurgular ve çizimler kaydedilmeyebilir. Çizmeden önce biraz yer açın."
+    "miejsce_opis": "Ekleyeceğiniz vurgular ve çizimler kaydedilmeyebilir. Çizmeden önce biraz yer açın.",
+    "podpowiedz_tekst": "Tarif metin olarak mı yazılı? Bir nota yapıştırın — sayaçtaki “Not” düğmesi."
   },
   "udostepnij": {
     "tytul": "Oczko’ya ekle",

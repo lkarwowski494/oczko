@@ -82,7 +82,18 @@
     "dzianina_a11y_cel_one": "{{czesc}}: {{count}} af {{cel}} rækker færdige, {{sesja}} i denne session",
     "dzianina_a11y_cel_other": "{{czesc}}: {{count}} af {{cel}} rækker færdige, {{sesja}} i denne session",
     "dzianina_a11y_cel_przyp_one": "{{czesc}}: {{count}} af {{cel}} rækker færdige, {{sesja}} i denne session, næste {{przypomnienie}} i række {{n}}",
-    "dzianina_a11y_cel_przyp_other": "{{czesc}}: {{count}} af {{cel}} rækker færdige, {{sesja}} i denne session, næste {{przypomnienie}} i række {{n}}"
+    "dzianina_a11y_cel_przyp_other": "{{czesc}}: {{count}} af {{cel}} rækker færdige, {{sesja}} i denne session, næste {{przypomnienie}} i række {{n}}",
+    "menu_ustawienia": "Tællerindstillinger",
+    "plus2_podpis": "rækker {{od}}–{{do}} færdige",
+    "plus2_oczka": "masker {{od}}–{{do}}",
+    "plus2_etykieta": "Tilføj 2 rækker, rækkerne {{od}} og {{do}} er færdige",
+    "podpowiedz_czas": "{{count}} min uden +1",
+    "podpowiedz_pytanie": "række {{n}} færdig?",
+    "podpowiedz_etykieta": "Tilføj række. Intet +1 i {{count}} min. Er række {{n}} færdig?",
+    "menu_zdejmij_blokada": "Fjern fra Låseskærmen",
+    "menu_zdejmij_blokada_opis": "Den kommer tilbage, når du tæller igen.",
+    "menu_zdejmij_blokada_stoper": "Stopuret kører videre.",
+    "zdjeto_z_blokady_a11y": "Fjernet fra Låseskærmen"
   },
   "limit": {
     "zawczasu_one": "Ingen gratis håndarbejdsdage tilbage i {{miesiac}}. Tællingen er på pause til {{data}}. Din {{count}} række og alt andet bliver gemt.",
@@ -140,6 +151,9 @@
     "minus_a11y": "Fjern række",
     "teraz": "Nu række {{n}}",
     "podpis_plus": "tryk, når række {{n}} er færdig",
+    "plus2": "+2 rækker",
+    "teraz_dwa": "Nu rækker {{od}}–{{do}}",
+    "stuknij_dwa": "tryk, når de er færdige",
     "zrobione_one": "{{count}} række færdig",
     "zrobione_other": "{{count}} rækker færdige",
     "wstrzymane": "Tælling på pause",
@@ -336,7 +350,15 @@
     "wloczka_pusto": "Der er intet garn i dit garnlager endnu. Tilføj først det garn, du bruger, og vælg det så her.",
     "wloczka_wiersz_a11y_one": "{{nazwa}}, {{count}} nøgle i dit garnlager",
     "wloczka_wiersz_a11y_other": "{{nazwa}}, {{count}} nøgler i dit garnlager",
-    "blad_zapisu": "Dine ændringer kunne ikke gemmes"
+    "blad_zapisu": "Dine ændringer kunne ikke gemmes",
+    "krok": "Trin",
+    "krok_opis": "Hvor meget ét tryk lægger til. −1 trækker altid 1 fra.",
+    "podpowiedz_plus": "Giv et praj, hvis jeg glemmer +1",
+    "podpowiedz_prog": "Efter så lang tid uden +1",
+    "podpowiedz_minuty_one": "{{count}} min",
+    "podpowiedz_minuty_other": "{{count}} min",
+    "podpowiedz_opis": "Mens tælleren er åben, fremhæves +1-knappen, og din telefon vibrerer én gang. Højst én gang pr. række.",
+    "rodzaj_oczka_opis": "Fx luftmasker eller opslag af masker."
   },
   "ukonczenie": {
     "udostepnij": "Del",
@@ -503,7 +525,9 @@
     "kafel_rodzina_tytul": "Til din familie",
     "kafel_rodzina_opis": "Du kan dele det med din familie via Familiedeling.",
     "kafel_dane_tytul": "Dine data forbliver dine",
-    "kafel_dane_opis": "Projekter, opskrifter og historik bevares, med eller uden Pro."
+    "kafel_dane_opis": "Projekter, opskrifter og historik bevares, med eller uden Pro.",
+    "zrealizuj_kod": "Indløs kode",
+    "kod_bez_sieci": "Der kræves en internetforbindelse."
   },
   "uczciwe": {
     "tytul": "Din første håndarbejdsdag er overstået",
@@ -551,7 +575,12 @@
     "blad": "Det virkede ikke. Dine data er uændrede.",
     "eksport_gotowy_tytul": "Eksport klar",
     "zastapiono_tytul": "Data erstattet",
-    "zastapiono_wroc": "Vil du tilbage, så åbn den fil i Oczko, og vælg Erstat."
+    "zastapiono_wroc": "Vil du tilbage, så åbn den fil i Oczko, og vælg Erstat.",
+    "konflikt_z_ekranu_blokady": "fra Låseskærmen",
+    "konflikt_z_zegarka": "fra Apple Watch",
+    "konflikt_z_aplikacji": "fra appen",
+    "konflikt_a11y_zrodlo_one": "Behold {{count}} række {{zrodlo}}, {{godzina}}",
+    "konflikt_a11y_zrodlo_other": "Behold {{count}} rækker {{zrodlo}}, {{godzina}}"
   },
   "stan_danych": {
     "tytul": "Data og synkronisering",
@@ -913,7 +942,8 @@
     "wyjdz_zostan": "Bliv",
     "wyjdz_potwierdz": "Forlad uden at gemme",
     "miejsce_tytul": "Din enhed er næsten fuld",
-    "miejsce_opis": "Fremhævninger og tegninger, du tilføjer, bliver måske ikke gemt. Frigør noget plads, før du tegner."
+    "miejsce_opis": "Fremhævninger og tegninger, du tilføjer, bliver måske ikke gemt. Frigør noget plads, før du tegner.",
+    "podpowiedz_tekst": "Opskriften som tekst? Sæt den ind i en note — knappen “Note” på tælleren."
   },
   "udostepnij": {
     "tytul": "Føj til Oczko",

@@ -82,7 +82,18 @@
     "dzianina_a11y_cel_one": "{{czesc}}: {{count}} / {{cel}} rida valmis, {{sesja}} selles sessioonis",
     "dzianina_a11y_cel_other": "{{czesc}}: {{count}} / {{cel}} rida valmis, {{sesja}} selles sessioonis",
     "dzianina_a11y_cel_przyp_one": "{{czesc}}: {{count}} / {{cel}} rida valmis, {{sesja}} selles sessioonis, järgmine {{przypomnienie}} reas {{n}}",
-    "dzianina_a11y_cel_przyp_other": "{{czesc}}: {{count}} / {{cel}} rida valmis, {{sesja}} selles sessioonis, järgmine {{przypomnienie}} reas {{n}}"
+    "dzianina_a11y_cel_przyp_other": "{{czesc}}: {{count}} / {{cel}} rida valmis, {{sesja}} selles sessioonis, järgmine {{przypomnienie}} reas {{n}}",
+    "menu_ustawienia": "Ridade loenduri seaded",
+    "plus2_podpis": "read {{od}}–{{do}} valmis",
+    "plus2_oczka": "silmused {{od}}–{{do}}",
+    "plus2_etykieta": "Lisa 2 rida, read {{od}} ja {{do}} on valmis",
+    "podpowiedz_czas": "{{count}} min ilma +1",
+    "podpowiedz_pytanie": "rida {{n}} valmis?",
+    "podpowiedz_etykieta": "Lisa rida. {{count}} min ilma +1. Kas rida {{n}} on valmis?",
+    "menu_zdejmij_blokada": "Eemalda lukustusekraanilt",
+    "menu_zdejmij_blokada_opis": "See tuleb tagasi, kui loed uuesti.",
+    "menu_zdejmij_blokada_stoper": "Stopper töötab edasi.",
+    "zdjeto_z_blokady_a11y": "Eemaldatud lukustusekraanilt"
   },
   "limit": {
     "zawczasu_one": "Tasuta käsitööpäevi ({{miesiac}}) pole enam alles. Loendamine on peatatud kuni {{data}}. Sinu {{count}} rida ja kõik muu jääb alles.",
@@ -140,6 +151,9 @@
     "minus_a11y": "Eemalda rida",
     "teraz": "Nüüd rida {{n}}",
     "podpis_plus": "puuduta, kui rida {{n}} on valmis",
+    "plus2": "+2 rida",
+    "teraz_dwa": "Nüüd read {{od}}–{{do}}",
+    "stuknij_dwa": "puuduta, kui valmis",
     "zrobione_one": "{{count}} rida valmis",
     "zrobione_other": "{{count}} rida valmis",
     "wstrzymane": "Loendamine peatatud",
@@ -336,7 +350,15 @@
     "wloczka_pusto": "Lõngavarus pole veel lõnga. Lisa esmalt lõng, mida kasutad, ja vali see siis siin.",
     "wloczka_wiersz_a11y_one": "{{nazwa}}, lõngavarus {{count}} tokk",
     "wloczka_wiersz_a11y_other": "{{nazwa}}, lõngavarus {{count}} tokki",
-    "blad_zapisu": "Muudatusi ei saanud salvestada"
+    "blad_zapisu": "Muudatusi ei saanud salvestada",
+    "krok": "Samm",
+    "krok_opis": "Mitu lisab üks puudutus. −1 lahutab alati 1.",
+    "podpowiedz_plus": "Vihja mulle, kui unustan +1",
+    "podpowiedz_prog": "Pärast seda aega ilma +1",
+    "podpowiedz_minuty_one": "{{count}} min",
+    "podpowiedz_minuty_other": "{{count}} min",
+    "podpowiedz_opis": "Kui loendur on avatud, tõuseb +1 nupp esile ja telefon vibreerib korra. Kuni üks kord rea kohta.",
+    "rodzaj_oczka_opis": "Näiteks ahelsilmus või silmuste ülesloomine."
   },
   "ukonczenie": {
     "udostepnij": "Jaga",
@@ -503,7 +525,9 @@
     "kafel_rodzina_tytul": "Sinu perele",
     "kafel_rodzina_opis": "Saad seda perega jagada funktsiooni Family Sharing abil.",
     "kafel_dane_tytul": "Sinu andmed jäävad sinule",
-    "kafel_dane_opis": "Projektid, juhendid ja ajalugu jäävad alles, olgu Pro olemas või mitte."
+    "kafel_dane_opis": "Projektid, juhendid ja ajalugu jäävad alles, olgu Pro olemas või mitte.",
+    "zrealizuj_kod": "Lunasta kood",
+    "kod_bez_sieci": "Vajalik on internetiühendus."
   },
   "uczciwe": {
     "tytul": "Sinu esimene käsitööpäev on tehtud",
@@ -551,7 +575,12 @@
     "blad": "See ei õnnestunud. Sinu andmed on muutmata.",
     "eksport_gotowy_tytul": "Eksport valmis",
     "zastapiono_tytul": "Andmed asendatud",
-    "zastapiono_wroc": "Tagasi minemiseks ava see fail Oczkos ja vali „Asenda“."
+    "zastapiono_wroc": "Tagasi minemiseks ava see fail Oczkos ja vali „Asenda“.",
+    "konflikt_z_ekranu_blokady": "lukustusekraanilt",
+    "konflikt_z_zegarka": "Apple Watchist",
+    "konflikt_z_aplikacji": "rakendusest",
+    "konflikt_a11y_zrodlo_one": "Jäta {{count}} rida {{zrodlo}}, {{godzina}}",
+    "konflikt_a11y_zrodlo_other": "Jäta {{count}} rida {{zrodlo}}, {{godzina}}"
   },
   "stan_danych": {
     "tytul": "Andmed ja sünkroonimine",
@@ -913,7 +942,8 @@
     "wyjdz_zostan": "Jää",
     "wyjdz_potwierdz": "Lahku salvestamata",
     "miejsce_tytul": "Seade on peaaegu täis",
-    "miejsce_opis": "Lisatavad esiletõstmised ja joonistused ei pruugi salvestuda. Vabasta enne joonistamist ruumi."
+    "miejsce_opis": "Lisatavad esiletõstmised ja joonistused ei pruugi salvestuda. Vabasta enne joonistamist ruumi.",
+    "podpowiedz_tekst": "Juhend kirjutatud tekstina? Kleebi see märkesse – nupp „Märge“ loenduril."
   },
   "udostepnij": {
     "tytul": "Lisa Oczkosse",

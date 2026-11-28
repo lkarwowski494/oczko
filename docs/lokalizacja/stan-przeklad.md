@@ -104,3 +104,9 @@ Wykonawca: sesja 09 (kopia `claude/kopia-09-2026-10-30`). Bez API (P-309 zastęp
 - **Terminy bez źródła Apple:** „Lock Screen”, „Share” (33 języki, z pamięci modelu; pewność w `decyzje.md` P-700); „Guide” (nazwa ekranu).
 - **Dowód:** `tests/domena/przewodnik-tresc.test.ts` 44/44; `sprawdz-i18n --wydanie` kod 0; `npm run i18n:kod` kod 0 (błędy 0). `slownik.mjs --slowniki`: 1 błąd poza zakresem (pl `przewodnik.krok_3` „Dzianina…”, istniał na 33716d3). SHA en.json `c224fa818822…`, en.kontekst.json `b82d317137d6…`.
 - **Nie sprawdzono:** przegląd rodzimy; długość przy 320 pt/AX5; zrzuty przewodnika w innych językach niż pl.
+
+## Fala 7: klucze 1.0.2 (09, 2026-11-28, LO1, KO-247, P-1146…P-1149; gałąź `claude/lo1-fala-1-0-2-2026-11-28`)
+- **Zakres:** 28 baz kluczy z `oczekujace.json` × 33 języki (en i pl wcześniej); `oczekujace.json` pusty, wyjątek KO-239 zdjęty (testy „po fali” z `c52360d1^`).
+- **Metoda (bez API):** 2 klucze z Treningu (`oferty.*`, es-419 i pt-BR przez bazę es/pt), 26 przetłumaczonych przez 6 subagentów sonnet z opisem kontekstu i istniejącymi przekładami powiązanych kluczy; `przyjmij` 33/33 × 26; drugi przegląd AI: 3 subagenci w świeżym kontekście, 9 poprawek wysokiej pewności przyjętych (es, fi, fr, lt, nb, sk, sl ×2, tr ×2), uwagi średnie w `uwagi-fala-1-0-2.md`.
+- **Dowód:** `sprawdz-i18n --wydanie` kod 0; `slownik.mjs --slowniki` błędy 0; `npx jest tests/i18n tests/adaptery` 1936 zielonych; `Teksty.swift` (widżet, zegarek) przegenerowane. SHA en.json `99827c924314…`, en.kontekst.json `b82d317137d6…` (bez zmian).
+- **Nie sprawdzono:** przegląd rodzimy; długość przy 320 pt/AX5; ekran blokady i zegarek na urządzeniu.

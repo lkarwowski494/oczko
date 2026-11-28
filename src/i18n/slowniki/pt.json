@@ -101,7 +101,18 @@
     "dzianina_a11y_cel_other": "{{czesc}}: {{count}} de {{cel}} carreiras concluídas, {{sesja}} nesta sessão",
     "dzianina_a11y_cel_przyp_one": "{{czesc}}: {{count}} de {{cel}} carreiras concluídas, {{sesja}} nesta sessão, a seguir {{przypomnienie}} na carreira {{n}}",
     "dzianina_a11y_cel_przyp_many": "{{czesc}}: {{count}} de {{cel}} carreiras concluídas, {{sesja}} nesta sessão, a seguir {{przypomnienie}} na carreira {{n}}",
-    "dzianina_a11y_cel_przyp_other": "{{czesc}}: {{count}} de {{cel}} carreiras concluídas, {{sesja}} nesta sessão, a seguir {{przypomnienie}} na carreira {{n}}"
+    "dzianina_a11y_cel_przyp_other": "{{czesc}}: {{count}} de {{cel}} carreiras concluídas, {{sesja}} nesta sessão, a seguir {{przypomnienie}} na carreira {{n}}",
+    "menu_ustawienia": "Definições do contador",
+    "plus2_podpis": "carreiras {{od}}–{{do}} concluídas",
+    "plus2_oczka": "malhas {{od}}–{{do}}",
+    "plus2_etykieta": "Adicionar 2 carreiras, carreiras {{od}} e {{do}} concluídas",
+    "podpowiedz_czas": "{{count}} min sem +1",
+    "podpowiedz_pytanie": "carreira {{n}} concluída?",
+    "podpowiedz_etykieta": "Adicionar carreira. Sem +1 há {{count}} min. Carreira {{n}} concluída?",
+    "menu_zdejmij_blokada": "Remover do ecrã de bloqueio",
+    "menu_zdejmij_blokada_opis": "Volta quando voltar a contar.",
+    "menu_zdejmij_blokada_stoper": "O cronómetro continua a contar.",
+    "zdjeto_z_blokady_a11y": "Removido do ecrã de bloqueio"
   },
   "limit": {
     "zawczasu_one": "Já não há dias de lavores gratuitos em {{miesiac}}. A contagem está em pausa até {{data}}. A sua {{count}} carreira e tudo o resto ficam guardados.",
@@ -162,6 +173,9 @@
     "minus_a11y": "Remover carreira",
     "teraz": "Agora, carreira {{n}}",
     "podpis_plus": "toque quando a carreira {{n}} estiver concluída",
+    "plus2": "+2 carr.",
+    "teraz_dwa": "Agora, carr. {{od}}–{{do}}",
+    "stuknij_dwa": "toque quando concluídas",
     "zrobione_one": "{{count}} carreira concluída",
     "zrobione_many": "{{count}} de carreiras concluídas",
     "zrobione_other": "{{count}} carreiras concluídas",
@@ -375,7 +389,16 @@
     "wloczka_wiersz_a11y_one": "{{nazwa}}, {{count}} novelo nos fios em casa",
     "wloczka_wiersz_a11y_many": "{{nazwa}}, {{count}} novelos nos fios em casa",
     "wloczka_wiersz_a11y_other": "{{nazwa}}, {{count}} novelos nos fios em casa",
-    "blad_zapisu": "Não foi possível guardar as alterações"
+    "blad_zapisu": "Não foi possível guardar as alterações",
+    "krok": "Passo",
+    "krok_opis": "Quanto soma cada toque. −1 subtrai sempre 1.",
+    "podpowiedz_plus": "Avisar se me esquecer do +1",
+    "podpowiedz_prog": "Após este tempo sem +1",
+    "podpowiedz_minuty_one": "{{count}} min",
+    "podpowiedz_minuty_many": "{{count}} min",
+    "podpowiedz_minuty_other": "{{count}} min",
+    "podpowiedz_opis": "Com o contador aberto, o botão +1 destaca-se e o telemóvel vibra uma vez. No máximo uma vez por carreira.",
+    "rodzaj_oczka_opis": "Por exemplo, uma corrente ou montar malhas."
   },
   "ukonczenie": {
     "udostepnij": "Partilhar",
@@ -564,7 +587,9 @@
     "kafel_rodzina_tytul": "Para a sua família",
     "kafel_rodzina_opis": "Pode partilhá-lo com a sua família através da Partilha com a família.",
     "kafel_dane_tytul": "Os seus dados continuam a ser seus",
-    "kafel_dane_opis": "Projetos, modelos e histórico ficam, com ou sem Pro."
+    "kafel_dane_opis": "Projetos, modelos e histórico ficam, com ou sem Pro.",
+    "zrealizuj_kod": "Resgatar código",
+    "kod_bez_sieci": "É necessária uma ligação à internet."
   },
   "uczciwe": {
     "tytul": "O seu primeiro dia de lavores está concluído",
@@ -619,7 +644,13 @@
     "blad": "Não funcionou. Os seus dados não foram alterados.",
     "eksport_gotowy_tytul": "Exportação pronta",
     "zastapiono_tytul": "Dados substituídos",
-    "zastapiono_wroc": "Para voltar atrás, abra esse ficheiro no Oczko e escolha Substituir."
+    "zastapiono_wroc": "Para voltar atrás, abra esse ficheiro no Oczko e escolha Substituir.",
+    "konflikt_z_ekranu_blokady": "do ecrã de bloqueio",
+    "konflikt_z_zegarka": "do Apple Watch",
+    "konflikt_z_aplikacji": "da app",
+    "konflikt_a11y_zrodlo_one": "Manter {{count}} carreira {{zrodlo}}, {{godzina}}",
+    "konflikt_a11y_zrodlo_many": "Manter {{count}} de carreiras {{zrodlo}}, {{godzina}}",
+    "konflikt_a11y_zrodlo_other": "Manter {{count}} carreiras {{zrodlo}}, {{godzina}}"
   },
   "stan_danych": {
     "tytul": "Dados e sincronização",
@@ -1001,7 +1032,8 @@
     "wyjdz_zostan": "Ficar",
     "wyjdz_potwierdz": "Sair sem guardar",
     "miejsce_tytul": "O dispositivo está quase cheio",
-    "miejsce_opis": "Os realces e desenhos que adicionar podem não ser guardados. Liberte espaço antes de desenhar."
+    "miejsce_opis": "Os realces e desenhos que adicionar podem não ser guardados. Liberte espaço antes de desenhar.",
+    "podpowiedz_tekst": "Modelo em texto? Colar numa nota — botão “Nota” no contador."
   },
   "udostepnij": {
     "tytul": "Adicionar ao Oczko",

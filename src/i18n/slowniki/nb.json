@@ -82,7 +82,18 @@
     "dzianina_a11y_cel_one": "{{czesc}}: {{count}} av {{cel}} rader ferdige, {{sesja}} i denne økten",
     "dzianina_a11y_cel_other": "{{czesc}}: {{count}} av {{cel}} rader ferdige, {{sesja}} i denne økten",
     "dzianina_a11y_cel_przyp_one": "{{czesc}}: {{count}} av {{cel}} rader ferdige, {{sesja}} i denne økten, neste {{przypomnienie}} i rad {{n}}",
-    "dzianina_a11y_cel_przyp_other": "{{czesc}}: {{count}} av {{cel}} rader ferdige, {{sesja}} i denne økten, neste {{przypomnienie}} i rad {{n}}"
+    "dzianina_a11y_cel_przyp_other": "{{czesc}}: {{count}} av {{cel}} rader ferdige, {{sesja}} i denne økten, neste {{przypomnienie}} i rad {{n}}",
+    "menu_ustawienia": "Telleinnstillinger",
+    "plus2_podpis": "rad {{od}}–{{do}} ferdig",
+    "plus2_oczka": "masker {{od}}–{{do}}",
+    "plus2_etykieta": "Legg til 2 rader, rad {{od}} og {{do}} er ferdige",
+    "podpowiedz_czas": "{{count}} min uten +1",
+    "podpowiedz_pytanie": "rad {{n}} ferdig?",
+    "podpowiedz_etykieta": "Legg til rad. Ingen +1 på {{count}} min. Er rad {{n}} ferdig?",
+    "menu_zdejmij_blokada": "Fjern fra låseskjermen",
+    "menu_zdejmij_blokada_opis": "Kommer tilbake når du teller igjen.",
+    "menu_zdejmij_blokada_stoper": "Stoppeklokken går videre.",
+    "zdjeto_z_blokady_a11y": "Fjernet fra låseskjermen"
   },
   "limit": {
     "zawczasu_one": "Ingen gratis håndarbeidsdager igjen i {{miesiac}}. Tellingen er satt på pause til {{data}}. Din {{count}} rad og alt annet er bevart.",
@@ -140,6 +151,9 @@
     "minus_a11y": "Fjern rad",
     "teraz": "Nå rad {{n}}",
     "podpis_plus": "trykk når rad {{n}} er ferdig",
+    "plus2": "+2 rader",
+    "teraz_dwa": "Nå rad {{od}}–{{do}}",
+    "stuknij_dwa": "trykk når de er ferdige",
     "zrobione_one": "{{count}} rad ferdig",
     "zrobione_other": "{{count}} rader ferdig",
     "wstrzymane": "Telling satt på pause",
@@ -336,7 +350,15 @@
     "wloczka_pusto": "Ikke noe garn i garnlageret ennå. Legg først til garnet du bruker, og velg det her.",
     "wloczka_wiersz_a11y_one": "{{nazwa}}, {{count}} nøste i garnlageret",
     "wloczka_wiersz_a11y_other": "{{nazwa}}, {{count}} nøster i garnlageret",
-    "blad_zapisu": "Kunne ikke lagre endringene"
+    "blad_zapisu": "Kunne ikke lagre endringene",
+    "krok": "Steg",
+    "krok_opis": "Hvor mye ett trykk legger til. −1 trekker alltid fra 1.",
+    "podpowiedz_plus": "Gi meg et hint hvis jeg glemmer +1",
+    "podpowiedz_prog": "Etter så lang tid uten +1",
+    "podpowiedz_minuty_one": "{{count}} min",
+    "podpowiedz_minuty_other": "{{count}} min",
+    "podpowiedz_opis": "Mens telleren er åpen, fremheves +1-knappen, og telefonen vibrerer én gang. Maks én gang per rad.",
+    "rodzaj_oczka_opis": "For eksempel en luftmaske eller det å legge opp."
   },
   "ukonczenie": {
     "udostepnij": "Del",
@@ -503,7 +525,9 @@
     "kafel_rodzina_tytul": "For familien din",
     "kafel_rodzina_opis": "Du kan dele det med familien din via Familiedeling.",
     "kafel_dane_tytul": "Dataene dine forblir dine",
-    "kafel_dane_opis": "Prosjekter, oppskrifter og historikk beholdes, med eller uten Pro."
+    "kafel_dane_opis": "Prosjekter, oppskrifter og historikk beholdes, med eller uten Pro.",
+    "zrealizuj_kod": "Løs inn kode",
+    "kod_bez_sieci": "Du trenger internettforbindelse."
   },
   "uczciwe": {
     "tytul": "Din første håndarbeidsdag er ferdig",
@@ -551,7 +575,12 @@
     "blad": "Det fungerte ikke. Dataene dine er uendret.",
     "eksport_gotowy_tytul": "Eksporten er klar",
     "zastapiono_tytul": "Data erstattet",
-    "zastapiono_wroc": "For å gå tilbake, åpne den filen i Oczko og velg Erstatt."
+    "zastapiono_wroc": "For å gå tilbake, åpne den filen i Oczko og velg Erstatt.",
+    "konflikt_z_ekranu_blokady": "fra låseskjermen",
+    "konflikt_z_zegarka": "fra Apple Watch",
+    "konflikt_z_aplikacji": "fra appen",
+    "konflikt_a11y_zrodlo_one": "Behold {{count}} rad {{zrodlo}}, {{godzina}}",
+    "konflikt_a11y_zrodlo_other": "Behold {{count}} rader {{zrodlo}}, {{godzina}}"
   },
   "stan_danych": {
     "tytul": "Data og synkronisering",
@@ -913,7 +942,8 @@
     "wyjdz_zostan": "Bli",
     "wyjdz_potwierdz": "Forlat uten å lagre",
     "miejsce_tytul": "Enheten din er nesten full",
-    "miejsce_opis": "Uthevinger og tegninger du legger til, blir kanskje ikke lagret. Frigjør litt plass før du tegner."
+    "miejsce_opis": "Uthevinger og tegninger du legger til, blir kanskje ikke lagret. Frigjør litt plass før du tegner.",
+    "podpowiedz_tekst": "Oppskriften som tekst? Lim den inn i et notat – «Notat»-knappen på telleren."
   },
   "udostepnij": {
     "tytul": "Legg til i Oczko",

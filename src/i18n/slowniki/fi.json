@@ -82,7 +82,18 @@
     "dzianina_a11y_cel_one": "{{czesc}}: kerroksia valmiina {{count}} / {{cel}}, {{sesja}} tässä istunnossa",
     "dzianina_a11y_cel_other": "{{czesc}}: kerroksia valmiina {{count}} / {{cel}}, {{sesja}} tässä istunnossa",
     "dzianina_a11y_cel_przyp_one": "{{czesc}}: kerroksia valmiina {{count}} / {{cel}}, {{sesja}} tässä istunnossa, seuraava {{przypomnienie}} kerroksessa {{n}}",
-    "dzianina_a11y_cel_przyp_other": "{{czesc}}: kerroksia valmiina {{count}} / {{cel}}, {{sesja}} tässä istunnossa, seuraava {{przypomnienie}} kerroksessa {{n}}"
+    "dzianina_a11y_cel_przyp_other": "{{czesc}}: kerroksia valmiina {{count}} / {{cel}}, {{sesja}} tässä istunnossa, seuraava {{przypomnienie}} kerroksessa {{n}}",
+    "menu_ustawienia": "Kerroslaskimen asetukset",
+    "plus2_podpis": "kerrokset {{od}}–{{do}} valmiit",
+    "plus2_oczka": "silmukat {{od}}–{{do}}",
+    "plus2_etykieta": "Lisää 2 kerrosta, kerrokset {{od}} ja {{do}} valmiit",
+    "podpowiedz_czas": "{{count}} min ilman +1",
+    "podpowiedz_pytanie": "kerros {{n}} valmis?",
+    "podpowiedz_etykieta": "Lisää kerros. Ei +1:tä {{count}} min aikana. Onko kerros {{n}} valmis?",
+    "menu_zdejmij_blokada": "Poista lukitusnäytöltä",
+    "menu_zdejmij_blokada_opis": "Palaa, kun lasket uudelleen.",
+    "menu_zdejmij_blokada_stoper": "Sekuntikello jatkaa käyntiä.",
+    "zdjeto_z_blokady_a11y": "Poistettu lukitusnäytöltä"
   },
   "limit": {
     "zawczasu_one": "Ilmaiset käsityöpäivät on käytetty ({{miesiac}}). Laskenta on tauolla {{data}} asti. Tallessa säilyy {{count}} kerros ja kaikki muu.",
@@ -140,6 +151,9 @@
     "minus_a11y": "Poista kerros",
     "teraz": "Nyt kerros {{n}}",
     "podpis_plus": "napauta, kun kerros {{n}} on valmis",
+    "plus2": "+2 kerrosta",
+    "teraz_dwa": "Nyt kerrokset {{od}}–{{do}}",
+    "stuknij_dwa": "napauta, kun valmiit",
     "zrobione_one": "{{count}} kerros valmis",
     "zrobione_other": "{{count}} kerrosta valmis",
     "wstrzymane": "Laskenta tauolla",
@@ -336,7 +350,15 @@
     "wloczka_pusto": "Lankavarastossasi ei ole vielä lankoja. Lisää ensin käyttämäsi lanka ja valitse se sitten tästä.",
     "wloczka_wiersz_a11y_one": "{{nazwa}}, lankavarastossasi {{count}} kerä",
     "wloczka_wiersz_a11y_other": "{{nazwa}}, lankavarastossasi {{count}} kerää",
-    "blad_zapisu": "Muutoksia ei voitu tallentaa"
+    "blad_zapisu": "Muutoksia ei voitu tallentaa",
+    "krok": "Askel",
+    "krok_opis": "Kuinka paljon yksi napautus lisää. −1 vähentää aina 1.",
+    "podpowiedz_plus": "Vihjaa, jos unohdan +1",
+    "podpowiedz_prog": "Tämän ajan jälkeen ilman +1",
+    "podpowiedz_minuty_one": "{{count}} min",
+    "podpowiedz_minuty_other": "{{count}} min",
+    "podpowiedz_opis": "Kun kerroslaskin on auki, +1-painike korostuu ja puhelin värähtää kerran. Enintään kerran kerrosta kohti.",
+    "rodzaj_oczka_opis": "Esimerkiksi ketjusilmukka tai silmukoiden luominen."
   },
   "ukonczenie": {
     "udostepnij": "Jaa",
@@ -503,7 +525,9 @@
     "kafel_rodzina_tytul": "Perheellesi",
     "kafel_rodzina_opis": "Voit jakaa sen perheesi kanssa Perhejaon avulla.",
     "kafel_dane_tytul": "Tietosi pysyvät sinulla",
-    "kafel_dane_opis": "Projektit, ohjeet ja historia säilyvät riippumatta siitä, onko Pro käytössä."
+    "kafel_dane_opis": "Projektit, ohjeet ja historia säilyvät riippumatta siitä, onko Pro käytössä.",
+    "zrealizuj_kod": "Lunasta koodi",
+    "kod_bez_sieci": "Internetyhteys tarvitaan."
   },
   "uczciwe": {
     "tytul": "Ensimmäinen käsityöpäiväsi on tehty",
@@ -551,7 +575,12 @@
     "blad": "Se ei onnistunut. Tietosi ovat ennallaan.",
     "eksport_gotowy_tytul": "Vienti valmis",
     "zastapiono_tytul": "Tiedot korvattu",
-    "zastapiono_wroc": "Jos haluat palata, avaa se tiedosto Oczkossa ja valitse Korvaa."
+    "zastapiono_wroc": "Jos haluat palata, avaa se tiedosto Oczkossa ja valitse Korvaa.",
+    "konflikt_z_ekranu_blokady": "lukitusnäytöltä",
+    "konflikt_z_zegarka": "Apple Watch -kellolta",
+    "konflikt_z_aplikacji": "sovelluksesta",
+    "konflikt_a11y_zrodlo_one": "Säilytä {{count}} kerros {{zrodlo}}, {{godzina}}",
+    "konflikt_a11y_zrodlo_other": "Säilytä {{count}} kerrosta {{zrodlo}}, {{godzina}}"
   },
   "stan_danych": {
     "tytul": "Tiedot ja synkronointi",
@@ -913,7 +942,8 @@
     "wyjdz_zostan": "Pysy",
     "wyjdz_potwierdz": "Poistu tallentamatta",
     "miejsce_tytul": "Laitteesi tallennustila on melkein täynnä",
-    "miejsce_opis": "Lisäämäsi korostukset ja piirrokset eivät ehkä tallennu. Vapauta tilaa ennen piirtämistä."
+    "miejsce_opis": "Lisäämäsi korostukset ja piirrokset eivät ehkä tallennu. Vapauta tilaa ennen piirtämistä.",
+    "podpowiedz_tekst": "Ohje kirjoitettuna tekstinä? Liitä se muistioon – kerroslaskimen “Muistio”-painike."
   },
   "udostepnij": {
     "tytul": "Lisää Oczkoon",

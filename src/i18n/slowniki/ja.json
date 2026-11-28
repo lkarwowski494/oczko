@@ -63,7 +63,18 @@
     "dzianina_a11y_other": "{{czesc}}：{{count}}段完了、このセッションで{{sesja}}段",
     "dzianina_a11y_przyp_other": "{{czesc}}：{{count}}段完了、このセッションで{{sesja}}段、次の{{przypomnienie}}は{{n}}段目",
     "dzianina_a11y_cel_other": "{{czesc}}：{{cel}}段中{{count}}段完了、このセッションで{{sesja}}段",
-    "dzianina_a11y_cel_przyp_other": "{{czesc}}：{{cel}}段中{{count}}段完了、このセッションで{{sesja}}段、次の{{przypomnienie}}は{{n}}段目"
+    "dzianina_a11y_cel_przyp_other": "{{czesc}}：{{cel}}段中{{count}}段完了、このセッションで{{sesja}}段、次の{{przypomnienie}}は{{n}}段目",
+    "menu_ustawienia": "カウンター設定",
+    "plus2_podpis": "{{od}}–{{do}}段目完了",
+    "plus2_oczka": "{{od}}–{{do}}目",
+    "plus2_etykieta": "2段追加、{{od}}段目と{{do}}段目が完了",
+    "podpowiedz_czas": "+1なし{{count}}分",
+    "podpowiedz_pytanie": "{{n}}段目、終わりましたか？",
+    "podpowiedz_etykieta": "1段追加。{{count}}分間+1がありません。{{n}}段目は終わりましたか？",
+    "menu_zdejmij_blokada": "ロック画面から外す",
+    "menu_zdejmij_blokada_opis": "もう一度数えると戻ります。",
+    "menu_zdejmij_blokada_stoper": "ストップウォッチは動き続けます。",
+    "zdjeto_z_blokady_a11y": "ロック画面から外しました"
   },
   "limit": {
     "zawczasu_other": "{{miesiac}}の無料の編み物の日は残っていません。{{data}}までカウントは一時停止です。{{count}}段とすべてのデータは保存されています。",
@@ -118,6 +129,9 @@
     "minus_a11y": "段を戻す",
     "teraz": "現在{{n}}段目",
     "podpis_plus": "{{n}}段目が終わったらタップ",
+    "plus2": "+2段",
+    "teraz_dwa": "現在{{od}}–{{do}}段目",
+    "stuknij_dwa": "終わったらタップ",
     "zrobione_other": "{{count}}段完了",
     "wstrzymane": "カウント一時停止中",
     "zachowane": "段数は保存されています。",
@@ -297,7 +311,14 @@
     "wloczka_opis": "使用する糸を選んでください。完成時に、使った玉数をOczkoが確認し、手持ちの糸から差し引きます。",
     "wloczka_pusto": "手持ちの糸はまだありません。使用する糸を先に追加してから、ここで選んでください。",
     "wloczka_wiersz_a11y_other": "{{nazwa}}、手持ちの糸 {{count}}玉",
-    "blad_zapisu": "変更を保存できませんでした"
+    "blad_zapisu": "変更を保存できませんでした",
+    "krok": "加算数",
+    "krok_opis": "1回のタップで増える数。−1は常に1減ります。",
+    "podpowiedz_plus": "+1を忘れたらそっと知らせる",
+    "podpowiedz_prog": "+1なしでこの時間が過ぎたら",
+    "podpowiedz_minuty_other": "{{count}}分",
+    "podpowiedz_opis": "カウンターを開いている間、+1ボタンが目立ち、端末が1回振動します。1段につき最大1回です。",
+    "rodzaj_oczka_opis": "例：鎖編みや作り目。"
   },
   "ukonczenie": {
     "udostepnij": "共有",
@@ -442,7 +463,9 @@
     "kafel_rodzina_tytul": "ご家族のために",
     "kafel_rodzina_opis": "ファミリー共有でご家族と共有できます。",
     "kafel_dane_tytul": "データはあなたのもの",
-    "kafel_dane_opis": "Proの有無にかかわらず、プロジェクト、編み図、履歴はそのまま残ります。"
+    "kafel_dane_opis": "Proの有無にかかわらず、プロジェクト、編み図、履歴はそのまま残ります。",
+    "zrealizuj_kod": "コードを使う",
+    "kod_bez_sieci": "インターネット接続が必要です。"
   },
   "uczciwe": {
     "tytul": "最初の編み物の日が終わりました",
@@ -483,7 +506,11 @@
     "blad": "うまくいきませんでした。データは変更されていません。",
     "eksport_gotowy_tytul": "書き出しの準備ができました",
     "zastapiono_tytul": "データを置き換えました",
-    "zastapiono_wroc": "元に戻すには、そのファイルをOczkoで開いて「置き換え」を選んでください。"
+    "zastapiono_wroc": "元に戻すには、そのファイルをOczkoで開いて「置き換え」を選んでください。",
+    "konflikt_z_ekranu_blokady": "ロック画面から",
+    "konflikt_z_zegarka": "Apple Watchから",
+    "konflikt_z_aplikacji": "アプリから",
+    "konflikt_a11y_zrodlo_other": "{{zrodlo}}{{count}}段を残す（{{godzina}}）"
   },
   "stan_danych": {
     "tytul": "データと同期",
@@ -825,7 +852,8 @@
     "wyjdz_zostan": "とどまる",
     "wyjdz_potwierdz": "保存せずに閉じる",
     "miejsce_tytul": "デバイスの空き容量が残りわずかです",
-    "miejsce_opis": "追加するハイライトと書き込みが保存されない可能性があります。書き込む前に空き容量を増やしてください。"
+    "miejsce_opis": "追加するハイライトと書き込みが保存されない可能性があります。書き込む前に空き容量を増やしてください。",
+    "podpowiedz_tekst": "編み図がテキストなら、メモに貼り付けられます。カウンターの「メモ」ボタンから。"
   },
   "udostepnij": {
     "tytul": "Oczkoに追加",

@@ -101,7 +101,18 @@
     "dzianina_a11y_cel_other": "{{czesc}}: pabeigtas rindas: {{count}} no {{cel}}, {{sesja}} šajā sesijā",
     "dzianina_a11y_cel_przyp_zero": "{{czesc}}: pabeigtas rindas: {{count}} no {{cel}}, {{sesja}} šajā sesijā, tālāk: {{przypomnienie}} {{n}}. rindā",
     "dzianina_a11y_cel_przyp_one": "{{czesc}}: pabeigtas rindas: {{count}} no {{cel}}, {{sesja}} šajā sesijā, tālāk: {{przypomnienie}} {{n}}. rindā",
-    "dzianina_a11y_cel_przyp_other": "{{czesc}}: pabeigtas rindas: {{count}} no {{cel}}, {{sesja}} šajā sesijā, tālāk: {{przypomnienie}} {{n}}. rindā"
+    "dzianina_a11y_cel_przyp_other": "{{czesc}}: pabeigtas rindas: {{count}} no {{cel}}, {{sesja}} šajā sesijā, tālāk: {{przypomnienie}} {{n}}. rindā",
+    "menu_ustawienia": "Skaitītāja iestatījumi",
+    "plus2_podpis": "rindas {{od}}–{{do}} gatavas",
+    "plus2_oczka": "valdziņi {{od}}–{{do}}",
+    "plus2_etykieta": "Pievienot 2 rindas, rindas {{od}} un {{do}} gatavas",
+    "podpowiedz_czas": "{{count}} min. bez +1",
+    "podpowiedz_pytanie": "{{n}}. rinda gatava?",
+    "podpowiedz_etykieta": "Pievienot rindu. Bez +1 jau {{count}} min. Vai {{n}}. rinda gatava?",
+    "menu_zdejmij_blokada": "Noņemt no bloķēšanas ekrāna",
+    "menu_zdejmij_blokada_opis": "Atgriezīsies, kad atkal skaitīsiet.",
+    "menu_zdejmij_blokada_stoper": "Sekundometrs turpina darboties.",
+    "zdjeto_z_blokady_a11y": "Noņemts no bloķēšanas ekrāna"
   },
   "limit": {
     "zawczasu_zero": "{{miesiac}}: bezmaksas rokdarbu dienu vairs nav. Skaitīšana ir apturēta līdz {{data}}. Jūsu {{count}} rindu un viss pārējais ir saglabāts.",
@@ -162,6 +173,9 @@
     "minus_a11y": "Noņemt rindu",
     "teraz": "Tagad {{n}}. rinda",
     "podpis_plus": "pieskarieties, kad {{n}}. rinda ir gatava",
+    "plus2": "+2 rindas",
+    "teraz_dwa": "Tagad rindas {{od}}–{{do}}",
+    "stuknij_dwa": "pieskarieties, kad gatavas",
     "zrobione_zero": "{{count}} rindu gatavas",
     "zrobione_one": "{{count}} rinda gatava",
     "zrobione_other": "{{count}} rindas gatavas",
@@ -375,7 +389,16 @@
     "wloczka_wiersz_a11y_zero": "{{nazwa}}, {{count}} kamoli dziju krājumā",
     "wloczka_wiersz_a11y_one": "{{nazwa}}, {{count}} kamols dziju krājumā",
     "wloczka_wiersz_a11y_other": "{{nazwa}}, {{count}} kamoli dziju krājumā",
-    "blad_zapisu": "Neizdevās saglabāt izmaiņas"
+    "blad_zapisu": "Neizdevās saglabāt izmaiņas",
+    "krok": "Solis",
+    "krok_opis": "Cik pievieno viens pieskāriens. −1 vienmēr atņem 1.",
+    "podpowiedz_plus": "Norāde, ja aizmirstu +1",
+    "podpowiedz_prog": "Pēc tik ilga laika bez +1",
+    "podpowiedz_minuty_zero": "{{count}} min.",
+    "podpowiedz_minuty_one": "{{count}} min.",
+    "podpowiedz_minuty_other": "{{count}} min.",
+    "podpowiedz_opis": "Kamēr skaitītājs ir atvērts, poga +1 izceļas, un tālrunis vienreiz vibrē. Ne vairāk kā vienreiz uz rindu.",
+    "rodzaj_oczka_opis": "Piemēram, gaisa valdziņš vai valdziņu uzmešana."
   },
   "ukonczenie": {
     "udostepnij": "Kopīgot",
@@ -564,7 +587,9 @@
     "kafel_rodzina_tytul": "Tavai ģimenei",
     "kafel_rodzina_opis": "Vari dalīties ar ģimeni, izmantojot Family Sharing.",
     "kafel_dane_tytul": "Tavi dati paliek pie tevis",
-    "kafel_dane_opis": "Projekti, apraksti un vēsture paliek gan ar Pro, gan bez tā."
+    "kafel_dane_opis": "Projekti, apraksti un vēsture paliek gan ar Pro, gan bez tā.",
+    "zrealizuj_kod": "Izmantot kodu",
+    "kod_bez_sieci": "Nepieciešams interneta savienojums."
   },
   "uczciwe": {
     "tytul": "Jūsu pirmā rokdarbu diena ir paveikta",
@@ -619,7 +644,13 @@
     "blad": "Neizdevās. Jūsu dati nav mainīti.",
     "eksport_gotowy_tytul": "Eksports gatavs",
     "zastapiono_tytul": "Dati aizstāti",
-    "zastapiono_wroc": "Lai atgrieztos, atveriet šo failu lietotnē Oczko un izvēlieties Aizstāt."
+    "zastapiono_wroc": "Lai atgrieztos, atveriet šo failu lietotnē Oczko un izvēlieties Aizstāt.",
+    "konflikt_z_ekranu_blokady": "no bloķēšanas ekrāna",
+    "konflikt_z_zegarka": "no Apple Watch",
+    "konflikt_z_aplikacji": "no lietotnes",
+    "konflikt_a11y_zrodlo_zero": "Paturēt {{count}} rindu {{zrodlo}}, {{godzina}}",
+    "konflikt_a11y_zrodlo_one": "Paturēt {{count}} rindu {{zrodlo}}, {{godzina}}",
+    "konflikt_a11y_zrodlo_other": "Paturēt {{count}} rindas {{zrodlo}}, {{godzina}}"
   },
   "stan_danych": {
     "tytul": "Dati un sinhronizācija",
@@ -1001,7 +1032,8 @@
     "wyjdz_zostan": "Palikt",
     "wyjdz_potwierdz": "Pamest nesaglabājot",
     "miejsce_tytul": "Ierīce ir gandrīz pilna",
-    "miejsce_opis": "Jūsu pievienotie iezīmējumi un zīmējumi var netikt saglabāti. Pirms zīmēšanas atbrīvojiet vietu."
+    "miejsce_opis": "Jūsu pievienotie iezīmējumi un zīmējumi var netikt saglabāti. Pirms zīmēšanas atbrīvojiet vietu.",
+    "podpowiedz_tekst": "Apraksts tekstā? Ielīmējiet to piezīmē — skaitītāja pogā „Piezīme“."
   },
   "udostepnij": {
     "tytul": "Pievienot Oczko",

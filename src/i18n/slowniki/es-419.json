@@ -101,7 +101,18 @@
     "dzianina_a11y_cel_other": "{{czesc}}: {{count}} de {{cel}} vueltas terminadas, {{sesja}} en esta sesión",
     "dzianina_a11y_cel_przyp_one": "{{czesc}}: {{count}} de {{cel}} vueltas terminadas, {{sesja}} en esta sesión, siguiente: {{przypomnienie}} en la vuelta {{n}}",
     "dzianina_a11y_cel_przyp_many": "{{czesc}}: {{count}} de {{cel}} vueltas terminadas, {{sesja}} en esta sesión, siguiente: {{przypomnienie}} en la vuelta {{n}}",
-    "dzianina_a11y_cel_przyp_other": "{{czesc}}: {{count}} de {{cel}} vueltas terminadas, {{sesja}} en esta sesión, siguiente: {{przypomnienie}} en la vuelta {{n}}"
+    "dzianina_a11y_cel_przyp_other": "{{czesc}}: {{count}} de {{cel}} vueltas terminadas, {{sesja}} en esta sesión, siguiente: {{przypomnienie}} en la vuelta {{n}}",
+    "menu_ustawienia": "Ajustes del contador",
+    "plus2_podpis": "vueltas {{od}}–{{do}} hechas",
+    "plus2_oczka": "puntos {{od}}–{{do}}",
+    "plus2_etykieta": "Agregar 2 vueltas, vueltas {{od}} y {{do}} hechas",
+    "podpowiedz_czas": "{{count}} min sin +1",
+    "podpowiedz_pytanie": "¿vuelta {{n}} lista?",
+    "podpowiedz_etykieta": "Agregar vuelta. Sin +1 desde hace {{count}} min. ¿Terminaste la vuelta {{n}}?",
+    "menu_zdejmij_blokada": "Quitar de la pantalla de bloqueo",
+    "menu_zdejmij_blokada_opis": "Regresa cuando vuelvas a contar.",
+    "menu_zdejmij_blokada_stoper": "El cronómetro sigue en marcha.",
+    "zdjeto_z_blokady_a11y": "Quitado de la pantalla de bloqueo"
   },
   "limit": {
     "zawczasu_one": "Se acabaron los días de manualidades gratis de {{miesiac}}. El conteo está en pausa hasta el {{data}}. Se conservan tu {{count}} vuelta y todo lo demás.",
@@ -162,6 +173,9 @@
     "minus_a11y": "Quitar vuelta",
     "teraz": "Ahora, vuelta {{n}}",
     "podpis_plus": "toca al terminar la vuelta {{n}}",
+    "plus2": "+2 vueltas",
+    "teraz_dwa": "Ahora, vueltas {{od}}–{{do}}",
+    "stuknij_dwa": "toca al terminarlas",
     "zrobione_one": "{{count}} vuelta hecha",
     "zrobione_many": "{{count}} vueltas hechas",
     "zrobione_other": "{{count}} vueltas hechas",
@@ -375,7 +389,16 @@
     "wloczka_wiersz_a11y_one": "{{nazwa}}, {{count}} madeja en tu reserva de lanas",
     "wloczka_wiersz_a11y_many": "{{nazwa}}, {{count}} madejas en tu reserva de lanas",
     "wloczka_wiersz_a11y_other": "{{nazwa}}, {{count}} madejas en tu reserva de lanas",
-    "blad_zapisu": "No se pudieron guardar tus cambios"
+    "blad_zapisu": "No se pudieron guardar tus cambios",
+    "krok": "Paso",
+    "krok_opis": "Cuánto suma un toque. −1 siempre resta 1.",
+    "podpowiedz_plus": "Avisarme si olvido +1",
+    "podpowiedz_prog": "Tras tanto tiempo sin +1",
+    "podpowiedz_minuty_one": "{{count}} min",
+    "podpowiedz_minuty_many": "{{count}} min",
+    "podpowiedz_minuty_other": "{{count}} min",
+    "podpowiedz_opis": "Mientras el contador está abierto, el botón +1 se resalta y tu teléfono vibra una vez. Máximo una vez por vuelta.",
+    "rodzaj_oczka_opis": "Por ejemplo, cadena o montar puntos."
   },
   "ukonczenie": {
     "udostepnij": "Compartir",
@@ -564,7 +587,9 @@
     "kafel_rodzina_tytul": "Para tu familia",
     "kafel_rodzina_opis": "Puedes compartirlo con tu familia mediante Compartir en Familia.",
     "kafel_dane_tytul": "Tus datos siguen siendo tuyos",
-    "kafel_dane_opis": "Proyectos, patrones e historial se quedan, con Pro o sin él."
+    "kafel_dane_opis": "Proyectos, patrones e historial se quedan, con Pro o sin él.",
+    "zrealizuj_kod": "Canjear código",
+    "kod_bez_sieci": "Se necesita conexión a internet."
   },
   "uczciwe": {
     "tytul": "Terminaste tu primer día de manualidades",
@@ -619,7 +644,13 @@
     "blad": "No funcionó. Tus datos no cambiaron.",
     "eksport_gotowy_tytul": "Exportación lista",
     "zastapiono_tytul": "Datos reemplazados",
-    "zastapiono_wroc": "Para volver atrás, abre ese archivo en Oczko y elige Reemplazar."
+    "zastapiono_wroc": "Para volver atrás, abre ese archivo en Oczko y elige Reemplazar.",
+    "konflikt_z_ekranu_blokady": "de la pantalla de bloqueo",
+    "konflikt_z_zegarka": "del Apple Watch",
+    "konflikt_z_aplikacji": "de la app",
+    "konflikt_a11y_zrodlo_one": "Conservar {{count}} vuelta {{zrodlo}}, {{godzina}}",
+    "konflikt_a11y_zrodlo_many": "Conservar {{count}} de vueltas {{zrodlo}}, {{godzina}}",
+    "konflikt_a11y_zrodlo_other": "Conservar {{count}} vueltas {{zrodlo}}, {{godzina}}"
   },
   "stan_danych": {
     "tytul": "Datos y sincronización",
@@ -1001,7 +1032,8 @@
     "wyjdz_zostan": "Quedarme",
     "wyjdz_potwierdz": "Salir sin guardar",
     "miejsce_tytul": "Tu dispositivo está casi lleno",
-    "miejsce_opis": "Es posible que los resaltados y dibujos que agregues no se guarden. Libera espacio antes de dibujar."
+    "miejsce_opis": "Es posible que los resaltados y dibujos que agregues no se guarden. Libera espacio antes de dibujar.",
+    "podpowiedz_tekst": "¿Patrón escrito como texto? Pégalo en una nota — con el botón “Nota” del contador."
   },
   "udostepnij": {
     "tytul": "Agregar a Oczko",

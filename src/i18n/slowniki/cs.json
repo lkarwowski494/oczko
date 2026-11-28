@@ -120,7 +120,18 @@
     "dzianina_a11y_cel_przyp_one": "{{czesc}}: hotovo {{count}} z {{cel}} řad, {{sesja}} v této relaci, následuje {{przypomnienie}} v řadě {{n}}",
     "dzianina_a11y_cel_przyp_few": "{{czesc}}: hotovo {{count}} z {{cel}} řad, {{sesja}} v této relaci, následuje {{przypomnienie}} v řadě {{n}}",
     "dzianina_a11y_cel_przyp_many": "{{czesc}}: hotovo {{count}} z {{cel}} řad, {{sesja}} v této relaci, následuje {{przypomnienie}} v řadě {{n}}",
-    "dzianina_a11y_cel_przyp_other": "{{czesc}}: hotovo {{count}} z {{cel}} řad, {{sesja}} v této relaci, následuje {{przypomnienie}} v řadě {{n}}"
+    "dzianina_a11y_cel_przyp_other": "{{czesc}}: hotovo {{count}} z {{cel}} řad, {{sesja}} v této relaci, následuje {{przypomnienie}} v řadě {{n}}",
+    "menu_ustawienia": "Nastavení počítadla",
+    "plus2_podpis": "řady {{od}}–{{do}} hotové",
+    "plus2_oczka": "oka {{od}}–{{do}}",
+    "plus2_etykieta": "Přidat 2 řady, řady {{od}} a {{do}} jsou hotové",
+    "podpowiedz_czas": "{{count}} min bez +1",
+    "podpowiedz_pytanie": "řada {{n}} hotová?",
+    "podpowiedz_etykieta": "Přidat řadu. Bez +1 už {{count}} min. Je řada {{n}} hotová?",
+    "menu_zdejmij_blokada": "Odebrat ze zamčené obrazovky",
+    "menu_zdejmij_blokada_opis": "Vrátí se, až budete znovu počítat.",
+    "menu_zdejmij_blokada_stoper": "Stopky stále běží.",
+    "zdjeto_z_blokady_a11y": "Odebráno ze zamčené obrazovky"
   },
   "limit": {
     "zawczasu_one": "Volné dny tvoření pro {{miesiac}} došly. Počítání je pozastaveno do {{data}}. Zachováno zůstává {{count}} řada i vše ostatní.",
@@ -184,6 +195,9 @@
     "minus_a11y": "Odebrat řadu",
     "teraz": "Teď řada {{n}}",
     "podpis_plus": "klepněte po dokončení řady {{n}}",
+    "plus2": "+2 řady",
+    "teraz_dwa": "Teď řady {{od}}–{{do}}",
+    "stuknij_dwa": "klepněte, až budou hotové",
     "zrobione_one": "{{count}} řada hotová",
     "zrobione_few": "{{count}} řady hotové",
     "zrobione_many": "{{count}} řady hotové",
@@ -414,7 +428,17 @@
     "wloczka_wiersz_a11y_few": "{{nazwa}}, {{count}} klubka v zásobě příze",
     "wloczka_wiersz_a11y_many": "{{nazwa}}, {{count}} klubka v zásobě příze",
     "wloczka_wiersz_a11y_other": "{{nazwa}}, {{count}} klubek v zásobě příze",
-    "blad_zapisu": "Změny se nepodařilo uložit"
+    "blad_zapisu": "Změny se nepodařilo uložit",
+    "krok": "Krok",
+    "krok_opis": "Kolik přidá jedno klepnutí. −1 vždy odečte 1.",
+    "podpowiedz_plus": "Napovědět, když zapomenu +1",
+    "podpowiedz_prog": "Po takto dlouhé době bez +1",
+    "podpowiedz_minuty_one": "{{count}} min",
+    "podpowiedz_minuty_few": "{{count}} min",
+    "podpowiedz_minuty_many": "{{count}} min",
+    "podpowiedz_minuty_other": "{{count}} min",
+    "podpowiedz_opis": "Když je počítadlo otevřené, tlačítko +1 se zvýrazní a telefon jednou zavibruje. Nejvýš jednou za řadu.",
+    "rodzaj_oczka_opis": "Například řetízkové oko nebo nahození ok."
   },
   "ukonczenie": {
     "udostepnij": "Sdílet",
@@ -625,7 +649,9 @@
     "kafel_rodzina_tytul": "Pro vaši rodinu",
     "kafel_rodzina_opis": "Můžete ho sdílet s rodinou přes Rodinné sdílení.",
     "kafel_dane_tytul": "Vaše data zůstanou vaše",
-    "kafel_dane_opis": "Projekty, návody a historie zůstanou, s Pro i bez něj."
+    "kafel_dane_opis": "Projekty, návody a historie zůstanou, s Pro i bez něj.",
+    "zrealizuj_kod": "Uplatnit kód",
+    "kod_bez_sieci": "Je potřeba připojení k internetu."
   },
   "uczciwe": {
     "tytul": "Váš první den tvoření je za vámi",
@@ -687,7 +713,14 @@
     "blad": "To se nepodařilo. Vaše data zůstala beze změny.",
     "eksport_gotowy_tytul": "Export je připraven",
     "zastapiono_tytul": "Data nahrazena",
-    "zastapiono_wroc": "Pro návrat otevřete tento soubor v Oczku a zvolte Nahradit."
+    "zastapiono_wroc": "Pro návrat otevřete tento soubor v Oczku a zvolte Nahradit.",
+    "konflikt_z_ekranu_blokady": "ze zamčené obrazovky",
+    "konflikt_z_zegarka": "z Apple Watch",
+    "konflikt_z_aplikacji": "z aplikace",
+    "konflikt_a11y_zrodlo_one": "Ponechat {{count}} řadu {{zrodlo}}, {{godzina}}",
+    "konflikt_a11y_zrodlo_few": "Ponechat {{count}} řady {{zrodlo}}, {{godzina}}",
+    "konflikt_a11y_zrodlo_many": "Ponechat {{count}} řady {{zrodlo}}, {{godzina}}",
+    "konflikt_a11y_zrodlo_other": "Ponechat {{count}} řad {{zrodlo}}, {{godzina}}"
   },
   "stan_danych": {
     "tytul": "Data a synchronizace",
@@ -1089,7 +1122,8 @@
     "wyjdz_zostan": "Zůstat",
     "wyjdz_potwierdz": "Odejít bez uložení",
     "miejsce_tytul": "Zařízení je téměř plné",
-    "miejsce_opis": "Nově přidaná zvýraznění a kresby se nemusí uložit. Před kreslením uvolněte místo."
+    "miejsce_opis": "Nově přidaná zvýraznění a kresby se nemusí uložit. Před kreslením uvolněte místo.",
+    "podpowiedz_tekst": "Návod zapsaný jako text? Vložte ho do poznámky — tlačítko „Poznámka“ na počítadle."
   },
   "udostepnij": {
     "tytul": "Přidat do Oczka",

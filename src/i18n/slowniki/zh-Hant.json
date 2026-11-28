@@ -63,7 +63,18 @@
     "dzianina_a11y_other": "{{czesc}}：已完成 {{count}} 段，本次工作階段 {{sesja}} 段",
     "dzianina_a11y_przyp_other": "{{czesc}}：已完成 {{count}} 段，本次工作階段 {{sesja}} 段，下一個{{przypomnienie}}在第 {{n}} 段",
     "dzianina_a11y_cel_other": "{{czesc}}：已完成 {{cel}} 段中的 {{count}} 段，本次工作階段 {{sesja}} 段",
-    "dzianina_a11y_cel_przyp_other": "{{czesc}}：已完成 {{cel}} 段中的 {{count}} 段，本次工作階段 {{sesja}} 段，下一個{{przypomnienie}}在第 {{n}} 段"
+    "dzianina_a11y_cel_przyp_other": "{{czesc}}：已完成 {{cel}} 段中的 {{count}} 段，本次工作階段 {{sesja}} 段，下一個{{przypomnienie}}在第 {{n}} 段",
+    "menu_ustawienia": "計數器設定",
+    "plus2_podpis": "第 {{od}}–{{do}} 段完成",
+    "plus2_oczka": "第 {{od}}–{{do}} 針",
+    "plus2_etykieta": "加 2 段，第 {{od}} 與 {{do}} 段完成",
+    "podpowiedz_czas": "{{count}} 分鐘沒 +1",
+    "podpowiedz_pytanie": "第 {{n}} 段完成了嗎？",
+    "podpowiedz_etykieta": "新增一段。{{count}} 分鐘沒有 +1。第 {{n}} 段完成了嗎？",
+    "menu_zdejmij_blokada": "從鎖定畫面移除",
+    "menu_zdejmij_blokada_opis": "再次計數時會回來。",
+    "menu_zdejmij_blokada_stoper": "碼錶持續執行中。",
+    "zdjeto_z_blokady_a11y": "已從鎖定畫面移除"
   },
   "limit": {
     "zawczasu_other": "{{miesiac}}已沒有免費手作日。暫停計數至 {{data}}。你的 {{count}} 段和其他內容都會保留。",
@@ -118,6 +129,9 @@
     "minus_a11y": "移除一段",
     "teraz": "現在第 {{n}} 段",
     "podpis_plus": "第 {{n}} 段完成時點一下",
+    "plus2": "+2 段",
+    "teraz_dwa": "現在第 {{od}}–{{do}} 段",
+    "stuknij_dwa": "完成時點一下",
     "zrobione_other": "已完成 {{count}} 段",
     "wstrzymane": "計數已暫停",
     "zachowane": "你的段數都會保留。",
@@ -297,7 +311,14 @@
     "wloczka_opis": "選擇你正在使用的毛線。完成作品時，Oczko 會詢問你用了幾球，並從庫存毛線中扣除。",
     "wloczka_pusto": "庫存毛線中還沒有毛線。請先新增你正在使用的毛線，再於這裡選擇。",
     "wloczka_wiersz_a11y_other": "{{nazwa}}，庫存毛線中有 {{count}} 球",
-    "blad_zapisu": "無法儲存變更"
+    "blad_zapisu": "無法儲存變更",
+    "krok": "每次增加",
+    "krok_opis": "點一下增加多少。−1 一律減 1。",
+    "podpowiedz_plus": "忘記 +1 時給我提示",
+    "podpowiedz_prog": "多久沒 +1 之後",
+    "podpowiedz_minuty_other": "{{count}} 分鐘",
+    "podpowiedz_opis": "計數器開啟時，+1 按鈕會突顯，手機震動一次。每段最多一次。",
+    "rodzaj_oczka_opis": "例如：鎖針或起針。"
   },
   "ukonczenie": {
     "udostepnij": "分享",
@@ -442,7 +463,9 @@
     "kafel_rodzina_tytul": "給你的家人",
     "kafel_rodzina_opis": "你可以透過「家人共享」與家人共享。",
     "kafel_dane_tytul": "你的資料仍屬於你",
-    "kafel_dane_opis": "無論有沒有 Pro，專案、織法與歷史記錄都會保留。"
+    "kafel_dane_opis": "無論有沒有 Pro，專案、織法與歷史記錄都會保留。",
+    "zrealizuj_kod": "兌換代碼",
+    "kod_bez_sieci": "需要網際網路連線。"
   },
   "uczciwe": {
     "tytul": "你的第一個手作日完成了",
@@ -483,7 +506,11 @@
     "blad": "未成功。你的資料沒有變更。",
     "eksport_gotowy_tytul": "匯出完成",
     "zastapiono_tytul": "資料已取代",
-    "zastapiono_wroc": "若要回到先前的資料，請在 Oczko 中開啟該檔案並選擇「取代」。"
+    "zastapiono_wroc": "若要回到先前的資料，請在 Oczko 中開啟該檔案並選擇「取代」。",
+    "konflikt_z_ekranu_blokady": "來自鎖定畫面",
+    "konflikt_z_zegarka": "來自 Apple Watch",
+    "konflikt_z_aplikacji": "來自 App",
+    "konflikt_a11y_zrodlo_other": "保留{{zrodlo}}的 {{count}} 段，{{godzina}}"
   },
   "stan_danych": {
     "tytul": "資料與同步",
@@ -825,7 +852,8 @@
     "wyjdz_zostan": "留下",
     "wyjdz_potwierdz": "不儲存並離開",
     "miejsce_tytul": "你的裝置空間快滿了",
-    "miejsce_opis": "你新增的螢光標記與繪圖可能無法儲存。請在繪圖前釋放一些空間。"
+    "miejsce_opis": "你新增的螢光標記與繪圖可能無法儲存。請在繪圖前釋放一些空間。",
+    "podpowiedz_tekst": "織法已寫成文字？貼到筆記中——計數器上的「筆記」按鈕。"
   },
   "udostepnij": {
     "tytul": "加入 Oczko",

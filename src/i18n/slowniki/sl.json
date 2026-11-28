@@ -120,7 +120,18 @@
     "dzianina_a11y_cel_przyp_one": "{{czesc}}: dokončano {{count}} od {{cel}} vrstic, {{sesja}} v tej seji, naslednje: {{przypomnienie}} v vrstici {{n}}",
     "dzianina_a11y_cel_przyp_two": "{{czesc}}: dokončano {{count}} od {{cel}} vrstic, {{sesja}} v tej seji, naslednje: {{przypomnienie}} v vrstici {{n}}",
     "dzianina_a11y_cel_przyp_few": "{{czesc}}: dokončano {{count}} od {{cel}} vrstic, {{sesja}} v tej seji, naslednje: {{przypomnienie}} v vrstici {{n}}",
-    "dzianina_a11y_cel_przyp_other": "{{czesc}}: dokončano {{count}} od {{cel}} vrstic, {{sesja}} v tej seji, naslednje: {{przypomnienie}} v vrstici {{n}}"
+    "dzianina_a11y_cel_przyp_other": "{{czesc}}: dokončano {{count}} od {{cel}} vrstic, {{sesja}} v tej seji, naslednje: {{przypomnienie}} v vrstici {{n}}",
+    "menu_ustawienia": "Nastavitve števca",
+    "plus2_podpis": "vrsti {{od}}–{{do}} končani",
+    "plus2_oczka": "zanki {{od}}–{{do}}",
+    "plus2_etykieta": "Dodaj 2 vrsti, vrsti {{od}} in {{do}} končani",
+    "podpowiedz_czas": "{{count}} min brez +1",
+    "podpowiedz_pytanie": "vrsta {{n}} končana?",
+    "podpowiedz_etykieta": "Dodaj vrsto. Brez +1 {{count}} min. Je vrsta {{n}} končana?",
+    "menu_zdejmij_blokada": "Odstrani z zaklenjenega zaslona",
+    "menu_zdejmij_blokada_opis": "Vrne se, ko spet štejete.",
+    "menu_zdejmij_blokada_stoper": "Štoparica teče naprej.",
+    "zdjeto_z_blokady_a11y": "Odstranjeno z zaklenjenega zaslona"
   },
   "limit": {
     "zawczasu_one": "Brezplačnih ustvarjalnih dni za {{miesiac}} ni več. Štetje je ustavljeno do {{data}}. Ohranjena: {{count}} vrsta in vse drugo.",
@@ -184,6 +195,9 @@
     "minus_a11y": "Odstrani vrsto",
     "teraz": "Trenutna vrsta {{n}}",
     "podpis_plus": "dotaknite se, ko je vrsta {{n}} končana",
+    "plus2": "+2 vrsti",
+    "teraz_dwa": "Trenutni vrsti {{od}}–{{do}}",
+    "stuknij_dwa": "dotaknite se, ko sta končani",
     "zrobione_one": "{{count}} vrsta narejena",
     "zrobione_two": "{{count}} vrsti narejeni",
     "zrobione_few": "{{count}} vrste narejene",
@@ -414,7 +428,17 @@
     "wloczka_wiersz_a11y_two": "{{nazwa}}, {{count}} klobčiča v zalogi preje",
     "wloczka_wiersz_a11y_few": "{{nazwa}}, {{count}} klobčiči v zalogi preje",
     "wloczka_wiersz_a11y_other": "{{nazwa}}, {{count}} klobčičev v zalogi preje",
-    "blad_zapisu": "Sprememb ni bilo mogoče shraniti"
+    "blad_zapisu": "Sprememb ni bilo mogoče shraniti",
+    "krok": "Korak",
+    "krok_opis": "Za koliko poveča en dotik. −1 vedno odšteje 1.",
+    "podpowiedz_plus": "Namig, če pozabim na +1",
+    "podpowiedz_prog": "Po tolikšnem času brez +1",
+    "podpowiedz_minuty_one": "{{count}} min",
+    "podpowiedz_minuty_two": "{{count}} min",
+    "podpowiedz_minuty_few": "{{count}} min",
+    "podpowiedz_minuty_other": "{{count}} min",
+    "podpowiedz_opis": "Ko je števec odprt, gumb +1 izstopa in telefon enkrat zavibrira. Največ enkrat na vrsto.",
+    "rodzaj_oczka_opis": "Na primer verižne petlje ali nasnutek zank."
   },
   "ukonczenie": {
     "udostepnij": "Deli",
@@ -625,7 +649,9 @@
     "kafel_rodzina_tytul": "Za vašo družino",
     "kafel_rodzina_opis": "Z drugimi člani družine ga lahko delite prek funkcije »Family Sharing«.",
     "kafel_dane_tytul": "Vaši podatki ostanejo vaši",
-    "kafel_dane_opis": "Projekti, navodila in zgodovina ostanejo, s Pro ali brez njega."
+    "kafel_dane_opis": "Projekti, navodila in zgodovina ostanejo, s Pro ali brez njega.",
+    "zrealizuj_kod": "Unovči kodo",
+    "kod_bez_sieci": "Potrebna je internetna povezava."
   },
   "uczciwe": {
     "tytul": "Vaš prvi ustvarjalni dan je opravljen",
@@ -687,7 +713,14 @@
     "blad": "To ni uspelo. Vaši podatki so nespremenjeni.",
     "eksport_gotowy_tytul": "Izvoz je pripravljen",
     "zastapiono_tytul": "Podatki zamenjani",
-    "zastapiono_wroc": "Če se želite vrniti, odprite to datoteko v aplikaciji Oczko in izberite Zamenjaj."
+    "zastapiono_wroc": "Če se želite vrniti, odprite to datoteko v aplikaciji Oczko in izberite Zamenjaj.",
+    "konflikt_z_ekranu_blokady": "z zaklenjenega zaslona",
+    "konflikt_z_zegarka": "z Apple Watch",
+    "konflikt_z_aplikacji": "iz aplikacije",
+    "konflikt_a11y_zrodlo_one": "Ohrani {{count}} vrsto {{zrodlo}}, {{godzina}}",
+    "konflikt_a11y_zrodlo_two": "Ohrani {{count}} vrsti {{zrodlo}}, {{godzina}}",
+    "konflikt_a11y_zrodlo_few": "Ohrani {{count}} vrste {{zrodlo}}, {{godzina}}",
+    "konflikt_a11y_zrodlo_other": "Ohrani {{count}} vrst {{zrodlo}}, {{godzina}}"
   },
   "stan_danych": {
     "tytul": "Podatki in sinhronizacija",
@@ -1089,7 +1122,8 @@
     "wyjdz_zostan": "Ostani",
     "wyjdz_potwierdz": "Zapusti brez shranjevanja",
     "miejsce_tytul": "Naprava je skoraj polna",
-    "miejsce_opis": "Označitve in risbe, ki jih dodate, se morda ne bodo shranile. Pred risanjem sprostite nekaj prostora."
+    "miejsce_opis": "Označitve in risbe, ki jih dodate, se morda ne bodo shranile. Pred risanjem sprostite nekaj prostora.",
+    "podpowiedz_tekst": "Navodila so zapisana kot besedilo? Prilepite jih v opombo – gumb „Opomba“ na števcu."
   },
   "udostepnij": {
     "tytul": "Dodaj v Oczko",

@@ -82,7 +82,18 @@
     "dzianina_a11y_cel_one": "{{czesc}}: {{count}} van {{cel}} rijen klaar, {{sesja}} in deze sessie",
     "dzianina_a11y_cel_other": "{{czesc}}: {{count}} van {{cel}} rijen klaar, {{sesja}} in deze sessie",
     "dzianina_a11y_cel_przyp_one": "{{czesc}}: {{count}} van {{cel}} rijen klaar, {{sesja}} in deze sessie, volgende {{przypomnienie}} bij rij {{n}}",
-    "dzianina_a11y_cel_przyp_other": "{{czesc}}: {{count}} van {{cel}} rijen klaar, {{sesja}} in deze sessie, volgende {{przypomnienie}} bij rij {{n}}"
+    "dzianina_a11y_cel_przyp_other": "{{czesc}}: {{count}} van {{cel}} rijen klaar, {{sesja}} in deze sessie, volgende {{przypomnienie}} bij rij {{n}}",
+    "menu_ustawienia": "Tellerinstellingen",
+    "plus2_podpis": "rijen {{od}}–{{do}} klaar",
+    "plus2_oczka": "steken {{od}}–{{do}}",
+    "plus2_etykieta": "2 rijen toevoegen, rij {{od}} en {{do}} klaar",
+    "podpowiedz_czas": "{{count}} min zonder +1",
+    "podpowiedz_pytanie": "rij {{n}} klaar?",
+    "podpowiedz_etykieta": "Rij toevoegen. Al {{count}} min geen +1. Is rij {{n}} klaar?",
+    "menu_zdejmij_blokada": "Verwijder van toegangsscherm",
+    "menu_zdejmij_blokada_opis": "Komt terug als je weer telt.",
+    "menu_zdejmij_blokada_stoper": "De stopwatch loopt door.",
+    "zdjeto_z_blokady_a11y": "Verwijderd van toegangsscherm"
   },
   "limit": {
     "zawczasu_one": "Geen gratis handwerkdagen meer in {{miesiac}}. Tellen is gepauzeerd tot {{data}}. Je {{count}} rij en al het andere blijven bewaard.",
@@ -140,6 +151,9 @@
     "minus_a11y": "Rij verwijderen",
     "teraz": "Nu rij {{n}}",
     "podpis_plus": "tik als rij {{n}} klaar is",
+    "plus2": "+2 rijen",
+    "teraz_dwa": "Nu rij {{od}}–{{do}}",
+    "stuknij_dwa": "tik als ze klaar zijn",
     "zrobione_one": "{{count}} rij klaar",
     "zrobione_other": "{{count}} rijen klaar",
     "wstrzymane": "Tellen gepauzeerd",
@@ -336,7 +350,15 @@
     "wloczka_pusto": "Nog geen garen in je garenvoorraad. Voeg eerst het garen toe dat je gebruikt en kies het dan hier.",
     "wloczka_wiersz_a11y_one": "{{nazwa}}, {{count}} bol in je garenvoorraad",
     "wloczka_wiersz_a11y_other": "{{nazwa}}, {{count}} bollen in je garenvoorraad",
-    "blad_zapisu": "Kon je wijzigingen niet opslaan"
+    "blad_zapisu": "Kon je wijzigingen niet opslaan",
+    "krok": "Stap",
+    "krok_opis": "Hoeveel één tik toevoegt. −1 trekt altijd 1 af.",
+    "podpowiedz_plus": "Waarschuw me bij vergeten +1",
+    "podpowiedz_prog": "Na zo lang zonder +1",
+    "podpowiedz_minuty_one": "{{count}} min",
+    "podpowiedz_minuty_other": "{{count}} min",
+    "podpowiedz_opis": "Terwijl de teller open is, valt de +1-knop op en trilt je telefoon één keer. Hooguit één keer per rij.",
+    "rodzaj_oczka_opis": "Bijvoorbeeld een losse of opzetten."
   },
   "ukonczenie": {
     "udostepnij": "Deel",
@@ -503,7 +525,9 @@
     "kafel_rodzina_tytul": "Voor je gezin",
     "kafel_rodzina_opis": "Je kunt het met je gezin delen via Delen met gezin.",
     "kafel_dane_tytul": "Je gegevens blijven van jou",
-    "kafel_dane_opis": "Projecten, patronen en historie blijven, met of zonder Pro."
+    "kafel_dane_opis": "Projecten, patronen en historie blijven, met of zonder Pro.",
+    "zrealizuj_kod": "Code inwisselen",
+    "kod_bez_sieci": "Een internetverbinding is nodig."
   },
   "uczciwe": {
     "tytul": "Je eerste handwerkdag zit erop",
@@ -551,7 +575,12 @@
     "blad": "Dat is niet gelukt. Je gegevens zijn ongewijzigd.",
     "eksport_gotowy_tytul": "Export klaar",
     "zastapiono_tytul": "Gegevens vervangen",
-    "zastapiono_wroc": "Open dat bestand in Oczko en kies Vervang om terug te gaan."
+    "zastapiono_wroc": "Open dat bestand in Oczko en kies Vervang om terug te gaan.",
+    "konflikt_z_ekranu_blokady": "van het toegangsscherm",
+    "konflikt_z_zegarka": "van Apple Watch",
+    "konflikt_z_aplikacji": "van de app",
+    "konflikt_a11y_zrodlo_one": "Bewaar {{count}} rij {{zrodlo}}, {{godzina}}",
+    "konflikt_a11y_zrodlo_other": "Bewaar {{count}} rijen {{zrodlo}}, {{godzina}}"
   },
   "stan_danych": {
     "tytul": "Gegevens en synchronisatie",
@@ -913,7 +942,8 @@
     "wyjdz_zostan": "Blijf",
     "wyjdz_potwierdz": "Verlaten zonder opslaan",
     "miejsce_tytul": "Je apparaat is bijna vol",
-    "miejsce_opis": "Markeerstrepen en tekeningen die je toevoegt, worden misschien niet opgeslagen. Maak wat ruimte vrij voordat je gaat tekenen."
+    "miejsce_opis": "Markeerstrepen en tekeningen die je toevoegt, worden misschien niet opgeslagen. Maak wat ruimte vrij voordat je gaat tekenen.",
+    "podpowiedz_tekst": "Patroon als tekst? Plak het in een notitie — de knop “Notitie” op de teller."
   },
   "udostepnij": {
     "tytul": "Voeg toe aan Oczko",

@@ -63,7 +63,18 @@
     "dzianina_a11y_other": "{{czesc}}: đã xong {{count}} hàng, {{sesja}} trong phiên này",
     "dzianina_a11y_przyp_other": "{{czesc}}: đã xong {{count}} hàng, {{sesja}} trong phiên này, tiếp theo {{przypomnienie}} ở hàng {{n}}",
     "dzianina_a11y_cel_other": "{{czesc}}: đã xong {{count}} trên {{cel}} hàng, {{sesja}} trong phiên này",
-    "dzianina_a11y_cel_przyp_other": "{{czesc}}: đã xong {{count}} trên {{cel}} hàng, {{sesja}} trong phiên này, tiếp theo {{przypomnienie}} ở hàng {{n}}"
+    "dzianina_a11y_cel_przyp_other": "{{czesc}}: đã xong {{count}} trên {{cel}} hàng, {{sesja}} trong phiên này, tiếp theo {{przypomnienie}} ở hàng {{n}}",
+    "menu_ustawienia": "Cài đặt bộ đếm",
+    "plus2_podpis": "hàng {{od}}–{{do}} xong",
+    "plus2_oczka": "mũi {{od}}–{{do}}",
+    "plus2_etykieta": "Thêm 2 hàng, hàng {{od}} và {{do}} xong",
+    "podpowiedz_czas": "{{count}} phút không +1",
+    "podpowiedz_pytanie": "hàng {{n}} xong chưa?",
+    "podpowiedz_etykieta": "Thêm hàng. Không +1 trong {{count}} phút. Hàng {{n}} xong chưa?",
+    "menu_zdejmij_blokada": "Gỡ khỏi Màn hình khóa",
+    "menu_zdejmij_blokada_opis": "Sẽ hiện lại khi bạn đếm tiếp.",
+    "menu_zdejmij_blokada_stoper": "Bấm giờ vẫn tiếp tục chạy.",
+    "zdjeto_z_blokady_a11y": "Đã gỡ khỏi Màn hình khóa"
   },
   "limit": {
     "zawczasu_other": "Hết ngày đan móc miễn phí trong {{miesiac}}. Việc đếm tạm dừng đến {{data}}. {{count}} hàng của bạn và mọi thứ khác vẫn được giữ nguyên.",
@@ -118,6 +129,9 @@
     "minus_a11y": "Bỏ hàng",
     "teraz": "Đang làm hàng {{n}}",
     "podpis_plus": "chạm khi hàng {{n}} xong",
+    "plus2": "+2 hàng",
+    "teraz_dwa": "Đang làm hàng {{od}}–{{do}}",
+    "stuknij_dwa": "chạm khi xong cả hai",
     "zrobione_other": "Xong {{count}} hàng",
     "wstrzymane": "Đã tạm dừng đếm",
     "zachowane": "Các hàng của bạn vẫn được giữ.",
@@ -297,7 +311,14 @@
     "wloczka_opis": "Chọn len bạn đang dùng. Khi bạn hoàn thành, Oczko sẽ hỏi bạn đã dùng bao nhiêu cuộn len và trừ chúng khỏi kho len.",
     "wloczka_pusto": "Kho len chưa có len nào. Hãy thêm len bạn đang dùng trước, rồi chọn ở đây.",
     "wloczka_wiersz_a11y_other": "{{nazwa}}, {{count}} cuộn len trong kho",
-    "blad_zapisu": "Không lưu được thay đổi"
+    "blad_zapisu": "Không lưu được thay đổi",
+    "krok": "Bước",
+    "krok_opis": "Mỗi lần chạm cộng thêm bao nhiêu. −1 luôn trừ 1.",
+    "podpowiedz_plus": "Gợi ý khi bạn quên +1",
+    "podpowiedz_prog": "Sau khoảng này không +1",
+    "podpowiedz_minuty_other": "{{count}} phút",
+    "podpowiedz_opis": "Khi bộ đếm đang mở, nút +1 nổi bật lên và điện thoại rung một lần. Tối đa một lần mỗi hàng.",
+    "rodzaj_oczka_opis": "Ví dụ: mũi xích hoặc lên mũi."
   },
   "ukonczenie": {
     "udostepnij": "Chia sẻ",
@@ -442,7 +463,9 @@
     "kafel_rodzina_tytul": "Cho gia đình bạn",
     "kafel_rodzina_opis": "Bạn có thể chia sẻ với gia đình qua Chia Sẻ Trong Gia Đình.",
     "kafel_dane_tytul": "Dữ liệu vẫn là của bạn",
-    "kafel_dane_opis": "Dự án, mẫu và lịch sử vẫn còn, dù có Pro hay không."
+    "kafel_dane_opis": "Dự án, mẫu và lịch sử vẫn còn, dù có Pro hay không.",
+    "zrealizuj_kod": "Đổi mã",
+    "kod_bez_sieci": "Cần có kết nối internet."
   },
   "uczciwe": {
     "tytul": "Ngày đan móc đầu tiên của bạn đã xong",
@@ -483,7 +506,11 @@
     "blad": "Không thành công. Dữ liệu của bạn không thay đổi.",
     "eksport_gotowy_tytul": "Bản xuất đã sẵn sàng",
     "zastapiono_tytul": "Đã thay thế dữ liệu",
-    "zastapiono_wroc": "Để quay lại, hãy mở tệp đó trong Oczko và chọn Thay thế."
+    "zastapiono_wroc": "Để quay lại, hãy mở tệp đó trong Oczko và chọn Thay thế.",
+    "konflikt_z_ekranu_blokady": "từ Màn hình khóa",
+    "konflikt_z_zegarka": "từ Apple Watch",
+    "konflikt_z_aplikacji": "từ ứng dụng",
+    "konflikt_a11y_zrodlo_other": "Giữ {{count}} hàng {{zrodlo}}, {{godzina}}"
   },
   "stan_danych": {
     "tytul": "Dữ liệu và đồng bộ",
@@ -825,7 +852,8 @@
     "wyjdz_zostan": "Ở lại",
     "wyjdz_potwierdz": "Rời đi không lưu",
     "miejsce_tytul": "Thiết bị của bạn sắp đầy",
-    "miejsce_opis": "Phần tô sáng và hình vẽ bạn thêm có thể không được lưu. Hãy giải phóng dung lượng trước khi vẽ."
+    "miejsce_opis": "Phần tô sáng và hình vẽ bạn thêm có thể không được lưu. Hãy giải phóng dung lượng trước khi vẽ.",
+    "podpowiedz_tekst": "Mẫu đã có dạng văn bản? Dán vào ghi chú — nút “Ghi chú” trên bộ đếm."
   },
   "udostepnij": {
     "tytul": "Thêm vào Oczko",
