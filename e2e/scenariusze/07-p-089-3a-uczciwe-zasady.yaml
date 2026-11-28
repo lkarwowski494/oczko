@@ -19,11 +19,11 @@ tags:
     env:
       TERAZ: "2026-11-10T20:00:00"
 - tapOn: { id: "licznik-plus" }
-- assertVisible: { id: "licznik-wartosc", text: "1" }
+- assertVisible: { id: "licznik-wartosc", text: "2" }
 - assertNotVisible: { id: "okno-uczciwe-zasady" }
 - runFlow: subflows/odstep.yaml
 - tapOn: { id: "licznik-plus" }
-- assertVisible: { id: "licznik-wartosc", text: "2" }
+- assertVisible: { id: "licznik-wartosc", text: "3" }
 - assertNotVisible: { id: "okno-uczciwe-zasady" }
 # --- dzień 2: okno raz; główny przycisk zamyka i zostawia licznik ---
 - runFlow: { file: subflows/restart-dzis.yaml, env: { TERAZ: "2026-11-11T20:00:00" } }
@@ -51,7 +51,7 @@ tags:
     env:
       TERAZ: "2026-11-20T20:00:00"
 - tapOn: { id: "licznik-plus" }
-- assertVisible: { id: "licznik-wartosc", text: "1" }
+- assertVisible: { id: "licznik-wartosc", text: "2" }
 - runFlow: { file: subflows/restart-dzis.yaml, env: { TERAZ: "2026-11-21T20:00:00" } }
 - extendedWaitUntil: { visible: { id: "okno-uczciwe-zasady" }, timeout: 3000, optional: true } # ER-70: okno nigdy nad „Dziś” (karta z „+1”); czekamy, czy się nie pojawi
 - assertNotVisible: { id: "okno-uczciwe-zasady" }
@@ -74,3 +74,4 @@ tags:
 - assertVisible: { id: "projekty-lista" }
 - takeScreenshot: 07-lista-po-ofertach # E2-138-S5: potwierdzenie A2 (dismissTo z ofert otwartych z okna, app/oferty.tsx:63) zrzutem, nie tylko asercją
 - assertNotVisible: { id: "okno-uczciwe-zasady" }
+# ZM-21 (P-1157, ES1, run 46158712047): nowy licznik startuje w „rząd w trakcie” — duża liczba = skończone + 1; asercje wartości licznika i karty „Dziś” przesunięte o +1 (wartość oczekiwana zmieniona, asercje zostają).

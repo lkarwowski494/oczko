@@ -12,15 +12,15 @@ tags:
     env:
       TERAZ: "2026-11-10T19:30:00"
 - tapOn: { id: "licznik-plus" }
-- assertVisible: { id: "licznik-wartosc", text: "1" }
+- assertVisible: { id: "licznik-wartosc", text: "2" }
 - pressKey: Home
 - launchApp: { stopApp: false }
 - extendedWaitUntil: { visible: { id: "licznik-plus" }, timeout: 30000 }
-- assertVisible: { id: "licznik-wartosc", text: "1" }
+- assertVisible: { id: "licznik-wartosc", text: "2" }
 - assertNotVisible: { id: "dzis-karta" } # ZM-18: „Dziś” tylko przy zimnym starcie; powrót z innej aplikacji zostaje na tym samym ekranie
 - runFlow: subflows/odstep.yaml
 - tapOn: { id: "licznik-plus" }
-- assertVisible: { id: "licznik-wartosc", text: "2" }
+- assertVisible: { id: "licznik-wartosc", text: "3" }
 # --- otwarta historia zostaje otwarta po powrocie ---
 - scrollUntilVisible: { element: { id: "licznik-historia" }, direction: DOWN, timeout: 30000 } # AX5 i mały ekran: rząd akcji pod notatką bywa poza ekranem (testid.md:158)
 - tapOn: { id: "licznik-historia" }
@@ -30,4 +30,5 @@ tags:
 - extendedWaitUntil: { visible: { id: "historia-lista" }, timeout: 30000 }
 - takeScreenshot: 19-po-powrocie
 - tapOn: { id: "arkusz-zamknij" }
-- assertVisible: { id: "licznik-wartosc", text: "2" }
+- assertVisible: { id: "licznik-wartosc", text: "3" }
+# ZM-21 (P-1157, ES1, run 46158712047): nowy licznik startuje w „rząd w trakcie” — duża liczba = skończone + 1; asercje wartości licznika i karty „Dziś” przesunięte o +1 (wartość oczekiwana zmieniona, asercje zostają).

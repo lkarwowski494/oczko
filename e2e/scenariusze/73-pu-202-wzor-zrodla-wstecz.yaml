@@ -19,7 +19,7 @@ tags:
 - runFlow: subflows/projekt-roboczy.yaml
 - runFlow: subflows/odstep.yaml
 - tapOn: { id: "licznik-plus" }
-- assertVisible: { id: "licznik-wartosc", text: "1" }
+- assertVisible: { id: "licznik-wartosc", text: "2" }
 # --- 1. licznik bez wzoru → „Pattern” → menu źródeł ---
 - scrollUntilVisible: { element: { id: "licznik-wzor" }, direction: DOWN, timeout: 30000 } # AX5 i mały ekran (testid.md:158)
 - tapOn: { id: "licznik-wzor" }
@@ -29,7 +29,7 @@ tags:
 - takeScreenshot: 73-zrodla-z-licznika
 - tapOn: { id: "nav-wstecz" }
 - extendedWaitUntil: { visible: { id: "licznik-plus" }, timeout: 20000 }
-- assertVisible: { id: "licznik-wartosc", text: "1" }
+- assertVisible: { id: "licznik-wartosc", text: "2" }
 - assertNotVisible: { id: "wzor-dodaj" }
 - takeScreenshot: 73-licznik-po-powrocie
 # --- 2. „Dziś” → kafel „Add pattern” → menu źródeł bieżącego projektu ---
@@ -43,10 +43,11 @@ tags:
 - takeScreenshot: 73-zrodla-z-dzis
 - tapOn: { id: "nav-wstecz" }
 - extendedWaitUntil: { visible: { id: "licznik-plus" }, timeout: 20000 }
-- assertVisible: { id: "licznik-wartosc", text: "1" }
+- assertVisible: { id: "licznik-wartosc", text: "2" }
 - assertNotVisible: { id: "wzor-dodaj" }
 - takeScreenshot: 73-licznik-po-powrocie-z-dzis
 # drugi „‹”: z licznika na „Dziś” z tą samą wartością na karcie
 - tapOn: { id: "nav-wstecz" }
 - extendedWaitUntil: { visible: { id: "dzis-karta" }, timeout: 20000 }
-- assertVisible: { id: "dzis-wartosc", text: "1" }
+- assertVisible: { id: "dzis-wartosc", text: "2" }
+# ZM-21 (P-1157, ES1, run 46158712047): nowy licznik startuje w „rząd w trakcie” — duża liczba = skończone + 1; asercje wartości licznika i karty „Dziś” przesunięte o +1 (wartość oczekiwana zmieniona, asercje zostają).

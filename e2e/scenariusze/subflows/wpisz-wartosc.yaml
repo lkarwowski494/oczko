@@ -1,4 +1,6 @@
-# Podprzepływ (07-jakosc-033 A): z licznika → menu ••• → „Enter the row number” → wartość WARTOSC → Save → licznik pokazuje WARTOSC.
+# Podprzepływ (07-jakosc-033 A): z licznika → menu ••• → „Enter the row number” → wartość WARTOSC → Save → licznik pokazuje WARTOSC + 1.
+# ZM-21 (P-1157, ES1): pole „Rows already finished” (formularz.wpisz_pole) przyjmuje liczbę skończonych rzędów, a nowy licznik jest w „rząd w trakcie”,
+# więc duża liczba = WARTOSC + 1 (asercja zostaje, zmienia się wartość oczekiwana; licznik w „skończone rzędy” — scen. 56 i 67 — nie używa tego podprzepływu po przełączeniu).
 # Parametr (env runFlow): WARTOSC — liczba całkowita ≥ 0 jako tekst (np. "17"); wpis jednym inputText, a retry z asercją wartości pola łapie zgubione znaki
 # klawiatury symulatora (wzór: dodaj-czesc-cel.yaml, e2e/README.md zasada 6). Zapis przyciskiem arkusza (pole liczbowe, bez hideKeyboard).
 appId: com.apps4brew.knitting
@@ -17,4 +19,4 @@ name: "podprzepływ: wpisz wartość licznika"
       - inputText: ${WARTOSC}
       - assertVisible: { id: "wpisz-wartosc-pole", text: "${WARTOSC}" }
 - tapOn: { id: "formularz-zapisz" }
-- assertVisible: { id: "licznik-wartosc", text: "${WARTOSC}" }
+- assertVisible: { id: "licznik-wartosc", text: "${Number(WARTOSC) + 1}" }

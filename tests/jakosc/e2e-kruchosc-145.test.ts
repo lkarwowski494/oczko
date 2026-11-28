@@ -85,13 +85,13 @@ describe.each(['10', '29'])('E2-145-3a · %s: okno strażnika 15 s przy serii 3 
 });
 
 describe('E2-145-3a · 29: zachowane asercje serii', () => {
-  test('„Undo 3 rows” widoczne, stuknięte, licznik wraca do 1', () => {
+  test('„Undo 3 rows” widoczne, stuknięte, licznik wraca do 2 (1 skończony, ZM-21)', () => {
     const l = lista('29');
     const seria = l.findIndex(jestSeria);
-    expect(l[seria + 1]).toEqual({ nazwa: 'assertVisible', arg: { id: 'licznik-wartosc', text: '4' } });
+    expect(l[seria + 1]).toEqual({ nazwa: 'assertVisible', arg: { id: 'licznik-wartosc', text: '5' } }); // ZM-21 (P-1157): skończone + 1
     expect(l[seria + 2]).toEqual({ nazwa: 'assertVisible', arg: 'Undo 3 rows' });
     expect(l[seria + 3]).toEqual({ nazwa: 'tapOn', arg: 'Undo 3 rows' });
-    expect(l[seria + 4]).toEqual({ nazwa: 'assertVisible', arg: { id: 'licznik-wartosc', text: '1' } });
+    expect(l[seria + 4]).toEqual({ nazwa: 'assertVisible', arg: { id: 'licznik-wartosc', text: '2' } });
   });
 });
 

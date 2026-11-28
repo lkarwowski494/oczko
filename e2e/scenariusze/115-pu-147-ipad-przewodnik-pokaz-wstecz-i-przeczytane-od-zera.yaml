@@ -19,9 +19,9 @@ tags:
 - assertVisible: { id: "przewodnik-postep", text: "Read: 0 of 42" }
 - scrollUntilVisible: { element: { id: "przewodnik-krok-2-pokaz" }, direction: UP, timeout: 30000 }
 - tapOn: { id: "przewodnik-krok-2-pokaz" }
-- extendedWaitUntil: { visible: { id: "licznik-wartosc", text: "0" }, timeout: 20000 }
+- extendedWaitUntil: { visible: { id: "licznik-wartosc", text: "1" }, timeout: 20000 }
 - tapOn: { id: "licznik-plus" }
-- assertVisible: { id: "licznik-wartosc", text: "1" }
+- assertVisible: { id: "licznik-wartosc", text: "2" }
 - takeScreenshot: 115-licznik-z-przewodnika
 - tapOn: { id: "nav-wstecz" }
 - extendedWaitUntil: { visible: { id: "przewodnik" }, timeout: 20000 }
@@ -32,3 +32,4 @@ tags:
 - scrollUntilVisible: { element: { id: "ustawienia-przewodnik-wartosc" }, direction: DOWN, timeout: 30000, centerElement: true }
 - assertVisible: { id: "ustawienia-przewodnik-wartosc", text: "0 of 42" }
 - takeScreenshot: 115-ustawienia-przewodnik
+# ZM-21 (P-1157, ES1, run 46158712047): nowy licznik startuje w „rząd w trakcie” — duża liczba = skończone + 1; asercje wartości licznika i karty „Dziś” przesunięte o +1 (wartość oczekiwana zmieniona, asercje zostają).

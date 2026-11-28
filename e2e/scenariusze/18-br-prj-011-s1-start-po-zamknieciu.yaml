@@ -14,7 +14,7 @@ tags:
 - runFlow: subflows/projekt-roboczy.yaml
 - runFlow: subflows/nazwij-projekt.yaml
 - tapOn: { id: "licznik-plus" }
-- assertVisible: { id: "licznik-wartosc", text: "1" }
+- assertVisible: { id: "licznik-wartosc", text: "2" }
 # --- drugi projekt z listy, potem powrót do „Harbor” (ostatnio używany) ---
 - tapOn: { id: "nav-wstecz" } # P-583: licznik bez wejścia do listy — wstecz do ekranu źródłowego („Dziś” albo Projekty), potem zakładka Projekty
 - extendedWaitUntil: { visible: { id: "nav-projekty" }, timeout: 20000 }
@@ -37,7 +37,7 @@ tags:
 - assertVisible: { id: "formularz-zapisz" }
 - takeScreenshot: 18-formularz-nazwa-przed-zapisem
 - tapOn: { id: "formularz-zapisz" }
-- assertVisible: { id: "licznik-wartosc", text: "0" }
+- assertVisible: { id: "licznik-wartosc", text: "1" }
 - tapOn: { id: "nav-wstecz" } # P-583: licznik bez wejścia do listy — wstecz do ekranu źródłowego („Dziś” albo Projekty), potem zakładka Projekty
 - extendedWaitUntil: { visible: { id: "nav-projekty" }, timeout: 20000 }
 - tapOn: { id: "nav-projekty" }
@@ -46,16 +46,18 @@ tags:
 - assertVisible: { id: "licznik-projekt", text: "Harbor" }
 - runFlow: subflows/odstep.yaml
 - tapOn: { id: "licznik-plus" }
-- assertVisible: { id: "licznik-wartosc", text: "2" }
+- assertVisible: { id: "licznik-wartosc", text: "3" }
 # NOC-2b (F-18, 04): licznik tuż przed zamknięciem aplikacji (do porównania z 18-po-starcie)
 - takeScreenshot: 18-przed-restartem
 # ZM-18, ER-69, P-563 (4a): zimny start zawsze na „Dziś” z kartą tego samego projektu i licznika; „Kontynuuj ›” bez wybierania wraca do licznika
 - runFlow: { file: subflows/restart-dzis.yaml, env: { TERAZ: "2026-11-10T22:00:00" } }
 - assertVisible: { id: "dzis-projekt", text: "Harbor" }
-- assertVisible: { id: "dzis-wartosc", text: "2" }
+- assertVisible: { id: "dzis-wartosc", text: "3" }
 - takeScreenshot: 18-dzis-po-starcie
 - tapOn: { id: "dzis-kontynuuj" }
 - assertVisible: { id: "licznik-projekt", text: "Harbor" }
-- assertVisible: { id: "licznik-wartosc", text: "2" }
-- assertVisible: { id: "licznik-teraz-rzad", text: ".*row 3" } # testid.md:159: na makiecie TO BE linia łączy się z podpisem liczby („rzędy gotowe · teraz rząd N”), tekst en od 04 — asercja numeru rzędu, nie brzmienia
+- assertVisible: { id: "licznik-wartosc", text: "3" }
+- assertNotVisible: { id: "licznik-teraz-rzad" } # ZM-21 (P-1157, ES1): w „rząd w trakcie” linii „teraz rząd N” nie ma — liczba sama jest rzędem w robocie (src/ekrany/Licznik.tsx:133); rząd 3 sprawdza asercja licznik-wartosc wyżej
+- assertVisible: "current row" # podpis liczby w trybie „rząd w trakcie” (licznik.jednostka_w_trakcie, Licznik.tsx:132)
 - takeScreenshot: 18-po-starcie
+# ZM-21 (P-1157, ES1, run 46158712047): nowy licznik startuje w „rząd w trakcie” — duża liczba = skończone + 1; asercje wartości licznika i karty „Dziś” przesunięte o +1 (wartość oczekiwana zmieniona, asercje zostają).

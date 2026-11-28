@@ -34,7 +34,7 @@ tags:
 - assertVisible: { id: "licznik-plus" }
 # --- granica zera: −1 przy 0 zostaje 0 (BR-LIC-002/S3) ---
 - tapOn: { id: "licznik-minus" }
-- assertVisible: { id: "licznik-wartosc", text: "0" }
+- assertVisible: { id: "licznik-wartosc", text: "1" }
 - runFlow: subflows/odstep.yaml
 # --- +1, +1, −1 (BR-LIC-002/S1, S2) ---
 - tapOn: { id: "licznik-plus" }
@@ -46,33 +46,33 @@ tags:
 #  - brak panelu, a stuknięcie w maestro.log trwało dziesiątki sekund → maszyna (sterownik nie dostarczył stuknięcia);
 #  - brak panelu przy stuknięciu w ułamku sekundy → błąd aplikacji (+1 nie przetworzone).
 - takeScreenshot: 04-po-plus-po-minus
-- assertVisible: { id: "licznik-wartosc", text: "1" }
+- assertVisible: { id: "licznik-wartosc", text: "2" }
 # stan z aplikacji niezależny od wartości na ekranie: +1 przetworzone i wyrenderowane raz; opcjonalna (P-367): wynik w maestro.log i zrzucie, bez nowej porażki bramki
 - assertVisible: { id: "e2e-pomiar-plus", text: "p95 .* ms, n = 1", optional: true }
 - runFlow: subflows/odstep.yaml
 - tapOn: { id: "licznik-plus" }
-- assertVisible: { id: "licznik-wartosc", text: "2" }
+- assertVisible: { id: "licznik-wartosc", text: "3" }
 - runFlow: subflows/odstep.yaml
 - tapOn: { id: "licznik-minus" }
-- assertVisible: { id: "licznik-wartosc", text: "1" }
+- assertVisible: { id: "licznik-wartosc", text: "2" }
 - assertNotVisible: { id: "baner-serii" }
 - takeScreenshot: 04-po-minus
 # odstęp > okno strażnika (6 s), żeby dwa wcześniejsze +1 nie weszły do serii (baner „Added 3 rows”, nie 5)
 - extendedWaitUntil: { visible: { id: "e2e-nigdy" }, timeout: 6500, optional: true }
 # --- seria: 3 stuknięcia w oknie strażnika (w E2E 6 s, produkt 2 s) → baner strażnika bez limitu czasu (BR-LIC-019/S1, RD-17) ---
 - tapOn: { id: "licznik-plus", repeat: 3, delay: 150 }
-- assertVisible: { id: "licznik-wartosc", text: "4" }
+- assertVisible: { id: "licznik-wartosc", text: "5" }
 - assertVisible: { id: "baner-serii", text: "Added 3 rows in .*Undo\\?" }
 - assertVisible: { id: "baner-serii-cofnij", text: "Undo 3 rows" }
 - takeScreenshot: 04-baner-serii
 - tapOn: { id: "baner-serii-cofnij" }
-- assertVisible: { id: "licznik-wartosc", text: "1" }
+- assertVisible: { id: "licznik-wartosc", text: "2" }
 - assertVisible: "Removed 3 rows\\. Back to 1\\."
 - takeScreenshot: 04-po-undo-serii
 - runFlow: subflows/odstep.yaml
 # --- zwykłe +1, potem historia: „Undo” ostatniej zmiany (BR-LIC-003/S2, P-091 3a) ---
 - tapOn: { id: "licznik-plus" }
-- assertVisible: { id: "licznik-wartosc", text: "2" }
+- assertVisible: { id: "licznik-wartosc", text: "3" }
 - assertNotVisible: { id: "baner-serii" }
 - scrollUntilVisible: { element: { id: "licznik-historia" }, direction: DOWN, timeout: 30000 } # AX5 i mały ekran: rząd akcji pod notatką bywa poza ekranem (testid.md:158)
 - tapOn: { id: "licznik-historia" }
@@ -81,10 +81,11 @@ tags:
 - tapOn: { id: "historia-cofnij-ostatnia" }
 - assertVisible: { id: "historia-lista" }
 - tapOn: { id: "arkusz-zamknij" }
-- assertVisible: { id: "licznik-wartosc", text: "1" }
+- assertVisible: { id: "licznik-wartosc", text: "2" }
 # --- trwałość po zabiciu procesu ---
 - runFlow:
     file: subflows/restart.yaml
     env:
       TERAZ: "2026-11-10T19:45:00"
-- assertVisible: { id: "licznik-wartosc", text: "1" }
+- assertVisible: { id: "licznik-wartosc", text: "2" }
+# ZM-21 (P-1157, ES1, run 46158712047): nowy licznik startuje w „rząd w trakcie” — duża liczba = skończone + 1; asercje wartości licznika i karty „Dziś” przesunięte o +1 (wartość oczekiwana zmieniona, asercje zostają).

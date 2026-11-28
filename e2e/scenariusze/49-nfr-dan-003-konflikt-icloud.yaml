@@ -24,7 +24,7 @@ tags:
 - extendedWaitUntil: { visible: { id: "licznik-wartosc" }, timeout: 30000 }
 - assertVisible: { id: "licznik-plus" }
 - tapOn: { id: "licznik-plus" }
-- assertVisible: { id: "licznik-wartosc", text: "1" }
+- assertVisible: { id: "licznik-wartosc", text: "2" }
 - runFlow: subflows/otworz-stan-danych.yaml
 - tapOn: { id: "icloud-przelacznik" }
 - assertVisible: "Turn on"
@@ -40,7 +40,7 @@ tags:
 - extendedWaitUntil: { visible: { id: "dzis-karta" }, timeout: 60000 }
 - tapOn: { id: "dzis-kontynuuj" }
 - extendedWaitUntil: { visible: { id: "licznik-konflikt" }, timeout: 60000 }
-- assertVisible: { id: "licznik-wartosc", text: "1" }
+- assertVisible: { id: "licznik-wartosc", text: "2" }
 # 023 (P-627): linia nad liczbą i nad „+1” — bez przewijania; pod stałą strefą stuknięcie w „Choose” trafiało w „+1” (przebieg 4, 49 step „Choose”)
 - assertVisible: { id: "licznik-konflikt", above: { id: "licznik-wartosc" } }
 - assertVisible: { id: "licznik-konflikt-wybierz", above: { id: "licznik-plus" } }
@@ -54,6 +54,7 @@ tags:
 - takeScreenshot: 49-wybor
 - tapOn: { id: "icloud-konflikt-wybor-0|icloud-konflikt-wybor-1", text: "Keep 6 rows from iPad \\(test\\).*" }
 # wartość wybranej wersji, nie lokalna 1 ani 1 + przypadkowe +1 (2) czy 6 + 1 (7)
-- assertVisible: { id: "licznik-wartosc", text: "6" }
+- assertVisible: { id: "licznik-wartosc", text: "7" }
 - assertNotVisible: { id: "licznik-konflikt" }
 - takeScreenshot: 49-po-wyborze
+# ZM-21 (P-1157, ES1, run 46158712047): nowy licznik startuje w „rząd w trakcie” — duża liczba = skończone + 1; asercje wartości licznika i karty „Dziś” przesunięte o +1 (wartość oczekiwana zmieniona, asercje zostają).

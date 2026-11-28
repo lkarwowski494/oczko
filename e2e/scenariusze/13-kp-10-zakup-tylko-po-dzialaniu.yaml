@@ -13,23 +13,24 @@ tags:
       TERAZ: "2026-11-10T19:30:00"
 - assertNotVisible: { id: "oferty-ekran" }
 - tapOn: { id: "licznik-plus" }
-- assertVisible: { id: "licznik-wartosc", text: "1" }
+- assertVisible: { id: "licznik-wartosc", text: "2" }
 - assertNotVisible: { id: "oferty-ekran" }
 # --- PR-05: przejście w tło i powrót (bez restartu) ---
 - pressKey: Home
 - launchApp: { stopApp: false }
 - extendedWaitUntil: { visible: { id: "licznik-plus" }, timeout: 30000 }
 - assertNotVisible: { id: "oferty-ekran" }
-- assertVisible: { id: "licznik-wartosc", text: "1" }
+- assertVisible: { id: "licznik-wartosc", text: "2" }
 # --- kolejne dni, także ostatni darmowy: przy starcie dnia brak ekranu zakupu ---
-- runFlow: { file: subflows/dzien-z-robotka.yaml, env: { TERAZ: "2026-11-11T20:00:00", WARTOSC: "2" } }
+- runFlow: { file: subflows/dzien-z-robotka.yaml, env: { TERAZ: "2026-11-11T20:00:00", WARTOSC: "3" } }
 - assertNotVisible: { id: "oferty-ekran" }
-- runFlow: { file: subflows/dzien-z-robotka.yaml, env: { TERAZ: "2026-11-12T20:00:00", WARTOSC: "3" } }
-- runFlow: { file: subflows/dzien-z-robotka.yaml, env: { TERAZ: "2026-11-13T20:00:00", WARTOSC: "4" } }
-- runFlow: { file: subflows/dzien-z-robotka.yaml, env: { TERAZ: "2026-11-14T20:00:00", WARTOSC: "5" } }
+- runFlow: { file: subflows/dzien-z-robotka.yaml, env: { TERAZ: "2026-11-12T20:00:00", WARTOSC: "4" } }
+- runFlow: { file: subflows/dzien-z-robotka.yaml, env: { TERAZ: "2026-11-13T20:00:00", WARTOSC: "5" } }
+- runFlow: { file: subflows/dzien-z-robotka.yaml, env: { TERAZ: "2026-11-14T20:00:00", WARTOSC: "6" } }
 - assertNotVisible: { id: "oferty-ekran" }
 - takeScreenshot: 13-ostatni-darmowy-dzien
 # --- na limicie: oferta dopiero po stuknięciu odnośnika ---
 - runFlow: { file: subflows/restart.yaml, env: { TERAZ: "2026-11-15T20:00:00" } }
 - assertVisible: { id: "limit-zawczasu" }
 - assertNotVisible: { id: "oferty-ekran" }
+# ZM-21 (P-1157, ES1, run 46158712047): nowy licznik startuje w „rząd w trakcie” — duża liczba = skończone + 1; asercje wartości licznika i karty „Dziś” przesunięte o +1 (wartość oczekiwana zmieniona, asercje zostają).

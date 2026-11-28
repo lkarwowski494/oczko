@@ -31,6 +31,7 @@ tags:
 - assertVisible: { id: "formularz-zapisz" } # bez przewijania: klawiatura go nie zasłania
 - takeScreenshot: 97-z-klawiatura
 - tapOn: { id: "formularz-zapisz" }
-- extendedWaitUntil: { visible: { id: "licznik-wartosc", text: "7" }, timeout: 20000 }
+- extendedWaitUntil: { visible: { id: "licznik-wartosc", text: "8" }, timeout: 20000 }
 - assertNotVisible: "Delete" # klawiatura schowana po zapisie
 - takeScreenshot: 97-po-zapisie
+# ZM-21 (P-1157, ES1, run 46158712047): nowy licznik startuje w „rząd w trakcie” — duża liczba = skończone + 1; asercje wartości licznika i karty „Dziś” przesunięte o +1 (wartość oczekiwana zmieniona, asercje zostają).

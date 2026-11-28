@@ -30,7 +30,7 @@ tags:
       - inputText: "0"
       - assertVisible: { id: "wpisz-wartosc-pole", text: "10" }
 - tapOn: { id: "formularz-zapisz" }
-- assertVisible: { id: "licznik-wartosc", text: "10" }
+- assertVisible: { id: "licznik-wartosc", text: "11" }
 - scrollUntilVisible: { element: { id: "licznik-cel" }, direction: DOWN, timeout: 30000 }
 - tapOn: { id: "licznik-cel" }
 - assertVisible: { id: "menu-przypomnienie" }
@@ -72,9 +72,9 @@ tags:
 - pressKey: Enter
 - assertVisible: { id: "przypomnienie-podglad", text: "You’ll be reminded on rows: 12, 18, 24.*" }
 - tapOn: { id: "przypomnienie-zapisz" }
-- assertVisible: { id: "licznik-wartosc", text: "10" }
-- tapOn: { id: "licznik-plus" }
 - assertVisible: { id: "licznik-wartosc", text: "11" }
+- tapOn: { id: "licznik-plus" }
+- assertVisible: { id: "licznik-wartosc", text: "12" }
 - assertVisible: { id: "licznik-plus", text: "\\+1 row, when row 12 is done\\. Row 12: decrease at both ends.*" } # kontrola wyjściowa po angielsku (jak 15)
 - tapOn: { id: "nav-wstecz" }
 - extendedWaitUntil: { visible: { id: "dzis-karta" }, timeout: 20000 }
@@ -150,3 +150,4 @@ tags:
 - assertVisible: "12段目：decrease at both ends"
 - assertVisible: { id: "licznik-plus", text: "\\+1段、12段目が終わったらタップ。12段目：decrease at both ends.*" }
 - takeScreenshot: 118-ja-licznik-przypomnienie
+# ZM-21 (P-1157, ES1, run 46158712047): nowy licznik startuje w „rząd w trakcie” — duża liczba = skończone + 1; asercje wartości licznika i karty „Dziś” przesunięte o +1 (wartość oczekiwana zmieniona, asercje zostają).

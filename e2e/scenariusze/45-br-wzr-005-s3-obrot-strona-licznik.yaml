@@ -14,14 +14,15 @@ tags:
 - runFlow: subflows/projekt-roboczy.yaml
 - runFlow: subflows/otworz-wzor-pdf.yaml
 - tapOn: { id: "licznik-plus" }
-- assertVisible: { id: "licznik-wartosc", text: "1" }
+- assertVisible: { id: "licznik-wartosc", text: "2" }
 - scrollUntilVisible: { element: { id: "wzor-strona", text: ".*[Pp]age 2 of .*" }, direction: DOWN }
 - assertVisible: { id: "wzor-strona", text: ".*[Pp]age 2 of .*" }
 - takeScreenshot: 45-przed-obrotem
 - setOrientation: LANDSCAPE_LEFT
 - assertVisible: { id: "wzor-strona", text: ".*[Pp]age 2 of .*" }
-- assertVisible: { id: "licznik-wartosc", text: "1" }
+- assertVisible: { id: "licznik-wartosc", text: "2" }
 - takeScreenshot: 45-po-obrocie
 - setOrientation: PORTRAIT
 - assertVisible: { id: "wzor-strona", text: ".*[Pp]age 2 of .*" }
-- assertVisible: { id: "licznik-wartosc", text: "1" }
+- assertVisible: { id: "licznik-wartosc", text: "2" }
+# ZM-21 (P-1157, ES1, run 46158712047): nowy licznik startuje w „rząd w trakcie” — duża liczba = skończone + 1; asercje wartości licznika i karty „Dziś” przesunięte o +1 (wartość oczekiwana zmieniona, asercje zostają).

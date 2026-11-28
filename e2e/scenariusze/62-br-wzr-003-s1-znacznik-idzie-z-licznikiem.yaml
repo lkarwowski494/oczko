@@ -36,9 +36,9 @@ tags:
       - inputText: "1"
       - assertVisible: { id: "wpisz-wartosc-pole", text: "11" }
 - tapOn: { id: "formularz-zapisz" }
-- assertVisible: { id: "licznik-wartosc", text: "11" }
+- assertVisible: { id: "licznik-wartosc", text: "12" }
 - runFlow: subflows/otworz-wzor-pdf.yaml
-- assertVisible: { id: "licznik-wartosc", text: "11" }
+- assertVisible: { id: "licznik-wartosc", text: "12" }
 # NOC-2 (04): widok wzoru przed pierwszym znacznikiem
 - takeScreenshot: 62-wzor-przed-znacznikiem
 # --- „Mark row”: pierwszy znacznik pyta o kierunek rzędów (P-126 3a), potem proponuje rząd w robocie 12 ---
@@ -56,7 +56,7 @@ tags:
 - takeScreenshot: 62-wzor-po-gotowe
 # --- użytkownik kończy rząd: licznik 12, znacznik przesuwa się na rząd 13 ---
 - tapOn: { id: "licznik-plus" }
-- assertVisible: { id: "licznik-wartosc", text: "12" }
+- assertVisible: { id: "licznik-wartosc", text: "13" }
 # NOC-2 (04): widok wzoru po +1, panel znacznika zamknięty
 - takeScreenshot: 62-wzor-po-plus-1-panel-zamkniety
 - tapOn: { id: "wzor-zaznacz" }
@@ -67,7 +67,8 @@ tags:
 # --- S6: restart; start otwiera ekran wzoru, znacznik nadal na rzędzie 13 ---
 - runFlow: { file: subflows/restart.yaml, env: { TERAZ: "2026-11-12T20:30:00" } }
 - extendedWaitUntil: { visible: { id: "wzor-widok" }, timeout: 30000 }
-- assertVisible: { id: "licznik-wartosc", text: "12" }
+- assertVisible: { id: "licznik-wartosc", text: "13" }
 - tapOn: { id: "wzor-zaznacz" }
 - assertVisible: { id: "wzor-znacznik-rzad", text: "13" }
 - takeScreenshot: 62-po-restarcie
+# ZM-21 (P-1157, ES1, run 46158712047): nowy licznik startuje w „rząd w trakcie” — duża liczba = skończone + 1; asercje wartości licznika i karty „Dziś” przesunięte o +1 (wartość oczekiwana zmieniona, asercje zostają).

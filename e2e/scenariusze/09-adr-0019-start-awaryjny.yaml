@@ -20,10 +20,10 @@ tags:
     env:
       TERAZ: "2026-11-10T19:30:00"
 - tapOn: { id: "licznik-plus" }
-- assertVisible: { id: "licznik-wartosc", text: "1" }
+- assertVisible: { id: "licznik-wartosc", text: "2" }
 - runFlow: subflows/odstep.yaml
 - tapOn: { id: "licznik-plus" }
-- assertVisible: { id: "licznik-wartosc", text: "2" }
+- assertVisible: { id: "licznik-wartosc", text: "3" }
 # --- SHA-256 pary .db + -wal przed awariami, bez checkpointu (panel diagnostyki E2E, tylko EXPO_PUBLIC_E2E=1); WAL musi być niepusty ---
 - runFlow: subflows/otworz-ustawienia.yaml
 - extendedWaitUntil: { visible: { id: "e2e-sha-bazy" }, timeout: 20000 }
@@ -74,5 +74,6 @@ tags:
 - extendedWaitUntil: { visible: { id: "dzis-karta" }, timeout: 60000 }
 - tapOn: { id: "dzis-kontynuuj" }
 - extendedWaitUntil: { visible: { id: "licznik-plus" }, timeout: 60000 }
-- assertVisible: { id: "licznik-wartosc", text: "2" }
+- assertVisible: { id: "licznik-wartosc", text: "3" }
 - assertNotVisible: { id: "tryb-awaryjny" }
+# ZM-21 (P-1157, ES1, run 46158712047): nowy licznik startuje w „rząd w trakcie” — duża liczba = skończone + 1; asercje wartości licznika i karty „Dziś” przesunięte o +1 (wartość oczekiwana zmieniona, asercje zostają).

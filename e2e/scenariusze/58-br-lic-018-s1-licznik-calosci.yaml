@@ -40,23 +40,24 @@ tags:
 - assertVisible: ".*Whole piece: 20 rows.*"
 - tapOn: "Flat.*"
 - extendedWaitUntil: { visible: { id: "licznik-plus" }, timeout: 20000 }
-- assertVisible: { id: "licznik-wartosc", text: "0" }
+- assertVisible: { id: "licznik-wartosc", text: "1" }
 - runFlow: { file: subflows/wpisz-wartosc.yaml, env: { WARTOSC: "5" } }
 - assertVisible: ".*(in total: |Whole piece: )25 rows.*"
 - takeScreenshot: 58-calosc-25
 - tapOn: { id: "licznik-plus" }
-- assertVisible: { id: "licznik-wartosc", text: "6" }
+- assertVisible: { id: "licznik-wartosc", text: "7" }
 - assertVisible: ".*(in total: |Whole piece: )26 rows.*"
 - takeScreenshot: 58-calosc-26
 - runFlow: subflows/odstep.yaml
 - tapOn: { id: "licznik-minus" }
-- assertVisible: { id: "licznik-wartosc", text: "5" }
+- assertVisible: { id: "licznik-wartosc", text: "6" }
 - assertVisible: ".*(in total: |Whole piece: )25 rows.*"
 - tapOn: { id: "licznik-minus" }
-- assertVisible: { id: "licznik-wartosc", text: "4" }
+- assertVisible: { id: "licznik-wartosc", text: "5" }
 - assertVisible: ".*(in total: |Whole piece: )24 rows.*"
 - takeScreenshot: 58-calosc-24
 - tapOn: { id: "licznik-projekt-wejscie" }
 - extendedWaitUntil: { visible: { id: "projekt-dodaj" }, timeout: 60000 }
 - assertVisible: ".*Whole piece: 24 rows.*"
 - takeScreenshot: 58-projekt-calosc-24
+# ZM-21 (P-1157, ES1, run 46158712047): nowy licznik startuje w „rząd w trakcie” — duża liczba = skończone + 1; asercje wartości licznika i karty „Dziś” przesunięte o +1 (wartość oczekiwana zmieniona, asercje zostają).

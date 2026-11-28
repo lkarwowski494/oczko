@@ -1,6 +1,9 @@
 # BR-LIC-012/S1 (docs/brd/wymagania-licznik.md:201): tryb „rząd w trakcie”, 12 skończonych → licznik pokazuje „rząd 13”;
 # S2 (RD-12-W7): tryb „rząd w trakcie”, powtórzenie 8 rzędów, 12 skończonych → „rząd 13” oraz „powtórzenie 2, rząd 5”. F-09 (07-jakosc-033, część A).
 # Domyślnie (przed zmianą) licznik pokazuje 12 i „Now working row 13”. Wyrocznia: BRD i RD-12, nie kod. Informacyjnie do pierwszego zielonego przebiegu (P-091); bez tagu podstawowy.
+# ZM-21 (P-1157, ES1, run 46158712047; PU-026 i PU-353 w 1.0.2): nowy licznik startuje już w „rząd w trakcie”, więc kierunek odwrócony — najpierw S1 i S2
+# w trybie domyślnym (13, „current row”, powtórzenie 2 / rząd 5), potem ••• → „What the number shows” → „Rows finished” → 12 i „Now working row 13”.
+# Te same asercje (13, brak linii, powtórzenie, 12 + „row 13”), zmieniona kolejność; przełączenie dalej sprawdzone (w drugą stronę).
 appId: com.apps4brew.knitting
 name: "BR-LIC-012/S1 · Tryb „rząd w trakcie”: 12 skończonych → duża liczba 13 (S2: powtórzenie 8 → powtórzenie 2, rząd 5)"
 tags:
@@ -13,25 +16,28 @@ tags:
     env:
       TERAZ: "2026-11-10T19:30:00"
 - runFlow: subflows/projekt-roboczy.yaml
-- runFlow: { file: subflows/wpisz-wartosc.yaml, env: { WARTOSC: "12" } }
-- assertVisible: { id: "licznik-teraz-rzad", text: ".*row 13" } # testid.md:159: na makiecie TO BE linia łączy się z podpisem liczby („rzędy gotowe · teraz rząd N”), tekst en od 04 — asercja numeru rzędu, nie brzmienia
-- takeScreenshot: 56-domyslnie-skonczone
-- tapOn: { id: "licznik-menu" }
-- assertVisible: { id: "menu-znaczenie" }
-# NOC-2b (F-09, 04): menu ••• przed wyborem „What the number shows”
-- takeScreenshot: 56-menu-znaczenie
-- tapOn: { id: "menu-znaczenie" }
-- assertVisible: "The row I’m on"
-# NOC-2b (F-09, 04): arkusz wyboru znaczenia przed wyborem
-- takeScreenshot: 56-arkusz-znaczenia
-- tapOn: { id: "wybor-znaczenie-w-trakcie" } # wyjątek P-404: testID zamiast tekstu
-- assertVisible: { text: "The row I’m on", selected: true }
-- tapOn: { id: "formularz-zapisz" }
+- runFlow: { file: subflows/wpisz-wartosc.yaml, env: { WARTOSC: "12" } } # 12 skończonych → licznik 13 (podprzepływ asercją WARTOSC + 1)
 - assertVisible: { id: "licznik-wartosc", text: "13" }
 - assertNotVisible: { id: "licznik-teraz-rzad" }
+- assertVisible: "current row" # licznik.jednostka_w_trakcie (src/ekrany/Licznik.tsx:132)
 - takeScreenshot: 56-w-trakcie-13
 # S2: powtórzenie 8 rzędów przy 12 skończonych w trybie „rząd w trakcie” (RD-12-W7: r = 13)
 - runFlow: { file: subflows/ustaw-powtorzenie.yaml, env: { DLUGOSC: "8" } }
 - extendedWaitUntil: { visible: { id: "licznik-powtorzenie", text: ".*repeat 2, row 5 of 8.*" }, timeout: 20000 }
 - assertVisible: { id: "licznik-wartosc", text: "13" }
 - takeScreenshot: 56-w-trakcie-powtorzenie
+# Przełączenie (PU-026 1.0.2, kroki odwrotne): ••• → „What the number shows” → „Rows finished” → Save → 12 i „Now working row 13”
+- tapOn: { id: "licznik-menu" }
+- assertVisible: { id: "menu-znaczenie" }
+# NOC-2b (F-09, 04): menu ••• przed wyborem „What the number shows”
+- takeScreenshot: 56-menu-znaczenie
+- tapOn: { id: "menu-znaczenie" }
+- assertVisible: { text: "The row I’m on", selected: true } # domyślne znaczenie nowego licznika (ZM-21)
+# NOC-2b (F-09, 04): arkusz wyboru znaczenia przed wyborem
+- takeScreenshot: 56-arkusz-znaczenia
+- tapOn: { id: "wybor-znaczenie-skonczone" } # wyjątek P-404: testID zamiast tekstu
+- assertVisible: { text: "Rows finished", selected: true }
+- tapOn: { id: "formularz-zapisz" }
+- assertVisible: { id: "licznik-wartosc", text: "12" }
+- assertVisible: { id: "licznik-teraz-rzad", text: ".*row 13" } # testid.md:159: asercja numeru rzędu, nie brzmienia
+- takeScreenshot: 56-domyslnie-skonczone

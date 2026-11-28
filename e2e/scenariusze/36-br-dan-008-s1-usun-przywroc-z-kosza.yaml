@@ -18,7 +18,7 @@ tags:
 - runFlow: subflows/projekt-roboczy.yaml
 - runFlow: subflows/nazwij-projekt.yaml
 - tapOn: { id: "licznik-plus" }
-- assertVisible: { id: "licznik-wartosc", text: "1" }
+- assertVisible: { id: "licznik-wartosc", text: "2" }
 - tapOn: { id: "licznik-projekt-wejscie" }
 - assertVisible: { id: "projekt-menu" }
 - tapOn: { id: "projekt-menu" }
@@ -53,4 +53,5 @@ tags:
 - takeScreenshot: 36-lista-po-przywroceniu
 - tapOn: "Harbor.*"
 - assertVisible: { id: "licznik-projekt", text: "Harbor" }
-- assertVisible: { id: "licznik-wartosc", text: "1" }
+- assertVisible: { id: "licznik-wartosc", text: "2" }
+# ZM-21 (P-1157, ES1, run 46158712047): nowy licznik startuje w „rząd w trakcie” — duża liczba = skończone + 1; asercje wartości licznika i karty „Dziś” przesunięte o +1 (wartość oczekiwana zmieniona, asercje zostają).

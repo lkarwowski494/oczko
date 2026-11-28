@@ -24,12 +24,13 @@ tags:
 - setOrientation: LANDSCAPE_LEFT
 - assertVisible: { id: "wzor-widok" }
 - assertVisible: { id: "licznik-plus" }
-- assertVisible: { id: "licznik-wartosc", text: "0" }
+- assertVisible: { id: "licznik-wartosc", text: "1" }
 - takeScreenshot: 23-poziomo
 - tapOn: { id: "licznik-plus" }
-- assertVisible: { id: "licznik-wartosc", text: "1" }
+- assertVisible: { id: "licznik-wartosc", text: "2" }
 # NOC-2 (04): +1 w poziomie na telefonie — wartość 1 przy wzorze
 - takeScreenshot: 23-poziomo-po-plus-1
 - assertVisible: { id: "wzor-widok" }
 - setOrientation: PORTRAIT
-- assertVisible: { id: "licznik-wartosc", text: "1" }
+- assertVisible: { id: "licznik-wartosc", text: "2" }
+# ZM-21 (P-1157, ES1, run 46158712047): nowy licznik startuje w „rząd w trakcie” — duża liczba = skończone + 1; asercje wartości licznika i karty „Dziś” przesunięte o +1 (wartość oczekiwana zmieniona, asercje zostają).

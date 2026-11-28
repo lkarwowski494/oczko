@@ -23,21 +23,21 @@ tags:
 - runFlow: subflows/projekt-roboczy.yaml
 - runFlow: subflows/nazwij-projekt.yaml
 - tapOn: { id: "licznik-plus" }
-- assertVisible: { id: "licznik-wartosc", text: "1" }
-- runFlow: subflows/odstep.yaml
-- tapOn: { id: "licznik-plus" }
 - assertVisible: { id: "licznik-wartosc", text: "2" }
 - runFlow: subflows/odstep.yaml
 - tapOn: { id: "licznik-plus" }
 - assertVisible: { id: "licznik-wartosc", text: "3" }
-# --- czwartek 5 XI: dwa rzędy więcej; środa 4 XI bez pracy ---
-- runFlow: { file: subflows/restart.yaml, env: { TERAZ: "2026-11-05T19:30:00" } }
-- assertVisible: { id: "licznik-wartosc", text: "3" }
-- tapOn: { id: "licznik-plus" }
-- assertVisible: { id: "licznik-wartosc", text: "4" }
 - runFlow: subflows/odstep.yaml
 - tapOn: { id: "licznik-plus" }
+- assertVisible: { id: "licznik-wartosc", text: "4" }
+# --- czwartek 5 XI: dwa rzędy więcej; środa 4 XI bez pracy ---
+- runFlow: { file: subflows/restart.yaml, env: { TERAZ: "2026-11-05T19:30:00" } }
+- assertVisible: { id: "licznik-wartosc", text: "4" }
+- tapOn: { id: "licznik-plus" }
 - assertVisible: { id: "licznik-wartosc", text: "5" }
+- runFlow: subflows/odstep.yaml
+- tapOn: { id: "licznik-plus" }
+- assertVisible: { id: "licznik-wartosc", text: "6" }
 # --- lista projektów → History (okno „Uczciwe zasady” może otworzyć się nad listą: BR-ZAK-006/S9) ---
 - tapOn: { id: "nav-wstecz" } # P-583: licznik bez wejścia do listy — wstecz do ekranu źródłowego („Dziś” albo Projekty), potem zakładka Projekty
 - extendedWaitUntil: { visible: { id: "nav-projekty" }, timeout: 20000 }
@@ -85,3 +85,4 @@ tags:
 - assertVisible: "October 2026"
 - tapOn: "Next month"
 - assertVisible: "November 2026"
+# ZM-21 (P-1157, ES1, run 46158712047): nowy licznik startuje w „rząd w trakcie” — duża liczba = skończone + 1; asercje wartości licznika i karty „Dziś” przesunięte o +1 (wartość oczekiwana zmieniona, asercje zostają).

@@ -31,10 +31,10 @@ tags:
       - inputText: "9"
       - assertVisible: { id: "wpisz-wartosc-pole", text: "39" }
 - tapOn: { id: "formularz-zapisz" }
-- assertVisible: { id: "licznik-wartosc", text: "39" }
+- assertVisible: { id: "licznik-wartosc", text: "40" }
 - assertNotVisible: { id: "licznik-nastepna-czesc" }
 - tapOn: { id: "licznik-plus" }
-- assertVisible: { id: "licznik-wartosc", text: "40" }
+- assertVisible: { id: "licznik-wartosc", text: "41" }
 - assertVisible: { id: "licznik-nastepna-czesc" }
 - takeScreenshot: 34-cel-osiagniety
 # B3-03 (P-664): „Next part” stoi w stałej strefie licznika (`licznik-strefa`), nad rzędem akcji, w pełni widoczny bez przewijania — stuknięcie wprost.
@@ -48,7 +48,7 @@ tags:
 - takeScreenshot: 34-co-dalej
 - tapOn: { id: "co-dalej-druga" }
 - extendedWaitUntil: { visible: { id: "licznik-plus" }, timeout: 20000 }
-- assertVisible: { id: "licznik-wartosc", text: "0" }
+- assertVisible: { id: "licznik-wartosc", text: "1" }
 - takeScreenshot: 34-po-wyborze-drugiej
 - tapOn: { id: "licznik-projekt-wejscie" }
 - assertVisible: { id: "projekt-dodaj" }
@@ -56,3 +56,4 @@ tags:
 # a Maestro dopasowuje cały tekst — regex obejmuje też cel pary 40 (relacja BR-PRJ-014/S1). F07-31.
 - assertVisible: ".*Pair of Back.* of 40 rows.*"
 - takeScreenshot: 34-projekt-dwie-czesci
+# ZM-21 (P-1157, ES1, run 46158712047): nowy licznik startuje w „rząd w trakcie” — duża liczba = skończone + 1; asercje wartości licznika i karty „Dziś” przesunięte o +1 (wartość oczekiwana zmieniona, asercje zostają).

@@ -19,7 +19,7 @@ tags:
     env:
       TERAZ: "2026-11-10T19:30:00"
 - tapOn: { id: "licznik-plus" }
-- assertVisible: { id: "licznik-wartosc", text: "1" }
+- assertVisible: { id: "licznik-wartosc", text: "2" }
 # --- Ustawienia: licznik darmowych dni i wejście do ofert (KP-13) ---
 - runFlow: subflows/otworz-ustawienia.yaml
 - assertVisible: { id: "ustawienia-dni-darmowe", text: "4 of 5 free crafting days left in November" }
@@ -66,13 +66,14 @@ tags:
 - extendedWaitUntil: { visible: { id: "projekty-lista" }, timeout: 20000 }
 - assertNotVisible: { id: "projekty-dni-darmowe" }
 - tapOn: { id: "projekty-wiersz", index: 0 }
-- assertVisible: { id: "licznik-wartosc", text: "1" }
+- assertVisible: { id: "licznik-wartosc", text: "2" }
 # --- Pro po restarcie (pamięć uprawnień, W-03 w Node; tu tylko trwałość stanu w aplikacji) ---
 - runFlow:
     file: subflows/restart.yaml
     env:
       TERAZ: "2026-11-10T19:50:00"
-- assertVisible: { id: "licznik-wartosc", text: "1" }
+- assertVisible: { id: "licznik-wartosc", text: "2" }
 - runFlow: subflows/otworz-ustawienia.yaml
 - assertVisible: { id: "ustawienia-oczko-pro" }
 - assertNotVisible: { id: "ustawienia-dni-darmowe" }
+# ZM-21 (P-1157, ES1, run 46158712047): nowy licznik startuje w „rząd w trakcie” — duża liczba = skończone + 1; asercje wartości licznika i karty „Dziś” przesunięte o +1 (wartość oczekiwana zmieniona, asercje zostają).

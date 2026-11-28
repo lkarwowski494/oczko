@@ -50,9 +50,10 @@ tags:
 - tapOn: { id: "potwierdz-usun-wszystko" }
 - extendedWaitUntil: { visible: { id: "dzis-karta" }, timeout: 60000 }
 - assertNotVisible: { id: "dzis-projekt" } # karta „Pierwszy licznik”, bez nazwy projektu
-- assertVisible: { id: "dzis-wartosc", text: "0" }
+- assertVisible: { id: "dzis-wartosc", text: "1" }
 - takeScreenshot: 77-dzis-od-zera
 - tapOn: { id: "nav-projekty" }
 - extendedWaitUntil: { visible: { id: "projekty-lista" }, timeout: 20000 }
 - assertNotVisible: { id: "projekty-wiersz" }
 - takeScreenshot: 77-projekty-puste
+# ZM-21 (P-1157, ES1, run 46158712047): nowy licznik startuje w „rząd w trakcie” — duża liczba = skończone + 1; asercje wartości licznika i karty „Dziś” przesunięte o +1 (wartość oczekiwana zmieniona, asercje zostają).

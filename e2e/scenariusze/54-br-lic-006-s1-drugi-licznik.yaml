@@ -2,6 +2,9 @@
 # projekt pokazuje licznik rzędów 20 i licznik oczek 5. F-04 (07-jakosc-033, część A). Wyrocznia: BRD (wartości 20 i 5), nie kod.
 # Licznik oczek bez nazwy dostaje nazwę rodzaju („Stitches”, nazwaLicznika, src/kompozycja/projekt.ts:36). Wyświetlenie słowem pracy na ekranie licznika:
 # etykieta przycisku „Add stitch” (nie „+1 row…”; zgłoszenie 07-jakosc-025). Nowy scenariusz: informacyjnie do pierwszego zielonego przebiegu (P-091); bez tagu podstawowy.
+# ZM-21 (P-1157, ES1): licznik rzędów startuje w „rząd w trakcie” — wpis 20 skończonych daje 21 (asercja w wpisz-wartosc.yaml). Wartości licznika OCZEK
+# celowo bez przesunięcia: oczka nie mają znaczenia „rząd w trakcie” (menu bez „What the number shows”, MenuProjektu.tsx:36) — po 5 stuknięciach ma być 5.
+# Czerwone tu = regresja R3 dla 08 (licznik oczek dziedziczy w_trakcie, Licznik.tsx:86), nie wada scenariusza.
 appId: com.apps4brew.knitting
 name: "BR-LIC-006/S1 · Drugi licznik: rzędy 20 i oczka 5 w jednym projekcie"
 tags:

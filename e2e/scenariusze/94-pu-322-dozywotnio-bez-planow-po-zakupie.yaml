@@ -15,7 +15,7 @@ tags:
     env:
       TERAZ: "2026-11-12T19:30:00"
 - tapOn: { id: "licznik-plus" }
-- assertVisible: { id: "licznik-wartosc", text: "1" }
+- assertVisible: { id: "licznik-wartosc", text: "2" }
 - runFlow: subflows/otworz-ustawienia.yaml
 - tapOn: { id: "ustawienia-oczko-pro" }
 - extendedWaitUntil: { visible: { id: "oferty-ekran" }, timeout: 20000 }
@@ -43,3 +43,4 @@ tags:
 - assertNotVisible: { id: "ustawienia-dni-darmowe" }
 - assertNotVisible: { id: "ustawienia-subskrypcja" }
 - takeScreenshot: 94-po-restarcie
+# ZM-21 (P-1157, ES1, run 46158712047): nowy licznik startuje w „rząd w trakcie” — duża liczba = skończone + 1; asercje wartości licznika i karty „Dziś” przesunięte o +1 (wartość oczekiwana zmieniona, asercje zostają).

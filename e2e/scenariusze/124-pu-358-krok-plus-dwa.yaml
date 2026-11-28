@@ -29,21 +29,22 @@ tags:
 - extendedWaitUntil: { visible: { id: "projekt-dodaj" }, timeout: 20000 }
 - tapOn: "Step two.*"
 - extendedWaitUntil: { visible: { id: "licznik-plus", text: ".*\\+2.*" }, timeout: 20000 } # ekran: licznik
-- assertVisible: { id: "licznik-wartosc", text: "0" }
+- assertVisible: { id: "licznik-wartosc", text: "1" }
 - tapOn: { id: "licznik-plus" }
-- assertVisible: { id: "licznik-wartosc", text: "2" }
+- assertVisible: { id: "licznik-wartosc", text: "3" }
 - runFlow: subflows/odstep.yaml
 - tapOn: { id: "licznik-plus" }
-- assertVisible: { id: "licznik-wartosc", text: "4" }
+- assertVisible: { id: "licznik-wartosc", text: "5" }
 - tapOn: { id: "licznik-minus" }
-- assertVisible: { id: "licznik-wartosc", text: "3" }
+- assertVisible: { id: "licznik-wartosc", text: "4" }
 - takeScreenshot: 124-krok-plus-dwa
 - tapOn: { id: "licznik-plus" }
-- assertVisible: { id: "licznik-wartosc", text: "5" }
+- assertVisible: { id: "licznik-wartosc", text: "6" }
 - scrollUntilVisible: { element: { id: "licznik-historia" }, direction: DOWN, timeout: 30000 } # AX5 i mały ekran: rząd akcji pod notatką bywa poza ekranem (testid.md:158)
 - tapOn: { id: "licznik-historia" } # ekran: historia
 - extendedWaitUntil: { visible: "3 → 5", timeout: 20000 } # jeden wpis „+2” na stuknięcie (P-1111 (3))
 - tapOn: { id: "historia-cofnij-ostatnia" }
 - assertNotVisible: "3 → 5"
 - tapOn: { id: "arkusz-zamknij" } # powrót: licznik
-- assertVisible: { id: "licznik-wartosc", text: "3" }
+- assertVisible: { id: "licznik-wartosc", text: "4" }
+# ZM-21 (P-1157, ES1, run 46158712047): nowy licznik startuje w „rząd w trakcie” — duża liczba = skończone + 1; asercje wartości licznika i karty „Dziś” przesunięte o +1 (wartość oczekiwana zmieniona, asercje zostają).

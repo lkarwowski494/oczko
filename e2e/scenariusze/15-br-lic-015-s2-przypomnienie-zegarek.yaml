@@ -30,7 +30,7 @@ tags:
       - inputText: "0"
       - assertVisible: { id: "wpisz-wartosc-pole", text: "10" }
 - tapOn: { id: "formularz-zapisz" }
-- assertVisible: { id: "licznik-wartosc", text: "10" }
+- assertVisible: { id: "licznik-wartosc", text: "11" }
 # --- przypomnienie: od rzędu 12, co 6 rzędów, 8 razy, „decrease at both ends” ---
 - scrollUntilVisible: { element: { id: "licznik-cel" }, direction: DOWN, timeout: 30000 } # AX5 i mały ekran: rząd akcji pod notatką bywa poza ekranem (testid.md:158)
 - assertVisible: { id: "licznik-cel" }
@@ -75,10 +75,11 @@ tags:
 - assertVisible: { id: "przypomnienie-podglad", text: "You’ll be reminded on rows: 12, 18, 24.*" }
 - takeScreenshot: 15-podglad-przypomnienia
 - tapOn: { id: "przypomnienie-zapisz" }
-- assertVisible: { id: "licznik-wartosc", text: "10" }
+- assertVisible: { id: "licznik-wartosc", text: "11" }
 # --- +1 wprowadza w rząd 12 z instrukcją; stan zegarka niesie przypomnienie ---
 - tapOn: { id: "licznik-plus" }
-- assertVisible: { id: "licznik-wartosc", text: "11" }
+- assertVisible: { id: "licznik-wartosc", text: "12" }
 - assertVisible: { id: "licznik-plus", text: "\\+1 row, when row 12 is done\\. Row 12: decrease at both ends.*" }
 - assertVisible: { id: "e2e-zegarek-stan", text: ".*row 12.*decrease at both ends.*" }
 - takeScreenshot: 15-rzad-z-przypomnieniem
+# ZM-21 (P-1157, ES1, run 46158712047): nowy licznik startuje w „rząd w trakcie” — duża liczba = skończone + 1; asercje wartości licznika i karty „Dziś” przesunięte o +1 (wartość oczekiwana zmieniona, asercje zostają).

@@ -49,17 +49,18 @@ describe('BX18 · 95: Centrum sterowania zasłania aplikację — bez czekania n
     const o = l.findIndex((k) => k.nazwa === 'swipe' && /^9\d%,\s*[01]%$/.test(String(k.arg.start)));
     expect(o).toBeGreaterThan(-1);
     // reguła 8 wymaga asercji po swipe; przy otwartym Centrum prawdziwa jest tylko taka, która nie wymaga aplikacji w hierarchii: „żadne +1 nie doszło”
-    expect(l[o + 1]).toMatchObject({ nazwa: 'assertNotVisible', arg: { id: 'licznik-wartosc', text: '2' } });
+    expect(l[o + 1]).toMatchObject({ nazwa: 'assertNotVisible', arg: { id: 'licznik-wartosc', text: '3' } }); // ZM-21 (P-1157): wartości +1 (start „rząd w trakcie”)
     expect(l[o + 2].nazwa).toBe('swipe'); // zamknięcie
-    expect(l[o + 3]).toMatchObject({ nazwa: 'extendedWaitUntil', arg: { visible: { id: 'licznik-wartosc', text: '1' } } });
+    expect(l[o + 3]).toMatchObject({ nazwa: 'extendedWaitUntil', arg: { visible: { id: 'licznik-wartosc', text: '2' } } });
   });
 });
 
 describe('BX18 · 31 i 122: wartość licznika w asercjach zgodna z liczbą stuknięć „+1”', () => {
-  /** Licznik na pierwszym ekranie ma 0; tapOn licznik-plus +1, licznik-minus −1; runFlow pomiar-pieciu z OD rozwija się do 5 stuknięć z asercjami OD…OD+4. */
+  /** Licznik na pierwszym ekranie ma 0 skończonych, a pokazuje 1 (ZM-21, P-1157: nowy licznik w „rząd w trakcie”, liczba = skończone + 1); tapOn licznik-plus +1,
+   *  licznik-minus −1; runFlow pomiar-pieciu z OD rozwija się do 5 stuknięć z asercjami OD…OD+4. */
   const przebieg = (plik: string): string[] => {
     const blad: string[] = [];
-    let wartosc = 0;
+    let wartosc = 1; // ZM-21: liczba na ekranie przed pierwszym +1
     lista(plik).forEach((k, n) => {
       if (stuka(k, 'licznik-plus')) wartosc += 1;
       if (stuka(k, 'licznik-minus')) wartosc -= 1;
@@ -75,5 +76,5 @@ describe('BX18 · 31 i 122: wartość licznika w asercjach zgodna z liczbą stuk
     return blad;
   };
   test('31: bez rozbieżności', () => expect(przebieg('31-nfr-wyd-001-reakcja-licznika.yaml')).toEqual([]));
-  test('122: bez rozbieżności (pierwsze „+1” przed asercją „1”)', () => expect(przebieg('122-nfr-wyd-001-reakcja-licznika-bez-panelu-wejscia.yaml')).toEqual([]));
+  test('122: bez rozbieżności (pierwsze „+1” przed asercją „2”, ZM-21)', () => expect(przebieg('122-nfr-wyd-001-reakcja-licznika-bez-panelu-wejscia.yaml')).toEqual([]));
 });

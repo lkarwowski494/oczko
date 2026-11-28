@@ -41,7 +41,8 @@ tags:
 - assertNotVisible: { id: "licznik-plus" }
 - tapOn: { id: "dzis-kontynuuj" }
 - assertVisible: { id: "licznik-wartosc", text: "3" }
-- assertVisible: { id: "licznik-teraz-rzad", text: ".*row 3" } # testid.md:159: na makiecie TO BE linia łączy się z podpisem liczby („rzędy gotowe · teraz rząd N”), tekst en od 04 — asercja numeru rzędu, nie brzmienia
+- assertNotVisible: { id: "licznik-teraz-rzad" } # ZM-21 (P-1157, ES1): w „rząd w trakcie” linii „teraz rząd N” nie ma — liczba sama jest rzędem w robocie (src/ekrany/Licznik.tsx:133); rząd 3 sprawdza asercja licznik-wartosc wyżej
+- assertVisible: "current row" # podpis liczby w trybie „rząd w trakcie” (licznik.jednostka_w_trakcie, Licznik.tsx:132)
 - takeScreenshot: 01-licznik-po-kontynuuj
 # --- ostatni dzień miesiąca, tuż przed północą, czysta instalacja ---
 - runFlow:

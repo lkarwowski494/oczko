@@ -19,7 +19,7 @@ tags:
 - runFlow: subflows/nazwij-projekt.yaml
 - runFlow: subflows/odstep.yaml
 - tapOn: { id: "licznik-plus" }
-- assertVisible: { id: "licznik-wartosc", text: "1" }
+- assertVisible: { id: "licznik-wartosc", text: "2" }
 # --- czwartek 5 XI: zimny start na „Dziś”, zakładka Historia ---
 - runFlow: { file: subflows/restart-dzis.yaml, env: { TERAZ: "2026-11-05T19:30:00" } }
 - assertVisible: { id: "nav-historia" }
@@ -47,3 +47,4 @@ tags:
 - assertVisible: "Tuesday, November 3"
 - assertVisible: "Harbor, 1 row"
 - takeScreenshot: 71-powrot-ten-sam-dzien
+# ZM-21 (P-1157, ES1, run 46158712047): nowy licznik startuje w „rząd w trakcie” — duża liczba = skończone + 1; asercje wartości licznika i karty „Dziś” przesunięte o +1 (wartość oczekiwana zmieniona, asercje zostają).

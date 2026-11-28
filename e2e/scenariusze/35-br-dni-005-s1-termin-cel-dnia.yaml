@@ -29,9 +29,9 @@ tags:
       - inputText: "0"
       - assertVisible: { id: "wpisz-wartosc-pole", text: "140" }
 - tapOn: { id: "formularz-zapisz" }
-- assertVisible: { id: "licznik-wartosc", text: "140" }
+- assertVisible: { id: "licznik-wartosc", text: "141" }
 - runFlow: { file: subflows/restart.yaml, env: { TERAZ: "2026-10-22T19:30:00" } }
-- assertVisible: { id: "licznik-wartosc", text: "140" }
+- assertVisible: { id: "licznik-wartosc", text: "141" }
 - tapOn: { id: "licznik-projekt-wejscie" }
 # „Done by” jest w sekcji „Details” pod wzorami (src/ekrany/Projekt.tsx:207), poniżej ekranu iPhone’a — XCUITest nie zwraca
 # elementów całkiem poza ekranem (przebieg 123: drzewo kończy się na wzor-dodaj [16,807][386,865]). F07-32.
@@ -50,3 +50,4 @@ tags:
 # `projekt-termin` „Done by, Nov 4”, „Parts” nad górną krawędzią) — przewinięcie w górę. F07-34.
 - scrollUntilVisible: { element: { id: "projekt-linia-terminu" }, direction: UP }
 - assertVisible: { id: "projekt-linia-terminu", text: "Done by Nov 4, today 0 of 13 rows" }
+# ZM-21 (P-1157, ES1, run 46158712047): nowy licznik startuje w „rząd w trakcie” — duża liczba = skończone + 1; asercje wartości licznika i karty „Dziś” przesunięte o +1 (wartość oczekiwana zmieniona, asercje zostają).

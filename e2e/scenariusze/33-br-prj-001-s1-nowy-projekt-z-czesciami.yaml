@@ -75,11 +75,12 @@ tags:
 - assertVisible: { id: "nav-wstecz", text: "Back" }
 - assertVisible: { text: "Back", below: { id: "licznik-projekt" } }
 - tapOn: { id: "licznik-plus" }
-- assertVisible: { id: "licznik-wartosc", text: "1" }
+- assertVisible: { id: "licznik-wartosc", text: "2" }
 - tapOn: { id: "licznik-projekt-wejscie" }
 - assertVisible: { id: "projekt-dodaj" }
 - assertVisible: "Back.*row 1.*|Back.*1 row.*"
 - assertVisible: "Front.*"
 - takeScreenshot: 33-ekran-projektu
 - tapOn: "Front.*"
-- assertVisible: { id: "licznik-wartosc", text: "0" }
+- assertVisible: { id: "licznik-wartosc", text: "1" }
+# ZM-21 (P-1157, ES1, run 46158712047): nowy licznik startuje w „rząd w trakcie” — duża liczba = skończone + 1; asercje wartości licznika i karty „Dziś” przesunięte o +1 (wartość oczekiwana zmieniona, asercje zostają).

@@ -15,18 +15,19 @@ tags:
     env:
       TERAZ: "2026-11-12T19:30:00"
 - tapOn: { id: "licznik-plus" }
-- assertVisible: { id: "licznik-wartosc", text: "1" }
+- assertVisible: { id: "licznik-wartosc", text: "2" }
 - runFlow: subflows/odstep.yaml
 - swipe: { start: "50%, 1%", end: "50%, 60%", duration: 400 } # Centrum powiadomień (środek górnej krawędzi)
-- extendedWaitUntil: { visible: { id: "licznik-wartosc", text: "1" }, timeout: 15000 } # Centrum powiadomień zostawia aplikację w hierarchii
+- extendedWaitUntil: { visible: { id: "licznik-wartosc", text: "2" }, timeout: 15000 } # Centrum powiadomień zostawia aplikację w hierarchii
 - swipe: { start: "50%, 60%", end: "50%, 1%", duration: 400 } # zamknięcie
-- extendedWaitUntil: { visible: { id: "licznik-wartosc", text: "1" }, timeout: 15000 }
+- extendedWaitUntil: { visible: { id: "licznik-wartosc", text: "2" }, timeout: 15000 }
 - takeScreenshot: 95-po-centrum-powiadomien
 - swipe: { start: "95%, 1%", end: "95%, 60%", duration: 400 } # Centrum sterowania (prawy róg)
-- assertNotVisible: { id: "licznik-wartosc", text: "2" } # prawda przy otwartym Centrum (aplikacji nie ma w hierarchii) i przy nieotwartym (licznik 1): żadne +1 nie doszło; bez czekania na aplikację
+- assertNotVisible: { id: "licznik-wartosc", text: "3" } # prawda przy otwartym Centrum (aplikacji nie ma w hierarchii) i przy nieotwartym (licznik 2): żadne +1 nie doszło; bez czekania na aplikację
 - swipe: { start: "95%, 60%", end: "95%, 1%", duration: 400 } # zamknięcie
-- extendedWaitUntil: { visible: { id: "licznik-wartosc", text: "1" }, timeout: 15000 }
+- extendedWaitUntil: { visible: { id: "licznik-wartosc", text: "2" }, timeout: 15000 }
 - takeScreenshot: 95-po-centrum-sterowania
 - runFlow: subflows/odstep.yaml
 - tapOn: { id: "licznik-plus" }
-- assertVisible: { id: "licznik-wartosc", text: "2" }
+- assertVisible: { id: "licznik-wartosc", text: "3" }
+# ZM-21 (P-1157, ES1, run 46158712047): nowy licznik startuje w „rząd w trakcie” — duża liczba = skończone + 1; asercje wartości licznika i karty „Dziś” przesunięte o +1 (wartość oczekiwana zmieniona, asercje zostają).

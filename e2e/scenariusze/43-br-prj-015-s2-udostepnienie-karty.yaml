@@ -17,7 +17,7 @@ tags:
 - runFlow: subflows/projekt-roboczy.yaml
 - runFlow: subflows/nazwij-projekt.yaml
 - tapOn: { id: "licznik-plus" }
-- assertVisible: { id: "licznik-wartosc", text: "1" }
+- assertVisible: { id: "licznik-wartosc", text: "2" }
 - tapOn: { id: "licznik-menu" }
 - assertVisible: { id: "menu-ukoncz" }
 - tapOn: { id: "menu-ukoncz" }
@@ -28,3 +28,4 @@ tags:
 - takeScreenshot: 43-arkusz-udostepniania
 - tapOn: "dismiss popup" # arkusz iOS 26 bez „Close”; region zamknięcia z drzewa (PopoverDismissRegion) (przebieg 40446976426)
 - assertVisible: { id: "ukonczenie-karta" }
+# ZM-21 (P-1157, ES1, run 46158712047): nowy licznik startuje w „rząd w trakcie” — duża liczba = skończone + 1; asercje wartości licznika i karty „Dziś” przesunięte o +1 (wartość oczekiwana zmieniona, asercje zostają).

@@ -19,13 +19,14 @@ tags:
 - setOrientation: LANDSCAPE_LEFT
 - assertVisible: { id: "wzor-widok" }
 - tapOn: { id: "licznik-plus" }
-- assertVisible: { id: "licznik-wartosc", text: "1" }
+- assertVisible: { id: "licznik-wartosc", text: "2" }
 - assertVisible: { id: "wzor-widok" }
 - takeScreenshot: 44-ipad-poziomo
 - setOrientation: PORTRAIT
 - assertVisible: { id: "wzor-widok" }
 - runFlow: subflows/odstep.yaml
 - tapOn: { id: "licznik-plus" }
-- assertVisible: { id: "licznik-wartosc", text: "2" }
+- assertVisible: { id: "licznik-wartosc", text: "3" }
 - assertVisible: { id: "wzor-widok" }
 - takeScreenshot: 44-ipad-pionowo
+# ZM-21 (P-1157, ES1, run 46158712047): nowy licznik startuje w „rząd w trakcie” — duża liczba = skończone + 1; asercje wartości licznika i karty „Dziś” przesunięte o +1 (wartość oczekiwana zmieniona, asercje zostają).

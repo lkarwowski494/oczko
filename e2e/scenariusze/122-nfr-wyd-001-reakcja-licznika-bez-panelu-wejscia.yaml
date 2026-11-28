@@ -26,9 +26,6 @@ tags:
 - extendedWaitUntil: { visible: { id: "licznik-wartosc" }, timeout: 30000 }
 - assertVisible: { id: "licznik-plus" }
 - tapOn: { id: "licznik-plus" } # BX18: licznik startuje od 0 (jak w 31) — pierwsze „+1” przed asercją „1”
-- assertVisible: { id: "licznik-wartosc", text: "1" }
-- runFlow: subflows/odstep.yaml
-- tapOn: { id: "licznik-plus" }
 - assertVisible: { id: "licznik-wartosc", text: "2" }
 - runFlow: subflows/odstep.yaml
 - tapOn: { id: "licznik-plus" }
@@ -39,19 +36,23 @@ tags:
 - runFlow: subflows/odstep.yaml
 - tapOn: { id: "licznik-plus" }
 - assertVisible: { id: "licznik-wartosc", text: "5" }
-- runFlow:
-    file: subflows/pomiar-pieciu.yaml
-    env: { OD: "6" }
-- runFlow:
-    file: subflows/pomiar-pieciu.yaml
-    env: { OD: "11" }
-- runFlow:
-    file: subflows/pomiar-pieciu.yaml
-    env: { OD: "16" }
-- assertVisible: { id: "licznik-wartosc", text: "20" }
 - runFlow: subflows/odstep.yaml
 - tapOn: { id: "licznik-plus" }
+- assertVisible: { id: "licznik-wartosc", text: "6" }
+- runFlow:
+    file: subflows/pomiar-pieciu.yaml
+    env: { OD: "7" } # ZM-21 (P-1157): OD = wartość po 1. stuknięciu (skończone + 1)
+- runFlow:
+    file: subflows/pomiar-pieciu.yaml
+    env: { OD: "12" }
+- runFlow:
+    file: subflows/pomiar-pieciu.yaml
+    env: { OD: "17" }
 - assertVisible: { id: "licznik-wartosc", text: "21" }
+- runFlow: subflows/odstep.yaml
+- tapOn: { id: "licznik-plus" }
+- assertVisible: { id: "licznik-wartosc", text: "22" }
 # P-374/P-367: panel pomiaru nie jest twardą asercją — odczyt optional, bez progu; wynik z zrzutu i logu (liczba z regexem ogólnym, nie z budżetem 100 ms)
 - takeScreenshot: 122-pomiar
 - assertVisible: { id: "e2e-pomiar-plus", text: "p95 [0-9]+ ms, n = 20; first [0-9]+ ms", optional: true }
+# ZM-21 (P-1157, ES1, run 46158712047): nowy licznik startuje w „rząd w trakcie” — duża liczba = skończone + 1; asercje wartości licznika i karty „Dziś” przesunięte o +1 (wartość oczekiwana zmieniona, asercje zostają).

@@ -33,9 +33,10 @@ tags:
 - swipe: { start: "50%, 75%", end: "50%, 50%", duration: 400 } # jak wyżej
 - assertVisible: { id: "przewodnik-f-ekran-blokady-pokaz" }
 - tapOn: { id: "przewodnik-f-ekran-blokady-pokaz" }
-- extendedWaitUntil: { visible: { id: "licznik-wartosc", text: "0" }, timeout: 20000 }
+- extendedWaitUntil: { visible: { id: "licznik-wartosc", text: "1" }, timeout: 20000 }
 - assertVisible: { id: "licznik-plus" }
 - takeScreenshot: 93-licznik
 - tapOn: { id: "nav-wstecz" }
 - extendedWaitUntil: { visible: { id: "przewodnik" }, timeout: 20000 }
 - assertNotVisible: { id: "licznik-plus" }
+# ZM-21 (P-1157, ES1, run 46158712047): nowy licznik startuje w „rząd w trakcie” — duża liczba = skończone + 1; asercje wartości licznika i karty „Dziś” przesunięte o +1 (wartość oczekiwana zmieniona, asercje zostają).

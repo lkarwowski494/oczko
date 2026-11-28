@@ -1,12 +1,14 @@
 # Podprzepływ (E2 fix-3, przebieg 40411351211): pierwszy rząd tworzy projekt roboczy. Przed pierwszym +1 projektu nie ma, a licznik nie pokazuje
 # menu •••, nazwy projektu ani stopera (design-spec:138 „Przed pierwszym +1 (brak projektu) ekran jak licznik-start”, Licznik.tsx `s.projekt !== null`).
-# +1 → 1, odstęp (RD-17), −1 → 0: projekt istnieje, wartość wraca do 0, więc dalsze asercje scenariusza się nie zmieniają.
+# +1 → 1, odstęp (RD-17), −1 → 0 skończonych: projekt istnieje, liczba skończonych wraca do 0, więc dalsze asercje scenariusza się nie zmieniają.
+# ZM-21 (P-1157, ES1, run 46158712047: 68 scenariuszy padło tu na „1”): nowy licznik startuje w „rząd w trakcie” (P-1090 (1), PU-353) — duża liczba = skończone + 1:
+# przed +1 pokazuje 1, po +1 2, po −1 znów 1.
 appId: com.apps4brew.knitting
 name: "podprzepływ: projekt roboczy (pierwszy rząd i cofnięcie)"
 ---
 - tapOn: { id: "licznik-plus" }
-- assertVisible: { id: "licznik-wartosc", text: "1" }
+- assertVisible: { id: "licznik-wartosc", text: "2" }
 - runFlow: odstep.yaml
 - tapOn: { id: "licznik-minus" }
-- assertVisible: { id: "licznik-wartosc", text: "0" }
+- assertVisible: { id: "licznik-wartosc", text: "1" }
 - assertVisible: { id: "licznik-menu" }

@@ -40,7 +40,7 @@ tags:
 # §11 (2): stuknięcie 2 — „Pokaż” otwiera licznik ostatniego miejsca pracy (projekt roboczy, wartość 0), na nim akcja „Cel”
 - tapOn: { id: "przewodnik-f-cel-pokaz" }
 - extendedWaitUntil: { visible: { id: "licznik-wartosc" }, timeout: 20000 }
-- assertVisible: { id: "licznik-wartosc", text: "0" }
+- assertVisible: { id: "licznik-wartosc", text: "1" }
 - scrollUntilVisible: { element: { id: "licznik-cel" }, direction: DOWN, timeout: 30000 } # AX5 i mały ekran (testid.md:158)
 - assertVisible: { id: "licznik-cel" }
 - takeScreenshot: 69-licznik-z-pokaz
@@ -48,3 +48,4 @@ tags:
 - tapOn: { id: "nav-wstecz" }
 - extendedWaitUntil: { visible: { id: "przewodnik" }, timeout: 20000 }
 - takeScreenshot: 69-powrot-do-przewodnika
+# ZM-21 (P-1157, ES1, run 46158712047): nowy licznik startuje w „rząd w trakcie” — duża liczba = skończone + 1; asercje wartości licznika i karty „Dziś” przesunięte o +1 (wartość oczekiwana zmieniona, asercje zostają).

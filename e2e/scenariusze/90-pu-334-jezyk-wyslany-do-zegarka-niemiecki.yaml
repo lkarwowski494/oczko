@@ -36,7 +36,8 @@ tags:
 - extendedWaitUntil: { visible: { id: "licznik-plus" }, timeout: 30000 }
 - runFlow: subflows/odstep.yaml
 - tapOn: { id: "licznik-plus" }
-- assertVisible: { id: "licznik-wartosc", text: "1" }
+- assertVisible: { id: "licznik-wartosc", text: "2" }
 # --- stan wysłany do udawanego zegarka niesie język aplikacji ---
 - assertVisible: { id: "e2e-zegarek-stan", text: ".*lang de.*" }
 - takeScreenshot: 90-stan-zegarka-lang-de
+# ZM-21 (P-1157, ES1, run 46158712047): nowy licznik startuje w „rząd w trakcie” — duża liczba = skończone + 1; asercje wartości licznika i karty „Dziś” przesunięte o +1 (wartość oczekiwana zmieniona, asercje zostają).

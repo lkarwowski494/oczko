@@ -75,10 +75,10 @@ const LUKI: { scen: string; zrzut: string; po: Cel; przed?: Cel; opis: string }[
   { scen: '36', zrzut: '36-menu-usuwania', po: { nazwa: 'assertVisible', id: 'projekt-usun' }, przed: { nazwa: 'tapOn', id: 'projekt-usun' }, opis: 'F-33 menu projektu z pozycją usuwania' },
   { scen: '36', zrzut: '36-kosz-po-przywroceniu', po: { nazwa: 'assertNotVisible', id: 'kosz-przywroc' }, przed: { nazwa: 'tapOn', id: 'nav-wstecz' }, opis: 'F-33 kosz po Restore' },
   { scen: '36', zrzut: '36-lista-po-przywroceniu', po: { nazwa: 'assertNotVisible', id: 'projekty-kosz' }, przed: { nazwa: 'tapOn' }, opis: 'F-33 lista po Restore' },
-  { scen: '34', zrzut: '34-po-wyborze-drugiej', po: { nazwa: 'assertVisible', id: 'licznik-wartosc', tekst: '"text":"0"' }, przed: { nazwa: 'tapOn', id: 'licznik-projekt-wejscie' }, opis: 'F-52 skutek wyboru „A second Back”' },
+  { scen: '34', zrzut: '34-po-wyborze-drugiej', po: { nazwa: 'assertVisible', id: 'licznik-wartosc', tekst: '"text":"1"' }/* ZM-21 (P-1157, ES1): nowa część startuje w „rząd w trakcie” — 0 skończonych = 1 */, przed: { nazwa: 'tapOn', id: 'licznik-projekt-wejscie' }, opis: 'F-52 skutek wyboru „A second Back”' },
   { scen: '34', zrzut: '34-projekt-dwie-czesci', po: { nazwa: 'assertVisible', tekst: 'Pair of Back' }, opis: 'F-52 projekt z drugą częścią' },
   { scen: '61', zrzut: '61-menu-zrob-taka-sama', po: { nazwa: 'assertVisible', id: 'projekt-zrob-taka-sama' }, przed: { nazwa: 'tapOn', id: 'projekt-zrob-taka-sama' }, opis: 'F-20 menu z pozycją Make another like this' },
-  { scen: '61', zrzut: '61-oryginal-po-operacji', po: { nazwa: 'assertVisible', id: 'licznik-wartosc', tekst: '"text":"2"' }, opis: 'F-20 oryginał po operacji' },
+  { scen: '61', zrzut: '61-oryginal-po-operacji', po: { nazwa: 'assertVisible', id: 'licznik-wartosc', tekst: '"text":"3"' }/* ZM-21 (P-1157): 2 skończone = 3 */, opis: 'F-20 oryginał po operacji' },
 ];
 describe('NOC-2 · luki zrzutów dla przejścia 04', () => {
   test.each(LUKI.map((x) => [x.scen, x.opis, x] as const))('%s %s', (_s, _o, x) => {
@@ -144,7 +144,8 @@ describe('NOC-2b · warianty podprzepływów ze zrzutem (parametr ZRZUT)', () =>
 
 /* NOC-3 · scenariusz 67 (P2-5b, P-373 wariant B; F-09, design-spec.md:905): w trybie „rząd w trakcie” pasek pod wzorem (iPhone pionowo) podpisuje liczbę „current row”
  *       (`licznik-podpis`, WzorLicznik.tsx:30) i nie ma linii „Now working row n” (`licznik-teraz-rzad`); w trybie „skończone” odwrotnie. Do #139 nie było scenariusza
- *       (raport 138: „P2-5b niepotwierdzone”). Kolejność kroków: wzór otwarty w „skończone” (linia jest, podpisu nie ma) → zmiana znaczenia → ten sam wzór w „w trakcie”. */
+ *       (raport 138: „P2-5b niepotwierdzone”). Kolejność kroków od ZM-21 (P-1157, ES1 — nowy licznik startuje w „rząd w trakcie”, PU-026 1.0.2): wzór otwarty
+ *       w „w trakcie” (podpis „current row”, linii nie ma) → zmiana znaczenia na „Rows finished” → ten sam wzór w „skończone” (linia jest, podpisu nie ma). */
 describe('NOC-3 · 67: podpis „current row” w pasku pod wzorem (P2-5b)', () => {
   test('scenariusz istnieje, jest informacyjny (bez tagu podstawowy) i ma tag BR-LIC-012-S1', () => {
     const p = plik('67');
@@ -153,7 +154,7 @@ describe('NOC-3 · 67: podpis „current row” w pasku pod wzorem (P2-5b)', () 
     expect((s.naglowek.tags ?? []).map(String)).toEqual(expect.arrayContaining(['BR-LIC-012-S1', 'wzor']));
     expect((s.naglowek.tags ?? []).map(String)).not.toContain('podstawowy');
   });
-  test('w „skończone”: linia „Now working row” jest, podpisu „current row” nie ma — w „w trakcie”: odwrotnie, podpis dosłownie „current row”', () => {
+  test('w „w trakcie” (domyślnie od ZM-21): podpis dosłownie „current row”, linii „Now working row” nie ma — w „skończone”: odwrotnie', () => {
     const l = lista('67');
     // wzór otwiera podprzepływ (menu ••• → Pattern → źródło testowe PDF); `kroki` nie rozwija runFlow, więc kotwicą jest jego wywołanie
     const wzor = l.findIndex((k) => k.nazwa === 'runFlow' && JSON.stringify(k.arg).includes('otworz-wzor-pdf'));
@@ -161,15 +162,17 @@ describe('NOC-3 · 67: podpis „current row” w pasku pod wzorem (P2-5b)', () 
     const znaczenie = l.findIndex((k, i) => i > wzor && k.nazwa === 'tapOn' && idy(k).includes('menu-znaczenie'));
     expect(znaczenie).toBeGreaterThan(wzor);
     const po = (od: number, doI: number, nazwa: string, id: string) => l.slice(od, doI).filter((k) => k.nazwa === nazwa && idy(k).includes(id));
-    // przed zmianą znaczenia
-    expect(po(wzor, znaczenie, 'assertVisible', 'licznik-teraz-rzad').length).toBeGreaterThan(0);
-    expect(po(wzor, znaczenie, 'assertNotVisible', 'licznik-podpis').length).toBeGreaterThan(0);
-    // po zmianie: podpis dosłownie „current row” (Maestro dopasowuje cały tekst), w widoku wzoru
+    // przed zmianą znaczenia (tryb domyślny „w trakcie”): podpis dosłownie „current row” (Maestro dopasowuje cały tekst), bez linii
+    const podpis = po(wzor, znaczenie, 'assertVisible', 'licznik-podpis');
+    expect(podpis.length).toBeGreaterThan(0);
+    expect(podpis[0].arg.text).toBe('current row');
+    expect(po(wzor, znaczenie, 'assertNotVisible', 'licznik-teraz-rzad').length).toBeGreaterThan(0);
+    // zmiana na „Rows finished” (testID, nie tekst) i ten sam wzór w „skończone”: linia jest, podpisu nie ma
+    expect(l.slice(znaczenie).some((k) => k.nazwa === 'tapOn' && idy(k).includes('wybor-znaczenie-skonczone'))).toBe(true);
     const wzorPo = l.findIndex((k, i) => i > znaczenie && ['extendedWaitUntil', 'assertVisible'].includes(k.nazwa) && idy(k).includes('wzor-widok'));
     expect(wzorPo).toBeGreaterThan(znaczenie);
-    const podpis = l.slice(wzorPo).find((k) => k.nazwa === 'assertVisible' && idy(k).includes('licznik-podpis'));
-    expect(podpis?.arg.text).toBe('current row');
-    expect(l.slice(wzorPo).some((k) => k.nazwa === 'assertNotVisible' && idy(k).includes('licznik-teraz-rzad'))).toBe(true);
+    expect(l.slice(wzorPo).some((k) => k.nazwa === 'assertVisible' && idy(k).includes('licznik-teraz-rzad'))).toBe(true);
+    expect(l.slice(wzorPo).some((k) => k.nazwa === 'assertNotVisible' && idy(k).includes('licznik-podpis'))).toBe(true);
     expect(l.slice(wzorPo).some((k) => k.nazwa === 'takeScreenshot')).toBe(true);
   });
 });

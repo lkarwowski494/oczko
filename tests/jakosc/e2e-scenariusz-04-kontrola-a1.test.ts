@@ -25,10 +25,10 @@ describe('E2-136-A1 · krok kontrolny po pierwszym +1 po −1 (scenariusz 04)', 
     expect(l[iPlus + 1]?.nazwa).toBe('takeScreenshot');
     expect(String(l[iPlus + 1].arg)).toBe('04-po-plus-po-minus');
   });
-  test('pierwsza asercja po zrzucie to wartość licznika „1” (P-091 9a, bez zmiany oczekiwania)', () => {
+  test('pierwsza asercja po zrzucie to wartość licznika „2” (1 skończony, ZM-21; P-091 9a, bez zmiany oczekiwania poza regułą)', () => {
     const a = l[iPlus + 2];
     expect(a?.nazwa).toBe('assertVisible');
-    expect(a.arg).toEqual({ id: 'licznik-wartosc', text: '1' });
+    expect(a.arg).toEqual({ id: 'licznik-wartosc', text: '2' }); // ZM-21 (P-1157): 1 skończony = 2
   });
   test('zaraz po niej opcjonalna asercja panelu pomiaru E2E „n = 1” (P-367: diagnoza bez nowego źródła porażki bramki)', () => {
     const a = l[iPlus + 3];

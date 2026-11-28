@@ -23,7 +23,7 @@ tags:
 - runFlow: { file: subflows/dodaj-czesc-cel.yaml, env: { CEL: "320" } }
 - runFlow: { file: subflows/wpisz-wartosc.yaml, env: { WARTOSC: "140" } }
 - runFlow: { file: subflows/restart.yaml, env: { TERAZ: "2026-10-22T19:30:00" } }
-- assertVisible: { id: "licznik-wartosc", text: "140" }
+- assertVisible: { id: "licznik-wartosc", text: "141" }
 # --- termin 4 listopada (jak 35) ---
 - tapOn: { id: "licznik-projekt-wejscie" }
 - scrollUntilVisible: { element: { id: "projekt-termin" } }
@@ -78,7 +78,7 @@ tags:
 - assertVisible: { id: "licznik-projekt", text: "Vest" }
 - runFlow: subflows/odstep.yaml
 - tapOn: { id: "licznik-plus" }
-- assertVisible: { id: "licznik-wartosc", text: "1" }
+- assertVisible: { id: "licznik-wartosc", text: "2" }
 - tapOn: { id: "nav-wstecz" }
 - extendedWaitUntil: { visible: { id: "nav-projekty" }, timeout: 20000 }
 - tapOn: { id: "nav-projekty" }
@@ -89,3 +89,4 @@ tags:
 - assertNotVisible: { id: "projekty-wiersz", index: 1, text: ".*Today:.*" }
 - assertNotVisible: { id: "projekty-wiersz", index: 2 }
 - takeScreenshot: 108-lista-termin-nad-bez-terminu
+# ZM-21 (P-1157, ES1, run 46158712047): nowy licznik startuje w „rząd w trakcie” — duża liczba = skończone + 1; asercje wartości licznika i karty „Dziś” przesunięte o +1 (wartość oczekiwana zmieniona, asercje zostają).

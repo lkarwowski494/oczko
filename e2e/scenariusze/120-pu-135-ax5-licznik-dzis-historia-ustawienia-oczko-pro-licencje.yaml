@@ -21,10 +21,10 @@ tags:
 - runFlow: { file: subflows/dodaj-czesc-cel.yaml, env: { CEL: "2" } }
 # --- licznik z „Next part” ---
 - tapOn: { id: "licznik-plus" }
-- assertVisible: { id: "licznik-wartosc", text: "1" }
+- assertVisible: { id: "licznik-wartosc", text: "2" }
 - runFlow: subflows/odstep.yaml
 - tapOn: { id: "licznik-plus" }
-- assertVisible: { id: "licznik-wartosc", text: "2" }
+- assertVisible: { id: "licznik-wartosc", text: "3" }
 - assertVisible: { id: "licznik-nastepna-czesc" }
 - assertVisible: { id: "licznik-plus" }
 - assertVisible: { id: "licznik-minus" }
@@ -73,3 +73,4 @@ tags:
 - assertVisible: { id: "oferty-przywroc" }
 - tapOn: { id: "oferty-nie-teraz" } # stały pasek przycisków (P-608 G3, jak 06)
 - assertVisible: { id: "ustawienia-oczko-pro" }
+# ZM-21 (P-1157, ES1, run 46158712047): nowy licznik startuje w „rząd w trakcie” — duża liczba = skończone + 1; asercje wartości licznika i karty „Dziś” przesunięte o +1 (wartość oczekiwana zmieniona, asercje zostają).

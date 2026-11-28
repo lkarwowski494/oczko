@@ -22,26 +22,26 @@ tags:
 - assertVisible: { id: "dzis-plus" }
 - assertNotVisible: "Oczko Pro.*"
 - tapOn: { id: "dzis-plus" }
-- assertVisible: { id: "dzis-wartosc", text: "1" }
+- assertVisible: { id: "dzis-wartosc", text: "2" }
 - assertNotVisible: { id: "oferty-ekran" }
 - assertNotVisible: "Oczko Pro.*"
 - tapOn: { id: "dzis-kontynuuj" }
-- assertVisible: { id: "licznik-wartosc", text: "1" }
+- assertVisible: { id: "licznik-wartosc", text: "2" }
 - assertNotVisible: "Oczko Pro.*"
 # odstęp > okno strażnika (6 s), żeby pierwsze +1 nie weszło do serii (baner „Undo 3 rows”, nie 4)
 - extendedWaitUntil: { visible: { id: "e2e-nigdy" }, timeout: 6500, optional: true }
 - tapOn: { id: "licznik-plus", repeat: 3, delay: 150 }
-- assertVisible: { id: "licznik-wartosc", text: "4" }
+- assertVisible: { id: "licznik-wartosc", text: "5" }
 - assertNotVisible: "Oczko Pro.*"
 - tapOn: { id: "baner-serii-cofnij" }
-- assertVisible: { id: "licznik-wartosc", text: "1" }
+- assertVisible: { id: "licznik-wartosc", text: "2" }
 - assertNotVisible: "Oczko Pro.*"
 - scrollUntilVisible: { element: { id: "licznik-historia" }, direction: DOWN, timeout: 30000 } # AX5 i mały ekran: rząd akcji pod notatką bywa poza ekranem (testid.md:158)
 - tapOn: { id: "licznik-historia" }
 - assertVisible: { id: "historia-lista" }
 - assertNotVisible: "Oczko Pro.*"
 - tapOn: { id: "arkusz-zamknij" }
-- assertVisible: { id: "licznik-wartosc", text: "1" }
+- assertVisible: { id: "licznik-wartosc", text: "2" }
 - tapOn: { id: "licznik-menu" }
 - assertVisible: { id: "menu-nazwa" }
 - assertNotVisible: "Oczko Pro.*"
@@ -50,3 +50,4 @@ tags:
 - assertNotVisible: "Oczko Pro.*"
 - assertNotVisible: { id: "oferty-ekran" }
 - takeScreenshot: 12-bez-oferty
+# ZM-21 (P-1157, ES1, run 46158712047): nowy licznik startuje w „rząd w trakcie” — duża liczba = skończone + 1; asercje wartości licznika i karty „Dziś” przesunięte o +1 (wartość oczekiwana zmieniona, asercje zostają).

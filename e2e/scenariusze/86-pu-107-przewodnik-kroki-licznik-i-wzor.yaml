@@ -22,7 +22,7 @@ tags:
 - extendedWaitUntil: { visible: { id: "przewodnik" }, timeout: 20000 }
 - scrollUntilVisible: { element: { id: "przewodnik-krok-2-pokaz" }, direction: DOWN, timeout: 30000 }
 - tapOn: { id: "przewodnik-krok-2-pokaz" }
-- extendedWaitUntil: { visible: { id: "licznik-wartosc", text: "0" }, timeout: 20000 }
+- extendedWaitUntil: { visible: { id: "licznik-wartosc", text: "1" }, timeout: 20000 }
 - assertVisible: { id: "licznik-plus" }
 - assertNotVisible: { id: "menu-nazwa" } # menu ••• nie otwarte
 - takeScreenshot: 86-krok-2-licznik
@@ -36,3 +36,4 @@ tags:
 - tapOn: { id: "nav-wstecz" }
 - extendedWaitUntil: { visible: { id: "przewodnik" }, timeout: 20000 }
 - assertNotVisible: { id: "wzor-widok" }
+# ZM-21 (P-1157, ES1, run 46158712047): nowy licznik startuje w „rząd w trakcie” — duża liczba = skończone + 1; asercje wartości licznika i karty „Dziś” przesunięte o +1 (wartość oczekiwana zmieniona, asercje zostają).

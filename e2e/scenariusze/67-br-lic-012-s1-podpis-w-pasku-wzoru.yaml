@@ -4,6 +4,8 @@
 # → ikona „Pattern” w pasku licznika → ten sam wzór w „w trakcie”: podpis „current row”, bez linii → +1 → 14, podpis zostaje.
 # Telefon pionowo = pasek pod wzorem (`wzor-pasek-licznika`); kolumna obok (iPad poziomo) pokryta w Jest (`tests/ekrany/wzor-przegladarka.test.tsx`, P2-5b). Informacyjnie do pierwszego
 # zielonego przebiegu (P-091); bez tagu podstawowy.
+# ZM-21 (P-1157, ES1, run 46158712047; PU-026, PU-353 w 1.0.2): nowy licznik startuje w „rząd w trakcie”, więc kolejność odwrócona — najpierw wzór w „w trakcie”
+# (13, podpis „current row”, bez linii; +1 → 14), potem ••• → „Rows finished” (13 skończonych: 13 i „Now working row 14”, bez podpisu). Te same asercje obu trybów.
 appId: com.apps4brew.knitting
 name: "BR-LIC-012/S1 · Pasek pod wzorem: „skończone” — „Now working row 13”; „rząd w trakcie” — podpis „current row” zamiast linii (P2-5b)"
 tags:
@@ -17,30 +19,9 @@ tags:
     env:
       TERAZ: "2026-11-12T19:30:00"
 - runFlow: subflows/projekt-roboczy.yaml
-- runFlow: { file: subflows/wpisz-wartosc.yaml, env: { WARTOSC: "12" } }
-# --- wzór w trybie „skończone”: linia jest, podpisu nie ma ---
+- runFlow: { file: subflows/wpisz-wartosc.yaml, env: { WARTOSC: "12" } } # 12 skończonych → 13 (podprzepływ asercją WARTOSC + 1)
+# --- wzór w trybie „rząd w trakcie” (domyślny od ZM-21): podpis zamiast linii ---
 - runFlow: subflows/otworz-wzor-pdf.yaml
-- assertVisible: { id: "wzor-pasek-licznika" }
-- assertVisible: { id: "licznik-wartosc", text: "12" }
-- assertVisible: { id: "licznik-teraz-rzad", text: ".*row 13" } # testid.md:159: na makiecie TO BE linia łączy się z podpisem liczby („rzędy gotowe · teraz rząd N”), tekst en od 04 — asercja numeru rzędu, nie brzmienia
-- assertNotVisible: { id: "licznik-podpis" }
-- takeScreenshot: 67-wzor-skonczone
-# --- zmiana znaczenia na „rząd w trakcie” (jak scenariusz 56) ---
-- tapOn: { id: "nav-wstecz" }
-- assertVisible: { id: "licznik-plus" }
-- tapOn: { id: "licznik-menu" }
-- assertVisible: { id: "menu-znaczenie" }
-- tapOn: { id: "menu-znaczenie" }
-- assertVisible: "The row I’m on"
-- tapOn: { id: "wybor-znaczenie-w-trakcie" } # wyjątek P-404: testID zamiast tekstu
-- assertVisible: { text: "The row I’m on", selected: true }
-- tapOn: { id: "formularz-zapisz" }
-- assertVisible: { id: "licznik-wartosc", text: "13" }
-# --- ten sam wzór w „w trakcie”: podpis zamiast linii ---
-- scrollUntilVisible: { element: { id: "licznik-wzor" }, direction: DOWN, timeout: 30000 } # AX5 i mały ekran: rząd akcji pod notatką bywa poza ekranem (testid.md:158)
-- assertVisible: { id: "licznik-wzor" }
-- tapOn: { id: "licznik-wzor" }
-- extendedWaitUntil: { visible: { id: "wzor-widok" }, timeout: 30000 }
 - assertVisible: { id: "wzor-pasek-licznika" }
 - assertVisible: { id: "licznik-wartosc", text: "13" }
 - assertVisible: { id: "licznik-podpis", text: "current row" }
@@ -52,3 +33,24 @@ tags:
 - assertVisible: { id: "licznik-wartosc", text: "14" }
 - assertVisible: { id: "licznik-podpis", text: "current row" }
 - assertNotVisible: { id: "licznik-teraz-rzad" }
+# --- zmiana znaczenia na „skończone rzędy” (PU-026 1.0.2, kroki odwrotne; jak scenariusz 56) ---
+- tapOn: { id: "nav-wstecz" }
+- assertVisible: { id: "licznik-plus" }
+- tapOn: { id: "licznik-menu" }
+- assertVisible: { id: "menu-znaczenie" }
+- tapOn: { id: "menu-znaczenie" }
+- assertVisible: { text: "The row I’m on", selected: true }
+- tapOn: { id: "wybor-znaczenie-skonczone" } # wyjątek P-404: testID zamiast tekstu
+- assertVisible: { text: "Rows finished", selected: true }
+- tapOn: { id: "formularz-zapisz" }
+- assertVisible: { id: "licznik-wartosc", text: "13" }
+# --- ten sam wzór w „skończone”: linia jest, podpisu nie ma ---
+- scrollUntilVisible: { element: { id: "licznik-wzor" }, direction: DOWN, timeout: 30000 } # AX5 i mały ekran: rząd akcji pod notatką bywa poza ekranem (testid.md:158)
+- assertVisible: { id: "licznik-wzor" }
+- tapOn: { id: "licznik-wzor" }
+- extendedWaitUntil: { visible: { id: "wzor-widok" }, timeout: 30000 }
+- assertVisible: { id: "wzor-pasek-licznika" }
+- assertVisible: { id: "licznik-wartosc", text: "13" }
+- assertVisible: { id: "licznik-teraz-rzad", text: ".*row 14" } # testid.md:159: asercja numeru rzędu, nie brzmienia
+- assertNotVisible: { id: "licznik-podpis" }
+- takeScreenshot: 67-wzor-skonczone

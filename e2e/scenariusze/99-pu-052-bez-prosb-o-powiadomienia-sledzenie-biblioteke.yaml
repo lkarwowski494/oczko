@@ -29,10 +29,10 @@ tags:
 - assertNotVisible: ".*Would Like to Send You Notifications.*" # start
 - assertNotVisible: ".*Allow .* to track your activity.*"
 - tapOn: { id: "licznik-plus" }
-- assertVisible: { id: "licznik-wartosc", text: "1" }
+- assertVisible: { id: "licznik-wartosc", text: "2" }
 - runFlow: subflows/odstep.yaml
 - tapOn: { id: "licznik-minus" }
-- assertVisible: { id: "licznik-wartosc", text: "0" }
+- assertVisible: { id: "licznik-wartosc", text: "1" }
 - tapOn: { id: "licznik-projekt-wejscie" }
 - extendedWaitUntil: { visible: { id: "projekt-dodaj" }, timeout: 60000 }
 - scrollUntilVisible: { element: { id: "zdjecia-dodaj" }, direction: DOWN, timeout: 30000 }
@@ -51,3 +51,4 @@ tags:
 - assertNotVisible: ".*Would Like to Send You Notifications.*"
 - assertNotVisible: ".*Allow .* to track your activity.*"
 - takeScreenshot: 99-ustawienia
+# ZM-21 (P-1157, ES1, run 46158712047): nowy licznik startuje w „rząd w trakcie” — duża liczba = skończone + 1; asercje wartości licznika i karty „Dziś” przesunięte o +1 (wartość oczekiwana zmieniona, asercje zostają).
