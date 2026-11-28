@@ -1,0 +1,5 @@
+ES1 (KO-252) — npm run verify, 2026-11-28, drzewo = 727014ca + dokumenty ES1 (docs/decyzje.md P-1157…P-1160, docs/jakosc/es1-*.md); kod aplikacji = 3706f1f5 (git diff --exit-code 3706f1f5 -- src app modules: 0)
+typecheck, typecheck:testy, lint, jakosc:kontrole (błędy: 0), jest:
+Test Suites: 777 passed, 777 total
+Tests:       8610 passed, 8610 total
+exit 0
