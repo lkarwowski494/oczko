@@ -120,6 +120,7 @@ Na innym koncie: sesje, przypomnienia i koszty ze starego konta nie są widoczne
 ## Sesje
 | Litera | ID | Rola, tryb | Gałąź @ SHA | Kontekst % | Koszt USD | Stan |
 |---|---|---|---|---|---|---|
+| ES2 | session_01T66VBvGn6HJohyFUoxngFk | 07 fix (sonnet) — czerwone e2e na kandydacie 1e899a31, druga partia (KO-255) | claude/es2-e2e-1-0-2-2026-11-28 od 1e899a31 | 0 | 0 | start 21:31 28.11; polecenie `polecenia/ES2.md` @ bd8e781f; pula P-1165…1168; pułap 6 USD (STOP 7,8) |
 | MS2 | session_01T66VBwNhpWKhrEzuY8s7Q1 | 08 fix (sonnet) — scalenie ES1+FX2 = kandydat 1.0.2 (KO-254) | claude/ms2-kandydat-1-0-2-2026-11-28 @ 1e899a31 | 11 | 0,56 | **przyjęta 18:40, integracja ff → 1e899a31, zarchiwizowana**; start 18:27 28.11; polecenie `polecenia/MS2.md` @ a554c8e1; pula P-1164; pułap 2 USD (STOP 2,6) |
 | FX2 | session_01T66VBxCm3wiNyftq7CmV3b | 08 fix (sonnet) — R1 karta Dziś w_trakcie, R2 Wpisz numer rzędu (KO-253) | claude/fx2-regresje-1-0-2-2026-11-28 @ daadba88 | 21 | 2,21 | **przyjęta 18:25 (scalenie z ES1), zarchiwizowana**; start 18:05 28.11; polecenie `polecenia/FX2.md` @ e6a39fda; pula P-1161…1163; pułap 4 USD (STOP 5,2) |
 | ES1 | session_01T66VBz63nWVjvXPEgJcBN4 | 07 fix (opus) — czerwone e2e 1.0.2: diagnoza i scenariusze (KO-252) | claude/es1-e2e-1-0-2-2026-11-28 @ 9c1c74f5 | ~20 | ? (opus; koszt nieodczytany) | **przyjęta 18:30, zarchiwizowana 18:40 (niewypchnięta praca po mojej wiadomości „A” porzucona — zgodnie z wycofaniem R2; wypchnięty stan = zachowanie B, spójny z FX2)**; start 17:57 28.11; polecenie `polecenia/ES1.md` @ 83afdd8f; pula P-1157…1160; pułap 10 USD (STOP 13) |
@@ -463,3 +464,4 @@ Na innym koncie: sesje, przypomnienia i koszty ze starego konta nie są widoczne
 | 28.11 18:40 | MS2, M9 | **MS2 1e899a31 przyjęta** (19 commitów 4e41611a..1e899a31 noreply, 0 trailerów; konflikt tylko decyzje.md; verify 8618 kod 0 wg sesji). **Integracja ff → 1e899a31 = kandydat 1.0.2** (kod + tłumaczenia + bramka JQ1 + wersja WY3 + scenariusze ES1 + regresje FX2) → Jakość · iOS rusza (wieczór). Doba ≈ 128 USD (ES1 nieodczytany). | iOS 1e899a31 → zgoda właściciela |
 | 28.11 20:46 | M9 (kontrola E2) | Jakość · iOS **46176830318** na 1e899a31: in_progress (start 18:37, e2e od ~19:04). Kontrola 21:30. | iOS |
 | 28.11 21:35 | M9 (kontrola E2) | **Jakość · iOS 46176830318 (1e899a31): failure** (koniec 21:02) → KO-255, ES2 (07 fix, sonnet). Zgoda na build przesuwa się na 29.11. | ES2 |
+| 28.11 21:32 | M9 | **ES2 start** session_01T66VBvGn6HJohyFUoxngFk. Kontrola 22:45. Następny wolny: P-1169, KO-256. | ES2 |
