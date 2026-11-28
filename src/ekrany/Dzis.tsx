@@ -89,7 +89,7 @@ export function Dzis(p: PropsDzis): React.ReactElement {
   const bezMiejsca = dane?.miejsce === 'lista';
   const pierwszy = !bezMiejsca && s.projekt === null && s.skonczone === 0;
   const zawczasu = s.limit.rodzaj === 'zawczasu';
-  const liczba = s.znaczenie === 'w_trakcie' ? s.dziergany : s.skonczone;
+  const liczba = s.znaczenie === 'w_trakcie' && !oczka ? s.dziergany : s.skonczone; // oczka nie mają rzędu w robocie (FX2 R3)
   const etykietaPlus = oczka ? t('licznik.plus_a11y_oczka') : pierwszy ? t('licznik.plus')
     : s.przypomnienie ? t('licznik.plus_a11y_instrukcja', { n: nrRobocza, tekst: s.przypomnienie.tekst }) : t('licznik.plus_a11y', { n: nrRobocza });
   const czesc = s.czesc ?? t('licznik.tytul_roboczy');

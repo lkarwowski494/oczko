@@ -190,8 +190,10 @@ export async function caloscCzesci(baza: PortBazy, czescId: string): Promise<num
 /**
  * Znaczenie dla nowego licznika w projekcie (ZM-21, P-1090 (1)): znaczenie licznika projektu z najnowszym zdarzeniem (`czas_ms`, P-1115);
  * projekt bez zdarzeń → ZNACZENIE_NOWEGO_LICZNIKA. Kosz nie liczy się jako „ostatnio używany”.
+ * Licznik oczek nie ma rzędu w robocie (BR-LIC-006, F-04): zawsze `skonczone` (FX2 R3, KO-253).
  */
-export async function znaczenieNowegoLicznika(tx: PortBazy, projektId: string): Promise<'skonczone' | 'w_trakcie'> {
+export async function znaczenieNowegoLicznika(tx: PortBazy, projektId: string, rodzaj = 'rzedy'): Promise<'skonczone' | 'w_trakcie'> {
+  if (rodzaj === 'oczka') return 'skonczone';
   const [w] = await wiersze(tx.all(
     `SELECT l.znaczenie FROM licznik l JOIN czesc c ON c.id = l.czesc_id JOIN zdarzenie z ON z.licznik_id = l.id
       WHERE c.projekt_id = ? AND l.usunieto_ms IS NULL AND c.usunieto_ms IS NULL ORDER BY z.czas_ms DESC, z.id DESC LIMIT 1`, [projektId]), 'znaczenieNowegoLicznika');

@@ -83,7 +83,7 @@ export function Licznik(p: PropsLicznika): React.ReactElement {
     zagraj('minus');
   }
 
-  const liczba = s.znaczenie === 'w_trakcie' ? s.dziergany : s.skonczone;
+  const liczba = s.znaczenie === 'w_trakcie' && !oczka ? s.dziergany : s.skonczone; // oczka nie mają rzędu w robocie (FX2 R3)
   // Kategorie dostępności (04 fix-8 wariant (d), P-275 (3)): podpis +1 tylko w etykiecie VoiceOver (scen. 30); układ AX z makiety `licznik-*-ax5`:
   // nazwa i część, dzianina jako pas, liczba, notatka, akcje jako lista, „+1” nad „−1” na pełną szerokość.
   const okno = useWindowDimensions();
