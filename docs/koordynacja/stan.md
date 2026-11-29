@@ -120,6 +120,7 @@ Na innym koncie: sesje, przypomnienia i koszty ze starego konta nie są widoczne
 ## Sesje
 | Litera | ID | Rola, tryb | Gałąź @ SHA | Kontekst % | Koszt USD | Stan |
 |---|---|---|---|---|---|---|
+| ES3 | session_01T66VBxQK5xZyXoPgZ1NvZ8 | 07 fix (sonnet) — bramka 31 NFR-WYD-001 i PU-008 na a86117f4 (KO-257) | claude/es3-bramka-1-0-2-2026-11-29 | — | — | **w toku**; start 00:44 29.11; polecenie `polecenia/ES3.md` @ ea608dce; pula P-1171…1173; pułap 4 USD (STOP 5,2) |
 | FX3 | session_01T66VByPie69kH7xAXe7onp | 08 fix (sonnet) — R4 pasek ofert Pro ucięty (KO-256) | claude/fx3-pasek-pro-2026-11-28 @ efdd079e | 15 | 0,78 | **przyjęta 21:56 (ES2 scala), zarchiwizowana**; start 21:40 28.11; polecenie `polecenia/FX3.md` @ 64044a21; pula P-1169…1170; pułap 3 USD (STOP 3,9) |
 | ES2 | session_01T66VBvGn6HJohyFUoxngFk | 07 fix (sonnet) — czerwone e2e na kandydacie 1e899a31, druga partia (KO-255) | claude/es2-e2e-1-0-2-2026-11-28 @ a86117f4 | 32 | 3,84 | **przyjęta 22:05, integracja ff → a86117f4, zarchiwizowana**; start 21:31 28.11; polecenie `polecenia/ES2.md` @ bd8e781f; pula P-1165…1168; pułap 6 USD (STOP 7,8) |
 | MS2 | session_01T66VBwNhpWKhrEzuY8s7Q1 | 08 fix (sonnet) — scalenie ES1+FX2 = kandydat 1.0.2 (KO-254) | claude/ms2-kandydat-1-0-2-2026-11-28 @ 1e899a31 | 11 | 0,56 | **przyjęta 18:40, integracja ff → 1e899a31, zarchiwizowana**; start 18:27 28.11; polecenie `polecenia/MS2.md` @ a554c8e1; pula P-1164; pułap 2 USD (STOP 2,6) |
