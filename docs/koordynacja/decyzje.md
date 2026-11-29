@@ -312,3 +312,6 @@ FX4 rozwiązała PU-008 i 31 (zielone), ale P-282 (Word z panelu E2E, bramka) pa
 
 ## KO-260 (29.11.2026 03:54, M9) — ponowienie cz. 2 na 3258b386 (wyjątek nazwany od P-091 9a)
 Dowód ES4: obie porażki P-282 to zastoje maszyny (konwersja 70,6 s vs 4,9 s tego samego pliku; zawieszenie UI 17 s przed Wordem); FX4 poza ścieżką. Opcje: A) ponowić zadania z porażką (0 zł, ~1,5 h; ryzyko ponownego zastoju konwersji); B) diagnoza 08 konwersji przed ponowieniem (nie odblokowuje kandydata); C) rozbić scen. 53 (nowy SHA, pełny przebieg; odrzucone). Wybrane A. Tańsza kontrola: drugi czerwony P-282 → B, nie trzecie uruchomienie. PU-057 „1 page” → 08 w 1.0.3.
+
+## KO-261 (29.11.2026 05:50, M9) — kandydat 1.0.2 = 015d1b8b; W2 przez dispatch
+Kod 015d1b8b = 3258b386 (bramka zielona po KO-260); różnica tylko docs (ES4, krok PU-008 w protokole 1261). Bramka `testflight.mjs bramka` wymaga zielonego Jakość · iOS na dokładnym SHA, push docs go nie uruchamia → dispatch `jakosc-ios.yml` na integracji. Alternatywa: build z gałęzi na 3258b386 (bez dodatkowych 100 min, ale nowa reguła w `release` i protokół F poza commitem buildu) — odrzucona.
