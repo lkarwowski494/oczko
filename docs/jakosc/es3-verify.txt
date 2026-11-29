@@ -1,0 +1,8 @@
+ES3 · npm run verify na stanie a86117f4 + dokumenty ES3 (docs/jakosc/es3-e2e.md, es3-stan.md, es3-verify.txt, P-1171…P-1173 w docs/decyzje.md), 2026-11-29 (Node v22.23.5)
+SHA bazowy: a86117f4; kod aplikacji, scenariusze, testy i workflowy bez zmian (git diff --exit-code a86117f4 -- src app modules e2e tests .github scripts = kod 0)
+Komenda: npm run verify = typecheck && typecheck:testy && lint && jakosc:kontrole && npm test
+Kod wyjścia: 0 (przebieg na końcowym stanie dokumentów; pierwszy przebieg tej sesji też kod 0, te same liczby)
+Test Suites: 781 passed, 781 total
+Tests:       8654 passed, 8654 total
+Snapshots:   0 total
+Time:        195.951 s, estimated 210 s
