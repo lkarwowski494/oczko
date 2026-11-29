@@ -60,6 +60,11 @@ test('opis panelu: bez rozjazdu „stroke mismatches: 0”, z rozjazdem licznik 
   expect(opisRozjazduZakreslen({ rozjazdy: 0, ostatni: '' })).toBe('stroke mismatches: 0');
   expect(opisRozjazduZakreslen({ rozjazdy: 2, ostatni: 'zmiana strona=1 platno=3 dane=1' })).toBe('stroke mismatches: 2; last: zmiana strona=1 platno=3 dane=1');
 });
+test('FX4 (KO-258): opis panelu niesie ostatni zapis pliku oczekującego („saved: …”), bez zapisu nic nie dopisuje', () => {
+  expect(opisRozjazduZakreslen({ rozjazdy: 0, ostatni: '', zapisane: 'strona=0 zakreslenia=2' })).toBe('stroke mismatches: 0; saved: strona=0 zakreslenia=2');
+  expect(opisRozjazduZakreslen({ rozjazdy: 1, ostatni: 'cofniecie strona=0 platno=2 dane=1', zapisane: 'strona=0 zakreslenia=1' })).toBe('stroke mismatches: 1; last: cofniecie strona=0 platno=2 dane=1; saved: strona=0 zakreslenia=1');
+  expect(opisRozjazduZakreslen({ rozjazdy: 0, ostatni: '', zapisane: '' })).toBe('stroke mismatches: 0');
+});
 test('build wydania (`diagnostykaE2e` = null): panelu `e2e-wzor-rozjazdy` nie ma, zdarzenie z rozjazdem niczego nie pokazuje', async () => {
   mockTryb.paneleE2e = null;
   mockTryb.diagnostykaE2e = null;

@@ -1,0 +1,13 @@
+	 Executed 8 tests, with 0 failures (0 unexpected) in 0.002 (0.002) seconds
+	 Executed 3 tests, with 0 failures (0 unexpected) in 0.002 (0.002) seconds
+	 Executed 3 tests, with 0 failures (0 unexpected) in 0.0 (0.0) seconds
+/home/user/oczko/modules/oczko-wzor/Pakiet/Tests/OczkoWzorLogikaTests/PolitykaZapisuRysunkuTests.swift:14: error: PolitykaZapisuRysunkuTests.testCofniecieZapisujeOdRazu : XCTAssertTrue failed - 
+/home/user/oczko/modules/oczko-wzor/Pakiet/Tests/OczkoWzorLogikaTests/PolitykaZapisuRysunkuTests.swift:17: error: PolitykaZapisuRysunkuTests.testKoniecNarzedziaZapisujeTylkoGdyStronaCzeka : XCTAssertTrue failed - 
+/home/user/oczko/modules/oczko-wzor/Pakiet/Tests/OczkoWzorLogikaTests/PolitykaZapisuRysunkuTests.swift:8: error: PolitykaZapisuRysunkuTests.testZatwierdzonaKreskaPozaPociagnieciemZapisujeOdRazu : XCTAssertTrue failed - 
+	 Executed 4 tests, with 3 failures (0 unexpected) in 0.0 (0.0) seconds
+	 Executed 3 tests, with 0 failures (0 unexpected) in 0.0 (0.0) seconds
+/home/user/oczko/modules/oczko-wzor/Pakiet/Tests/OczkoWzorLogikaTests/PolitykaZapisuRysunkuTests.swift:50: error: ZabicieProcesuPoKresceTests.testKreskaZaraPrzedZabiciemProcesuJestNaDysku : XCTAssertEqual failed: ("nil") is not equal to ("Optional("AC")") - na dysku ma być stan z ostatniej kreski (2 zakreślenia), nie sprzed niej
+	 Executed 7 tests, with 0 failures (0 unexpected) in 0.211 (0.211) seconds
+	 Executed 5 tests, with 0 failures (0 unexpected) in 0.002 (0.002) seconds
+	 Executed 38 tests, with 4 failures (0 unexpected) in 0.219 (0.219) seconds
+	 Executed 38 tests, with 4 failures (0 unexpected) in 0.219 (0.219) seconds

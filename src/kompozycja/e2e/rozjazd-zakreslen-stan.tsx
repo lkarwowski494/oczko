@@ -4,11 +4,12 @@
 import React from 'react';
 import { Text } from 'react-native';
 
-export type RozjazdZakreslen = { readonly rozjazdy: number; readonly ostatni: string };
+/** `zapisane` (FX4, KO-258): opis ostatniego zapisu pliku oczekującego przez widok, np. „strona=0 zakreslenia=2”; brak = jeszcze nic nie zapisano. */
+export type RozjazdZakreslen = { readonly rozjazdy: number; readonly ostatni: string; readonly zapisane?: string };
 
 /** Wartość panelu `e2e-wzor-rozjazdy` (osobno, żeby test nie zależał od renderowania). */
 export const opisRozjazduZakreslen = (r: RozjazdZakreslen): string =>
-  r.rozjazdy > 0 ? `stroke mismatches: ${r.rozjazdy}; last: ${r.ostatni}` : 'stroke mismatches: 0';
+  (r.rozjazdy > 0 ? `stroke mismatches: ${r.rozjazdy}; last: ${r.ostatni}` : 'stroke mismatches: 0') + (r.zapisane ? `; saved: ${r.zapisane}` : '');
 
 /** Mały napis pod `e2e-wzor-notatki`; `pointerEvents="none"`, więc nie przechwytuje stuknięć. */
 export function PanelRozjazduZakreslen({ rozjazd }: { rozjazd: RozjazdZakreslen }): React.ReactElement {

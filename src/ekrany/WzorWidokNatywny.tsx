@@ -54,9 +54,9 @@ export type ParametryWidokuNatywnego = {
  * ZA1 (PU-008, KO-244): diagnostyka rozjazdu płótna z danymi tylko w buildzie E2E (`diagnostykaE2e`, panel `e2e-wzor-rozjazdy`). Stan żyje tu, nie w trasie (`app/wzor.tsx` jest przy limicie 20 KB);
  * w wydaniu `diagnostykaE2e` = null i nic się nie rysuje poza widokiem natywnym.
  */
-function ZDiagnostykaRozjazdu({ widok }: { widok: (zglos: (r: { rozjazdy: number; ostatni: string }) => void) => React.ReactElement }): React.ReactElement {
-  const [r, ustaw] = React.useState({ rozjazdy: 0, ostatni: '' });
-  const zglos = (n: { rozjazdy: number; ostatni: string }): void => ustaw((p) => (p.rozjazdy === n.rozjazdy && p.ostatni === n.ostatni ? p : n));
+function ZDiagnostykaRozjazdu({ widok }: { widok: (zglos: (r: { rozjazdy: number; ostatni: string; zapisane: string }) => void) => React.ReactElement }): React.ReactElement {
+  const [r, ustaw] = React.useState({ rozjazdy: 0, ostatni: '', zapisane: '' });
+  const zglos = (n: { rozjazdy: number; ostatni: string; zapisane: string }): void => ustaw((p) => (p.rozjazdy === n.rozjazdy && p.ostatni === n.ostatni && p.zapisane === n.zapisane ? p : n));
   return <>{widok(zglos)}{diagnostykaE2e && <diagnostykaE2e.PanelRozjazduZakreslen rozjazd={r} />}</>;
 }
 
@@ -84,7 +84,7 @@ export function widokNatywnyWzoru(p: ParametryWidokuNatywnego): React.ReactEleme
       onStrona={(e) => { p.ustawStrone({ n: e.nativeEvent.strona + 1, razem: e.nativeEvent.stron }); void zapamietajPozycjeWzoru(zw, { licznikId: lw.licznikId, wzorId: widok.wzorId, strona: e.nativeEvent.strona }); }} // zapis pozycji: nieudany zostaje we wpisie błędów (operacjaZapisu), wzór dalej działa
       onPowiekszenie={(e) => { if (e.nativeEvent.wzorId === widok.wzorId) void zapamietajPozycjeWzoru(zw, { licznikId: lw.licznikId, wzorId: widok.wzorId, powiekszenie: e.nativeEvent.powiekszenie }); }}
       onPierwszyRysik={() => { const po = poPierwszymRysiku({ narzedzie: p.narzedzie, tylkoRysik: p.tylkoRysik }, uklad.klasa); p.ustawNarzedzie(po.narzedzie); p.ustawRysik({ tylkoRysik: po.tylkoRysik }); }} // P-327 (a), P-360: bez narzędzia Pen (compact: Highlighter)
-      onZakreslenia={(e) => { p.ustawZakreslenia(e.nativeEvent.liczba); zglosRozjazd({ rozjazdy: e.nativeEvent.rozjazdy ?? 0, ostatni: e.nativeEvent.ostatni ?? '' }); }}
+      onZakreslenia={(e) => { p.ustawZakreslenia(e.nativeEvent.liczba); zglosRozjazd({ rozjazdy: e.nativeEvent.rozjazdy ?? 0, ostatni: e.nativeEvent.ostatni ?? '', zapisane: e.nativeEvent.zapisane ?? '' }); }}
       onStukniecie={(e) => { // przytrzymanie: pas staje w tym miejscu, rząd zostaje (S3); pierwszy znacznik pyta o kierunek (3a) i bierze rząd w robocie (S2)
         const n = e.nativeEvent;
         if (n.wzorId !== widok.wzorId) return;
