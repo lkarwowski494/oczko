@@ -309,3 +309,6 @@ Dowód ES3: scen. 31 p95 107 ms przez 2 odstające próbki z 20, reszta rozkład
 
 ## KO-259 (29.11.2026 03:47, M9) — bramka 53 P-282 (Word) czerwona na 3258b386 → ES4
 FX4 rozwiązała PU-008 i 31 (zielone), ale P-282 (Word z panelu E2E, bramka) padł w obu podejściach po raz pierwszy od 236/237. FX4 zmienia zapis rysunku przy przejściu w tło — teoretycznie może dotknąć otwarcia dokumentu, więc bez dowodu nie ponawiamy. Opcje: A) diagnoza 07 z artefaktu (2–4 USD, ~1 h); B) od razu ponowić cz. 2 (0 zł, ~2 h; ryzyko przykrycia regresji FX4). Wybrane A, jak KO-257.
+
+## KO-260 (29.11.2026 03:54, M9) — ponowienie cz. 2 na 3258b386 (wyjątek nazwany od P-091 9a)
+Dowód ES4: obie porażki P-282 to zastoje maszyny (konwersja 70,6 s vs 4,9 s tego samego pliku; zawieszenie UI 17 s przed Wordem); FX4 poza ścieżką. Opcje: A) ponowić zadania z porażką (0 zł, ~1,5 h; ryzyko ponownego zastoju konwersji); B) diagnoza 08 konwersji przed ponowieniem (nie odblokowuje kandydata); C) rozbić scen. 53 (nowy SHA, pełny przebieg; odrzucone). Wybrane A. Tańsza kontrola: drugi czerwony P-282 → B, nie trzecie uruchomienie. PU-057 „1 page” → 08 w 1.0.3.
