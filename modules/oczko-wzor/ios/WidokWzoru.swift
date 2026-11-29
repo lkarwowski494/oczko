@@ -243,6 +243,8 @@ final class WidokWzoru: ExpoView, PDFPageOverlayViewProvider, PKCanvasViewDelega
   /// (panel `e2e-wzor-rozjazdy` tylko w buildzie E2E); bez rozjazdu pola są 0 i puste, a zachowanie widoku się nie zmienia.
   private var rozjazdy = 0
   private var ostatniRozjazd = ""
+  /// FX4 (KO-258): opis ostatniego zapisu pliku oczekującego („strona=0 zakreslenia=2”) — panel E2E pokazuje, co wylądowało na dysku przed zabiciem procesu.
+  private var ostatniZapis = ""
   private var rysikZgloszony = false
   private var zKodu = false
   private var stronaDocelowa = 0
@@ -279,6 +281,7 @@ final class WidokWzoru: ExpoView, PDFPageOverlayViewProvider, PKCanvasViewDelega
     NotificationCenter.default.addObserver(self, selector: #selector(zmianaPowiekszenia), name: .PDFViewScaleChanged, object: pdf)
     NotificationCenter.default.addObserver(self, selector: #selector(zapiszTeraz), name: UIApplication.willResignActiveNotification, object: nil)
     NotificationCenter.default.addObserver(self, selector: #selector(zapiszTeraz), name: UIApplication.didEnterBackgroundNotification, object: nil)
+    NotificationCenter.default.addObserver(self, selector: #selector(zapiszTeraz), name: UIApplication.willTerminateNotification, object: nil) // FX4 (KO-258): zakończenie procesu z pierwszego planu; plik oczekujący odzyska JS (odzyskajRysunki)
   }
   deinit { NotificationCenter.default.removeObserver(self) }
 
@@ -386,7 +389,7 @@ final class WidokWzoru: ExpoView, PDFPageOverlayViewProvider, PKCanvasViewDelega
     historia[s] = h
     rysunki[s] = rys
     if let k = nakladki[s] { zKodu = true; k.plotno.drawing = rys; zKodu = false }
-    zaplanujZapis(s)
+    zaplanujZapis(s, .cofniecie)
     sprawdzPlotnoPoCofnieciu(s, proba: 0)
   }
   /// ZA1 (PU-008): w następnym obiegu pętli płótno cofniętej strony ma mieć tyle kresek co dane. Rozjazd (płótno zachowało cofniętą kreskę) → zdarzenie diagnostyczne
@@ -470,7 +473,7 @@ final class WidokWzoru: ExpoView, PDFPageOverlayViewProvider, PKCanvasViewDelega
     } else {
       rysunki[s] = c.drawing
     }
-    zaplanujZapis(s)
+    zaplanujZapis(s, .zmianaPlotna(trwaPociagniecie: wUzyciu.contains(s)))
     zaplanujOdswiezenie(s)
   }
   /// ZA1: płótno strony dostaje `rysunki[s]` po rozjeździe wykrytym w `canvasViewDrawingDidChange` — poza pociągnięciem, w następnym obiegu pętli.
@@ -512,12 +515,20 @@ final class WidokWzoru: ExpoView, PDFPageOverlayViewProvider, PKCanvasViewDelega
     wUzyciu.remove(c.tag)
     // Koniec narzędzia może przyjść przed zatwierdzeniem kreski w c.drawing: planuje tylko stronę, która już czeka (zmiana jest w danych).
     if doOdswiezenia.contains(c.tag) { zaplanujOdswiezenie(c.tag) }
+    if PolitykaZapisuRysunku.zapiszOdRazu(.koniecNarzedzia(czekaNaZapis: doZapisu.contains(c.tag))) { zapiszWNastepnymObiegu() } // FX4: pociągnięcie zakończone → zapis bez czekania na zegar
   }
-  private func zaplanujZapis(_ s: Int) {
+  /// FX4 (KO-258, PU-008): zegar `RYSUNEK_ZAPIS_MS` zostaje górnym limitem; kreska zatwierdzona poza pociągnięciem i cofnięcie zapisują się od razu (`PolitykaZapisuRysunku`),
+  /// bo zabicie procesu zaraz po kresce (SIGKILL, bez powiadomienia o tle) gubiło ostatnią sekundę — po restarcie 1 zakreślenie zamiast 2.
+  private func zaplanujZapis(_ s: Int, _ zdarzenie: PolitykaZapisuRysunku.Zdarzenie) {
     doZapisu.insert(s)
     zglosZakreslenia()
     zegar?.invalidate()
     zegar = Timer.scheduledTimer(withTimeInterval: Double(StaleWzoru.rysunekZapisMs) / 1000, repeats: false) { [weak self] _ in self?.zapiszTeraz() }
+    if PolitykaZapisuRysunku.zapiszOdRazu(zdarzenie) { zapiszWNastepnymObiegu() }
+  }
+  /// Poza delegatem płótna (PencilKit kończy zatwierdzanie kreski przed następnym obiegiem pętli).
+  private func zapiszWNastepnymObiegu() {
+    DispatchQueue.main.async { [weak self] in self?.zapiszTeraz() }
   }
   /// Rysunki zmienionych stron do plików w katalogu oczekujących → `onRysunek` (JS: zapiszRysunek, ADR-0012). Nazwa pliku niesie wzorId
   /// i stronę, więc plik zapisany przy zamykaniu ekranu (zdarzenie bez odbiorcy) JS odzyska przy następnym otwarciu (przegląd 2026-10-26).
@@ -547,6 +558,8 @@ final class WidokWzoru: ExpoView, PDFPageOverlayViewProvider, PKCanvasViewDelega
       try FileManager.default.createDirectory(at: k, withIntermediateDirectories: true)
       let u = k.appendingPathComponent("\(klucz.wzorId)__\(klucz.strona)__\(UUID().uuidString).pkdrawing")
       try dane.write(to: u, options: .atomic)
+      let zakreslen = (try? PKDrawing(data: dane))?.strokes.filter { $0.ink.inkType == .marker }.count ?? -1
+      self.ostatniZapis = "strona=\(klucz.strona) zakreslenia=\(zakreslen)"
       return u.path
     }
     for z in w.zapisane { onRysunek(["wzorId": z.wzorId, "strona": z.strona, "plikTymczasowy": z.sciezka, "oczekujace": w.oczekujace]) }
@@ -555,7 +568,7 @@ final class WidokWzoru: ExpoView, PDFPageOverlayViewProvider, PKCanvasViewDelega
   }
   private func zglosZakreslenia() {
     let n = rysunki.values.reduce(0) { $0 + $1.strokes.filter { $0.ink.inkType == .marker }.count }
-    onZakreslenia(["liczba": n, "rozjazdy": rozjazdy, "ostatni": ostatniRozjazd])
+    onZakreslenia(["liczba": n, "rozjazdy": rozjazdy, "ostatni": ostatniRozjazd, "zapisane": ostatniZapis])
   }
 
   // MARK: gesty i strony

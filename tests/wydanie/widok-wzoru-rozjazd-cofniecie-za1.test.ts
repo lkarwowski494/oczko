@@ -74,10 +74,10 @@ describe('ZA1 (PU-008): rozjazd płótna z danymi po cofnięciu jest wykrywany, 
   });
 
   test('zdarzenie diagnostyczne: licznik rozjazdów i opis ostatniego idą z `onZakreslenia`, liczba kresek bez zmiany', () => {
-    expect(zgloszenie).toMatch(/onZakreslenia\(\["liczba": n, "rozjazdy": rozjazdy, "ostatni": ostatniRozjazd\]\)/);
+    expect(zgloszenie).toMatch(/onZakreslenia\(\["liczba": n, "rozjazdy": rozjazdy, "ostatni": ostatniRozjazd, "zapisane": ostatniZapis\]\)/);
     expect(zgloszenie).toMatch(/\.filter \{ \$0\.ink\.inkType == \.marker \}\.count/);
     expect(swift).toMatch(/private var rozjazdy = 0/);
     expect(cialo(/private func zglosRozjazd\(_ opis: String\) \{/)).toMatch(/rozjazdy \+= 1/);
-    expect(indeks).toMatch(/onZakreslenia\?: \(e: NativeSyntheticEvent<\{ liczba: number; rozjazdy\?: number; ostatni\?: string \}>\)/);
+    expect(indeks).toMatch(/onZakreslenia\?: \(e: NativeSyntheticEvent<\{ liczba: number; rozjazdy\?: number; ostatni\?: string; zapisane\?: string \}>\)/);
   });
 });
