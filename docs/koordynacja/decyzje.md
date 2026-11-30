@@ -336,3 +336,6 @@ Właściciel: „A” (zgoda). Wykonanie: PB2 (08 + zadania 10) na gałęzi od 3
 
 ## KO-268 (30.11.2026 16:49, M9) — bramki dla buildu próbnego 1.0.3 (1265)
 (1) Bramka e2e: `pomin_bramke_e2e=true` z powodem — wyjątek nazwany: build nie idzie do recenzji, kod = 3258b386 (zielona bramka 46211151209) + prototyp za flagą; alternatywa dispatch jakosc-ios na gałęzi (~100 min, flaga i tak nieobecna w e2e) — odrzucona. (2) Bramka przypadków (protokół 1261 pusty): wyjątek 1261 w `wyjatki.json` tylko na gałęzi próby (P-1207), nie trafia na integrację; alternatywy: protokół 1261 przed próbą (zależny od właściciela), ukryty przełącznik w skrypcie (gorszy) — odrzucone. Tańsza kontrola zamiast żadnej: gałąź nigdy nie scalana, build wygaszany po zrzutach, do recenzji tylko ≥ 1271.
+
+## KO-269 (30.11.2026 17:16, M9) — IM1: implementacja 1.0.3 (U8-A, U13, U12)
+08 build od gałęzi TQ2 (testy przed kodem), bez czekania na scalenie integracji (przebieg iOS PU-057 w toku). Jedna sesja opus z kolejnością U8-A → U13 → U12 i domknięciem przy 30% (WG-38); alternatywa: trzy sesje sonnet równolegle — odrzucona, bo U12 i U13 dotykają tego samego `WidokWzoru.swift` (konflikty) i wspólnego Pakietu.
