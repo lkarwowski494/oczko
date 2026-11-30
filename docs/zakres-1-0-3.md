@@ -2,6 +2,8 @@
 
 Rola 03-zakres, tryb fix, moduł `zmiany-zakresu` (ZK2, 2026-11-30; gałąź `claude/zk2-zakres-1-0-3-2026-11-30` od 9c001ef0). Wiersze bramki: ZM-29…ZM-36 w `docs/scope-contract.md` („Zmiany zakresu”); decyzje: P-1181 (zakres i wynik bramki), P-1182 (forma U7-B), P-1183 (U11), P-1184 (formy U12, U13), P-1185 (bezpieczniki i kolejność). Wzór: `docs/zakres-1-0-2.md`.
 
+**Decyzja koordynatora KO-264 (2026-11-30, wg P-087, do weta właściciela):** wariant A — U11 na 1.1 (ZM-32 = PÓŹNIEJ); U7-B warunkowo (dowód z urządzenia przez build TestFlight z ukrytym przełącznikiem, jeśli 05 uzna to za możliwe; bez dowodu → 1.1); U12 warunkowo; U8-A, U13, PU-057 bez zmian.
+
 **Decyzja właściciela (2026-11-30 ok. 14:10 UTC, czat koordynatora, dosłownie): „Tak zacznij”** — start 1.0.3 równolegle z testem F buildu 1261 (KO-263); wstępny zakres koordynatora szedł do bramki, nie do odmowy. U8-A ma osobną decyzję właściciela z 2026-11-28 ok. 11:15 UTC: „U8 A, U9 A, 19A, 18A” (KO-234). PU-057 to błąd skierowany do 1.0.3 przez koordynatora (KO-260).
 
 **Źródło sygnałów:** wątek w polskiej grupie dziewiarskiej, 27.11 i 30.11.2026; sygnały 22, 24, 25, 26 i 27 pochodzą od jednej osoby (n=1, iPad poziomo), przypominacz ma 2 głosy (sygnały 10 i 21). Liczby to sygnał, nie dowód. Pełne brzmienie bez nazwisk: prywatne repo warsztatu (`11-wzrost/2026-11-24-fb/grupy.md`). Android i Garmin poza zakresem (P-011).
@@ -15,7 +17,7 @@ Apetyt (polecenie ZK2): jedna wersja ≈ tydzień pracy agentów + jeden test F 
 | U7-B | ZM-29 | przechodzi warunkowo (dowód z urządzenia) | 05 → (sprawdzenie na urządzeniu) → 07 → 08 Swift → 09 | 0,5–1 dnia + 1 build TestFlight (≈ 100 min CI) | 5–10 min na urządzeniu + 5 min F | wysokie (platforma) |
 | U8-A | ZM-30 | przechodzi | 04 i 05 (migracja 0003) → 07 → 08 → 09 | 0,25–0,75 dnia (3–4 h wg P-1093, ×0,7–1,5) | 5 min F | niskie–średnie (migracja) |
 | PU-057 | ZM-31 | poprawka błędu | 08 (diagnoza od razu) → 07 → 08 | 0,5–1 dnia | 3 min F | średnie (WKWebView) |
-| U11 | ZM-32 | rekomendacja 1.1 | (gdyby 1.0.3) 01 → 06 → 04 i 05 → 07 → 08 → 09 | (0,75–1,25 dnia) | (5 min F) | wysokie (reguła RD-21) |
+| U11 | ZM-32 | 1.1 (KO-264) | (gdyby 1.0.3) 01 → 06 → 04 i 05 → 07 → 08 → 09 | (0,75–1,25 dnia) | (5 min F) | wysokie (reguła RD-21) |
 | U12 | ZM-33 | przechodzi warunkowo (zapis kresek) | 05 i 04 → 07 → 08 Swift | 0,5–1 dnia | 3 min F (bez rysika) | średnie |
 | U13 | ZM-34 | przechodzi | 04 i 05 → 07 → 08 Swift | 0,25–0,5 dnia | 3 min F na iPadzie | niskie |
 | razem bez U11 | | | | ≈ 2–4,25 dnia agenta (część równolegle) | ≈ 20–30 min, jeden test F (+5–10 min U7-B na urządzeniu) | |
@@ -23,7 +25,7 @@ Apetyt (polecenie ZK2): jedna wersja ≈ tydzień pracy agentów + jeden test F 
 Metoda: liczba sesji ról × typowy czas sesji fix/build z partii 1.0.2 (FA1, FB1, FX1: ≈ 0,5 dnia na sesję 08 z testami) i szacunek RS1 dla U8-A (P-1093) — [OCENA ×0,5–2]. Czeka się na: bramkę iOS w CI (≈ 100 min macOS na przebieg; maszyny macOS zwykle niedostępne ok. 14:00–23:00 UTC — `docs/fakty-wlasciciela.md`; bramka e2e na `macos-26` niestabilna, KO-262, WG-39), TestFlight, test F właściciela, App Review.
 
 **Warianty (decyzja: koordynator wg P-087, właściciel może zawetować):**
-- **A (rekomendacja):** U7-B, U8-A, PU-057, U12, U13 w 1.0.3; U11 na 1.1 (P-1183); trzy bezpieczniki niżej. ≈ 2–4,25 dnia agenta — mieści się w tygodniu z zapasem na niestabilną bramkę e2e.
+- **A (rekomendacja; wybrany przez koordynatora, KO-264):** U7-B, U8-A, PU-057, U12, U13 w 1.0.3; U11 na 1.1 (P-1183); trzy bezpieczniki niżej. ≈ 2–4,25 dnia agenta — mieści się w tygodniu z zapasem na niestabilną bramkę e2e.
 - **B:** wariant A + U11 w 1.0.3 (≈ 2,75–5,5 dnia). Kompromis: spełnia całą prośbę osoby z sygnałów 22–26, ale wnosi zmianę reguły dziedzinowej RD-21 bez źródła konwencji przy n=1 i nowe pojęcie w ustawieniach wzoru; górna granica przekracza tydzień.
 - **C:** tylko U8-A, PU-057, U13 (≈ 1–2,25 dnia; najmniej ryzyka). Kompromis: odkłada U7-B (2 głosy, odłożone już raz) i U12 bez powodu z bramki — sprzeczne z „Tak zacznij” na zakresie koordynatora.
 
@@ -48,8 +50,8 @@ U12 ── 05 (PencilKit: odcinek, PU-008) ┐
        04 (reguła prostowania) ────────┴ 07 ── 08 Swift
 U13 ── 04 (reguła skali) ┐
        05 (skala PDFKit) ┴ 07 ── 08 Swift
-U11 ── tylko po decyzji koordynatora (wariant B): 01 (RD-21) → 06 (źródło) → 04 i 05 → 07 → 08 → 09
-01 (ER, równolegle, nie blokuje 04 ani 08): U8-A, U12, U13 (i U11 przy wariancie B) → kryteria BR przed zamknięciem 1.0.3 (ślad ZAK-09)
+U11 ── 1.1 (KO-264); przy powrocie: 01 (RD-21) → 06 (źródło) → 04 i 05 → 07 → 08 → 09
+01 (ER, równolegle, nie blokuje 04 ani 08): U8-A, U12, U13 → kryteria BR przed zamknięciem 1.0.3 (ślad ZAK-09)
 ```
 
 Jedna sesja 05 dla U7-B, U8-A, U12, U13; jedna sesja 04 dla U8-A, U12, U13 (U7-B tylko, gdy 05 zmieni formę z P-1103/P-1110). 08 zaczyna od PU-057 (bez 05 i 04), równolegle z 05. Sprawdzenie U7-B na urządzeniu można połączyć z buildem kandydata tylko wtedy, gdy wynik NIE nie zostawia w wydaniu nieużywanego kodu — inaczej osobny build (decyzja koordynatora, P-1182).
@@ -63,7 +65,7 @@ Projektować (wynik: ADR albo uzupełnienie ADR-0035…ADR-0037, z wektorami dom
 - **U13 (ZM-34) — skala przy pierwszym otwarciu.** Skala „do szerokości obszaru wzoru” zamiast „cała strona”, gdy wzór nie ma zapamiętanego powiększenia; zapamiętana strona i powiększenie bez zmian (BR-PRJ-011 S2, F-49). Do potwierdzenia: obszar wzoru na iPadzie poziomo z kolumną licznika 280 pt (design-spec 015) i w oknie kompaktowym (OG-16); czy reguła obejmuje iPhone poziomo (F-25) — rekomendacja 03: tak, jeśli to ta sama funkcja skali.
 - **PU-057 (ZM-31)** — bez pracy 05, chyba że 08 wskaże zmianę toru konwersji (ADR-0011).
 
-Nie projektować: nowej synchronizacji poza celem oczek, serwera ani push (koszt stały 0 zł), kolorów zakreślacza (ZM-35), położenia licznika (ZM-36), U11 (P-1183, chyba że koordynator wybierze wariant B).
+Nie projektować: nowej synchronizacji poza celem oczek, serwera ani push (koszt stały 0 zł), kolorów zakreślacza (ZM-35), położenia licznika (ZM-36), U11 (1.1, KO-264, P-1183).
 
 ## Paczka dla roli 04 (projekt)
 
@@ -75,7 +77,7 @@ Projektować:
 - **U13 (F-25):** reguła skali przy pierwszym otwarciu (iPad poziomo i pionowo, okno kompaktowe, iPhone poziomo); co widzi użytkownik, gdy strona nie mieści się w pionie. Ścieżka: iPad poziomo → wzór PDF pierwszy raz → czy schemat jest na całą szerokość i czy przewijanie w dół jest oczywiste.
 - **U7-B (F-11):** tylko, gdy 05 zmieni formę z P-1103 (B2) i P-1110 (karta zwinięta); inaczej makiety bez zmian.
 
-Nie projektować: nowej zakładki, ekranu ani kroku przed pierwszym +1; palety kolorów zakreślacza (ZM-35); wyboru położenia licznika ani pływającego okna (ZM-36); ustawienia „rzędy schematu co 2× +1” (U11, chyba że koordynator wybierze wariant B); przełącznika „prosta / odręczna” ani gestu przytrzymania na końcu kreski (P-1184).
+Nie projektować: nowej zakładki, ekranu ani kroku przed pierwszym +1; palety kolorów zakreślacza (ZM-35); wyboru położenia licznika ani pływającego okna (ZM-36); ustawienia „rzędy schematu co 2× +1” (U11: 1.1, KO-264); przełącznika „prosta / odręczna” ani gestu przytrzymania na końcu kreski (P-1184).
 
 ## Kryteria „gotowe” per usprawnienie (dla 07 i 08)
 
@@ -91,7 +93,7 @@ Gotowe: migracja 0003 w transakcji z testem na kopii bazy 1.0.2 (istniejące lic
 Gotowe: zapis 08 „czy treść ginie” z dowodem (zrzut albo tekst ostatniej strony pliku korpusu); scenariusz 119 krok 136 pokazuje „Word document · 3 pages” w przebiegu bramki; ostatnia strona ma treść (PU-057 bez zmiany oczekiwanego wyniku); test automatyczny na warstwie wskazanej przez 08 albo wyjątek nazwany z powodem (P-906, P-972); punkt F: trzy pliki Word korpusu (3 min).
 
 ### U11 — znacznik co 2× +1 (ZM-32)
-Rekomendacja 03: 1.1 (P-1183). Gdyby koordynator wybrał wariant B: RD-21 z nowym wariantem i wektorami (01), źródło konwencji schematu z samymi rzędami prawej strony szczebla 1–3 (06), ustawienie wzoru (04, przejście z wynikiem pozytywnym), migracja stanu znacznika (05, zasada wspólna 10), PU (B) „co 2× +1 znacznik o 1 rząd; −1 cofa zgodnie”, akcje VoiceOver; bez tego U11 nie wchodzi.
+Decyzja: 1.1 (KO-264, P-1183). Przy powrocie: RD-21 z nowym wariantem i wektorami (01), źródło konwencji schematu z samymi rzędami prawej strony szczebla 1–3 (06), ustawienie wzoru (04, przejście z wynikiem pozytywnym), migracja stanu znacznika (05, zasada wspólna 10), PU (B) „co 2× +1 znacznik o 1 rząd; −1 cofa zgodnie”, akcje VoiceOver; bez tego U11 nie wchodzi.
 
 ### U12 — prosta kreska zakreślacza (ZM-33)
 Gotowe: nowy PU (klasa B, jeśli 05 wskaże testowalną funkcję geometrii; inaczej A na symulatorze): krzywa kreska zakreślacza po puszczeniu jest odcinkiem według reguły 04; Pen odręczny; PU-008 bez zmiany wyniku (dwie kreski → cofnij → nowa → restart → 2 zakreślenia); istniejące zakreślenia bez zmian po aktualizacji; punkt F palcem na iPhonie i iPadzie (3 min); rysik — ryzyko szczątkowe nazwane (właściciel nie ma Pencil, P-226).
@@ -103,7 +105,7 @@ Gotowe: nowy PU (klasa B albo A na symulatorze iPad): wzór bez zapamiętanego p
 
 | Pozycja | Zapis | Powrót |
 |---|---|---|
-| U11 znacznik co 2× +1 (sygnał 22) | ZM-32, P-1183 (rekomendacja; decyzja koordynatora) | ≥ 3 prośby albo R z recenzji + źródło konwencji szczebla 1–3; najpierw przejście 04 na makiecie |
+| U11 znacznik co 2× +1 (sygnał 22) | ZM-32, P-1183, KO-264 | ≥ 3 prośby albo R z recenzji + źródło konwencji szczebla 1–3; najpierw przejście 04 na makiecie |
 | Kolory zakreślacza (sygnał 25) | ZM-35 | ≥ 3 prośby albo projekt paska narzędzi 1.1 |
 | Położenie licznika poziomo / pływające okno (sygnał 27) | ZM-36 | ≥ 3 prośby albo test F U13 pokaże, że pełna szerokość nie wystarcza |
 | U9-A zamiana włóczki | P-1094 (KO-234) | 1.1 razem z F-39 i F-42 (jeden przegląd 06) |
@@ -112,9 +114,9 @@ Gotowe: nowy PU (klasa B albo A na symulatorze iPad): wzór bez zapamiętanego p
 
 ## Skutki dla innych ról
 
-- **01 (ER, numery nada 01; równolegle):** U8-A — BR celu liczby oczek (hipoteza z `docs/brd/research-1-0-2.md`, S-46); BR-WZR-008 i BR-WZR-004 — prostowanie kreski zakreślacza (U12); BR-WZR-005 — skala przy pierwszym otwarciu na iPadzie (U13); U11 tylko przy wariancie B (RD-21).
+- **01 (ER, numery nada 01; równolegle):** U8-A — BR celu liczby oczek (hipoteza z `docs/brd/research-1-0-2.md`, S-46); BR-WZR-008 i BR-WZR-004 — prostowanie kreski zakreślacza (U12); BR-WZR-005 — skala przy pierwszym otwarciu na iPadzie (U13).
 - **02:** bez zmian modelu V4; U8-A, U12, U13 bez wpływu na limit dni (nie zapisują pracy przy robótce).
-- **06:** U8-A bez reguły dziedzinowej (porównanie dwóch liczb użytkownika); U11 przy wariancie B — źródło konwencji schematu.
+- **06:** U8-A bez reguły dziedzinowej (porównanie dwóch liczb użytkownika); U11 (1.1) — źródło konwencji schematu przy powrocie.
 - **07:** PU i testy przed kodem dla każdego U (lista wyżej); test regresji PU-008 przy U12; niestabilność bramki e2e (WG-39) przed buildem 1.0.3.
 - **09:** teksty U7-B (`aktywnosc.podpowiedz_*`, przy TAK), U8-A, U13 (jeśli 04 doda tekst) w 35 językach.
 - **10:** jeden build 1.0.3 i jeden test F; notatka wydania; ewentualny osobny build sprawdzenia U7-B (P-1182).
