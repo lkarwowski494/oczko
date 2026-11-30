@@ -324,3 +324,6 @@ Właściciel: „Tak zacznij” (opcja A: praca nad 1.0.3 równolegle z testem F
 
 ## KO-264 (30.11.2026 15:25, M9) — U11 (znacznik co 2× +1) do 1.1
 Rekomendacja ZK2: n=1, zmiana reguły RD-21 bez źródła konwencji, nowe pojęcie dla użytkownika, najdłuższy łańcuch ról (01→06→04→05). Opcje: A) 1.1 (1.0.3 krótsze o ~1 dzień, prośba nie przepada); B) 1.0.3 (spełnia prośbę szybciej, wydłuża wersję i wymaga researchu konwencji). Wybrane A. Do weta właściciela.
+
+## KO-265 (30.11.2026 15:45, M9) — 1.0.3: AR2 (05), PR3 (04), FX5 (08 PU-057) równolegle
+Wg kolejności z `docs/zakres-1-0-3.md` (ZK2): jedna sesja 05 i jedna 04 równolegle, 08 od razu na PU-057 (bez 05/04). Opus dla 05/04 jak AR1/PR1 (pułapy z WG-38: 10 i 8 USD), sonnet dla 08. Alternatywa: sekwencyjnie 05 → 04 (taniej o ryzyko przeróbki, +1 dzień) — odrzucona: paczka rozdziela zakres, a U12/U13 04 projektuje regułę, 05 potwierdza wykonalność.
