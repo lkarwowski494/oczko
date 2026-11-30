@@ -2,5 +2,10 @@
   "wzorMaksMb": 200,
   "rysunekZapisMs": 1000,
   "migawkaWersja": 1,
-  "marginesWzoruPt": 24
+  "marginesWzoruPt": 24,
+  "prostowanieKrotkaG": 2,
+  "prostowanieOdchylenieG": 1,
+  "prostowanieDrogaMaks": 1.3,
+  "prostowanieKatStopnie": 10,
+  "prostowanieKrokPt": 10
 }

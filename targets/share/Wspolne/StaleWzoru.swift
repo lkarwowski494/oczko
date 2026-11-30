@@ -9,4 +9,14 @@ public enum StaleWzoru {
   public static let migawkaWersja: Int = 1
   /// MARGINES_WZORU_PT
   public static let marginesWzoruPt: Int = 24
+  /// PROSTOWANIE_KROTKA_G
+  public static let prostowanieKrotkaG: Double = 2
+  /// PROSTOWANIE_ODCHYLENIE_G
+  public static let prostowanieOdchylenieG: Double = 1
+  /// PROSTOWANIE_DROGA_MAKS
+  public static let prostowanieDrogaMaks: Double = 1.3
+  /// PROSTOWANIE_KAT_STOPNIE
+  public static let prostowanieKatStopnie: Double = 10
+  /// PROSTOWANIE_KROK_PT
+  public static let prostowanieKrokPt: Double = 10
 }

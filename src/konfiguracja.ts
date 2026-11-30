@@ -46,6 +46,12 @@ export const RYSIK_PODPOWIEDZ_MS = 4000; // ms; [OCENA 08], P-284 (1) A: jak dł
 export const POWIEKSZENIE_WZORU_MAKS = 16; // krotność dopasowania do szerokości; [OCENA 08], 07-jakosc-006: granica poprawności zapisanego powiększenia (widok natywny dodatkowo ogranicza maxScaleFactor PDFKit)
 export const RYSUNEK_ZAPIS_MS = 1000; // ms; ADR-0012 (uzupełnienie, Z07-17): najdłuższe opóźnienie zapisu rysunku
 export const MARGINES_WZORU_PT = 24; // pt; U13 (ADR-0041 r. 8, P-1189; projekt 04 P-1195 reguła 2): rama 12 pt z każdej strony obszaru wzoru, odejmowana od szerokości przy skali „do szerokości”; [OCENA] 04
+// U12 (ZM-33, ADR-0040 kontrakt 8, P-1188; reguła 04 P-1194, docs/design/1-0-3.md § U12): prostowanie kreski zakreślacza; g = grubość pasa; [OCENA] 04, kalibracja w teście F (PU-364)
+export const PROSTOWANIE_KROTKA_G = 2; // × g; cięciwa krótsza = kreska bez zmian (stuknięcie, kółko)
+export const PROSTOWANIE_ODCHYLENIE_G = 1; // × g; każdy punkt najwyżej tyle od odcinka początek–koniec
+export const PROSTOWANIE_DROGA_MAKS = 1.3; // × cięciwa; dłuższa droga = kreska zawraca, bez zmian
+export const PROSTOWANIE_KAT_STOPNIE = 10; // °; przyciąganie do poziomu/pionu, granica włącznie
+export const PROSTOWANIE_KROK_PT = 10; // pt; największy odstęp punktów kontrolnych odcinka
 export const RYSUNEK_MIEJSCE_MIN_MB = 50; // MB; [OCENA 08] (M1-084, DEC-31 b): poniżej tego wolnego miejsca otwarcie wzoru ostrzega, że kreski mogą się nie zapisać; do korekty 05
 export const SKRZYNKA_PORZUCONE_H = 1; // h; [OCENA] roli 05 (fix-7): katalog zlecenia bez manifestu usuwany po tym czasie
 export const SIEC_PONOWIENIE_MS = 5000; // ms; [OCENA] roli 05 (ADR-0031 pkt 4): odstęp przed ponownym przetworzeniem skrzynki po zdarzeniu sieci „jest”

@@ -1,16 +1,17 @@
-# PU-Z17 (ZM-33, U12; ADR-0040 „Potwierdzenie” opcja A, reguła 04 P-1194): szkielet E2E przed kodem (TQ2, P-1205) — nie biegnie, dopóki 08 nie przeniesie go do
-# e2e/scenariusze/ z tagiem `oczekujacy`. Przeciągnięcie Maestro pod kątem ≈ 5° (prawie poziomo) w trybie zakreślacza → po puszczeniu odcinek poziomy;
-# liczba zakreśleń jak w PU-008 (jedna kreska = jedno zakreślenie). Odczyt kształtu: panel E2E `e2e-wzor-ostatnia-kreska` (propozycja 07 dla 08, tylko build E2E,
-# wzór: `e2e-wzor-rozjazdy`, modules/oczko-wzor/ios/WidokWzoru.swift:243) z tekstem `kierunek=<poziomo|pionowo|ukos|bez_zmian>`.
+# PU-372 (dawniej PU-Z17; ZM-33, U12; ADR-0040 „Potwierdzenie” opcja A, reguła 04 P-1194): szkielet E2E TQ2 (P-1205) przeniesiony przez 08 (IM2, P-1214) — tag `oczekujacy`
+# do pierwszego zielonego przebiegu. Przeciągnięcie Maestro pod kątem ≈ 5° (prawie poziomo) w trybie zakreślacza → po puszczeniu odcinek poziomy;
+# liczba zakreśleń jak w PU-008 (jedna kreska = jedno zakreślenie). Odczyt kształtu: panel E2E `e2e-wzor-ostatnia-kreska` (tylko build E2E;
+# src/kompozycja/e2e/ostatnia-kreska-stan.tsx, zdarzenie `onKreska` z WidokWzoru.swift `prostaKreska`) z tekstem `kierunek=<poziomo|pionowo|ukos|bez_zmian> wysokosc=<pt>`.
 # ekran:wzor ekran:licznik
 # powrót: licznik
 appId: com.apps4brew.knitting
-name: "PU-Z17 · Zakreślacz: krzywa, prawie pozioma kreska po puszczeniu jest poziomym pasem"
+name: "PU-372 · Zakreślacz: krzywa, prawie pozioma kreska po puszczeniu jest poziomym pasem"
 tags:
   - przypadki-uzycia
   - oczekujacy
-  - PU-Z17
+  - PU-372
   - wzor
+  - stan-licznika
 ---
 - runFlow:
     file: subflows/start-czysty.yaml

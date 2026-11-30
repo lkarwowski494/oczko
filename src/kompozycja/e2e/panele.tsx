@@ -35,6 +35,8 @@ export { opisNotatekWzoru, PanelNotatekWzoru } from './notatki-wzoru-stan';
 export { opisRozjazduZakreslen, PanelRozjazduZakreslen } from './rozjazd-zakreslen-stan';
 // U13 (ZM-34, P-1205): decyzja skali wzoru przy otwarciu (panel `e2e-wzor-skala`; scenariusz iPada PU-371).
 export { opisSkaliWzoru, PanelSkaliWzoru } from './skala-wzoru-stan';
+// U12 (ZM-33, P-1205): kierunek ostatniej nowej kreski zakreślacza w danych (panel `e2e-wzor-ostatnia-kreska`; scenariusz 127, PU-372).
+export { opisOstatniejKreski, PanelOstatniejKreski } from './ostatnia-kreska-stan';
 
 /** Oferty: „wygaś dostęp” sztucznego sklepu (app/oferty.tsx). */
 export function PanelSklepu({ naWygas }: { naWygas(): void }): React.ReactElement {

@@ -39,6 +39,11 @@ const STALE_WZORU = {
   rysunekZapisMs: ['RYSUNEK_ZAPIS_MS', 'Int'],
   migawkaWersja: ['MIGAWKA_WERSJA', 'Int'],
   marginesWzoruPt: ['MARGINES_WZORU_PT', 'Int'],
+  prostowanieKrotkaG: ['PROSTOWANIE_KROTKA_G', 'Double'], // U12 (ADR-0040 kontrakt 8): składane w `StaleWzoru.prostowanie` (StaleWzoru+Prostowanie.swift)
+  prostowanieOdchylenieG: ['PROSTOWANIE_ODCHYLENIE_G', 'Double'],
+  prostowanieDrogaMaks: ['PROSTOWANIE_DROGA_MAKS', 'Double'],
+  prostowanieKatStopnie: ['PROSTOWANIE_KAT_STOPNIE', 'Double'],
+  prostowanieKrokPt: ['PROSTOWANIE_KROK_PT', 'Double'],
 };
 const wartosciWzoru = Object.fromEntries(Object.entries(STALE_WZORU).map(([n, [z]]) => {
   if (!(z in k)) throw new Error(`generuj-stale: brak ${z} w src/konfiguracja.ts`);

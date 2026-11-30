@@ -1,0 +1,34 @@
+# bash docs/programista/im2-atrapa/uruchom.sh [mutant] — Swift 6.0.3, Linux, 2026-11-30
+== oryginał (kod wyjścia poniżej)
+OK   KR-01: dane = 1 kreska, odcinek poziomy (jedno y)
+OK   jeden wpis historii, strona czeka na podmianę
+OK   KR-03 echo: bez wpisu historii, dane nadal odcinek
+OK   r. 5: płótno ma odcinek, koniec czekania
+OK   KR-02 / U12-W9: kreska Pen bez zmian
+OK   KR-07: obie odcinkami, 4 wpisy historii (1 na kreskę)
+OK   liczba zakreśleń = 3 (ten sam ink .marker)
+OK   krótka: bez zmian
+wynik: 0 błędów
+kod 0
+== bez-echa (kod wyjścia poniżej)
+OK   KR-01: dane = 1 kreska, odcinek poziomy (jedno y)
+OK   jeden wpis historii, strona czeka na podmianę
+BŁĄD KR-03 echo: bez wpisu historii, dane nadal odcinek
+BŁĄD r. 5: płótno ma odcinek, koniec czekania
+OK   KR-02 / U12-W9: kreska Pen bez zmian
+BŁĄD KR-07: obie odcinkami, 4 wpisy historii (1 na kreskę)
+OK   liczba zakreśleń = 3 (ten sam ink .marker)
+OK   krótka: bez zmian
+wynik: 3 błędów
+kod 1
+== dane-z-plotna (kod wyjścia poniżej)
+OK   KR-01: dane = 1 kreska, odcinek poziomy (jedno y)
+OK   jeden wpis historii, strona czeka na podmianę
+OK   KR-03 echo: bez wpisu historii, dane nadal odcinek
+OK   r. 5: płótno ma odcinek, koniec czekania
+OK   KR-02 / U12-W9: kreska Pen bez zmian
+BŁĄD KR-07: obie odcinkami, 4 wpisy historii (1 na kreskę)
+OK   liczba zakreśleń = 3 (ten sam ink .marker)
+OK   krótka: bez zmian
+wynik: 1 błędów
+kod 1

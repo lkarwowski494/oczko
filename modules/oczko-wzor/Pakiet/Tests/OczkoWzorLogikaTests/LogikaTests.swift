@@ -94,6 +94,13 @@ final class StaleTests: XCTestCase {
     XCTAssertEqual(j?["rysunekZapisMs"] as? Int, StaleWzoru.rysunekZapisMs)
     XCTAssertEqual(j?["migawkaWersja"] as? Int, StaleWzoru.migawkaWersja)
     XCTAssertEqual(j?["marginesWzoruPt"] as? Int, StaleWzoru.marginesWzoruPt) // U13 (ADR-0041 r. 8)
+    // U12 (ADR-0040 kontrakt 8): liczby reguły 04 z konfiguracji; `prostowanie` = te same parametry co wektory U12 (`Parametry.domyslne`, P-1194)
+    XCTAssertEqual((j?["prostowanieKrotkaG"] as? NSNumber)?.doubleValue, StaleWzoru.prostowanieKrotkaG)
+    XCTAssertEqual((j?["prostowanieOdchylenieG"] as? NSNumber)?.doubleValue, StaleWzoru.prostowanieOdchylenieG)
+    XCTAssertEqual((j?["prostowanieDrogaMaks"] as? NSNumber)?.doubleValue, StaleWzoru.prostowanieDrogaMaks)
+    XCTAssertEqual((j?["prostowanieKatStopnie"] as? NSNumber)?.doubleValue, StaleWzoru.prostowanieKatStopnie)
+    XCTAssertEqual((j?["prostowanieKrokPt"] as? NSNumber)?.doubleValue, StaleWzoru.prostowanieKrokPt)
+    XCTAssertEqual(StaleWzoru.prostowanie, ProstowanieKreski.Parametry.domyslne)
   }
 }
 

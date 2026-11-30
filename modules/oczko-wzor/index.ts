@@ -53,6 +53,8 @@ export type PropsWidokuNatywnego = {
   onPierwszyRysik?: (e: NativeSyntheticEvent<Record<string, never>>) => void;                  // P-218 Q2a
   /** U13 (ZM-34, ADR-0041, P-1205): diagnostyka skali do panelu `e2e-wzor-skala` (tylko build E2E): tryb decyzji, szerokość strony na ekranie i obszaru bez ramy (pt), ostatnie zgłoszone powiększenie albo „brak”. */
   onSkala?: (e: NativeSyntheticEvent<{ tryb: string; szerStrony: number; szerObszaru: number; zapis: string }>) => void;
+  /** U12 (ZM-33, ADR-0040, P-1205): diagnostyka do panelu `e2e-wzor-ostatnia-kreska` (tylko build E2E): czym stała się nowa kreska zakreślacza w danych (poziomo | pionowo | ukos | bez_zmian) i wysokość jej obrysu (pt strony). */
+  onKreska?: (e: NativeSyntheticEvent<{ kierunek: string; wysokosc: number }>) => void;
   onZakreslenia?: (e: NativeSyntheticEvent<{ liczba: number; rozjazdy?: number; ostatni?: string; zapisane?: string }>) => void; // kreski zakreślacza na wszystkich stronach; ZA1: rozjazdy = ile razy płótno miało inną liczbę kresek niż dane (diagnostyka E2E), ostatni = opis ostatniego
 };
 
