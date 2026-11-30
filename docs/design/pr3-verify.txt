@@ -1,0 +1,8 @@
+PR3 (04 fix) — npm run verify, 2026-11-30, Linux, Node v22.23.5; typecheck, typecheck:testy, lint, jakosc:kontrole, npm test
+Stan: commit 83be5e61 (U8-A, U12, U13; zmiany tylko w docs/), po npm ci (kod 0).
+Test Suites: 782 passed, 782 total
+Tests:       8658 passed, 8658 total
+Time:        234.512 s
+kod 0
+Pierwszy przebieg bez node_modules (świeży kontener): kod 2 (typecheck: brak modułów) — przyczyna środowiska, nie zmian; po npm ci kod 0.
+Ponowny przebieg: hak pre-push przy wypchnięciu (jeśli jest).
