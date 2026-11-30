@@ -1,0 +1,36 @@
+# IM2 — npm run verify (2026-11-30, HEAD dff29c22; hak pre-push P-260, push przyjęty)
+kod wyjścia: 0
+Test Suites: 793 passed, 793 total
+Tests:       8733 passed, 8733 total
+Time:        208.173 s, estimated 320 s
+
+## Przebieg wcześniejszy (342d178f, przed poprawkami) — kod 1
+FAIL tests/jakosc/przypadki-uzycia.test.ts
+FAIL tests/wydanie/widok-wzoru-rozjazd-cofniecie-za1.test.ts
+Test Suites: 2 failed, 790 passed, 792 total
+Tests:       3 failed, 8727 passed, 8730 total
+powody: docs/wydanie/test-fizyczny.html niewygenerowana po zmianie katalogu PU (b4e322d1); statyczny test ZA1 opisywał kształt delegata sprzed ADR-0040 (dff29c22)
+
+## Stan wyjściowy (c466cd37, IM1: im1-verify.txt)
+kod wyjścia: 0; Test Suites: 790 passed; Tests: 8719 passed
+
+## swift test (modules/oczko-wzor/Pakiet, Swift 6.0.3, Linux)
+przed: Executed 41 tests, with 0 failures; zaślepka sygnatur: Executed 45 tests, with 27 failures (0 unexpected) in 0.532 (0.532) seconds; po: Executed 45 tests, with 0 failures (0 unexpected) in 0.227 (0.227) seconds
+czerwień na zaślepce (fragment):
+modules/oczko-wzor/Pakiet/Tests/OczkoWzorLogikaTests/PolitykaKreskiTests.swift:21: error: PolitykaKreskiTests.testWektoryKR : XCTAssertEqual failed: ("zmiana") is not equal to ("prostujIDopisz") - KR-01
+modules/oczko-wzor/Pakiet/Tests/OczkoWzorLogikaTests/PolitykaKreskiTests.swift:21: error: PolitykaKreskiTests.testWektoryKR : XCTAssertEqual failed: ("zmiana") is not equal to ("dopisz") - KR-02
+modules/oczko-wzor/Pakiet/Tests/OczkoWzorLogikaTests/PolitykaKreskiTests.swift:21: error: PolitykaKreskiTests.testWektoryKR : XCTAssertEqual failed: ("zmiana") is not equal to ("echo") - KR-03
+modules/oczko-wzor/Pakiet/Tests/OczkoWzorLogikaTests/PolitykaKreskiTests.swift:21: error: PolitykaKreskiTests.testWektoryKR : XCTAssertEqual failed: ("zmiana") is not equal to ("rozjazd") - KR-05
+modules/oczko-wzor/Pakiet/Tests/OczkoWzorLogikaTests/PolitykaKreskiTests.swift:21: error: PolitykaKreskiTests.testWektoryKR : XCTAssertEqual failed: ("zmiana") is not equal to ("prostujIDopisz") - KR-07
+modules/oczko-wzor/Pakiet/Tests/OczkoWzorLogikaTests/ProstowanieKreskiTests.swift:86: error: ProstowanieKreskiTests.testIdempotencja : failed - brak odcinka
+
+## npm run test:akceptacja
+przed (c466cd37): 1 plik (kontrola zm33-zm34, czerwień U12); po: 0 oczekujących, błędów 0
+
+## Symulacja delegata na atrapie (docs/programista/im2-atrapa/wynik.txt)
+== oryginał (kod wyjścia poniżej)
+wynik: 0 błędów
+== bez-echa (kod wyjścia poniżej)
+wynik: 3 błędów
+== dane-z-plotna (kod wyjścia poniżej)
+wynik: 1 błędów
