@@ -339,3 +339,6 @@ Właściciel: „A” (zgoda). Wykonanie: PB2 (08 + zadania 10) na gałęzi od 3
 
 ## KO-269 (30.11.2026 17:16, M9) — IM1: implementacja 1.0.3 (U8-A, U13, U12)
 08 build od gałęzi TQ2 (testy przed kodem), bez czekania na scalenie integracji (przebieg iOS PU-057 w toku). Jedna sesja opus z kolejnością U8-A → U13 → U12 i domknięciem przy 30% (WG-38); alternatywa: trzy sesje sonnet równolegle — odrzucona, bo U12 i U13 dotykają tego samego `WidokWzoru.swift` (konflikty) i wspólnego Pakietu.
+
+## KO-270 (30.11.2026 18:27, M9) — IM2: U12 w nowej sesji
+IM1 oddała U12 przy progu kontekstu (zgodnie z poleceniem). Nowa sesja opus (pułap 13 wg nowej normy WG-38) od c466cd37 według kroków spisanych przez IM1. Alternatywa sonnet (taniej) — odrzucona: zmiana w delegacie płótna dotyka zapisu rysunku (PU-008, KO-258) — ścieżka danych.
