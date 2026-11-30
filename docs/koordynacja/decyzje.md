@@ -333,3 +333,6 @@ Jak TQ1 (KO-237): 07 po 04 i 05, przed 08. Zakres U8-A, U12, U13 (+ kontrola PU-
 
 ## KO-267 (30.11.2026 16:47, właściciel + M9) — build próbny U7-B 1.0.3 (1265): PB2
 Właściciel: „A” (zgoda). Wykonanie: PB2 (08 + zadania 10) na gałęzi od 3258b386; dispatch i zatwierdzenia po raporcie PB2. Ryzyko: ASC może nie przyjąć 1.0.3 przed recenzją 1.0.2 → wtedy U7-B do 1.1 (opcja B).
+
+## KO-268 (30.11.2026 16:49, M9) — bramki dla buildu próbnego 1.0.3 (1265)
+(1) Bramka e2e: `pomin_bramke_e2e=true` z powodem — wyjątek nazwany: build nie idzie do recenzji, kod = 3258b386 (zielona bramka 46211151209) + prototyp za flagą; alternatywa dispatch jakosc-ios na gałęzi (~100 min, flaga i tak nieobecna w e2e) — odrzucona. (2) Bramka przypadków (protokół 1261 pusty): wyjątek 1261 w `wyjatki.json` tylko na gałęzi próby (P-1207), nie trafia na integrację; alternatywy: protokół 1261 przed próbą (zależny od właściciela), ukryty przełącznik w skrypcie (gorszy) — odrzucone. Tańsza kontrola zamiast żadnej: gałąź nigdy nie scalana, build wygaszany po zrzutach, do recenzji tylko ≥ 1271.
