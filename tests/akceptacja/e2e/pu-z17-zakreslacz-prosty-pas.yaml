@@ -1,0 +1,36 @@
+# PU-Z17 (ZM-33, U12; ADR-0040 „Potwierdzenie” opcja A, reguła 04 P-1194): szkielet E2E przed kodem (TQ2, P-1205) — nie biegnie, dopóki 08 nie przeniesie go do
+# e2e/scenariusze/ z tagiem `oczekujacy`. Przeciągnięcie Maestro pod kątem ≈ 5° (prawie poziomo) w trybie zakreślacza → po puszczeniu odcinek poziomy;
+# liczba zakreśleń jak w PU-008 (jedna kreska = jedno zakreślenie). Odczyt kształtu: panel E2E `e2e-wzor-ostatnia-kreska` (propozycja 07 dla 08, tylko build E2E,
+# wzór: `e2e-wzor-rozjazdy`, modules/oczko-wzor/ios/WidokWzoru.swift:243) z tekstem `kierunek=<poziomo|pionowo|ukos|bez_zmian>`.
+# ekran:wzor ekran:licznik
+# powrót: licznik
+appId: com.apps4brew.knitting
+name: "PU-Z17 · Zakreślacz: krzywa, prawie pozioma kreska po puszczeniu jest poziomym pasem"
+tags:
+  - przypadki-uzycia
+  - oczekujacy
+  - PU-Z17
+  - wzor
+---
+- runFlow:
+    file: subflows/start-czysty.yaml
+    env:
+      TERAZ: "2026-12-01T12:00:00"
+- runFlow: subflows/projekt-roboczy.yaml
+- runFlow: subflows/otworz-wzor-pdf.yaml
+- assertVisible: { id: "wzor-zakreslenia", text: "0 highlights" }
+- tapOn: { id: "wzor-zakreslacz" }
+- assertVisible: { id: "wzor-zakreslacz", selected: true }
+- swipe: { start: "20%, 35%", end: "80%, 38%", duration: 800 } # ≈ 5° na ekranie iPhone'a w pionie
+- assertVisible: { id: "wzor-zakreslenia", text: "1 highlight" }
+- assertVisible: { id: "e2e-wzor-ostatnia-kreska", text: ".*kierunek=poziomo.*" }
+- takeScreenshot: pu-z17-pas-poziomy
+- swipe: { start: "30%, 50%", end: "32%, 51%", duration: 200 } # krótka (stuknięcie, < 2 g) → bez zmian
+- assertVisible: { id: "wzor-zakreslenia", text: "2 highlights" }
+- assertVisible: { id: "e2e-wzor-ostatnia-kreska", text: ".*kierunek=bez_zmian.*" }
+- tapOn: { id: "wzor-cofnij-rysunek" }
+- assertVisible: { id: "wzor-zakreslenia", text: "1 highlight" }
+- tapOn: { id: "wzor-zakreslacz" }
+- assertVisible: { id: "wzor-zakreslacz", selected: false }
+- tapOn: { id: "nav-wstecz" }
+- extendedWaitUntil: { visible: { id: "licznik-wzor" }, timeout: 30000 }

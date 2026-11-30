@@ -1,0 +1,33 @@
+# PU-Z18 (ZM-34, U13; ADR-0041 „Potwierdzenie”, reguła 04 P-1195): szkielet E2E na symulatorze iPada przed kodem (TQ2, P-1205) — klasa A na iPadzie poziomo,
+# rozstrzyga [DO USTALENIA] ADR-0041 (odczyt `scaleFactorForSizeToFit` i marginesów). Nie biegnie, dopóki 08 nie przeniesie go do e2e/scenariusze/ (tag `ipad`, `oczekujacy`).
+# Odczyt: panel E2E `e2e-wzor-skala` (propozycja 07 dla 08, tylko build E2E) z tekstem `tryb=<systemowa|szerokosc|zapamietana> szer_strony=<pt> szer_obszaru=<pt> zapis=<brak|krotnosc>`.
+# Oczekiwane (SK-01, iPad poziomo z kolumną 280 pt): tryb=szerokosc, szerokość strony na ekranie = szerokość obszaru − rama 24 pt (±2 pt sprawdza 08 w panelu: `rowne=tak`),
+# zapis=brak; po wyjściu i ponownym otwarciu bez gestu — dalej szerokość i brak zapisu (domyślna szerokość nie jest powiększeniem, ZG-01).
+# Szczypania Maestro nie wykonuje na iOS — „powiększ palcami → zapamiętane” zostaje w F (PU-365) i w wektorach SK-06/ZG-02.
+# ekran:wzor ekran:licznik
+# powrót: licznik
+appId: com.apps4brew.knitting
+name: "PU-Z18 · iPad poziomo: wzór bez zapamiętanego powiększenia otwiera się na szerokość obszaru"
+tags:
+  - przypadki-uzycia
+  - oczekujacy
+  - ipad
+  - PU-Z18
+  - wzor
+---
+- runFlow:
+    file: subflows/start-czysty.yaml
+    env:
+      TERAZ: "2026-12-01T12:00:00"
+- runFlow: subflows/projekt-roboczy.yaml
+- runFlow: subflows/otworz-wzor-pdf.yaml
+- extendedWaitUntil: { visible: { id: "e2e-wzor-skala" }, timeout: 30000 }
+- assertVisible: { id: "e2e-wzor-skala", text: ".*tryb=szerokosc.*rowne=tak.*zapis=brak.*" }
+- takeScreenshot: pu-z18-ipad-poziomo-szerokosc
+- tapOn: { id: "nav-wstecz" }
+- extendedWaitUntil: { visible: { id: "licznik-wzor" }, timeout: 30000 }
+- tapOn: { id: "licznik-wzor" }
+- extendedWaitUntil: { visible: { id: "e2e-wzor-skala" }, timeout: 30000 }
+- assertVisible: { id: "e2e-wzor-skala", text: ".*tryb=szerokosc.*zapis=brak.*" }
+- tapOn: { id: "nav-wstecz" }
+- extendedWaitUntil: { visible: { id: "licznik-wzor" }, timeout: 30000 }

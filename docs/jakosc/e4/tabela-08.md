@@ -36,6 +36,8 @@ Wygenerowano: `node docs/jakosc/narzedzia/tabela-08.mjs --wynik docs/jakosc/e4/t
 | 1 domena: limit, dostęp, informacje o Pro | `tests/domena/zakup/wektory-dostepu.test.ts` | zielony (główny zestaw) | 5 | BR-ZAK-001, BR-ZAK-003, BR-ZAK-007, KP-02, KP-05, KP-06, KP-08, P-038, P-057, P-089, R-109 | `src/domena/dostep`<br>`src/konfiguracja` | — |
 | 1 domena: limit, dostęp, informacje o Pro | `tests/domena/zakup/wektory-limitu.test.ts` | zielony (główny zestaw) | 7 | BR-ZAK-005, BR-ZAK-006, KP-12, KP-13, NFR-PIE-001, P-057, P-065, P-067, P-068, R-097, R-103, R-178 | `src/domena/limit`<br>`src/konfiguracja` | Z07-07 |
 | 1 domena: limit, dostęp, informacje o Pro | `tests/domena/zakup/wlasnosci.test.ts` | zielony (główny zestaw) | 14 | KP-02, KP-06, KP-12, KP-13, KP-15, P-057, P-065, R-099, R-102, R-113 | `src/domena/dostep`<br>`src/domena/limit`<br>`src/konfiguracja` | Z07-07 |
+| 2 dane: port bazy, migracje, repozytoria, archiwum, kopie | `tests/akceptacja/dane/zm30-cel-oczek-zapis.test.ts` | oczekuje | 8 | — | `src/domena/porty`<br>`src/przypadki-uzycia/archiwum`<br>`src/przypadki-uzycia/licznik`<br>`src/przypadki-uzycia/projekt` | Z07-22 |
+| 2 dane: port bazy, migracje, repozytoria, archiwum, kopie | `tests/akceptacja/dane/zm30-migracja-0003.test.ts` | oczekuje | 8 | R-075 | `src/dane/baza/adapter-node`<br>`src/dane/migracje/migruj`<br>`src/dane/repozytoria/icloud` | Z07-22 |
 | 2 dane: port bazy, migracje, repozytoria, archiwum, kopie | `tests/dane/adapter-expo-rollback.test.ts` | zielony (główny zestaw) | 3 | — | `src/dane/baza/adapter-expo`<br>`src/dane/baza/bledy-sqlite` | — |
 | 2 dane: port bazy, migracje, repozytoria, archiwum, kopie | `tests/dane/adapter-expo-sciezka.test.ts` | zielony (główny zestaw) | 2 | — | `src/dane/baza/adapter-expo` | — |
 | 2 dane: port bazy, migracje, repozytoria, archiwum, kopie | `tests/dane/archiwum-format.test.ts` | zielony (główny zestaw) | 6 | P-120 | `src/dane/archiwum/sha256`<br>`src/dane/archiwum/zip` | — |
@@ -149,6 +151,7 @@ Wygenerowano: `node docs/jakosc/narzedzia/tabela-08.mjs --wynik docs/jakosc/e4/t
 | 2 dane: port bazy, migracje, repozytoria, archiwum, kopie | `tests/dane/wzor-widok.test.ts` | zielony (główny zestaw) | 2 | P-246 | `src/przypadki-uzycia/wzor-widok` | — |
 | 2 dane: port bazy, migracje, repozytoria, archiwum, kopie | `tests/dane/wzory.test.ts` | zielony (główny zestaw) | 3 | BR-WZR-001/S2, BR-WZR-003/S2, BR-WZR-008/S2, P-120 | `src/dane/baza/adapter-node`<br>`src/dane/repozytoria/wzory`<br>`src/przypadki-uzycia/wzor`<br>`src/przypadki-uzycia/wzor-notatki` | Z07-22 |
 | 2 dane: port bazy, migracje, repozytoria, archiwum, kopie | `tests/dane/wzorzec-v1.test.ts` | zielony (główny zestaw) | 5 | P-306, P-496, P-519, R-074, R-075 | `src/dane/baza/adapter-node`<br>`src/dane/baza/parametry`<br>`src/dane/migracje/sql` | Z07-22 |
+| 2 dane: port bazy, migracje, repozytoria, archiwum, kopie | `tests/dane/wzorzec-v2.test.ts` | zielony (główny zestaw) | 5 | R-075 | `src/dane/baza/adapter-node`<br>`src/dane/baza/parametry`<br>`src/dane/migracje/sql` | Z07-22 |
 | 2 dane: port bazy, migracje, repozytoria, archiwum, kopie | `tests/dane/zapas-narzedzia.test.ts` | zielony (główny zestaw) | 6 | BR-ZAP-001, BR-ZAP-003, BR-ZAP-004, P-191 | `src/przypadki-uzycia/zapas` | — |
 | 2 dane: port bazy, migracje, repozytoria, archiwum, kopie | `tests/dane/zapis-atomowy.test.ts` | zielony (główny zestaw) | 7 | KP-06 | `src/dane/pliki/system`<br>`src/kompozycja/pliki-urzadzenia` | — |
 | 2 dane: port bazy, migracje, repozytoria, archiwum, kopie | `tests/dane/zapis-licznika.test.ts` | zielony (główny zestaw) | 17 | BR-DAN-001/S1, BR-LIC-001/S3, BR-LIC-003, BR-LIC-003/S2, BR-LIC-006/S1, BR-LIC-017, BR-LIC-017/S2, BR-LIC-017/S3, KP-12, NFR-DAN-002, P-026, P-041, P-091, R-003, R-004, R-101, R-185, RD-15, RD-16 | `src/dane/repozytoria/dni`<br>`src/domena/porty`<br>`src/przypadki-uzycia/licznik`<br>`src/przypadki-uzycia/projekt` | Z07-22 |
@@ -165,6 +168,7 @@ Wygenerowano: `node docs/jakosc/narzedzia/tabela-08.mjs --wynik docs/jakosc/e4/t
 | 2 dane: port bazy, migracje, repozytoria, archiwum, kopie | `tests/dane/zm24-krok-ustawienia.test.ts` | zielony (główny zestaw) | 4 | — | `src/przypadki-uzycia/licznik`<br>`src/przypadki-uzycia/podpowiedz`<br>`src/przypadki-uzycia/widok-licznika` | Z07-22 |
 | 2 dane: port bazy, migracje, repozytoria, archiwum, kopie | `tests/dane/zm24-migracja-0002.test.ts` | zielony (główny zestaw) | 4 | R-075 | `src/dane/baza/adapter-node`<br>`src/dane/migracje/migruj` | Z07-22 |
 | 2 dane: port bazy, migracje, repozytoria, archiwum, kopie | `tests/dane/zm27-kompozycja-aktywnosc.test.ts` | zielony (główny zestaw) | 9 | — | `src/dane/migracje/migruj`<br>`src/domena/porty`<br>`src/i18n/i18n`<br>`src/i18n/slowniki`<br>`src/kompozycja/licznik`<br>`src/konfiguracja` | Z07-22 |
+| 4 ekrany (po adapterach platformy, krok 3) | `tests/akceptacja/ekrany/zm30-cel-oczek.test.tsx` | oczekuje | 10 | — | `src/ekrany/FormularzeProjektu`<br>`src/ekrany/Licznik`<br>`src/ekrany/UstawieniaLicznika`<br>`src/ekrany/wspolne` | Z07-22 |
 | 4 ekrany (po adapterach platformy, krok 3) | `tests/ekrany/aplikacja.test.tsx` | zielony (główny zestaw) | 8 | BR-DAN-012/S2, BR-LIC-001, BR-LIC-001/S1, KP-07, KP-08, KP-13, NFR-DAN-002, NFR-PIE-001, R-020, R-091 | `src/domena/porty`<br>`src/ekrany/Aplikacja`<br>`src/ekrany/wspolne` | ER-68, Z07-11, Z07-22 |
 | 4 ekrany (po adapterach platformy, krok 3) | `tests/ekrany/arkusz-formularza-ax5-trasa.test.tsx` | zielony (główny zestaw) | 7 | NFR-DOS-002, P-377 | `src/ekrany/motyw` | — |
 | 4 ekrany (po adapterach platformy, krok 3) | `tests/ekrany/arkusz-formularza.test.tsx` | zielony (główny zestaw) | 4 | P-262, P-271, P-275 | `src/ekrany/Arkusz`<br>`src/ekrany/Formularze`<br>`src/ekrany/FormularzeProjektu`<br>`src/ekrany/wspolne` | Z07-22 |
@@ -540,6 +544,8 @@ Wygenerowano: `node docs/jakosc/narzedzia/tabela-08.mjs --wynik docs/jakosc/e4/t
 | 9 ? | `tests/adaptery/wzor-adapter.test.ts` | zielony (główny zestaw) | 7 | P-285 | `src/platforma/wzor` | — |
 | 9 ? | `tests/adaptery/xctest-krok-minus-1-0-2.test.ts` | zielony (główny zestaw) | 3 | — | `src/przypadki-uzycia/ekran-blokady` | — |
 | 9 ? | `tests/adaptery/zdjecia.test.ts` | zielony (główny zestaw) | 4 | P-191, P-218 | `src/konfiguracja`<br>`src/platforma/zdjecia` | — |
+| 9 ? | `tests/akceptacja/domena/zm30-stan-celu.test.ts` | oczekuje | 5 | — | `src/przypadki-uzycia/licznik` | Z07-22 |
+| 9 ? | `tests/akceptacja/kontrole/zm33-zm34-swift.test.ts` | oczekuje | 4 | — | `src/domena/miejsce` | — |
 | 9 ? | `tests/domena/co-dalej.test.ts` | zielony (główny zestaw) | 5 | RD-13 | `src/domena/co-dalej` | — |
 | 9 ? | `tests/domena/icloud/icloud-odwzorowanie.test.ts` | zielony (główny zestaw) | 11 | P-221, P-274 | `src/domena/icloud/kontrakt`<br>`src/domena/icloud/odwzorowanie` | — |
 | 9 ? | `tests/domena/icloud/wektory-swift.test.ts` | zielony (główny zestaw) | 3 | — | `src/domena/icloud/kontrakt`<br>`src/domena/icloud/odwzorowanie`<br>`src/domena/porty` | Z07-22 |
@@ -564,4 +570,4 @@ Wygenerowano: `node docs/jakosc/narzedzia/tabela-08.mjs --wynik docs/jakosc/e4/t
 | 9 ? | `tests/domena/zm25-podpowiedz-termin.test.ts` | zielony (główny zestaw) | 4 | — | `src/domena/podpowiedz` | — |
 | 9 ? | `tests/domena/zm27-aktywnosc.test.ts` | zielony (główny zestaw) | 3 | — | `src/konfiguracja` | — |
 
-Razem plików testów: 560; zależnych od poprawek: 348.
+Razem plików testów: 566; zależnych od poprawek: 353.

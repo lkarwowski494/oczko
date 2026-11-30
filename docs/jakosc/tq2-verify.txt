@@ -1,0 +1,6 @@
+# TQ2 — npm run verify (2026-11-30, gałąź claude/tq2-testy-1-0-3-2026-11-30, drzewo przed commitem, baza 8ef43999)
+Test Suites: 784 passed, 784 total
+Tests:       8673 passed, 8673 total
+kod wyjścia: 0
+test:akceptacja: Razem 45: zielony-ok 3, asercja 18, znacznik 24; błędy raportu: 0. kod 0
+typecheck:testy kod 0; lint kod 0; bramka-przypadki-uzycia katalog: Kontrola 2 zielona; test-fizyczny.mjs --check: 70 pozycji, kod 0

@@ -1,0 +1,42 @@
+# TQ2 — dowód: testy przed kodem 1.0.3 czerwone z właściwego powodu, spełnialne i rozróżniające (2026-11-30, baza 8ef43999)
+
+## npm run test:akceptacja (kod 0)
+Razem 45: zielony-ok 3, asercja 18, znacznik 24; błędy raportu: 0. (zielone jawnie: strażnik arkusza rzędów 1.0.2, kontrola wejścia szkiców Swift, zgodność krotności SK/ZG z `poprawnePowiekszenie`)
+
+## TS U8-A — worktree w scratchpadzie (cofnięty), minimalna implementacja wg ADR-0039: 0003.sql + WERSJA_SCHEMATU = 3 + sql.ts z generatora, pomin += cel_oczek (icloud-tabele.json i kontrakt domeny), src/domena/cel-oczek.ts (stanCelu), ustawCelOczek, dodajLicznik.celOczek, zrobPonownie kopiuje cel_oczek
+- implementacja: Tests: 29 passed, 29 total (tests/akceptacja/dane + domena)
+- uwaga: pierwsza próba 28/29 — asercja `wynik.bledy === 0` w teście odbioru iCloud była błędna (wzorzec ma celowo uszkodzony wpis poczekalni z v1, liczony jako błąd przy każdej partii); poprawiona na `zastosowane ≥ 1` + nazwa i cel w bazie
+- mutant T1 CHECK krzyżowy z rodzajem (0003) → Tests:       1 failed, 28 passed, 29 total
+- mutant T2 istniejące liczniki dostają cel 1 (DEFAULT 1) → Tests:       3 failed, 26 passed, 29 total
+- mutant T3 stanCelu: równość jako poniżej (< → <=) → Tests:       3 failed, 26 passed, 29 total
+- mutant T4 ustawCelOczek zmienia zmieniono_ms (wysyła licznik do iCloud) → Tests:       1 failed, 28 passed, 29 total
+- mutant T5 zrobPonownie nie kopiuje celu → Tests:       1 failed, 28 passed, 29 total
+- mutant T6 cel_oczek poza pomin w kontrakcie domeny (jedzie w rekordzie) → Tests:       1 failed, 28 passed, 29 total
+- mutant T7 dodajLicznik zapisuje cel dla rzędów → Tests:       1 failed, 28 passed, 29 total
+- ekrany U8-A (tests/akceptacja/ekrany/zm30-cel-oczek.test.tsx, 10 testów): spełnialności NIE sprawdzono — wymaga kodu UI (08); czerwone na asercji (brak testID `formularz-cel-oczek`, `licznik-cel-oczek`, tekstów en z tabeli 04), 1 strażnik jawnie zielony
+- główny zestaw z implementacją (tests/dane, domena, adaptery, jakosc, niezawodnosc, wydanie): 3 failed, 4521 passed — oczekiwane zmiany dla 08: tests/dane/schemat-migracje.test.ts (schemat.sql v3), tests/dane/zm24-migracja-0002.test.ts (2 testy: migruj kończy na 3, nie na 2)
+
+## Swift U12/U13 — kopia modules/oczko-wzor/Pakiet w scratchpadzie + tests/akceptacja/swift/OczkoWzorLogikaTests (Swift 6.0.3 RELEASE, Linux x86_64)
+- A bez typów: swift build --build-tests kod 1 — „cannot find type 'ProstowanieKreski' in scope” (dlatego szkice poza pakietem, P-1203)
+- B zaślepki sygnatur z ADR-0040/0041 (prostuj → .bezZmian(.zaMaloPunktow), poczatkowa → nil, krotnoscDoZapisu → nil, akcja → .zmiana): swift test kod 1; Executed 45 tests, 38 istniejących zielonych, 7/7 nowych czerwonych na XCTAssert:
+  - PolitykaKreskiTests.testWektoryKR
+  - ProstowanieKreskiTests.testIdempotencja
+  - ProstowanieKreskiTests.testJednaKreskaNaWejsciuJednaNaWyjsciu
+  - ProstowanieKreskiTests.testWektoryU12
+  - SkalaWzoruTests.testObrotBezGestuNieZapisuje
+  - SkalaWzoruTests.testSkalaPrzyOtwarciu
+  - SkalaWzoruTests.testZgloszeniePowiekszenia
+  - PolitykaKreskiTests.testWektoryKR : XCTAssertEqual failed: ("zmiana") is not equal to ("prostujIDopisz") - KR-01
+  - PolitykaKreskiTests.testWektoryKR : XCTAssertEqual failed: ("zmiana") is not equal to ("dopisz") - KR-02
+- C prototyp 05 (docs/architektura/eksperymenty/1-0-3/prostowanie/Sources) + PolitykaKreski wg KR: kod 0; Executed 45 tests, with 0 failures (0 unexpected) in 0.123 (0.123) seconds; nowe czerwone: 
+- mutant M1 U12 przyciąganie 10° bez granicy (<= → <) → kod 1; Executed 45 tests, with 1 failure (0 unexpected) in 0.233 (0.233) seconds; nowe czerwone: ProstowanieKreskiTests.testWektoryU12 
+- mutant M2 U12 krótka: krotkaG*g → (krotkaG-0.1)*g → kod 1; Executed 45 tests, with 2 failures (0 unexpected) in 0.233 (0.233) seconds; nowe czerwone: ProstowanieKreskiTests.testWektoryU12 
+- mutant M3 U12 średnia y → y pierwszego punktu → kod 1; Executed 45 tests, with 8 failures (0 unexpected) in 0.125 (0.125) seconds; nowe czerwone: ProstowanieKreskiTests.testWektoryU12 
+- mutant M4 U12 bez warunku drogi → kod 1; Executed 45 tests, with 2 failures (0 unexpected) in 0.025 (0.025) seconds; nowe czerwone: ProstowanieKreskiTests.testWektoryU12 
+- mutant M5 U13 próg zapamiętanej 1,01 → 1,0 (≥) → kod 1; Executed 45 tests, with 3 failures (0 unexpected) in 0.226 (0.226) seconds; nowe czerwone: SkalaWzoruTests.testSkalaPrzyOtwarciu 
+- mutant M6 U13 bez ramy (margines pominięty) → kod 1; Executed 45 tests, with 9 failures (0 unexpected) in 0.123 (0.123) seconds; nowe czerwone: SkalaWzoruTests.testSkalaPrzyOtwarciu 
+- mutant M7 U13 domyślna szerokość zgłaszana do zapisu → kod 1; Executed 45 tests, with 1 failure (0 unexpected) in 0.13 (0.13) seconds; nowe czerwone: SkalaWzoruTests.testZgloszeniePowiekszenia 
+- mutant M8 KR echo pominięte (podmiana dopisuje historię) → kod 1; Executed 45 tests, with 1 failure (0 unexpected) in 0.021 (0.021) seconds; nowe czerwone: PolitykaKreskiTests.testWektoryKR 
+- mutant M9 KR zakreślacz bez prostowania (dopisz) → kod 1; Executed 45 tests, with 2 failures (0 unexpected) in 0.134 (0.134) seconds; nowe czerwone: PolitykaKreskiTests.testWektoryKR 
+
+Wniosek: każdy nowy test pada przed kodem na znaczniku albo asercji (nigdy na imporcie, składni ani typie w Jest), przechodzi na implementacji zgodnej z ADR i pada na każdym z 16 mutantów (7 TS, 9 Swift). Kod aplikacji w drzewie commitu nietknięty: git diff 8ef43999..HEAD -- src app modules targets pusty.

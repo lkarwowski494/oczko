@@ -1,0 +1,3 @@
+# TQ2 — stan (rola 07 fix, 2026-11-30; KO-266)
+- Gałąź `claude/tq2-testy-1-0-3-2026-11-30` od 8ef43999. Zadania 1–3 polecenia TQ2 zrobione: katalog PU (F PU-363…PU-365, oczekujące PU-Z12…PU-Z18, dopiski PU-008/092/358/359, „Przegląd” od 1261), testy przed kodem (45, raport kod 0; Swift 7 poza pakietem), wzorzec `tests/bazy/v2.db`, lista dla 08 `docs/jakosc/tq2-testy.md`, dowody `tq2-dowod-czerwony.txt`, decyzje P-1201…P-1205, verify `tq2-verify.txt`.
+- Otwarte (koordynator): weto P-1201…P-1205; sesje 08-A (TS) i 08-B (Swift) według `tq2-testy.md`; U7-B poza TQ2 (ADR-0038); przed buildem 1.0.3: sekcja „Oczekujące 1.0.3” pusta, protokół F `--szkielet <n>`, linia „Przegląd: build <n> @ <sha>”.
