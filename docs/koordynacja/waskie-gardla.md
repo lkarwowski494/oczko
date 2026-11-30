@@ -44,3 +44,6 @@ Pomiar 15.11 (M9 session_01T66VByBCKM4WGbpXjC2Kdb): WG-01 — pełny e2e 4370877
 
 ## WG-39 (29.11.2026) — bramka e2e macOS-26 niestabilna między przebiegami na tym samym kodzie
 Dowód: 3258b386 zielony po ponowieniu (46211151209), a 015d1b8b (różnica tylko docs) czerwony w 3 innych scenariuszach bramki (46230582795); wcześniej 31 (p95 107 ms), P-282 (konwersja 70 s, zawieszenie UI 17 s). Każdy commit docs na integracji przed buildem kosztuje ~2 h ruletki. Obejście (KO-262): gałąź wydania na SHA z zielonym przebiegiem. Do zadania 07 po 1.0.2: kwarantanna/powtórzenia klasyfikowane per scenariusz, metoda 31 (n=20 → większe n lub mediana serii, decyzja właściciela), budżet czasu konwersji Worda.
+
+## WG-40 (30.11.2026) — create_session: skrócony SHA w `source_revision` = ref_not_found
+Sesja ZK2 (pierwsza próba) nie wystartowała: `source_revision: 9c001ef0` → „ref_not_found”, sesja zarchiwizowana od razu. Zasada: `source_revision` = pełny SHA (40 znaków) albo nazwa gałęzi; po create_session sprawdzić `get_session` (`last_init_error`) zanim zgłosi się start.
