@@ -22,7 +22,7 @@ describe('ZA1 (PU-008): rozjazd płótna z danymi po cofnięciu jest wykrywany, 
   const cofnijDo = cialo(/func cofnijDo\(_ n: Int\) \{/);
   const sprawdz = cialo(/private func sprawdzPlotnoPoCofnieciu\(_ s: Int, proba: Int\) \{/);
   const zmiana = cialo(/func canvasViewDrawingDidChange\(_ c: PKCanvasView\) \{/);
-  const naprawa = cialo(/private func naprawPlotna\(_ s: Int, proba: Int\) \{/);
+  const naprawa = cialo(/private func naprawPlotna\(_ s: Int, proba: Int(?:, tylkoRownaLiczba: Bool = false)?\) \{/); // IM2 (P-1215): parametr strażnika podmiany U12, domyślnie wyłączony (ZA1 jak dotąd)
   const zgloszenie = cialo(/private func zglosZakreslenia\(\) \{/);
 
   test('cofnięcie planuje sprawdzenie płótna strony po zmianie danych i zapisu (w następnym obiegu pętli)', () => {
@@ -46,20 +46,26 @@ describe('ZA1 (PU-008): rozjazd płótna z danymi po cofnięciu jest wykrywany, 
     expect(sprawdz.slice(0, warunek)).not.toMatch(/k\.plotno\.drawing = /); // przed warunkiem żadnego przypisania
   });
 
+  // IM2 (U12, ADR-0040, P-1214): kształt delegata zmieniony — warunek „płótno > dane + 1” przeniesiony do czystej funkcji `PolitykaKreski.akcja` (wektor KR-05, `swift test`),
+  // gałęzie to `switch` zamiast `if … else`, a ostatnia kreska zakreślacza w rozjeździe jest prostowana (kontrakt 1). Asercje zachowania bez zmian: historia przed gałęziami,
+  // rozjazd → zgłoszenie, dane = stare kreski + ostatnia, naprawa płótna; poza rozjazdem dane = c.drawing; echo przypisania (019) przed historią.
   test('nowe pociągnięcie: więcej niż jedna nowa kreska w jednym zdarzeniu → dane = stare kreski + ostatnia, rozjazd zgłoszony, płótno naprawione; historia dostaje stan sprzed pociągnięcia', () => {
+    const polityka = readFileSync(join(__dirname, '../../modules/oczko-wzor/Pakiet/Sources/OczkoWzorLogika/PolitykaKreski.swift'), 'utf8');
+    expect(polityka).toMatch(/if liczbaPlotna > liczbaDanych \+ 1 \{ return \.rozjazd \}/);
+    expect(zmiana).toMatch(/PolitykaKreski\.akcja\(liczbaDanych: poprzednie\.strokes\.count, liczbaPlotna: c\.drawing\.strokes\.count,/);
     const historia = zmiana.search(/historia\[s, default: \[\]\]\.append\(poprzednie\)/);
-    const warunek = zmiana.search(/c\.drawing\.strokes\.count > poprzednie\.strokes\.count \+ 1/);
+    const warunek = zmiana.search(/case \(\.rozjazd, let ostatnia\?\):/);
     const zgl = zmiana.indexOf('zglosRozjazd(');
-    const dane = zmiana.search(/rysunki\[s\] = PKDrawing\(strokes: poprzednie\.strokes \+ \[ostatnia\]\)/);
+    const dane = zmiana.search(/rysunki\[s\] = PKDrawing\(strokes: poprzednie\.strokes \+ \[[^\]]*\bostatnia\]\)/);
     const napraw = zmiana.search(/naprawPlotna\(s, proba: 0\)/);
     const zwykle = zmiana.indexOf('rysunki[s] = c.drawing');
     expect([historia, warunek, zgl, dane, napraw, zwykle].every((n) => n >= 0)).toBe(true);
-    expect(historia).toBeLessThan(warunek); // historia dostaje stan sprzed pociągnięcia w obu gałęziach
+    expect(historia).toBeLessThan(warunek); // historia dostaje stan sprzed pociągnięcia we wszystkich gałęziach
     expect(warunek).toBeLessThan(zgl);
     expect(zgl).toBeLessThan(dane);
     expect(dane).toBeLessThan(napraw);
-    expect(napraw).toBeLessThan(zwykle); // gałąź zwykła (`else`) = zachowanie sprzed ZA1: dane = c.drawing
-    expect(zmiana.slice(napraw, zwykle)).toMatch(/\}\s*else\s*\{/);
+    expect(napraw).toBeLessThan(zwykle); // gałąź zwykła (`default`) = zachowanie sprzed ZA1: dane = c.drawing
+    expect(zmiana.slice(napraw, zwykle)).toMatch(/default:\s*$/);
     expect(zmiana.indexOf('takieSame(poprzedni, c.drawing)')).toBeLessThan(historia); // echo przypisania kodem nadal przed historią (019)
   });
 
