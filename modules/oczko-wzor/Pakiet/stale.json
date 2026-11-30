@@ -1,5 +1,6 @@
 {
   "wzorMaksMb": 200,
   "rysunekZapisMs": 1000,
-  "migawkaWersja": 1
+  "migawkaWersja": 1,
+  "marginesWzoruPt": 24
 }

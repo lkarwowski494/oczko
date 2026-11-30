@@ -7,4 +7,6 @@ public enum StaleWzoru {
   public static let rysunekZapisMs: Int = 1000
   /// MIGAWKA_WERSJA
   public static let migawkaWersja: Int = 1
+  /// MARGINES_WZORU_PT
+  public static let marginesWzoruPt: Int = 24
 }

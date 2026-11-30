@@ -33,6 +33,8 @@ export { opisOkna, PanelOkna } from './okno-stan';
 export { opisNotatekWzoru, PanelNotatekWzoru } from './notatki-wzoru-stan';
 // ZA1 (PU-008, KO-244): rozjazd płótna z danymi po cofnięciu (panel `e2e-wzor-rozjazdy` w app/wzor.tsx; scenariusz 100).
 export { opisRozjazduZakreslen, PanelRozjazduZakreslen } from './rozjazd-zakreslen-stan';
+// U13 (ZM-34, P-1205): decyzja skali wzoru przy otwarciu (panel `e2e-wzor-skala`; scenariusz iPada PU-371).
+export { opisSkaliWzoru, PanelSkaliWzoru } from './skala-wzoru-stan';
 
 /** Oferty: „wygaś dostęp” sztucznego sklepu (app/oferty.tsx). */
 export function PanelSklepu({ naWygas }: { naWygas(): void }): React.ReactElement {

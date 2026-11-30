@@ -54,10 +54,12 @@ export type ParametryWidokuNatywnego = {
  * ZA1 (PU-008, KO-244): diagnostyka rozjazdu płótna z danymi tylko w buildzie E2E (`diagnostykaE2e`, panel `e2e-wzor-rozjazdy`). Stan żyje tu, nie w trasie (`app/wzor.tsx` jest przy limicie 20 KB);
  * w wydaniu `diagnostykaE2e` = null i nic się nie rysuje poza widokiem natywnym.
  */
-function ZDiagnostykaRozjazdu({ widok }: { widok: (zglos: (r: { rozjazdy: number; ostatni: string; zapisane: string }) => void) => React.ReactElement }): React.ReactElement {
+type SkalaE2e = { tryb: string; szerStrony: number; szerObszaru: number; zapis: string };
+function ZDiagnostykaRozjazdu({ widok }: { widok: (zglos: (r: { rozjazdy: number; ostatni: string; zapisane: string }) => void, zglosSkale: (s: SkalaE2e) => void) => React.ReactElement }): React.ReactElement {
   const [r, ustaw] = React.useState({ rozjazdy: 0, ostatni: '', zapisane: '' });
+  const [skala, ustawSkale] = React.useState<SkalaE2e | null>(null); // U13 (P-1205): panel `e2e-wzor-skala` po pierwszym zdarzeniu `onSkala`
   const zglos = (n: { rozjazdy: number; ostatni: string; zapisane: string }): void => ustaw((p) => (p.rozjazdy === n.rozjazdy && p.ostatni === n.ostatni && p.zapisane === n.zapisane ? p : n));
-  return <>{widok(zglos)}{diagnostykaE2e && <diagnostykaE2e.PanelRozjazduZakreslen rozjazd={r} />}</>;
+  return <>{widok(zglos, ustawSkale)}{diagnostykaE2e && <diagnostykaE2e.PanelRozjazduZakreslen rozjazd={r} />}{diagnostykaE2e && skala && <diagnostykaE2e.PanelSkaliWzoru skala={skala} />}</>;
 }
 
 export function widokNatywnyWzoru(p: ParametryWidokuNatywnego): React.ReactElement {
@@ -69,7 +71,7 @@ export function widokNatywnyWzoru(p: ParametryWidokuNatywnego): React.ReactEleme
   });
   if (!WidokWzoruNatywny || !dokument) return <View style={{ flex: 1 }} />;
   const Natywny = WidokWzoruNatywny; // zawężenie typu nie przechodzi do domknięcia niżej
-  return <ZDiagnostykaRozjazdu widok={(zglosRozjazd) => (
+  return <ZDiagnostykaRozjazdu widok={(zglosRozjazd, zglosSkale) => (
     <Natywny ref={p.uchwyt} style={{ flex: 1 }} testID="wzor-pdf" dokument={dokument} katalogRysunkow={p.katalogRysunkow} strona={p.strona ? p.strona.n - 1 : p.startStrona} narzedzie={p.narzedzie} narzedzieRysika={narzedzieRysika(uklad.klasa)} polityka={p.polityka} cofnij={p.cofnij} notatki={notatkiNatywne}
       onNotatka={(e) => p.ustawOtwartyChip(Number(e.nativeEvent.id))}
       onZnacznik={(e) => { const n = e.nativeEvent; if (zn && n.wzorId === widok.wzorId) void postaw({ strona: n.strona, y: n.y, wysokoscRzedu: n.wysokosc, rzadBazowy: Math.max(1, zn.rzad), kierunek: zn.kierunek }); }}
@@ -84,6 +86,7 @@ export function widokNatywnyWzoru(p: ParametryWidokuNatywnego): React.ReactEleme
       onStrona={(e) => { p.ustawStrone({ n: e.nativeEvent.strona + 1, razem: e.nativeEvent.stron }); void zapamietajPozycjeWzoru(zw, { licznikId: lw.licznikId, wzorId: widok.wzorId, strona: e.nativeEvent.strona }); }} // zapis pozycji: nieudany zostaje we wpisie błędów (operacjaZapisu), wzór dalej działa
       onPowiekszenie={(e) => { if (e.nativeEvent.wzorId === widok.wzorId) void zapamietajPozycjeWzoru(zw, { licznikId: lw.licznikId, wzorId: widok.wzorId, powiekszenie: e.nativeEvent.powiekszenie }); }}
       onPierwszyRysik={() => { const po = poPierwszymRysiku({ narzedzie: p.narzedzie, tylkoRysik: p.tylkoRysik }, uklad.klasa); p.ustawNarzedzie(po.narzedzie); p.ustawRysik({ tylkoRysik: po.tylkoRysik }); }} // P-327 (a), P-360: bez narzędzia Pen (compact: Highlighter)
+      onSkala={(e) => zglosSkale(e.nativeEvent)}
       onZakreslenia={(e) => { p.ustawZakreslenia(e.nativeEvent.liczba); zglosRozjazd({ rozjazdy: e.nativeEvent.rozjazdy ?? 0, ostatni: e.nativeEvent.ostatni ?? '', zapisane: e.nativeEvent.zapisane ?? '' }); }}
       onStukniecie={(e) => { // przytrzymanie: pas staje w tym miejscu, rząd zostaje (S3); pierwszy znacznik pyta o kierunek (3a) i bierze rząd w robocie (S2)
         const n = e.nativeEvent;

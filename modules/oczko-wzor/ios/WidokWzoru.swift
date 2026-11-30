@@ -213,6 +213,8 @@ final class WidokWzoru: ExpoView, PDFPageOverlayViewProvider, PKCanvasViewDelega
   let onPowiekszenie = EventDispatcher()
   let onPierwszyRysik = EventDispatcher()
   let onZakreslenia = EventDispatcher()
+  /// U13 (P-1205): diagnostyka skali dla panelu `e2e-wzor-skala` (JS rysuje go tylko w buildzie E2E); zachowanie widoku od niego nie zależy.
+  let onSkala = EventDispatcher()
   let onNotatka = EventDispatcher()
   let onZnacznik = EventDispatcher()
   let onZnacznikKrok = EventDispatcher()
@@ -248,7 +250,16 @@ final class WidokWzoru: ExpoView, PDFPageOverlayViewProvider, PKCanvasViewDelega
   private var rysikZgloszony = false
   private var zKodu = false
   private var stronaDocelowa = 0
-  private var oczekujacePowiekszenie: CGFloat?        // zapisane powiększenie czeka na układ widoku (dopasowanie do szerokości znane dopiero po layoucie)
+  private var oczekujacePowiekszenie: CGFloat?        // zapisane powiększenie czeka na układ widoku (dopasowanie systemu znane dopiero po layoucie)
+  /// U13 (ZM-34, ADR-0041): decyzja skali czeka na pierwszy układ z dokumentem (`SkalaWzoru.poczatkowa`; nil = przed układem).
+  private var czekaNaSkale = false
+  /// U13 (ADR-0041 r. 2–4): skala z reguły „do szerokości” albo systemowa, bez gestu osoby — idzie za układem (obrót, okno, kolumna, obrót strony).
+  /// Gest osoby (zgłoszone powiększenie) albo zapamiętana krotność > 1,01 kończą ten stan.
+  private var skalaDomyslna = false
+  private var domyslnaSzerokosc: Double?               // skala „do szerokości” ustawiona bez gestu; nie jest powiększeniem do zapisu (`krotnoscDoZapisu`)
+  private var wejscieDomyslne: SkalaWzoru.Wejscie?     // wejście ostatniej decyzji domyślnej: przeliczenie tylko po jego zmianie (nie przy każdym propsie)
+  private var trybSkali = ""                             // P-1205: ostatnia decyzja (systemowa | szerokosc | zapamietana | osoby) dla panelu E2E
+  private var zapisSkali = "brak"                       // P-1205: ostatnie powiększenie zgłoszone do zapisu w tym dokumencie
   private var zegarPowiekszenia: Timer?
   private var ostatniePowiekszenie: Double = 1
   private let przytrzymanie = UILongPressGestureRecognizer()
@@ -288,7 +299,7 @@ final class WidokWzoru: ExpoView, PDFPageOverlayViewProvider, PKCanvasViewDelega
   override func layoutSubviews() {
     super.layoutSubviews()
     pdf.frame = bounds
-    zastosujPowiekszenie()
+    if czekaNaSkale { zastosujPowiekszenie() } else { przeliczDomyslna() } // U13 r. 3: obrót, Split View, kolumna — bez gestu skala idzie za szerokością
   }
   override func willMove(toWindow w: UIWindow?) {
     super.willMove(toWindow: w)
@@ -343,9 +354,10 @@ final class WidokWzoru: ExpoView, PDFPageOverlayViewProvider, PKCanvasViewDelega
       stronaDocelowa = startStrona // zapisana pozycja (07-jakosc-006): strona przed pierwszym zdarzeniem onStrona, powiększenie po układzie
       oczekujacePowiekszenie = startPowiekszenie > 0 ? CGFloat(startPowiekszenie) : nil
       ostatniePowiekszenie = startPowiekszenie > 0 ? startPowiekszenie : 1
+      czekaNaSkale = true; skalaDomyslna = false; domyslnaSzerokosc = nil; wejscieDomyslne = nil // U13: decyzja po obrotach stron (niżej) i po układzie
+      trybSkali = ""; zapisSkali = "brak"
       pdf.autoScales = true
       przejdzDoStrony(stronaDocelowa)
-      zastosujPowiekszenie()
       zmianaStrony()
       zglosZakreslenia()
     }
@@ -353,6 +365,7 @@ final class WidokWzoru: ExpoView, PDFPageOverlayViewProvider, PKCanvasViewDelega
     if let d = pdf.document {
       for i in 0..<d.pageCount { d.page(at: i)?.rotation = obroty[i] ?? 0 }
     }
+    if czekaNaSkale { zastosujPowiekszenie() } else { przeliczDomyslna() } // U13: szerokość strony po obrocie (P-246); obrót strony bez gestu = nowa szerokość
   }
   func ustawKatalogRysunkow(_ k: String) {
     if propsy.ustawKatalog(k) { oproznijKolejke() } // M1-084, M1-109: zapis tylko, gdy dokument był wcześniej (PropsyWzoru)
@@ -600,31 +613,81 @@ final class WidokWzoru: ExpoView, PDFPageOverlayViewProvider, PKCanvasViewDelega
     let y = min(max((ramka.maxY - wStronie.y) / ramka.height, 0), 1) // PDF: początek układu na dole strony
     onStukniecie(["wzorId": wzorId, "strona": d.index(for: strona), "y": y, "rodzaj": rodzaj])
   }
-  /// Zapisane powiększenie (krotność dopasowania do szerokości): ≈1 zostaje autoScales, większe ustawia scaleFactor w granicach PDFKit. Czeka na układ widoku (dopasowanie = 0 przed layoutem).
+  /// Skala przy otwarciu (U13, ZM-34, ADR-0041 r. 1–2; P-1190): zapamiętana krotność > 1,01 liczy się od `scaleFactorForSizeToFit` — dopasowania CAŁEJ strony
+  /// (na iPadzie poziomo to cała strona, nie szerokość: sygnał 26; poprawka komentarza 1.0.2), ≤ 1,01 = brak; bez zapamiętanej strona wypełnia szerokość obszaru
+  /// (bounds − rama 2 × 12 pt, `StaleWzoru.marginesWzoruPt`), gdy to więcej niż dopasowanie systemu, inaczej `autoScales` jak dziś. Czeka na układ (dopasowanie = 0 przed layoutem).
   private func zastosujPowiekszenie() {
-    guard let p = oczekujacePowiekszenie, pdf.document != nil else { return }
-    let dopasowanie = pdf.scaleFactorForSizeToFit
-    guard bounds.width > 0, dopasowanie > 0 else { return }
+    guard czekaNaSkale, let w = wejscieSkali(strona: stronaDocelowa, zapamietana: oczekujacePowiekszenie.map { Double($0) }),
+          let decyzja = SkalaWzoru.poczatkowa(w) else { return }
+    czekaNaSkale = false
     oczekujacePowiekszenie = nil
-    if p > 1.01 {
-      pdf.autoScales = false
-      pdf.scaleFactor = min(max(dopasowanie * p, pdf.minScaleFactor), pdf.maxScaleFactor)
-      przejdzDoStrony(stronaDocelowa) // zmiana skali przesuwa widok: wróć na zapisaną stronę
-    }
+    var bezZapamietanej = w
+    bezZapamietanej.zapamietana = nil
+    if case .zapamietana = decyzja { skalaDomyslna = false; wejscieDomyslne = nil } else { skalaDomyslna = true; wejscieDomyslne = bezZapamietanej }
+    ustawSkale(decyzja, strona: stronaDocelowa)
   }
-  /// Zmiana powiększenia (szczypanie albo układ) zgłaszana do JS z opóźnieniem; krotność dopasowania, więc obrót i inny rozmiar okna nie psują zapisu.
+  /// U13 r. 3 (04 reguła 5): bez gestu osoby skala idzie za szerokością obszaru i strony; tylko gdy wejście się zmieniło (inaczej propsy przewijałyby na górę strony).
+  private func przeliczDomyslna() {
+    guard skalaDomyslna, let s = biezacaStrona(), let w = wejscieSkali(strona: s, zapamietana: nil), w != wejscieDomyslne, let decyzja = SkalaWzoru.poczatkowa(w) else { return }
+    wejscieDomyslne = w
+    ustawSkale(decyzja, strona: s)
+  }
+  private func ustawSkale(_ d: SkalaWzoru.Decyzja, strona: Int) {
+    switch d {
+    case .systemowa:
+      domyslnaSzerokosc = nil
+      if !pdf.autoScales { pdf.autoScales = true }
+    case .szerokosc(let s):
+      domyslnaSzerokosc = s
+      pdf.autoScales = false
+      pdf.scaleFactor = CGFloat(s)
+      naGoreStrony(strona) // 04 reguła 3: góra strony przy górnej krawędzi obszaru
+    case .zapamietana(let s):
+      domyslnaSzerokosc = nil
+      pdf.autoScales = false
+      pdf.scaleFactor = CGFloat(s)
+      przejdzDoStrony(strona) // zmiana skali przesuwa widok: wróć na zapisaną stronę (jak 1.0.2)
+    }
+    switch d { case .systemowa: trybSkali = "systemowa"; case .szerokosc: trybSkali = "szerokosc"; case .zapamietana: trybSkali = "zapamietana" }
+    zglosSkale()
+  }
+  /// P-1205: stan skali dla panelu E2E — szerokość wyświetlanej strony na ekranie (pt) i obszaru bez ramy; odczyt PDFKit niewidoczny dla XCUI.
+  private func zglosSkale() {
+    guard !trybSkali.isEmpty, let w = wejscieSkali(strona: biezacaStrona() ?? stronaDocelowa, zapamietana: nil) else { return }
+    onSkala(["tryb": trybSkali, "szerStrony": w.stronaSzerokosc * Double(pdf.scaleFactor), "szerObszaru": w.obszarSzerokosc - w.marginesPoziomy, "zapis": zapisSkali])
+  }
+  /// Wejście funkcji skali; nil bez dokumentu albo strony. Szerokość strony po obrocie (90/270 = wysokość ramki wyświetlanej).
+  private func wejscieSkali(strona s: Int, zapamietana: Double?) -> SkalaWzoru.Wejscie? {
+    guard let d = pdf.document, d.pageCount > 0, let p = d.page(at: min(max(s, 0), d.pageCount - 1)) else { return nil }
+    let r = p.bounds(for: pdf.displayBox)
+    let szer = abs(p.rotation) % 180 == 90 ? r.height : r.width
+    return SkalaWzoru.Wejscie(obszarSzerokosc: Double(bounds.width), marginesPoziomy: Double(StaleWzoru.marginesWzoruPt), stronaSzerokosc: Double(szer),
+                              dopasowanieSystemu: Double(pdf.scaleFactorForSizeToFit), zapamietana: zapamietana, minSkala: Double(pdf.minScaleFactor), maxSkala: Double(pdf.maxScaleFactor))
+  }
+  /// Jak `przejdzDoStrony`, ale także na bieżącej stronie: po zmianie skali góra strony wraca do górnej krawędzi.
+  private func naGoreStrony(_ s: Int) {
+    stronaDocelowa = s
+    guard let d = pdf.document, s >= 0, s < d.pageCount, let p = d.page(at: s) else { return }
+    pdf.go(to: p)
+  }
+  /// Zmiana powiększenia (szczypanie albo układ) zgłaszana do JS z opóźnieniem; krotność dopasowania systemu, więc obrót i inny rozmiar okna nie psują zapisu.
   @objc private func zmianaPowiekszenia() {
-    guard pdf.document != nil, oczekujacePowiekszenie == nil else { return }
+    guard pdf.document != nil, !czekaNaSkale else { return }
     zegarPowiekszenia?.invalidate()
     zegarPowiekszenia = Timer.scheduledTimer(withTimeInterval: 0.4, repeats: false) { [weak self] _ in self?.zglosPowiekszenie() }
   }
   private func zglosPowiekszenie() {
     zegarPowiekszenia = nil
+    defer { zglosSkale() } // P-1205: panel E2E po ustaleniu skali (także autoScales przeliczone przez PDFKit)
     let dopasowanie = pdf.scaleFactorForSizeToFit
     guard !wzorId.isEmpty, dopasowanie > 0 else { return }
-    let krotnosc = pdf.autoScales ? 1.0 : Double(pdf.scaleFactor / dopasowanie)
-    guard krotnosc > 0, abs(krotnosc - ostatniePowiekszenie) > 0.005 else { return }
+    // U13 r. 4: skala „do szerokości” ustawiona bez gestu (układ, obrót) nie jest powiększeniem — nic nie trafia do `ostatnie_miejsce`.
+    guard let krotnosc = pdf.autoScales ? 1.0
+            : SkalaWzoru.krotnoscDoZapisu(skala: Double(pdf.scaleFactor), dopasowanieSystemu: Double(dopasowanie), domyslnaSzerokosc: skalaDomyslna ? domyslnaSzerokosc : nil),
+          krotnosc > 0, abs(krotnosc - ostatniePowiekszenie) > 0.005 else { return }
+    if !pdf.autoScales { skalaDomyslna = false; domyslnaSzerokosc = nil; wejscieDomyslne = nil; trybSkali = "osoby" } // gest osoby: od teraz jej skala (zapamiętana jak dziś)
     ostatniePowiekszenie = krotnosc
+    zapisSkali = String(format: "%.3f", krotnosc)
     onPowiekszenie(["wzorId": wzorId, "powiekszenie": krotnosc])
   }
   @objc private func zmianaStrony() {

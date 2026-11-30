@@ -38,6 +38,7 @@ const STALE_WZORU = {
   wzorMaksMb: ['WZOR_MAKS_MB', 'Int'],
   rysunekZapisMs: ['RYSUNEK_ZAPIS_MS', 'Int'],
   migawkaWersja: ['MIGAWKA_WERSJA', 'Int'],
+  marginesWzoruPt: ['MARGINES_WZORU_PT', 'Int'],
 };
 const wartosciWzoru = Object.fromEntries(Object.entries(STALE_WZORU).map(([n, [z]]) => {
   if (!(z in k)) throw new Error(`generuj-stale: brak ${z} w src/konfiguracja.ts`);

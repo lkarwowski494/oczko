@@ -93,6 +93,7 @@ final class StaleTests: XCTestCase {
     XCTAssertEqual(j?["wzorMaksMb"] as? Int, StaleWzoru.wzorMaksMb)
     XCTAssertEqual(j?["rysunekZapisMs"] as? Int, StaleWzoru.rysunekZapisMs)
     XCTAssertEqual(j?["migawkaWersja"] as? Int, StaleWzoru.migawkaWersja)
+    XCTAssertEqual(j?["marginesWzoruPt"] as? Int, StaleWzoru.marginesWzoruPt) // U13 (ADR-0041 r. 8)
   }
 }
 
