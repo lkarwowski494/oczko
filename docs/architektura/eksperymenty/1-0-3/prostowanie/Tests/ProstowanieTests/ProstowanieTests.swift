@@ -4,7 +4,7 @@ import XCTest
 @testable import Prostowanie
 
 private struct Plik: Decodable {
-  struct Par: Decodable { let katPrzyciagania: Double; let minDlugosc: Double; let krok: Double; let progZawrocenia: Double }
+  struct Par: Decodable { let g: Double; let krotkaG: Double; let odchylenieG: Double; let drogaMaks: Double; let katPrzyciagania: Double; let krok: Double }
   struct Ocz: Decodable { let wynik: String; let kierunek: String?; let start: [Double]?; let koniec: [Double]?; let powod: String? }
   struct Wek: Decodable { let id: String; let punkty: Punkty; let oczekiwane: Ocz }
   enum Punkty: Decodable {
@@ -43,17 +43,19 @@ final class ProstowanieTests: XCTestCase {
 
   func testWektory() throws {
     let plik = try wczytaj()
-    let par = ProstowanieKreski.Parametry(katPrzyciaganiaStopnie: plik.parametry.katPrzyciagania, minDlugosc: plik.parametry.minDlugosc, krok: plik.parametry.krok, progZawrocenia: plik.parametry.progZawrocenia)
-    XCTAssertEqual(plik.wektory.count, 13)
+    let pp = plik.parametry
+    let par = ProstowanieKreski.Parametry(krotkaG: pp.krotkaG, odchylenieG: pp.odchylenieG, drogaMaks: pp.drogaMaks, katPrzyciaganiaStopnie: pp.katPrzyciagania, krok: pp.krok)
+    XCTAssertEqual(par, .domyslne, "parametry wektorów = domyślne (reguła 04)")
+    XCTAssertEqual(plik.wektory.count, 20)
     for w in plik.wektory {
-      let wynik = ProstowanieKreski.prostuj(punkty(w.punkty), par)
+      let wynik = ProstowanieKreski.prostuj(punkty(w.punkty), g: pp.g, par)
       switch (wynik, w.oczekiwane.wynik) {
       case (.bezZmian(let powod), "bezZmian"):
         XCTAssertEqual(powod.rawValue, w.oczekiwane.powod, w.id)
       case (.odcinek(let kierunek, let k), "odcinek"):
         XCTAssertEqual(kierunek.rawValue, w.oczekiwane.kierunek, w.id)
-        if let s = w.oczekiwane.start { XCTAssertEqual(k.first!.x, s[0], accuracy: 0.51, w.id); XCTAssertEqual(k.first!.y, s[1], accuracy: 0.51, w.id) }
-        if let e = w.oczekiwane.koniec { XCTAssertEqual(k.last!.x, e[0], accuracy: 0.51, w.id); XCTAssertEqual(k.last!.y, e[1], accuracy: 0.51, w.id) }
+        if let s = w.oczekiwane.start { XCTAssertEqual(k.first!.x, s[0], accuracy: 0.01, w.id); XCTAssertEqual(k.first!.y, s[1], accuracy: 0.01, w.id) }
+        if let e = w.oczekiwane.koniec { XCTAssertEqual(k.last!.x, e[0], accuracy: 0.01, w.id); XCTAssertEqual(k.last!.y, e[1], accuracy: 0.01, w.id) }
         // Potrójne końce: jednolity sześcienny B-spline przechodzi przez punkt powtórzony 3 razy.
         XCTAssertGreaterThanOrEqual(k.count, 6, w.id)
         XCTAssertEqual(k[0], k[1], w.id); XCTAssertEqual(k[1], k[2], w.id)
@@ -72,15 +74,15 @@ final class ProstowanieTests: XCTestCase {
 
   /// Liczba zakreśleń (PU-008): funkcja zwraca dokładnie jedną kreskę albo `bezZmian` — nigdy nie dzieli ani nie usuwa kreski.
   func testJednaKreskaNaWejsciuJednaNaWyjsciu() {
-    let wynik = ProstowanieKreski.prostuj([.init(x: 0, y: 0), .init(x: 100, y: 3)], .domyslne)
+    let wynik = ProstowanieKreski.prostuj([.init(x: 0, y: 0), .init(x: 100, y: 3)], g: 18, .domyslne)
     guard case .odcinek(_, let k) = wynik else { return XCTFail("\(wynik)") }
     XCTAssertFalse(k.isEmpty)
   }
 
   /// Idempotencja: wyprostowana kreska prostowana drugi raz daje ten sam odcinek (ponowne zdarzenie płótna nie przesuwa pasa).
   func testIdempotencja() {
-    guard case .odcinek(_, let k1) = ProstowanieKreski.prostuj((0...20).map { .init(x: Double($0) * 10, y: 100 + Double($0 % 3)) }, .domyslne),
-          case .odcinek(_, let k2) = ProstowanieKreski.prostuj(k1.map { .init(x: $0.x, y: $0.y) }, .domyslne) else { return XCTFail("brak odcinka") }
+    guard case .odcinek(_, let k1) = ProstowanieKreski.prostuj((0...20).map { .init(x: Double($0) * 10, y: 100 + Double($0 % 3)) }, g: 18, .domyslne),
+          case .odcinek(_, let k2) = ProstowanieKreski.prostuj(k1.map { .init(x: $0.x, y: $0.y) }, g: 18, .domyslne) else { return XCTFail("brak odcinka") }
     XCTAssertEqual(k1.first!.x, k2.first!.x, accuracy: 1e-9); XCTAssertEqual(k1.first!.y, k2.first!.y, accuracy: 1e-9)
     XCTAssertEqual(k1.last!.x, k2.last!.x, accuracy: 1e-9); XCTAssertEqual(k1.last!.y, k2.last!.y, accuracy: 1e-9)
   }

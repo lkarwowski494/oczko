@@ -1,4 +1,4 @@
-# AR2 verify (npm run verify) — 2026-11-30, gałąź claude/ar2-architektura-1-0-3-2026-11-30, drzewo robocze przed commitem U12/U13 (baza 3ec74994)
+# AR2 verify (npm run verify) — 2026-11-30, gałąź claude/ar2-architektura-1-0-3-2026-11-30, drzewo robocze dodatku (P-1190…P-1192) na bce9793e
 wszystkie kontrole OK
 Test Suites: 782 passed, 782 total
 Tests:       8658 passed, 8658 total

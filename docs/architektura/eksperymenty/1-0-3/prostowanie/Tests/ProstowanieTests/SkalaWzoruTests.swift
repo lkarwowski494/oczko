@@ -18,7 +18,7 @@ final class SkalaWzoruTests: XCTestCase {
   }
   func testSkalaPrzyOtwarciu() throws {
     let p = try wczytaj()
-    XCTAssertEqual(p.skala.count, 11)
+    XCTAssertEqual(p.skala.count, 12)
     for w in p.skala {
       let d = SkalaWzoru.poczatkowa(.init(obszarSzerokosc: w.obszar, marginesPoziomy: w.margines, stronaSzerokosc: w.strona, dopasowanieSystemu: w.dopasowanie, zapamietana: w.zapamietana, minSkala: w.min, maxSkala: w.max))
       switch (d, w.oczekiwane.tryb) {

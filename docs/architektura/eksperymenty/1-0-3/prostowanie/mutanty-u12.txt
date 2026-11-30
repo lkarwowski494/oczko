@@ -1,0 +1,10 @@
+# U12 po regule 04 (P-1194), 2026-11-30
+M U12-1 średnia→mediana: zabity
+M U12-2 bez min(kat,180-kat): zabity
+M U12-3 granica kąta wyłącznie (< bez eps): zabity
+M U12-4 bez potrójnych końców: zabity
+M U12-5 bez reguły drogi: zabity
+M U12-6 bez reguły odchylenia: zabity
+M U12-7 krótka ≤ zamiast <: zabity
+M U12-8 odchylenie od prostej zamiast od odcinka: PRZEŻYŁ przed U12-B11; zabity po dopisaniu U12-B11
+M U12-9 odchylenie < zamiast ≤ (bez eps): zabity

@@ -1,6 +1,6 @@
 // U13 (ZM-34, ADR-0041, P-1189): skala wzoru PDF przy otwarciu. Bez zapamiętanego powiększenia strona wypełnia szerokość obszaru wzoru (bounds widoku PDF po układzie,
 // więc kolumna licznika, okno kompaktowe i obrót są już uwzględnione); gdy szerokość i tak ogranicza (iPhone pionowo, okno kompaktowe, strona pozioma), zostaje
-// `autoScales` jak dziś. Zapamiętana krotność wygrywa i dalej liczy się od `scaleFactorForSizeToFit` (BR-PRJ-011 S2, zapisane wartości z 1.0.2 bez zmiany znaczenia).
+// `autoScales` jak dziś. Zapamiętana krotność > 1,01 wygrywa i dalej liczy się od `scaleFactorForSizeToFit` (BR-PRJ-011 S2, zapisane wartości z 1.0.2 bez zmiany znaczenia).
 // Domyślna szerokość nie jest powiększeniem użytkownika: `krotnoscDoZapisu` jej nie zgłasza. Foundation, bez PDFKit — `swift test` na macOS i Linuksie.
 import Foundation
 
@@ -23,7 +23,7 @@ public enum SkalaWzoru {
     case szerokosc(Double)      // autoScales = false, scaleFactor = wartość; domyślna, nie do zapisu
     case zapamietana(Double)    // autoScales = false, scaleFactor = wartość (dopasowanie × krotność)
   }
-  /// Granica „zapamiętane ≈ cała strona” jak w `zastosujPowiekszenie` (1.0.2): krotność ≤ 1,01 = autoScales.
+  /// Granica jak w `zastosujPowiekszenie` (1.0.2). Krotność ≤ 1,01 (≈ cała strona) = brak zapamiętanego (P-1190): 1.0.2 nie odróżnia gestu „cała strona” od zapisu 1,0 przy autoScales.
   public static let progZapamietanej = 1.01
   /// Tolerancja względna: szerokość w granicy 0,5% dopasowania systemu = to samo co dziś; skala w granicy 0,5% domyślnej szerokości = nie powiększenie użytkownika.
   public static let tolerancja = 0.005
@@ -31,9 +31,7 @@ public enum SkalaWzoru {
   /// nil = przed układem (szerokości albo dopasowanie ≤ 0): poczekaj na następny `layoutSubviews`, jak dziś.
   public static func poczatkowa(_ w: Wejscie) -> Decyzja? {
     guard w.obszarSzerokosc > 0, w.stronaSzerokosc > 0, w.dopasowanieSystemu > 0 else { return nil }
-    if let p = w.zapamietana, p > 0 {
-      return p > progZapamietanej ? .zapamietana(ogranicz(w.dopasowanieSystemu * p, w)) : .systemowa
-    }
+    if let p = w.zapamietana, p > progZapamietanej { return .zapamietana(ogranicz(w.dopasowanieSystemu * p, w)) } // ≤ 1,01 = brak (P-1190)
     let s = ogranicz((w.obszarSzerokosc - w.marginesPoziomy) / w.stronaSzerokosc, w)
     return s > w.dopasowanieSystemu * (1 + tolerancja) ? .szerokosc(s) : .systemowa
   }

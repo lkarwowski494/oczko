@@ -1,5 +1,5 @@
 # 0039. Cel liczby oczek (U8-A): kolumna `licznik.cel_oczek` (NULL = brak celu) w migracji 0003, lokalna w 1.0.3 jak `krok`; kopia i przywracanie przez archiwum bez zmian formatu
-Data: 2026-11-30 · Status: **proponowana** (do weta koordynatora wg P-087; P-1187) · Rola: 05 (fix AR2; KO-265, ZM-30) · Zależy od: ADR-0004, ADR-0005, ADR-0027, ADR-0036 (K1), OP-38 (`docs/architektura/1-0-2-stan.md:9`), P-1181
+Data: 2026-11-30 · Status: **przyjęta** (koordynator M9, 2026-11-30, bez weta; P-1187) · Rola: 05 (fix AR2; KO-265, ZM-30) · Zależy od: ADR-0004, ADR-0005, ADR-0027, ADR-0036 (K1), OP-38 (`docs/architektura/1-0-2-stan.md:9`), P-1181
 
 ## Kontekst i problem
 U8-A (F-04): licznik typu „Oczka” może mieć cel („48 / 64”). Pola nie ma (`docs/architektura/schemat.sql:53-68`). Wartość: liczba całkowita > 0 albo brak; znaczenie tylko dla `rodzaj = 'oczka'`. Wymagania: migracja w transakcji z testem na kopii bazy 1.0.2; 1.0.2 na drugim urządzeniu nie gubi ani nie nadpisuje celu (ADR-0008 (4)); kopia i przywracanie zawierają cel (F-31, F-32).
