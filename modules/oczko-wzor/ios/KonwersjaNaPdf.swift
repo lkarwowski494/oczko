@@ -68,6 +68,7 @@ enum WejscieStrony {
   private var ciag: CheckedContinuation<Result<URL, PowodWzoru>, Never>?
   private var kodHttp: Int?
   private var zegar: Timer?
+  private var lokalny = false // plik (Word), nie adres
 
   override init() {
     let k = WKWebViewConfiguration()
@@ -80,6 +81,7 @@ enum WejscieStrony {
   func konwertuj(_ w: WejscieStrony) async -> Result<URL, PowodWzoru> {
     await withCheckedContinuation { c in
       ciag = c
+      lokalny = w.lokalny
       let powodCzasu = powodPrzekroczeniaCzasu(plikLokalny: w.lokalny) // E2-A3: Word ≠ brak sieci
       zegar = Timer.scheduledTimer(withTimeInterval: Konwersja.limitCzasuS, repeats: false) { [weak self] _ in
         Task { @MainActor in self?.zakoncz(.failure(powodCzasu)) }
@@ -105,7 +107,13 @@ enum WejscieStrony {
   }
   func webView(_ w: WKWebView, didFinish n: WKNavigation!) {
     if let p = powodHttp(kodHttp) { zakoncz(.failure(p)); return }
-    zakoncz(drukuj())
+    guard lokalny else { zakoncz(drukuj()); return }
+    // PU-057 (FX5, KO-265): Word oddaje wymuszony podział strony jako znak w tekście, a wydruk go nie zna — skrypt zamienia go na `break-before:page`.
+    // Błąd skryptu (np. widok bez skryptów) nie przerywa konwersji: wydruk jak dotąd, bez podziałów (treść bez zmian).
+    Task { @MainActor in
+      _ = try? await web.evaluateJavaScript(PodzialStronWord.skrypt)
+      if ciag != nil { zakoncz(drukuj()) } // czas mógł minąć w trakcie skryptu: wtedy konwersja jest już zakończona
+    }
   }
   func webView(_ w: WKWebView, didFail n: WKNavigation!, withError e: Error) { zakoncz(.failure(powodBledu(e))) }
   func webView(_ w: WKWebView, didFailProvisionalNavigation n: WKNavigation!, withError e: Error) { zakoncz(.failure(powodBledu(e))) }

@@ -524,6 +524,7 @@ Wygenerowano: `node docs/jakosc/narzedzia/tabela-08.mjs --wynik docs/jakosc/e4/t
 | 9 ? | `tests/adaptery/m1-077-id-dozywotniego.test.ts` | zielony (główny zestaw) | 3 | — | `src/kompozycja/dostep`<br>`src/platforma/sklep` | — |
 | 9 ? | `tests/adaptery/magazyn.test.ts` | zielony (główny zestaw) | 2 | P-130 | `src/dane/pliki/magazyn` | — |
 | 9 ? | `tests/adaptery/platforma-proste.test.ts` | zielony (główny zestaw) | 3 | P-135, RD-16 | `src/platforma/ekran-aktywny`<br>`src/platforma/haptyka`<br>`src/platforma/zegar` | — |
+| 9 ? | `tests/adaptery/podzial-stron-word.test.ts` | zielony (główny zestaw) | 9 | P-906, P-972 | `src/domena/rodzaj-pliku` | — |
 | 9 ? | `tests/adaptery/pu-334-jezyk-do-zegarka.test.ts` | zielony (główny zestaw) | 1 | — | `src/dane/migracje/migruj`<br>`src/domena/porty`<br>`src/i18n/i18n`<br>`src/i18n/slowniki`<br>`src/kompozycja/licznik`<br>`src/platforma/zegarek` | Z07-22 |
 | 9 ? | `tests/adaptery/siec-kontrakt.test.ts` | zielony (główny zestaw) | 4 | — | `src/domena/porty` | Z07-22 |
 | 9 ? | `tests/adaptery/siec.test.ts` | zielony (główny zestaw) | 7 | NFR-OFF-001 | `src/domena/porty`<br>`src/platforma/siec` | Z07-22 |
@@ -563,4 +564,4 @@ Wygenerowano: `node docs/jakosc/narzedzia/tabela-08.mjs --wynik docs/jakosc/e4/t
 | 9 ? | `tests/domena/zm25-podpowiedz-termin.test.ts` | zielony (główny zestaw) | 4 | — | `src/domena/podpowiedz` | — |
 | 9 ? | `tests/domena/zm27-aktywnosc.test.ts` | zielony (główny zestaw) | 3 | — | `src/konfiguracja` | — |
 
-Razem plików testów: 559; zależnych od poprawek: 348.
+Razem plików testów: 560; zależnych od poprawek: 348.

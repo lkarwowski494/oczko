@@ -1,0 +1,11 @@
+# FX5: test czerwony przed poprawką (zaślepka PodzialStronWord.skrypt = 0), 2026-11-30
+# npx jest tests/adaptery/podzial-stron-word.test.ts (przed implementacją; po dodaniu importu src: +1 test)
+    ✕ trzy akapity rozdzielone dwoma znakami podziału → dwa elementy break-before:page, znak znika, tekst w kolejności (8 ms)
+    ✓ plik bez podziałów (tekst, tabela, obraz z korpusu): DOM bez zmian, wynik 0 (14 ms)
+    ✕ podział w komórce tabeli i w zagnieżdżonym elemencie też działa; każdy znak = jeden podział (3 ms)
+    ✕ znak na końcu dokumentu daje podział (pustą ostatnią stronę przytnie bezPustychStronNaKoncu), bez znaku w tekście (2 ms)
+    ✓ skrypt nie zmienia treści stylem: element podziału jest pusty i niewidoczny (bez tekstu) (11 ms)
+    ✕ didFinish: dla pliku lokalnego (Word) skrypt jest wykonany przed drukuj() (1 ms)
+    ✕ strona WWW (adres) nie dostaje skryptu: warunek na pliku lokalnym (6 ms)
+    ✕ błąd skryptu nie przerywa konwersji (powrót do wydruku bez podziałów, jak dotąd) (1 ms)
+Tests:       6 failed, 2 passed, 8 total
