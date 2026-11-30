@@ -342,3 +342,6 @@ Właściciel: „A” (zgoda). Wykonanie: PB2 (08 + zadania 10) na gałęzi od 3
 
 ## KO-270 (30.11.2026 18:27, M9) — IM2: U12 w nowej sesji
 IM1 oddała U12 przy progu kontekstu (zgodnie z poleceniem). Nowa sesja opus (pułap 13 wg nowej normy WG-38) od c466cd37 według kroków spisanych przez IM1. Alternatywa sonnet (taniej) — odrzucona: zmiana w delegacie płótna dotyka zapisu rysunku (PU-008, KO-258) — ścieżka danych.
+
+## KO-271 (30.11.2026 18:53, właściciel) — wstrzymanie wszystkich prac
+Słowa właściciela: „Ok. Zapisz stan i wstrzymaj na razie wszystkie prace.” Wykonanie: STOP dla IM2 (zapis stanu i push), wyłączenie przypomnień koordynatora (kontrola, linie 05:00 i 14:00 — wyłączone, nie usunięte, do włączenia przy wznowieniu), bez nowych sesji, dispatchy i scaleń. Trwający przebieg iOS 46459026963 nie anulowany (bez kosztu, wynik przyda się przy wznowieniu). Stan do wznowienia: wpis 30.11 18:53 w `stan.md`.
