@@ -35,6 +35,8 @@ export type WidokLicznika = {
   zablokowany: boolean;
   /** ZM-24: ile dodaje jedno stuknięcie (`licznik.krok`, CHECK 1 albo 2). */
   krok: 1 | 2;
+  /** ZM-30 (ADR-0039): cel liczby oczek (`licznik.cel_oczek`, CHECK NULL albo ≥ 1); null = brak celu. Porównanie z wartością liczy domena (`stanCelu`). */
+  celOczek: number | null;
   /** ZM-25 (U7 A): czas ostatniego zdarzenia licznika (null bez zdarzeń) i stoper projektu wstrzymany (podpowiedź +1 nie pojawia się przy pauzie). */
   ostatniaZmianaMs: number | null;
   stoperWstrzymany: boolean;
@@ -132,7 +134,7 @@ function powtorzenieWidoku(skonczone: number, znaczenie: 'skonczone' | 'w_trakci
 export function widokLicznika(z: Zaleznosci, w: { licznikId: string }): Promise<Wynik<WidokLicznika>> {
   return operacjaZapisu(z, 'widokLicznika', async (tx, teraz, chwila) => {
     const [r] = await wiersze(tx.all(
-      `SELECT l.id, l.nazwa, l.rodzaj, l.wartosc, l.glowa, l.znaczenie, l.zablokowany, l.krok, l.dlugosc_powtorzenia, c.id AS czesc_id, c.nazwa AS czesc, c.cel_rzedow, c.para_z,
+      `SELECT l.id, l.nazwa, l.rodzaj, l.wartosc, l.glowa, l.znaczenie, l.zablokowany, l.krok, l.cel_oczek, l.dlugosc_powtorzenia, c.id AS czesc_id, c.nazwa AS czesc, c.cel_rzedow, c.para_z,
               p.id AS projekt_id, p.nazwa AS projekt, p.nienazwany, p.utworzono_ms, p.notatka, p.termin_dzien
          FROM licznik l JOIN czesc c ON c.id = l.czesc_id JOIN projekt p ON p.id = c.projekt_id
         WHERE l.id = ? AND l.usunieto_ms IS NULL AND c.usunieto_ms IS NULL AND p.usunieto_ms IS NULL`, [w.licznikId]), 'widokLicznika');
@@ -159,6 +161,7 @@ export function widokLicznika(z: Zaleznosci, w: { licznikId: string }): Promise<
         nazwa: tekst(r, 'nazwa'), rodzaj: tekst(r, 'rodzaj') === 'oczka' ? 'oczka' : 'rzedy', wartosc, glowa,
         znaczenie,
         krok: liczba(r, 'krok') === 2 ? 2 : 1, // CHECK (krok IN (1, 2))
+        celOczek: liczbaLubNull(r, 'cel_oczek'), // brak zostaje brakiem (NULL), CHECK ≥ 1
         ostatniaZmianaMs: ostatniaZmiana,
         stoperWstrzymany,
         zablokowany: liczba(r, 'zablokowany') === 1,

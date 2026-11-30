@@ -93,7 +93,13 @@
     "menu_zdejmij_blokada": "Remove from Lock Screen",
     "menu_zdejmij_blokada_opis": "It comes back when you count again.",
     "menu_zdejmij_blokada_stoper": "The timer keeps running.",
-    "zdjeto_z_blokady_a11y": "Removed from Lock Screen"
+    "zdjeto_z_blokady_a11y": "Removed from Lock Screen",
+    "cel_oczek_wartosc": "/ {{cel}}",
+    "cel_oczek_zgodnosc": "Count matches",
+    "cel_oczek_za_duzo_one": "{{count}} stitch too many",
+    "cel_oczek_za_duzo_other": "{{count}} stitches too many",
+    "cel_oczek_a11y_one": "{{n}} of {{count}} stitch",
+    "cel_oczek_a11y_other": "{{n}} of {{count}} stitches"
   },
   "limit": {
     "zawczasu_one": "No free crafting days left in {{miesiac}}. Counting is paused until {{data}}. Your {{count}} row and everything else are kept.",
@@ -358,7 +364,10 @@
     "podpowiedz_minuty_one": "{{count}} min",
     "podpowiedz_minuty_other": "{{count}} min",
     "podpowiedz_opis": "While the counter is open, the +1 button stands out and your phone vibrates once. At most once per row.",
-    "rodzaj_oczka_opis": "For example, a chain or casting on."
+    "rodzaj_oczka_opis": "For example, a chain or casting on.",
+    "cel_oczek": "Target stitch count",
+    "cel_oczek_opis": "The number from your pattern. The counter shows whether your count matches.",
+    "opcjonalnie": "Optional"
   },
   "ukonczenie": {
     "udostepnij": "Share",

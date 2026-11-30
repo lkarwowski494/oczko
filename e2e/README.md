@@ -195,6 +195,10 @@ Kolumna „tekst / etykieta”: tekst albo etykieta VoiceOver z `design-spec.md`
 | `formularz-dodaj-czesc` | arkusz nowego projektu | dodanie pola części | „Add part” | |
 | `formularz-nazwa-licznika` | arkusz licznika | nazwa licznika (08 partia 5) | „Name” | tekstowa |
 | `dodaj-licznik-krok-2` | arkusz licznika | „+2” w polu „Krok” (ZM-24, PU-358) | „+2” | radio |
+| `formularz-cel-oczek` | arkusz licznika, „Ustawienia licznika” | pole „Ile oczek ma być” tylko przy „Oczka” (ZM-30, PU-367, PU-369; P-1193) | „Target stitch count” | liczbowa |
+| `licznik-menu-ustawienia` | licznik | menu ••• → „Ustawienia licznika” (ZM-24, ZM-25, ZM-30; P-1102) | „Counter settings” | |
+| `licznik-cel-oczek` | licznik | cząstka „/ 64” obok liczby licznika oczek z celem (ZM-30, PU-367) | „/ 64” | tekst |
+| `licznik-cel-oczek-stan` | licznik | wiersz stanu celu: „Count matches” albo „N stitches too many” (ZM-30, PU-367) | „Count matches” | tekst |
 | `formularz-notatka` | arkusz notatki | pole notatki, wielowierszowe (08 partia 5) | „Note for {projekt}” | tekstowa |
 | `formularz-rozmiar-mm` | arkusz narzędzia | rozmiar w mm, dziesiętna (08 partia 5) | „Size in mm” | liczbowa |
 | `formularz-wyczysc` | arkusz narzędzia | Clear | „Clear” | |

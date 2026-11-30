@@ -1,0 +1,108 @@
+# PU-367, PU-369 (dawniej PU-Z13, PU-Z15; ZM-30, U8-A; projekt 04 P-1193, makiety u8-*): szkielet E2E TQ2 (P-1205) przeniesiony przez 08 (IM1, P-1209);
+# tag `oczekujacy` do pierwszego zielonego przebiegu. Zmiana 08 (P-1212, zgłoszenie do 07): przy celu element `licznik-wartosc` ma etykietę VoiceOver z projektu 04
+# („48 of 64 stitches”, „64 of 64 stitches. Count matches”), więc asercje wartości przy celu sprawdzają pełne zdanie zamiast samej liczby. Wyrocznia: teksty en z tabeli kluczy 04 i testID-propozycje 04
+# (`formularz-cel-oczek`, `licznik-cel-oczek`, `licznik-cel-oczek-stan`), nie kod. Licznik oczek nie ma „rzędu w trakcie”: duża liczba = wpisana wartość (scen. 54).
+# ekran:formularz/[rodzaj] ekran:licznik ekran:menu
+# powrót: licznik
+appId: com.apps4brew.knitting
+name: "PU-367 · Cel liczby oczek: „Ile oczek ma być” 64 → 48 / 64, zgodność, 2 oczka za dużo, wyczyszczenie celu"
+tags:
+  - przypadki-uzycia
+  - oczekujacy
+  - PU-367
+  - PU-369
+  - stan-licznika
+---
+- runFlow:
+    file: subflows/start-czysty.yaml
+    env:
+      TERAZ: "2026-12-01T19:30:00"
+- runFlow: subflows/projekt-roboczy.yaml
+- tapOn: { id: "licznik-projekt-wejscie" }
+- extendedWaitUntil: { visible: { id: "projekt-dodaj" }, timeout: 60000 }
+- tapOn: { id: "projekt-dodaj" }
+- assertVisible: { id: "projekt-dodaj-licznik" }
+- tapOn: { id: "projekt-dodaj-licznik" }
+- assertVisible: { id: "formularz-nazwa-licznika" }
+- assertNotVisible: { id: "formularz-cel-oczek" } # „Rows” domyślnie: pola nie ma (PU-368)
+- tapOn: { id: "wybor-rodzaj-oczka" } # wyjątek P-404: testID zamiast tekstu
+- assertVisible: "Target stitch count"
+- retry:
+    maxRetries: 1
+    commands:
+      - tapOn: { id: "formularz-cel-oczek" }
+      - waitForAnimationToEnd
+      - eraseText: 6
+      - inputText: "64"
+      - assertVisible: { id: "formularz-cel-oczek", text: "64" }
+- takeScreenshot: pu-367-dodaj-licznik-cel
+- tapOn: { id: "formularz-zapisz" }
+- extendedWaitUntil: { visible: { id: "projekt-dodaj" }, timeout: 20000 }
+- tapOn: "Stitches.*"
+- extendedWaitUntil: { visible: { id: "licznik-plus", text: "Add stitch" }, timeout: 20000 }
+- assertVisible: { id: "licznik-wartosc", text: "0 of 64 stitches" }
+- assertVisible: { id: "licznik-cel-oczek", text: "/ 64" }
+# --- 48 / 64: wpis liczby (bez stuknięć ×48); licznik oczek nie ma „rzędu w trakcie”: duża liczba = wpisana wartość (scen. 54)
+- tapOn: { id: "licznik-menu" }
+- assertVisible: { id: "menu-wpisz-wartosc" }
+- tapOn: { id: "menu-wpisz-wartosc" }
+- assertVisible: { id: "wpisz-wartosc-pole" }
+- retry:
+    maxRetries: 1
+    commands:
+      - tapOn: { id: "wpisz-wartosc-pole" }
+      - waitForAnimationToEnd
+      - eraseText: 6
+      - inputText: "48"
+      - assertVisible: { id: "wpisz-wartosc-pole", text: "48" }
+- tapOn: { id: "formularz-zapisz" }
+- assertVisible: { id: "licznik-wartosc", text: "48 of 64 stitches" }
+- assertVisible: { id: "licznik-cel-oczek", text: "/ 64" }
+- assertNotVisible: { id: "licznik-cel-oczek-stan" }
+- takeScreenshot: pu-367-48-z-64
+# --- zgodność przy 64, różnica przy 66, powrót do zgodności po −1 ×2
+- tapOn: { id: "licznik-menu" }
+- assertVisible: { id: "menu-wpisz-wartosc" }
+- tapOn: { id: "menu-wpisz-wartosc" }
+- assertVisible: { id: "wpisz-wartosc-pole" }
+- retry:
+    maxRetries: 1
+    commands:
+      - tapOn: { id: "wpisz-wartosc-pole" }
+      - waitForAnimationToEnd
+      - eraseText: 6
+      - inputText: "63"
+      - assertVisible: { id: "wpisz-wartosc-pole", text: "63" }
+- tapOn: { id: "formularz-zapisz" }
+- assertVisible: { id: "licznik-wartosc", text: "63 of 64 stitches" }
+- tapOn: { id: "licznik-plus" }
+- assertVisible: { id: "licznik-wartosc", text: "64 of 64 stitches. Count matches" }
+- assertVisible: { id: "licznik-cel-oczek-stan", text: "Count matches" }
+- takeScreenshot: pu-367-zgadza-sie
+- runFlow: subflows/odstep.yaml
+- tapOn: { id: "licznik-plus" }
+- assertVisible: { id: "licznik-wartosc", text: "65 of 64 stitches. 1 stitch too many" }
+- runFlow: subflows/odstep.yaml
+- tapOn: { id: "licznik-plus" }
+- assertVisible: { id: "licznik-wartosc", text: "66 of 64 stitches. 2 stitches too many" }
+- assertVisible: { id: "licznik-cel-oczek-stan", text: "2 stitches too many" }
+- takeScreenshot: pu-367-za-duzo
+- tapOn: { id: "licznik-minus" }
+- assertVisible: { id: "licznik-wartosc", text: "65 of 64 stitches. 1 stitch too many" }
+- runFlow: subflows/odstep.yaml
+- tapOn: { id: "licznik-minus" }
+- assertVisible: { id: "licznik-wartosc", text: "64 of 64 stitches. Count matches" }
+- assertVisible: { id: "licznik-cel-oczek-stan", text: "Count matches" }
+# --- PU-369: ••• → „Counter settings” → wyczyść cel → licznik jak bez celu
+- tapOn: { id: "licznik-menu" }
+- assertVisible: { id: "licznik-menu-ustawienia" }
+- tapOn: { id: "licznik-menu-ustawienia" }
+- assertVisible: { id: "formularz-cel-oczek", text: "64" }
+- tapOn: { id: "formularz-cel-oczek" }
+- eraseText: 6
+- assertNotVisible: { id: "formularz-cel-oczek", text: "64" }
+- tapOn: { id: "formularz-zapisz" }
+- assertVisible: { id: "licznik-wartosc", text: "64" }
+- assertNotVisible: { id: "licznik-cel-oczek" }
+- assertNotVisible: { id: "licznik-cel-oczek-stan" }
+- takeScreenshot: pu-367-bez-celu

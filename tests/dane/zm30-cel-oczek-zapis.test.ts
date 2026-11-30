@@ -1,17 +1,17 @@
-// PU-Z13, PU-Z14, PU-Z15, PU-Z16 (katalog: „Oczekujące 1.0.3”). ZM-30 (U8-A, ADR-0039 reguły 4–5, P-1187; projekt 04 P-1193): zapis celu liczby oczek.
+// PU-367, PU-368, PU-369, PU-370 (TQ2 PU-Z12…Z16 → PU-366…PU-370, IM1). ZM-30 (U8-A, ADR-0039 reguły 4–5, P-1187; projekt 04 P-1193): zapis celu liczby oczek.
 // Wyrocznia: ADR-0039 (cel = ustawienie, nie liczenie: bez zdarzenia, bez limitu dni; kolumna lokalna: bez `zmieniono_ms` jak `ustawKrok`, FX1 P2-1; `zrobPonownie`
 // kopiuje `cel_oczek` jak `krok`; kopia i przywracanie bez zmiany formatu) i projekt 04 (tylko licznik „Oczka”; wartość 1–9999; brak = null), nie kod.
 // Nazwy `ustawCelOczek` i pole `celOczek` w `dodajLicznik` to propozycja 07 (P-1202) — 08 może je zmienić; asercje (skutki w bazie) zostają.
 // Prawdziwy SQLite (node:sqlite) przez migracje aplikacji (`przygotuj`). Przed kodem: brak kolumny / eksportu → znacznik `NIEZAIMPLEMENTOWANE:`.
 import { mkdirSync } from 'node:fs';
 import { join } from 'node:path';
-import type { Manifest } from '../../../src/domena/porty';
-import * as licznikPU from '../../../src/przypadki-uzycia/licznik';
-import { zrobPonownie } from '../../../src/przypadki-uzycia/projekt';
-import { eksportuj, importuj } from '../../../src/przypadki-uzycia/archiwum';
-import { czesc, licznik, projekt } from '../../dane/pomocnicze/dane-wejsciowe';
-import { czasWTle, ile, jeden, przygotuj, wykonaj, zArchiwum } from '../../dane/pomocnicze/srodowisko';
-import { eksportLubZnacznik } from '../../narzedzia/akceptacja';
+import type { Manifest } from '../../src/domena/porty';
+import * as licznikPU from '../../src/przypadki-uzycia/licznik';
+import { zrobPonownie } from '../../src/przypadki-uzycia/projekt';
+import { eksportuj, importuj } from '../../src/przypadki-uzycia/archiwum';
+import { czesc, licznik, projekt } from './pomocnicze/dane-wejsciowe';
+import { czasWTle, ile, jeden, przygotuj, wykonaj, zArchiwum } from './pomocnicze/srodowisko';
+import { eksportLubZnacznik } from '../narzedzia/akceptacja';
 
 type Srodowisko = Awaited<ReturnType<typeof przygotuj>>;
 type UstawCel = (z: Srodowisko['z'], w: { licznikId: string; cel: number | null }) => Promise<{ ok: boolean; powod?: string }>;
@@ -29,14 +29,14 @@ async function zLicznikami() {
 const cel = async (s: Srodowisko, id: string) => (await jeden<{ cel_oczek: number | null }>(s.baza, 'SELECT cel_oczek FROM licznik WHERE id = ?', [id])).cel_oczek;
 
 describe('ZM-30 „Dodaj licznik” z polem „Ile oczek ma być” (P-1193)', () => {
-  test('ZM-30 PU-Z13: nowy licznik „Oczka” z celem 64 → cel_oczek = 64', async () => {
+  test('ZM-30 PU-367: nowy licznik „Oczka” z celem 64 → cel_oczek = 64', async () => {
     const s = await zLicznikami();
     await zKolumnaCelu(s);
     const w = await licznikPU.dodajLicznik(s.z, { czescId: 'c1', rodzaj: 'oczka', celOczek: 64 } as Parameters<typeof licznikPU.dodajLicznik>[1]);
     expect(w.ok).toBe(true);
     if (w.ok) expect(await cel(s, w.wartosc.licznikId)).toBe(64);
   });
-  test('ZM-30 PU-Z14: licznik „Rzędy” nie zapisuje celu, nawet gdy formularz go przekaże (cel tylko dla „Oczka”)', async () => {
+  test('ZM-30 PU-368: licznik „Rzędy” nie zapisuje celu, nawet gdy formularz go przekaże (cel tylko dla „Oczka”)', async () => {
     const s = await zLicznikami();
     await zKolumnaCelu(s);
     const w = await licznikPU.dodajLicznik(s.z, { czescId: 'c1', rodzaj: 'rzedy', celOczek: 64 } as Parameters<typeof licznikPU.dodajLicznik>[1]);
@@ -46,7 +46,7 @@ describe('ZM-30 „Dodaj licznik” z polem „Ile oczek ma być” (P-1193)', (
 });
 
 describe('ZM-30 „Ustawienia licznika” → cel (P-1102, P-1193)', () => {
-  test('ZM-30 PU-Z15: ustaw 64 → 64; wyczyść (null) → brak celu; bez zdarzenia w historii', async () => {
+  test('ZM-30 PU-369: ustaw 64 → 64; wyczyść (null) → brak celu; bez zdarzenia w historii', async () => {
     const s = await zLicznikami();
     const f = ustawCelOczek();
     await zKolumnaCelu(s);
@@ -57,7 +57,7 @@ describe('ZM-30 „Ustawienia licznika” → cel (P-1102, P-1193)', () => {
     expect(await cel(s, 'lo')).toBeNull();
     expect(await ile(s.baza, 'zdarzenie')).toBe(zdarzen); // cel to ustawienie, nie liczenie (ADR-0039 reguła 4)
   });
-  test('ZM-30 PU-Z15: 0, −1, 10 000 i 64,5 odrzucone jako `bledne_dane` bez zmiany zapisanego celu (projekt 04: 1–9999; 0 = brak zamienia formularz)', async () => {
+  test('ZM-30 PU-369: 0, −1, 10 000 i 64,5 odrzucone jako `bledne_dane` bez zmiany zapisanego celu (projekt 04: 1–9999; 0 = brak zamienia formularz)', async () => {
     const s = await zLicznikami();
     const f = ustawCelOczek();
     await zKolumnaCelu(s);
@@ -65,7 +65,7 @@ describe('ZM-30 „Ustawienia licznika” → cel (P-1102, P-1193)', () => {
     for (const zly of [0, -1, 10_000, 64.5]) expect({ zly, w: await f(s.z, { licznikId: 'lo', cel: zly }) }).toEqual({ zly, w: { ok: false, powod: 'bledne_dane' } });
     expect(await cel(s, 'lo')).toBe(64);
   });
-  test('ZM-30 PU-Z15: licznik rzędów → `bledne_dane` (pole jest tylko przy „Oczka”); licznik usunięty → `bledne_dane`', async () => {
+  test('ZM-30 PU-369: licznik rzędów → `bledne_dane` (pole jest tylko przy „Oczka”); licznik usunięty → `bledne_dane`', async () => {
     const s = await zLicznikami();
     const f = ustawCelOczek();
     await zKolumnaCelu(s);
@@ -73,7 +73,7 @@ describe('ZM-30 „Ustawienia licznika” → cel (P-1102, P-1193)', () => {
     await s.baza.run('UPDATE licznik SET usunieto_ms = 1 WHERE id = ?', ['lo']);
     expect(await f(s.z, { licznikId: 'lo', cel: 64 })).toEqual({ ok: false, powod: 'bledne_dane' });
   });
-  test('ZM-30 PU-Z16: zmiana celu nie zmienia `zmieniono_ms` i nie wysyła licznika do iCloud (kolumna lokalna, jak krok — FX1 P2-1)', async () => {
+  test('ZM-30 PU-370: zmiana celu nie zmienia `zmieniono_ms` i nie wysyła licznika do iCloud (kolumna lokalna, jak krok — FX1 P2-1)', async () => {
     const s = await zLicznikami();
     const f = ustawCelOczek();
     await zKolumnaCelu(s);
@@ -88,7 +88,7 @@ describe('ZM-30 „Ustawienia licznika” → cel (P-1102, P-1193)', () => {
 });
 
 describe('ZM-30 cel w „Zrób ponownie” i w kopii (ADR-0039 reguła 5)', () => {
-  test('ZM-30 PU-Z16: „Zrób ponownie” kopiuje cel licznika oczek (jak krok)', async () => {
+  test('ZM-30 PU-370: „Zrób ponownie” kopiuje cel licznika oczek (jak krok)', async () => {
     const s = await zLicznikami();
     await zKolumnaCelu(s);
     await s.baza.run('UPDATE licznik SET cel_oczek = 64 WHERE id = ?', ['lo']);
@@ -98,7 +98,7 @@ describe('ZM-30 cel w „Zrób ponownie” i w kopii (ADR-0039 reguła 5)', () =
     expect(await s.baza.all("SELECT l.rodzaj, l.cel_oczek FROM licznik l JOIN czesc c ON c.id = l.czesc_id WHERE c.projekt_id = ? ORDER BY l.kolejnosc", [k.wartosc.projektId]))
       .toEqual([{ rodzaj: 'oczka', cel_oczek: 64 }, { rodzaj: 'rzedy', cel_oczek: null }]);
   });
-  test('ZM-30 PU-Z16: eksport archiwum .oczko → przywrócenie („zastąp”) na czystej instalacji zachowuje cel 64', async () => {
+  test('ZM-30 PU-370: eksport archiwum .oczko → przywrócenie („zastąp”) na czystej instalacji zachowuje cel 64', async () => {
     const a = await zLicznikami();
     await zKolumnaCelu(a);
     await a.baza.run('UPDATE licznik SET cel_oczek = 64 WHERE id = ?', ['lo']);

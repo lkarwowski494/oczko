@@ -48,7 +48,7 @@ export function stanEkranu(w: WidokLicznika | null, o: { j: Jezyk; dzis: string;
     powtorzenie: oczka ? null : w.powtorzenie && { nazwa: w.nazwa || czescNaLiczniku(w.czesc.nazwa) || (w.projekt.nienazwany ? etykietaRobocza(w.projekt.utworzonoMs, o.terazMs, j, o.strefa) : w.projekt.nazwa), ...w.powtorzenie },
     notatka: w.projekt.notatka || null,
     sesja: w.sesja && { rzedy: w.sesja.rzedy, od: formatujGodzine(new Date(w.sesja.odMs), j.jezyk(), { uses24h: j.zegar24h(), strefa: o.strefa }) },
-    zablokowany: w.zablokowany, limit: { rodzaj: w.limit }, miesiac: mies, krok: w.krok,
+    zablokowany: w.zablokowany, limit: { rodzaj: w.limit }, miesiac: mies, krok: w.krok, celOczek: w.celOczek,
     podpowiedzProg: o.podpowiedzProg ?? null, ostatniaZmianaMs: w.ostatniaZmianaMs, stoperWstrzymany: w.stoperWstrzymany,
     baner: o.baner ?? (!oczka && w.seria ? { rodzaj: 'seria', n: w.seria.ile, sekundy: w.seria.sekundy, zrodlo: zrodloBanera(w.seria.zrodlo), godzina: formatujGodzine(new Date(w.seria.odMs), j.jezyk(), { uses24h: j.zegar24h(), strefa: o.strefa }) } : null),
     blizniak: oczka ? null : w.blizniak, wibracje: o.wibracje,

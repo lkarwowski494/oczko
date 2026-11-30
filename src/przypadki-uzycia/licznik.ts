@@ -4,6 +4,7 @@
 // haptyka, ekran, Live Activity i zegarek dopiero po wyniku (wołający). Błąd zapisu → ROLLBACK, `powod: 'zapis'`, wpis w `blad`.
 import type { Powod, Wynik } from '../domena/bledy';
 import { celCofnieciaIndeks } from '../domena/cofniecie';
+import { celPoprawny } from '../domena/cel-oczek';
 import { KROK_MAKS, celCofnieciaStukniecia, stukniecia, type ZdarzenieStukniecia } from '../domena/stukniecia';
 import { cofniecieSerii, rodzajStraznika, startDnia, wolaStraznika, type DzienLimitu, type ZrodloCofniecia } from '../domena/limit';
 import type { PortBazy } from '../domena/porty';
@@ -179,11 +180,38 @@ export function ustawKrok(z: Zaleznosci, w: { licznikId: string; krok: 1 | 2 }):
   });
 }
 
+/**
+ * Cel liczby oczek (ZM-30, ADR-0039 reguła 4, P-1193): ustawienie licznika „Oczka”, nie liczenie — bez zdarzenia i bez limitu dni. `cel` null = brak celu.
+ * Licznik rzędów, usunięty albo cel spoza 1…CEL_OCZEK_MAKS → `bledne_dane` bez zmiany zapisu. Lokalnie (kolumna poza iCloud), więc bez `zmieniono_ms` jak `ustawKrok`.
+ */
+export function ustawCelOczek(z: Zaleznosci, w: { licznikId: string; cel: number | null }): Promise<Wynik<void>> {
+  if (!celPoprawny(w.cel)) return Promise.resolve(blad('bledne_dane'));
+  return wKolejce(z.baza, async () => {
+    const teraz = z.zegar.teraz();
+    try {
+      // Bez `zmieniono_ms`: jak `ustawKrok` (FX1 P2-1) — `cel_oczek` jest lokalny (0003.sql), a nowszy czas wysłałby wiersz licznika do iCloud.
+      const r = await z.baza.transakcja(async (tx) => tx.run(
+        "UPDATE licznik SET cel_oczek = ? WHERE id = ? AND usunieto_ms IS NULL AND rodzaj = 'oczka'", [w.cel, w.licznikId]));
+      return r.zmiany === 1 ? { ok: true as const, wartosc: undefined } : blad('bledne_dane');
+    } catch (e) {
+      await zapiszBlad(z.baza, { czasMs: teraz.ms, kod: 'zapis_licznika', szczegoly: { operacja: 'ustawCelOczek', sqlite: kodBledu(e) } });
+      return blad('zapis');
+    }
+  });
+}
+
 const RODZAJE_LICZNIKA: readonly string[] = ['rzedy', 'oczka'];
-/** `krok` (ZM-24, U6): ile dodaje jedno stuknięcie (1 albo 2, CHECK w schemacie); brak = 1. */
-export function dodajLicznik(z: Zaleznosci, w: { czescId: string; rodzaj: RodzajLicznika; nazwa?: string; krok?: 1 | 2 }): Promise<Wynik<{ licznikId: string }>> {
+/**
+ * `krok` (ZM-24, U6): ile dodaje jedno stuknięcie (1 albo 2, CHECK w schemacie); brak = 1.
+ * `celOczek` (ZM-30, P-1193): zapisywany tylko dla „Oczka” (licznik rzędów dostaje NULL, nawet gdy formularz go przekaże); brak = bez celu.
+ */
+export function dodajLicznik(
+  z: Zaleznosci, w: { czescId: string; rodzaj: RodzajLicznika; nazwa?: string; krok?: 1 | 2; celOczek?: number | null },
+): Promise<Wynik<{ licznikId: string }>> {
   return wKolejce(z.baza, async () => {
     if (!RODZAJE_LICZNIKA.includes(w.rodzaj) || (w.krok !== undefined && w.krok !== 1 && w.krok !== 2)) return blad('bledne_dane');
+    const celOczek = w.rodzaj === 'oczka' ? w.celOczek ?? null : null;
+    if (!celPoprawny(celOczek)) return blad('bledne_dane');
     const teraz = z.zegar.teraz();
     try {
       return await z.baza.transakcja(async (tx): Promise<Wynik<{ licznikId: string }>> => {
@@ -193,9 +221,9 @@ export function dodajLicznik(z: Zaleznosci, w: { czescId: string; rodzaj: Rodzaj
         const licznikId = z.id.nowy();
         const znaczenie = await znaczenieNowegoLicznika(tx, tekst(c, 'projekt_id'), w.rodzaj); // ZM-21: znaczenie jawnie, nie z DEFAULT
         await tx.run(
-          `INSERT INTO licznik (id, czesc_id, nazwa, rodzaj, znaczenie, krok, kolejnosc, zmieniono_ms)
-           VALUES (?, ?, ?, ?, ?, ?, (SELECT coalesce(max(kolejnosc), 0) + 1 FROM licznik WHERE czesc_id = ?), ?)`,
-          [licznikId, w.czescId, w.nazwa ?? '', w.rodzaj, znaczenie, w.krok ?? 1, w.czescId, teraz.ms],
+          `INSERT INTO licznik (id, czesc_id, nazwa, rodzaj, znaczenie, krok, cel_oczek, kolejnosc, zmieniono_ms)
+           VALUES (?, ?, ?, ?, ?, ?, ?, (SELECT coalesce(max(kolejnosc), 0) + 1 FROM licznik WHERE czesc_id = ?), ?)`,
+          [licznikId, w.czescId, w.nazwa ?? '', w.rodzaj, znaczenie, w.krok ?? 1, celOczek, w.czescId, teraz.ms],
         );
         return { ok: true, wartosc: { licznikId } };
       });

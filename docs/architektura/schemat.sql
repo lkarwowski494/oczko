@@ -1,4 +1,4 @@
--- Oczko · schemat bazy: stan wersji 2 (v1: rola 05, E2, 2026-10-22; v2 = v1 + licznik.krok z migracji 0002) · ADR-0001, ADR-0002, ADR-0005, ADR-0013
+-- Oczko · schemat bazy: stan wersji 3 (v1: rola 05, E2, 2026-10-22; v2 = v1 + licznik.krok z migracji 0002; v3 = v2 + licznik.cel_oczek z migracji 0003) · ADR-0001, ADR-0002, ADR-0005, ADR-0013
 -- Konwencje (moduł dane-lokalne-sqlite): tabele STRICT (SQLite ≥ 3.37), id TEXT (UUID nadaje aplikacja),
 -- czas INTEGER ms UTC (nadaje jeden moduł zegara), JSON jako TEXT CHECK (json_valid(...)),
 -- CHECK tylko dla niezmienników strukturalnych; progi dziedzinowe w src/konfiguracja.ts.
@@ -64,7 +64,8 @@ CREATE TABLE licznik (                                -- F-01, F-03, F-04, F-05,
   kolejnosc INTEGER NOT NULL,
   zmieniono_ms INTEGER NOT NULL,
   usunieto_ms INTEGER,
-  krok INTEGER NOT NULL DEFAULT 1 CHECK (krok IN (1, 2))           -- v2 (migracja 0002, ZM-24, ADR-0036 K1): krok „+1”/„+2”, lokalny (nie synchronizowany)
+  krok INTEGER NOT NULL DEFAULT 1 CHECK (krok IN (1, 2)),          -- v2 (migracja 0002, ZM-24, ADR-0036 K1): krok „+1”/„+2”, lokalny (nie synchronizowany)
+  cel_oczek INTEGER CHECK (cel_oczek IS NULL OR cel_oczek >= 1)    -- v3 (migracja 0003, ZM-30, ADR-0039): cel liczby oczek, NULL = brak; lokalny; znaczenie tylko dla rodzaj = 'oczka' (domena)
 ) STRICT;
 CREATE INDEX licznik_czesc ON licznik(czesc_id, kolejnosc);
 

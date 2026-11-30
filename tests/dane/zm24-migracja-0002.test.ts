@@ -3,6 +3,8 @@
 // z -wal/-shm, R-075) — liczności, integrity_check, foreign_key_check, user_version 1 → 2, drugi przebieg bez zmian (ARCH-09), `krok = 1`
 // dla istniejących; U3: `wartosc` i `znaczenie` każdego licznika bez zmian (zasada wspólna 10). Wyrocznia: dane wzorca sprzed migracji
 // (odczyt pliku przed otwarciem kodem aplikacji) i decyzje P-1097/P-1098, nie kod migracji.
+// Od 1.0.3 (IM1, ZM-30, ADR-0039) `migruj` prowadzi v1 dalej do schematu 3 (0002 + 0003): zmieniona tylko wersja docelowa (2 → 3); asercje krok/znaczenie bez zmian.
+// Przejście v1 → 3 i v2 → 3 z kolumną celu sprawdza tests/dane/zm30-migracja-0003.test.ts.
 import { copyFileSync, existsSync } from 'node:fs';
 import { join } from 'node:path';
 import { utworzPortNode } from '../../src/dane/baza/adapter-node';
@@ -23,22 +25,22 @@ async function zKolumnaKrok(baza: ReturnType<typeof utworzPortNode>): Promise<vo
 }
 
 describe('ZM-24 / ZM-21 aktualizacja 1.0.1 → 1.0.2 na kopii v1.db', () => {
-  test('ZM-24 PU-354: migruj → user_version 2, liczności i spójność bez zmian, drugi przebieg bez zmian; krok = 1 dla każdego licznika', async () => {
+  test('ZM-24 PU-354: migruj → user_version 3 (przez 0002), liczności i spójność bez zmian, drugi przebieg bez zmian; krok = 1 dla każdego licznika', async () => {
     const kopia = kopiaV1();
     const przed = licznosciPliku(kopia);
     const baza = utworzPortNode(kopia);
-    expect(await migruj(baza)).toEqual({ ok: true, wartosc: { z: 1, do: 2 } });
+    expect(await migruj(baza)).toEqual({ ok: true, wartosc: { z: 1, do: 3 } }); // 1.0.3 = schemat 3 (0002 + 0003, ADR-0039)
     await zKolumnaKrok(baza);
     const po = await licznosci(baza);
     for (const t of Object.keys(przed)) expect({ t, n: po[t] }).toEqual({ t, n: przed[t] });
     expect(await baza.all('PRAGMA integrity_check')).toEqual([{ integrity_check: 'ok' }]);
     expect(await baza.all('PRAGMA foreign_key_check')).toEqual([]);
-    expect(await baza.all('PRAGMA user_version')).toEqual([{ user_version: 2 }]);
+    expect(await baza.all('PRAGMA user_version')).toEqual([{ user_version: 3 }]);
     const kroki = await baza.all<{ krok: number }>('SELECT krok FROM licznik');
     expect(kroki.length).toBeGreaterThan(0);
     expect(kroki.every((k) => k.krok === 1)).toBe(true);
     const m = await migawka(baza);
-    expect(await migruj(baza)).toEqual({ ok: true, wartosc: { z: 2, do: 2 } });
+    expect(await migruj(baza)).toEqual({ ok: true, wartosc: { z: 3, do: 3 } });
     expect(await migawka(baza)).toBe(m);
   });
 
@@ -69,7 +71,7 @@ describe('ZM-24 / ZM-21 aktualizacja 1.0.1 → 1.0.2 na kopii v1.db', () => {
     const przed = czytajBaze<Licznik>(kopia, 'SELECT id, wartosc, znaczenie FROM licznik ORDER BY id');
     expect(przed.length).toBeGreaterThan(0);
     const baza = utworzPortNode(kopia);
-    expect(await migruj(baza)).toEqual({ ok: true, wartosc: { z: 1, do: 2 } }); // 1.0.2 = schemat 2 (ADR-0036); bez migracji test nie dowodzi aktualizacji
+    expect(await migruj(baza)).toEqual({ ok: true, wartosc: { z: 1, do: 3 } }); // 1.0.2 = schemat 2 (ADR-0036), 1.0.3 = schemat 3 (ADR-0039); bez migracji test nie dowodzi aktualizacji
     expect(await baza.all<Licznik>('SELECT id, wartosc, znaczenie FROM licznik ORDER BY id')).toEqual(przed);
   });
 });

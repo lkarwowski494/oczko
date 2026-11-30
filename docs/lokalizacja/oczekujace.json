@@ -1,5 +1,5 @@
 {
-  "powod": "Fala 09 build 5 (2026-11-28, LO1, KO-247, P-1146…P-1149): 28 kluczy 1.0.2 (25 TS + 3 aktywnosc.*) przetłumaczonych w 33 językach (en i pl wcześniej; 2 klucze oferty.* przejęte z Treningu); lista pusta, wyjątek KO-239 (OCZEKUJACE_DO_FALI_1_0_2) zdjęty. Wcześniej: FA1/FA2 + FB1/FB2 (08, 2026-11-28, KO-239, P-1126, P-1133): klucze 1.0.2 tylko w en i pl. Wcześniej: Fala 09 build 4 (2026-11-10, KO-027, P-692, P-700): 61 kluczy przewodnik.*; fala 09 build 3 (2026-11-10, KO-020, P-668, P-673): 6 kluczy ekranu licencji (M1-245); fala 09 E5 (2026-11-09, P-618 b, P-620). Historia powodów: git log tego pliku.",
+  "powod": "IM1 (08 build, 2026-11-30, KO-269, P-1210): klucze 1.0.3 U8-A (cel liczby oczek: pole „Ile oczek ma być”, „/ 64”, „Zgadza się”, „N oczek za dużo”, etykieta VoiceOver) tylko w en i pl; pozostałe 33 języki: fala 09 (jak 1.0.2, P-1133). Wcześniej: Fala 09 build 5 (2026-11-28, LO1, KO-247, P-1146…P-1149): 28 kluczy 1.0.2 (25 TS + 3 aktywnosc.*) przetłumaczonych w 33 językach (en i pl wcześniej; 2 klucze oferty.* przejęte z Treningu); lista pusta, wyjątek KO-239 (OCZEKUJACE_DO_FALI_1_0_2) zdjęty. Wcześniej: FA1/FA2 + FB1/FB2 (08, 2026-11-28, KO-239, P-1126, P-1133): klucze 1.0.2 tylko w en i pl. Wcześniej: Fala 09 build 4 (2026-11-10, KO-027, P-692, P-700): 61 kluczy przewodnik.*; fala 09 build 3 (2026-11-10, KO-020, P-668, P-673): 6 kluczy ekranu licencji (M1-245); fala 09 E5 (2026-11-09, P-618 b, P-620). Historia powodów: git log tego pliku.",
   "odwolania": [
     "P-320",
     "P-357",
@@ -30,9 +30,40 @@
     "P-1146",
     "P-1147",
     "P-1148",
-    "P-1149"
+    "P-1149",
+    "P-1210"
   ],
-  "klucze": [],
+  "klucze": [
+    "formularz.cel_oczek",
+    "formularz.cel_oczek_opis",
+    "formularz.opcjonalnie",
+    "licznik.cel_oczek_a11y",
+    "licznik.cel_oczek_wartosc",
+    "licznik.cel_oczek_za_duzo",
+    "licznik.cel_oczek_zgodnosc"
+  ],
   "pierwsze_w_fali": [],
-  "przetlumaczone_czesciowo": {}
+  "przetlumaczone_czesciowo": {
+    "formularz.cel_oczek": [
+      "pl"
+    ],
+    "formularz.cel_oczek_opis": [
+      "pl"
+    ],
+    "formularz.opcjonalnie": [
+      "pl"
+    ],
+    "licznik.cel_oczek_a11y": [
+      "pl"
+    ],
+    "licznik.cel_oczek_wartosc": [
+      "pl"
+    ],
+    "licznik.cel_oczek_za_duzo": [
+      "pl"
+    ],
+    "licznik.cel_oczek_zgodnosc": [
+      "pl"
+    ]
+  }
 }

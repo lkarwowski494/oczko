@@ -14,6 +14,7 @@ import { RzadAkcji } from './LicznikAkcje';
 import { SymbolSf } from './SymbolSf';
 import { ArkuszLimitu } from './LicznikArkuszLimitu';
 import { LinijkaCelu, PrzyciskNastepnejCzesci, celOsiagniety } from './LicznikCel';
+import { LiczbaZCelem, WierszStanuCelu, celLicznika } from './LicznikCelOczek';
 import { style } from './LicznikStyl';
 import type { PropsLicznika, StanEkranuLicznika } from './LicznikTypy';
 import type { Tlumacz } from './wspolne';
@@ -125,12 +126,16 @@ export function Licznik(p: PropsLicznika): React.ReactElement {
           : (zp ? t('licznik.dzianina_a11y_przyp', { ...a8, count: s.skonczone, ...zp }) : t('licznik.dzianina_a11y', { ...a8, count: s.skonczone }))} />
     </View>
   );
+  const zCelem = celLicznika(s, liczba); // ZM-30 (P-1193, P-1212)
   const wierszLiczby = (
     <View style={st.kolumnaLiczby} testID="licznik-wartosc-wiersz">
       {/* M3-S3-03: liczba w komórkach stałej szerokości (`Liczba`), jedna etykieta VoiceOver; jednostka pod liczbą (makieta `.licz-num small`). */}
-      <Liczba wartosc={String(liczba)} styl={stylLiczby} pt={krojLiczby.pt} jezyk={p.jezyk} maxFontSizeMultiplier={krojLiczby.maxSkala} testID="licznik-wartosc" />
+      <LiczbaZCelem t={t} k={k} zCelem={zCelem} liczba={liczba} styl={st.liczbaZCelem}>
+        <Liczba wartosc={String(liczba)} styl={stylLiczby} pt={krojLiczby.pt} jezyk={p.jezyk} maxFontSizeMultiplier={krojLiczby.maxSkala} testID="licznik-wartosc" />
+      </LiczbaZCelem>
       <Text style={st.podpis}>{s.cel !== null ? t('licznik.z_celu', { cel: s.cel }) : oczka ? t('licznik.jednostka_oczka', { count: liczba }) : s.znaczenie === 'w_trakcie' ? t('licznik.jednostka_w_trakcie') : t('licznik.jednostka', { count: liczba })}</Text>
       {!start && !oczka && s.znaczenie !== 'w_trakcie' && <Text style={st.instrukcja} maxFontSizeMultiplier={MAX_SKALA_TYTULOWA} testID="licznik-teraz-rzad">{t('licznik.teraz', { n: nrRobocza })}</Text>}
+      {zCelem && <WierszStanuCelu t={t} s={zCelem.s} k={k} />}
     </View>
   );
 

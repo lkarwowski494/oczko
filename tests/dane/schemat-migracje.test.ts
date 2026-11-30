@@ -25,7 +25,7 @@ function listyCheck(tabele: { name: string; sql: string }[]): Record<string, str
 /** Kolumny każdej tabeli z bazy zbudowanej wprost z dokumentu schemat.sql (inne narzędzie niż runner aplikacji). */
 function kolumnyDokumentu(): Record<string, string[]> {
   const db = new DatabaseSync(':memory:');
-  db.exec(readFileSync(join(KORZEN, 'docs/architektura/schemat.sql'), 'utf8')); // stan wersji 2 (v1 + licznik.krok z migracji 0002)
+  db.exec(readFileSync(join(KORZEN, 'docs/architektura/schemat.sql'), 'utf8')); // stan wersji 3 (v1 + licznik.krok z migracji 0002 + licznik.cel_oczek z 0003)
   const w: Record<string, string[]> = {};
   for (const { name } of db.prepare("SELECT name FROM sqlite_schema WHERE type='table' AND name NOT LIKE 'sqlite_%'").all() as { name: string }[])
     w[name] = (db.prepare(`SELECT name, type, "notnull" AS nn, pk FROM pragma_table_info('${name}')`).all() as object[]).map((c) => JSON.stringify(c)).sort();
@@ -43,7 +43,7 @@ describe('kontrola 05-2 (strategia §10, Z07-15): schemat po migracjach aplikacj
     expect(await baza.all('PRAGMA foreign_key_check')).toEqual([]);
   });
 
-  test('Z07-15 kontrola 05-2: tabele i kolumny po migracjach aplikacji = docs/architektura/schemat.sql (stan wersji 2)', async () => {
+  test('Z07-15 kontrola 05-2: tabele i kolumny po migracjach aplikacji = docs/architektura/schemat.sql (stan wersji 3)', async () => {
     const baza = utworzPortNode(join(katalogTymczasowy(), 'oczko.db'));
     await migruj(baza);
     const tab = await baza.all<{ name: string }>("SELECT name FROM sqlite_schema WHERE type='table' AND name NOT LIKE 'sqlite_%' ORDER BY name");

@@ -15,21 +15,23 @@ export type PropsLiczby = {
   jezyk?: string;
   maxFontSizeMultiplier?: number;
   testID?: string;
+  /** Etykieta VoiceOver zamiast samej liczby (ZM-30: „48 of 64 stitches”, P-1212); brak = liczba. */
+  etykieta?: string;
 };
 
-export function Liczba({ wartosc, styl, pt, jezyk, maxFontSizeMultiplier, testID }: PropsLiczby): React.ReactElement {
+export function Liczba({ wartosc, styl, pt, jezyk, maxFontSizeMultiplier, testID, etykieta }: PropsLiczby): React.ReactElement {
   const skalaSystemu = useWindowDimensions().fontScale; // 003: komórka rośnie z krojem (przed warunkiem — kolejność hooków stała)
   const systemowy = jezyk !== undefined && krojTytulowy(jezyk) === undefined;
   if (systemowy) {
     return (
-      <View accessible accessibilityRole="text" accessibilityLabel={wartosc} testID={testID}>
+      <View accessible accessibilityRole="text" accessibilityLabel={etykieta ?? wartosc} testID={testID}>
         <Text style={[styl, st.systemowy]} maxFontSizeMultiplier={maxFontSizeMultiplier} importantForAccessibility="no" testID={testID ? `${testID}-tekst` : undefined}>{wartosc}</Text>
       </View>
     );
   }
   const szer = szerokoscKomorki(pt, skalaSystemu, maxFontSizeMultiplier);
   return (
-    <View accessible accessibilityRole="text" accessibilityLabel={wartosc} style={st.rzad} testID={testID}>
+    <View accessible accessibilityRole="text" accessibilityLabel={etykieta ?? wartosc} style={st.rzad} testID={testID}>
       {komorkiLiczby(wartosc).map((c, i) => (
         <Text key={i} style={[styl, c.komorka ? { width: szer, textAlign: 'center' } : null]} maxFontSizeMultiplier={maxFontSizeMultiplier} importantForAccessibility="no"
           testID={testID && c.komorka ? `${testID}-cyfra-${i}` : undefined}>{c.znak}</Text>

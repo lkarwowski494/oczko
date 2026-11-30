@@ -141,17 +141,18 @@ export function Przycisk(p: { tekst: string; etykieta?: string; podpowiedz?: str
   );
 }
 
-export function Pole(p: { etykieta: string; wartosc: string; naZmiane(t: string): void; liczbowe?: boolean; dziesietne?: boolean; wielowierszowe?: boolean; testID?: string; naKoniec?(): void; naFokus?(): void }): React.ReactElement {
+/** `podpowiedz`: tekst pustego pola (placeholder, np. „Optional” przy celu oczek, P-1193); `bezPodpowiedzi`: `autoComplete="off"` (liczba ze wzoru, nie dane osobowe). */
+export function Pole(p: { etykieta: string; wartosc: string; naZmiane(t: string): void; liczbowe?: boolean; dziesietne?: boolean; wielowierszowe?: boolean; testID?: string; naKoniec?(): void; naFokus?(): void; podpowiedz?: string; bezPodpowiedzi?: boolean }): React.ReactElement {
   const k = useKolory();
   const st = style(k);
   const [fokus, ustawFokus] = useState(false); // obrys pola z fokusem: `arkusz.pole.obrysFokus` (stan niesie też kursor, nie tylko kolor)
   return (
     <View style={st.pole}>
-      <Text style={st.podpis} importantForAccessibility="no" accessibilityElementsHidden>{p.etykieta}</Text>
+      <Text style={st.podpis} importantForAccessibility="no" accessible={false}>{p.etykieta}</Text>{/* nazwę pola niesie TextInput; podpis nie jest osobnym elementem VoiceOver (P-1211) */}
       <TextInput accessibilityLabel={p.etykieta} value={p.wartosc} onChangeText={p.naZmiane} testID={p.testID} style={[st.wejscie, fokus && st.wejscieFokus]}
         keyboardType={p.dziesietne ? 'decimal-pad' : p.liczbowe ? 'number-pad' : 'default'} returnKeyType={p.liczbowe || p.dziesietne || p.wielowierszowe ? undefined : 'done'}
         onSubmitEditing={p.naKoniec} onFocus={() => { ustawFokus(true); p.naFokus?.(); }} onBlur={() => ustawFokus(false)} multiline={p.wielowierszowe} textAlignVertical={p.wielowierszowe ? 'top' : undefined}
-        autoCorrect={false} placeholderTextColor={k.tekst2} />
+        autoCorrect={false} placeholderTextColor={k.tekst2} placeholder={p.podpowiedz} autoComplete={p.bezPodpowiedzi ? 'off' : undefined} />
     </View>
   );
 }

@@ -18,8 +18,9 @@ import { useOdrzucZmiany } from '../../src/kompozycja/odrzuc-zmiany';
 import { CoDalej, FormularzWloczekProjektu, FormularzTerminu, FormularzCzesci, FormularzLicznika, FormularzNarzedzia, FormularzNotatki, FormularzNowegoProjektu, FormularzZnaczenia } from '../../src/ekrany/FormularzeProjektu';
 import { etykietaCzesci, podgladRozmiaru } from '../../src/kompozycja/projekt';
 import { dodajPrzypomnienie, nastepnaCzesc, nazwijCzesc, ustawCel, ustawPowtorzenie, ustawZnaczenie, usunPrzypomnienie, zmienPrzypomnienie, type NastepnaCzesc } from '../../src/przypadki-uzycia/czesc';
-import { dodajLicznik, ustawKrok } from '../../src/przypadki-uzycia/licznik';
-import { podpowiedzPlusMin, ustawPodpowiedzPlus } from '../../src/przypadki-uzycia/podpowiedz';
+import { dodajLicznik } from '../../src/przypadki-uzycia/licznik';
+import { podpowiedzPlusMin } from '../../src/przypadki-uzycia/podpowiedz';
+import { zapiszUstawieniaLicznika } from '../../src/kompozycja/licznik-ustawienia';
 import { UstawieniaLicznika } from '../../src/ekrany/UstawieniaLicznika';
 import { dodajCzescPara, dodajCzescProjektu, nazwijProjekt, ustawDrut, ustawTermin, utworzProjekt, zapiszNotatke } from '../../src/przypadki-uzycia/projekt';
 import { przypiszWloczki, wyborWloczek, type WyborWloczek } from '../../src/przypadki-uzycia/zapas';
@@ -100,7 +101,7 @@ export default function EkranFormularza(): React.ReactElement {
       case 'licznik':
         return <FormularzLicznika t={t} naZmiane={zmiana} naAnuluj={anuluj} czesci={wp.czesci.map((c) => ({ id: c.id, nazwa: etykietaCzesci(c.nazwa, t) }))}
           domyslnaCzesc={czescParam ?? (w && w.projektId === wp.id ? w.czescId : wp.czesci[0]?.id ?? '')}
-          naZapisz={(l) => wProjekcie(() => dodajLicznik(z, { czescId: l.czescId, rodzaj: l.rodzaj, nazwa: l.nazwa, krok: l.krok }))} />;
+          naZapisz={(l) => wProjekcie(() => dodajLicznik(z, { czescId: l.czescId, rodzaj: l.rodzaj, nazwa: l.nazwa, krok: l.krok, celOczek: l.celOczek }))} />;
       case 'notatka':
         return <FormularzNotatki t={t} naZmiane={zmiana} naAnuluj={anuluj} projekt={nazwa} tekst={wp.notatka} naZapisz={(tekst) => wProjekcie(() => zapiszNotatke(z, { projektId: wp.id, tekst }))} />;
       case 'narzedzie':
@@ -150,10 +151,10 @@ export default function EkranFormularza(): React.ReactElement {
     case 'powtorzenie':
       return <FormularzPowtorzenia t={t} naZmiane={zmiana} naAnuluj={anuluj} stan={{ nazwa: w.nazwa || czescNaLiczniku(w.czesc.nazwa) || licznik.nazwaProjektu(w), dlugosc: w.powtorzenie?.dlugosc ?? null }}
         naZapisz={(p) => zapisz(() => ustawPowtorzenie(z, { licznikId: w.licznikId, dlugosc: p.dlugosc }))} />;
-    case 'ustawienia': // ZM-24/ZM-25: krok licznika i „Podpowiedz, gdy zapomnę +1” (preferencja urządzenia)
+    case 'ustawienia': // ZM-24/ZM-25/ZM-30: krok licznika, cel liczby oczek (tylko „Oczka”) i „Podpowiedz, gdy zapomnę +1” (preferencja urządzenia)
       if (podpowiedzMin === undefined) return pusty(blad);
-      return <UstawieniaLicznika t={t} naZmiane={zmiana} naAnuluj={anuluj} krok={w.krok} podpowiedzMin={podpowiedzMin}
-        naZapisz={(u) => zapisz(async () => { const k = await ustawKrok(z, { licznikId: w.licznikId, krok: u.krok }); return k.ok ? ustawPodpowiedzPlus(z, { minuty: u.podpowiedzMin }) : k; })} />;
+      return <UstawieniaLicznika t={t} naZmiane={zmiana} naAnuluj={anuluj} rodzaj={w.rodzaj} celOczek={w.celOczek} krok={w.krok} podpowiedzMin={podpowiedzMin}
+        naZapisz={(u) => zapisz(() => zapiszUstawieniaLicznika(z, w, u))} />;
     case 'znaczenie':
       return <FormularzZnaczenia t={t} naZmiane={zmiana} naAnuluj={anuluj} wartosc={w.wartosc} znaczenie={w.znaczenie} naZapisz={(zn) => zapisz(() => ustawZnaczenie(z, { licznikId: w.licznikId, znaczenie: zn }))} />;
     case 'przypomnienie':

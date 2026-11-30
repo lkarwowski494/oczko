@@ -49,17 +49,18 @@ test('część: pusta nazwa — „Add” nieaktywny; cel opcjonalny ≥ 1; 0 �
   await waitFor(() => expect(naZapisz).toHaveBeenCalledWith({ nazwa: 'Sleeve', cel: 96 }));
 });
 
+// IM1 (ZM-30, P-1209): zapis licznika niesie `celOczek` (null = bez celu; pole „Ile oczek ma być” puste) — zmiana kształtu zapisu, porównanie dalej dokładne.
 test('licznik: część do wyboru (domyślnie podana), rodzaj Rows / Stitches jako radio; pusta nazwa dozwolona', async () => {
   const naZapisz = ok();
   render(<FormularzLicznika t={t} czesci={[{ id: 'c1', nazwa: 'Back' }, { id: 'c2', nazwa: 'Sleeve' }]} domyslnaCzesc="c2" naZapisz={naZapisz} naAnuluj={jest.fn()} />);
   expect(screen.getByText('Row counters in one part add up to a whole-piece total.')).toBeTruthy();
   fireEvent.press(screen.getByRole('radio', { name: 'Stitches' }));
   fireEvent.press(screen.getByTestId('formularz-zapisz'));
-  await waitFor(() => expect(naZapisz).toHaveBeenCalledWith({ czescId: 'c2', rodzaj: 'oczka', nazwa: '', krok: 1 }));
+  await waitFor(() => expect(naZapisz).toHaveBeenCalledWith({ czescId: 'c2', rodzaj: 'oczka', nazwa: '', krok: 1, celOczek: null }));
   fireEvent.press(screen.getByRole('radio', { name: 'Back' }));
   fireEvent.changeText(screen.getByTestId('formularz-nazwa-licznika'), 'Cable');
   fireEvent.press(screen.getByTestId('formularz-zapisz'));
-  await waitFor(() => expect(naZapisz).toHaveBeenLastCalledWith({ czescId: 'c1', rodzaj: 'oczka', nazwa: 'Cable', krok: 1 }));
+  await waitFor(() => expect(naZapisz).toHaveBeenLastCalledWith({ czescId: 'c1', rodzaj: 'oczka', nazwa: 'Cable', krok: 1, celOczek: null }));
 });
 
 test('notatka: pole wielowierszowe z etykietą „Note for {projekt}”, zapis treści bez limitu', async () => {

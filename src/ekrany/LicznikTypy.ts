@@ -33,6 +33,7 @@ export type StanEkranuLicznika = {
   zablokowany: boolean;                // F-03 (design-spec.md:34)
   limit: LimitNaLiczniku;
   krok?: 1 | 2;                        // ZM-24 (U6): ile dodaje jedno stuknięcie (licznik.krok); brak = 1
+  celOczek?: number | null;            // ZM-30 (U8-A): cel liczby oczek (licznik.cel_oczek); null/brak = bez celu; porównanie tylko dla „Oczka” (stanCelu)
   podpowiedzProg?: number | null;     // ZM-25: próg „Podpowiedz, gdy zapomnę +1” w minutach (null = wyłączona); z niego, z `ostatniaZmianaMs` i zegara ekranu liczy hook odliczania
   ostatniaZmianaMs?: number | null;   // czas ostatniego zdarzenia licznika (od niego odliczamy próg)
   stoperWstrzymany?: boolean;         // pauza stopera = brak podpowiedzi

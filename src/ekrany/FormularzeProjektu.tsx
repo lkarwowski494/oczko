@@ -3,12 +3,13 @@
 // komunikat i nie woła zapisu z błędną wartością (jak Formularze.tsx). Wybór daty terminu: P-186.
 import React, { useEffect, useState } from 'react';
 import DateTimePicker from '@react-native-community/datetimepicker';
-import { Pressable, Text } from 'react-native';
+import { Pressable, Text, View } from 'react-native';
 import { Arkusz, Komunikat, KomunikatZapisu, Pole, Przycisk, Tresc, Wybor, liczbaZPola, style as styleArkusza, useZglosZmiane } from './Arkusz';
 import { cel, odstep, useKolory } from './motyw';
 import { PoleWyboru } from './ZnacznikRadio';
 import { formatujLiczbe, parsujLiczbe } from '../i18n/format';
 import { MM_NARZEDZIA_MIEJSCA } from '../konfiguracja';
+import { celZWpisu, cyfryCelu } from '../domena/cel-oczek';
 import type { Tlumacz, WynikEkranu } from './wspolne';
 
 export type Zapis<T> = (w: T) => Promise<WynikEkranu<unknown>>;
@@ -71,17 +72,19 @@ export function FormularzCzesci(p: { t: Tlumacz; naZapisz: Zapis<{ nazwa: string
 /** Nowy licznik (F-04, BR-LIC-006): część (domyślnie ostatniej pracy), rodzaj słowem pracy; pusta nazwa = nazwa rodzaju. */
 export function FormularzLicznika(p: {
   t: Tlumacz; czesci: { id: string; nazwa: string }[]; domyslnaCzesc: string;
-  naZapisz: Zapis<{ czescId: string; rodzaj: 'rzedy' | 'oczka'; nazwa: string; krok: 1 | 2 }>; naAnuluj(): void;
+  naZapisz: Zapis<{ czescId: string; rodzaj: 'rzedy' | 'oczka'; nazwa: string; krok: 1 | 2; celOczek: number | null }>; naAnuluj(): void;
 } & NaZmiane): React.ReactElement {
   const { t } = p;
   const [nazwa, ustawNazwe] = useState('');
   const [czesc, ustawCzesc] = useState(p.domyslnaCzesc);
   const [rodzaj, ustawRodzaj] = useState<'rzedy' | 'oczka'>('rzedy');
   const [krok, ustawKrok] = useState<1 | 2>(1); // ZM-24 (U6): ile dodaje jedno stuknięcie; domyślnie +1
-  useZglosZmiane(p.naZmiane, nazwa !== '' || czesc !== p.domyslnaCzesc || rodzaj !== 'rzedy' || krok !== 1);
+  const [celOczek, ustawCelOczek] = useState(''); // ZM-30 (P-1193): tylko przy „Oczka”; przy „Rzędy” pole schowane, a cel nie trafia do zapisu
+  useZglosZmiane(p.naZmiane, nazwa !== '' || czesc !== p.domyslnaCzesc || rodzaj !== 'rzedy' || krok !== 1); // wpisany cel jest tylko przy „Oczka”, a to już jest zmiana
   const [blad, zapisz] = useZapis();
+  const cel = rodzaj === 'oczka' ? celZWpisu(celOczek) : null;
   return (
-    <Arkusz tytul={t('formularz.licznik_tytul')} formularz={{ t, zapisz: t('wspolne.dodaj'), naAnuluj: p.naAnuluj, naZapisz: () => zapisz(p.naZapisz, { czescId: czesc, rodzaj, nazwa: nazwa.trim(), krok }) }}>
+    <Arkusz tytul={t('formularz.licznik_tytul')} formularz={{ t, zapisz: t('wspolne.dodaj'), naAnuluj: p.naAnuluj, naZapisz: () => zapisz(p.naZapisz, { czescId: czesc, rodzaj, nazwa: nazwa.trim(), krok, celOczek: cel }) }}>
       <Pole etykieta={t('formularz.licznik_nazwa')} wartosc={nazwa} naZmiane={ustawNazwe} testID="formularz-nazwa-licznika" />
       <Tresc podpis>{t('formularz.licznik_czesc')}</Tresc>
       <Wybor opcje={p.czesci.map((c) => ({ wartosc: c.id, tekst: c.nazwa }))} wybrana={czesc} naWybor={ustawCzesc} />
@@ -91,11 +94,27 @@ export function FormularzLicznika(p: {
         // ZM-26 (U10, P-1101): podpowiedź pod „Oczka” jest częścią etykiety radia dla VoiceOver
         { wartosc: 'oczka', tekst: t('formularz.rodzaj_oczka'), opis: t('formularz.rodzaj_oczka_opis'), etykieta: `${t('formularz.rodzaj_oczka')}. ${t('formularz.rodzaj_oczka_opis')}`, testID: 'wybor-rodzaj-oczka' },
       ]} />
+      {rodzaj === 'oczka' && <PoleCeluOczek t={t} wartosc={celOczek} naZmiane={ustawCelOczek} />}
       <Tresc podpis>{t('formularz.krok')}</Tresc>
       <WyborKroku t={t} krok={krok} naWybor={ustawKrok} prefiks="dodaj-licznik" />
       <Tresc podpis>{t('formularz.licznik_sekcje')}</Tresc>
       {blad && <KomunikatZapisu t={t} />}
     </Arkusz>
+  );
+}
+
+/**
+ * „Ile oczek ma być” (ZM-30, U8-A; P-1193, makiety `u8-dodaj-licznik`, `u8-ustawienia-licznika`): pole liczbowe na połowę arkusza, „Optional” w pustym polu, podpis pod polem.
+ * Wpis zostawia same cyfry, najwyżej 4 (cel 1–9999; wklejone „64 sts” → „64”); puste albo 0 = brak celu, bez komunikatu błędu. Wspólne dla „Dodaj licznik” i „Ustawień licznika”.
+ */
+export function PoleCeluOczek(p: { t: Tlumacz; wartosc: string; naZmiane(w: string): void }): React.ReactElement {
+  return (
+    <>
+      <View style={{ width: '50%' }}>
+        <Pole etykieta={p.t('formularz.cel_oczek')} wartosc={p.wartosc} naZmiane={(w) => p.naZmiane(cyfryCelu(w))} liczbowe podpowiedz={p.t('formularz.opcjonalnie')} bezPodpowiedzi testID="formularz-cel-oczek" />
+      </View>
+      <Tresc podpis>{p.t('formularz.cel_oczek_opis')}</Tresc>
+    </>
   );
 }
 

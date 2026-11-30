@@ -131,7 +131,17 @@
     "menu_zdejmij_blokada": "Zdejmij z ekranu blokady",
     "menu_zdejmij_blokada_opis": "Wróci, gdy znów zaczniesz liczyć.",
     "menu_zdejmij_blokada_stoper": "Stoper liczy dalej.",
-    "zdjeto_z_blokady_a11y": "Zdjęto z ekranu blokady"
+    "zdjeto_z_blokady_a11y": "Zdjęto z ekranu blokady",
+    "cel_oczek_wartosc": "/ {{cel}}",
+    "cel_oczek_zgodnosc": "Zgadza się",
+    "cel_oczek_za_duzo_one": "{{count}} oczko za dużo",
+    "cel_oczek_za_duzo_few": "{{count}} oczka za dużo",
+    "cel_oczek_za_duzo_many": "{{count}} oczek za dużo",
+    "cel_oczek_za_duzo_other": "{{count}} oczka za dużo",
+    "cel_oczek_a11y_one": "{{n}} z {{count}} oczka",
+    "cel_oczek_a11y_few": "{{n}} z {{count}} oczek",
+    "cel_oczek_a11y_many": "{{n}} z {{count}} oczek",
+    "cel_oczek_a11y_other": "{{n}} z {{count}} oczka"
   },
   "limit": {
     "zawczasu_one": "Darmowe dni robótkowe na {{miesiac}} wykorzystane. Liczenie wstrzymane do {{data}}. Zachowane rzędy: {{count}} i reszta danych.",
@@ -438,7 +448,10 @@
     "podpowiedz_minuty_many": "{{count}} min",
     "podpowiedz_minuty_other": "{{count}} min",
     "podpowiedz_opis": "Gdy licznik jest otwarty, przycisk +1 się wyróżni, a telefon raz zawibruje. Najwyżej raz na rząd.",
-    "rodzaj_oczka_opis": "Np. łańcuszek albo nabieranie oczek."
+    "rodzaj_oczka_opis": "Np. łańcuszek albo nabieranie oczek.",
+    "cel_oczek": "Ile oczek ma być",
+    "cel_oczek_opis": "Liczba ze wzoru. Licznik pokaże, czy się zgadza.",
+    "opcjonalnie": "Opcjonalnie"
   },
   "ukonczenie": {
     "udostepnij": "Udostępnij",

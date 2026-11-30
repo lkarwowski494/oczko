@@ -29,6 +29,7 @@ export function style(k: Kolory) {
     dzianina: { borderRadius: tokeny.dzianina.kolumnaLicznika.promien, overflow: 'hidden', alignSelf: 'flex-start' }, // token `dzianina.kolumnaLicznika` (M3-MAK-03)
     dzianinaAx: { borderRadius: tokeny.dzianina.kolumnaLicznika.promien, overflow: 'hidden', alignSelf: 'stretch' },
     kolumnaLiczby: { flex: 1, gap: odstep.s },
+    liczbaZCelem: { flexDirection: 'row', flexWrap: 'wrap', alignItems: 'baseline', columnGap: odstep.s }, // ZM-30 (P-1193): „/ 64” obok liczby, przy braku miejsca pod nią
     liczba: { ...typografia.liczba, color: k.tekst },
     liczbaKarty: { ...typografiaDzianiny.liczbaKarty, color: k.tekst },
     liczbaMala: { ...typografiaDzianiny.liczbaPaskaWzoru, color: k.tekst },
