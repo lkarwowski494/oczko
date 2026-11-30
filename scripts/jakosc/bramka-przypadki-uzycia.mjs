@@ -11,7 +11,8 @@
 //                   albo test Swift pakietu modules/oczko-reguly/Tests/ (P-906: `swift test` w zadaniu build testflight.yml);
 //       kontrola 3: protokół testu fizycznego poprzedniego wysłanego buildu (najwyższy tag v*-b<N>) w docs/jakosc/test-fizyczny/<N>.md —
 //                   każdy PU klasy F katalogu z tagu (albo bieżącego, gdy w tagu go nie ma) ma „zrobione: …” albo „pominięte: <uzasadnienie>”;
-//                   jedyny wyjątek: docs/jakosc/test-fizyczny/wyjatki.json (najwyżej wpis 1171, P-838).
+//                   wyjątki: docs/jakosc/test-fizyczny/wyjatki.json — 1171 (P-838, brak protokołu) i 1261 (P-1207, KO-268, protokół niepełny; TYLKO na gałęzi próby
+//                   claude/proba-u7b-2026-11-30, nigdy na integracji; `recenzja` nie uznaje żadnego wyjątku).
 //   node scripts/jakosc/bramka-przypadki-uzycia.mjs recenzja <build> → przed „Submit for Review” (docs/wydanie/lista-1-0.md F1/F3): protokół F
 //                                                                     dokładnie tego buildu, bez wyjątków.
 //   node scripts/jakosc/bramka-przypadki-uzycia.mjs katalog         → tylko kontrola 2 (bez wymogu testów B), np. lokalnie.
@@ -332,6 +333,7 @@ export function czytajProtokol(tekst) {
 const znaki = (x) => (x.match(/[\p{L}\p{N}]/gu) ?? []).length;
 const MIN_ZNAKOW_POMINIECIA = 8; // „brak iPada” (9) przechodzi; „x”, „n/a”, „-” nie. Treść uzasadnienia ocenia człowiek, bramka tylko wyklucza puste formy.
 export function kontrolaProtokolu({ build, wymagane, tekst, wyjatki = {} }) {
+  if (wyjatki[String(build)]?.zakres === 'protokol-niepelny') return []; // P-1207 (KO-268): wyjątek na gałęzi próby (build próbny nie do recenzji), nie dotyczy `recenzja`
   if (tekst === null || tekst === undefined) return wyjatki[String(build)] ? [] : [`brak ${PROTOKOLY}/${build}.md`];
   const bledy = [];
   if (!wymagane.length) bledy.push('brak PU klasy F w katalogu (pusty zbiór wymaganych — błąd katalogu albo parsowania, nie „nic do sprawdzenia”)');
@@ -354,11 +356,13 @@ export function kontrolaProtokolu({ build, wymagane, tekst, wyjatki = {} }) {
 }
 export function kontrolaWyjatkow(wyjatki) {
   const bledy = [];
+  const dozwolone = { 1171: 'P-838', 1261: 'P-1207' };
   for (const [build, w] of Object.entries(wyjatki)) {
-    if (build !== '1171') { bledy.push(`wyjątek dla ${build}: dozwolony tylko 1171 (P-838)`); continue; }
-    if (w?.decyzja !== 'P-838') bledy.push(`wyjątek 1171: decyzja ${w?.decyzja} zamiast P-838`);
-    if (!/^\d{4}-\d{2}-\d{2}$/.test(w?.data ?? '')) bledy.push('wyjątek 1171: brak daty');
-    if (!(w?.powod ?? '').trim()) bledy.push('wyjątek 1171: brak powodu');
+    if (!(build in dozwolone)) { bledy.push(`wyjątek dla ${build}: dozwolony tylko 1171 (P-838) i 1261 (P-1207)`); continue; }
+    if (w?.decyzja !== dozwolone[build]) bledy.push(`wyjątek ${build}: decyzja ${w?.decyzja} zamiast ${dozwolone[build]}`);
+    if (!/^\d{4}-\d{2}-\d{2}$/.test(w?.data ?? '')) bledy.push(`wyjątek ${build}: brak daty`);
+    if (!(w?.powod ?? '').trim()) bledy.push(`wyjątek ${build}: brak powodu`);
+    if (build === '1261' && w?.zakres !== 'protokol-niepelny') bledy.push('wyjątek 1261: zakres musi być „protokol-niepelny”');
   }
   return bledy;
 }
@@ -375,7 +379,7 @@ function protokolBuildu(root, build, { wyjatki }) {
   const tekst = fs.existsSync(plik) ? fs.readFileSync(plik, 'utf8') : null;
   const wymagane = wymaganeF(katalog);
   const bledy = kontrolaProtokolu({ build, wymagane, tekst, wyjatki });
-  const opis = tekst === null && wyjatki[String(build)] ? `wyjątek ${wyjatki[String(build)].decyzja} (${wyjatki[String(build)].powod})` : `${wymagane.length} PU klasy F, ${zrodlo}`;
+  const opis = (tekst === null || wyjatki[String(build)]?.zakres === 'protokol-niepelny') && wyjatki[String(build)] ? `wyjątek ${wyjatki[String(build)].decyzja} (${wyjatki[String(build)].powod})` : `${wymagane.length} PU klasy F, ${zrodlo}`;
   return { bledy, opis };
 }
 const wypisz = (naglowek, bledy) => {

@@ -3,5 +3,11 @@
     "decyzja": "P-838",
     "data": "2026-11-15",
     "powod": "Build 1171 wysłano do TestFlight przed powstaniem bramki KO-065; jego test fizyczny szedł według instrukcji 1171 (121 kroków), nie według klasy F katalogu, więc protokołu w formacie | PU | Wynik | nie ma. Następny build po 1171 wymaga już protokołu."
+  },
+  "1261": {
+    "decyzja": "P-1207",
+    "data": "2026-11-30",
+    "zakres": "protokol-niepelny",
+    "powod": "Build próbny U7-B 1.0.3 (1265), ADR-0038, zatwierdzone przez koordynatora w KO-268 (2026-11-30): nie do recenzji, wygaszany po zrzutach. Protokół F buildu 1261 jest jeszcze bez wyników (test fizyczny 1.0.2 w toku). Wyjątek obowiązuje TYLKO na gałęzi claude/proba-u7b-2026-11-30 (nigdy scalanej); nie dotyczy `bramka-przypadki-uzycia.mjs recenzja` ani kandydata 1.0.3 na integracji."
   }
 }

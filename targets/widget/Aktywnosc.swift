@@ -9,7 +9,7 @@ import WidgetKit
 struct OczkoAktywnosc: Widget {
   var body: some WidgetConfiguration {
     ActivityConfiguration(for: OczkoAtrybuty.self) { kontekst in
-      WidokAktywnosci(a: kontekst.state)
+      kartaEkranuBlokady(kontekst)
         .activityBackgroundTint(Color("tlo"))
         .activitySystemActionForegroundColor(Color("tekst"))
     } dynamicIsland: { kontekst in
@@ -17,15 +17,16 @@ struct OczkoAktywnosc: Widget {
         DynamicIslandExpandedRegion(.leading) { Text(kontekst.state.stan.nazwa).font(.headline).lineLimit(1) }
         DynamicIslandExpandedRegion(.trailing) { Liczba(stan: kontekst.state.stan).font(.title2.monospacedDigit()) }
         DynamicIslandExpandedRegion(.bottom) {
-          VStack(alignment: .leading, spacing: 4) {
-            HStack { PrzyciskMinus(a: kontekst.state); Opis(a: kontekst.state, zPodpisem: false); Spacer(); Przycisk(a: kontekst.state) }
-            if let pas = pasTypowy(kontekst.state) { Pas(pas: pas, jezyk: kontekst.state.jezyk, wyspa: true) }
-          }
+          dolWyspy(kontekst)
         }
       } compactLeading: {
         Image(systemName: "number") // znak kresek z ikony: zasób dla celu widżetu — zgłoszenie (partia 4, raport)
       } compactTrailing: {
+        #if OCZKO_PROTOTYP_B
+        ZnacznikPrototypuB(a: kontekst.state, nieaktualna: kontekst.isStale) // próba U7-B (flaga kompilacji OCZKO_PROTOTYP_B ustawiana tylko wejściem proba_u7b w testflight.yml tej gałęzi)
+        #else
         Liczba(stan: kontekst.state.stan).monospacedDigit()
+        #endif
       } minimal: {
         Liczba(stan: kontekst.state.stan).monospacedDigit()
       }
@@ -33,6 +34,40 @@ struct OczkoAktywnosc: Widget {
     // Smart Stack zegarka i CarPlay (P-158, design-spec „Smart Stack”): własny widok małego rozmiaru zamiast złożenia z compact.
     .supplementalActivityFamilies([.small])
   }
+}
+
+/// Karta na ekranie blokady. W buildzie próby U7-B (flaga OCZKO_PROTOTYP_B, ADR-0038) karta próby; w wydaniu zawsze `WidokAktywnosci`.
+@ViewBuilder
+func kartaEkranuBlokady(_ kontekst: ActivityViewContext<OczkoAtrybuty>) -> some View {
+  #if OCZKO_PROTOTYP_B
+  if kontekst.state.stan.licznikId == ProbaU7B.identyfikatorLicznika {
+    KartaProbyU7B(a: kontekst.state, nieaktualna: kontekst.isStale)
+  } else {
+    WidokAktywnosci(a: kontekst.state)
+  }
+  #else
+  WidokAktywnosci(a: kontekst.state)
+  #endif
+}
+
+/// Dolny region rozwiniętej wyspy (jak wyżej: w buildzie próby karta próby, w wydaniu bez zmian).
+@ViewBuilder
+func dolWyspy(_ kontekst: ActivityViewContext<OczkoAtrybuty>) -> some View {
+  #if OCZKO_PROTOTYP_B
+  if kontekst.state.stan.licznikId == ProbaU7B.identyfikatorLicznika {
+    KartaProbyU7B(a: kontekst.state, nieaktualna: kontekst.isStale)
+  } else {
+    VStack(alignment: .leading, spacing: 4) {
+      HStack { PrzyciskMinus(a: kontekst.state); Opis(a: kontekst.state, zPodpisem: false); Spacer(); Przycisk(a: kontekst.state) }
+      if let pas = pasTypowy(kontekst.state) { Pas(pas: pas, jezyk: kontekst.state.jezyk, wyspa: true) }
+    }
+  }
+  #else
+  VStack(alignment: .leading, spacing: 4) {
+    HStack { PrzyciskMinus(a: kontekst.state); Opis(a: kontekst.state, zPodpisem: false); Spacer(); Przycisk(a: kontekst.state) }
+    if let pas = pasTypowy(kontekst.state) { Pas(pas: pas, jezyk: kontekst.state.jezyk, wyspa: true) }
+  }
+  #endif
 }
 
 /// Ekran blokady (`.medium`) albo Smart Stack / CarPlay (`.small`) według `activityFamily` (iOS 18).
@@ -259,3 +294,55 @@ struct EkranBlokady: View {
     .padding(14)
   }
 }
+
+#if OCZKO_PROTOTYP_B
+/// Próba U7-B (ADR-0038, P-1186). Kod istnieje tylko w buildzie z flagą kompilacji OCZKO_PROTOTYP_B; build wydania go nie zawiera.
+enum ProbaU7B {
+  static let identyfikatorLicznika = "proba-u7b" // jak PrototypB.identyfikatorLicznika w module aplikacji
+  static let progStaleSekundy: Double = 120 // jak PrototypB.progStaleSekundy (kontrola-flagi.mjs sprawdza zgodność)
+  static func start(_ a: StanAktywnosci) -> Date { Date(timeIntervalSince1970: TimeInterval(a.stan.ostatniPlusMs ?? 0) / 1000) }
+  static func stale(_ a: StanAktywnosci) -> Date { start(a).addingTimeInterval(progStaleSekundy) }
+}
+
+/// Karta próby: nagłówek z godziną `staleDate` (tekst statyczny, żeby wiedzieć, kiedy zrobić zrzut 2), M1 czas od startu, M2 pasek do `staleDate`, M3 znacznik przy `isStale`.
+struct KartaProbyU7B: View {
+  let a: StanAktywnosci
+  let nieaktualna: Bool
+  var body: some View {
+    VStack(alignment: .leading, spacing: 6) {
+      HStack {
+        Text("Próba U7-B · przebieg \(a.stan.wartosc)").font(.headline).lineLimit(1)
+        Spacer()
+        Text("staleDate ").font(.caption) + Text(ProbaU7B.stale(a), style: .time).font(.caption)
+      }
+      HStack {
+        Text("M1 czas:").font(.caption)
+        Text(timerInterval: ProbaU7B.start(a)...Date.distantFuture, countsDown: false).monospacedDigit()
+      }
+      HStack {
+        Text("M2 pasek:").font(.caption)
+        ProgressView(timerInterval: ProbaU7B.start(a)...ProbaU7B.stale(a), countsDown: false)
+      }
+      Text(nieaktualna ? "M3: PO (isStale)" : "M3: PRZED")
+        .font(.system(size: 15, weight: .heavy))
+        .padding(.horizontal, 8).padding(.vertical, 3)
+        .overlay(RoundedRectangle(cornerRadius: 6).stroke(nieaktualna ? .primary : .secondary, lineWidth: nieaktualna ? 4 : 1)) // kształt (grubość ramki), nie kolor; bez barw spoza tokenów 04
+    }
+    .padding(14)
+  }
+}
+
+/// Compact trailing: licznik czasu (rysuje system, bez procesu) albo znacznik „STALE” po `staleDate` (jak PB1).
+struct ZnacznikPrototypuB: View {
+  let a: StanAktywnosci
+  let nieaktualna: Bool
+  var body: some View {
+    if nieaktualna {
+      Text("STALE").font(.system(size: 12, weight: .heavy)).foregroundStyle(.primary).lineLimit(1).fixedSize()
+    } else {
+      Text(timerInterval: ProbaU7B.start(a)...Date.distantFuture, countsDown: false)
+        .font(.system(size: 12).monospacedDigit()).lineLimit(1).frame(width: 40)
+    }
+  }
+}
+#endif

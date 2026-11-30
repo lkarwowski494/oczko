@@ -1,0 +1,12 @@
+Komenda: npm run verify (typecheck && typecheck:testy && lint && jakosc:kontrole && npm test)
+Gałąź: claude/proba-u7b-2026-11-30, baza 3258b386; data: 2026-11-30
+--- wynik (końcówka wyjścia) ---
+PASS iOS tests/niezawodnosc/m1-058-ramki-tylko-stos.test.ts
+PASS iOS tests/wydanie/widok-wzoru-zapis-od-razu-fx4.test.ts
+
+Test Suites: 783 passed, 783 total
+Tests:       8676 passed, 8676 total
+Snapshots:   0 total
+Time:        246.953 s
+Ran all test suites.
+kod wyjścia: 0

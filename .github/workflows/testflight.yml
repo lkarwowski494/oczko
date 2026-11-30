@@ -11,6 +11,11 @@
 # uruchamia. Ścieżka awaryjna (awaria maszyny, nie kodu): pomin_bramke_e2e + powod. Przebieg dowodowy bez wysyłki i bez tagu: bez_wysylki.
 # Druga bramka bez wyłącznika: bramka-przypadki (KO-065) — zestaw przypadków użycia, katalog i protokół testu fizycznego poprzedniego buildu.
 #
+# PRÓBA U7-B (ADR-0038, PB2; TYLKO ta gałąź: claude/proba-u7b-2026-11-30, nigdy scalana — integracja i `main` mają tę treść bez wejść próby):
+# wejście proba_u7b = build próbny „1.0.3 (numer_jawny)” z kodu 1.0.2 + karta próby za flagą kompilacji OCZKO_PROTOTYP_B; numer z wejścia numer_jawny
+# (1265), wersja 1.0.3 (MARKETING_VERSION), bez tagu v*-b<N> (tag zatruwałby kontrolę 3 „poprzedni build”), „Co testować” = PRÓBA U7-B — NIE WYSYŁAĆ DO RECENZJI.
+# Bramki bez zmian (zadania bramka, bramka-przypadki bez if); instrukcja uruchomienia i wymagane decyzje: docs/programista/pb2.md, docs/jakosc/test-fizyczny/proba-u7b.md.
+#
 # Sekrety środowiska `release` (Settings → Environments → release → Environment secrets) — nigdy w repo; instrukcja: docs/wydanie/sklep.md §1:
 #   ASC_KEY_ID     — identyfikator klucza API
 #   ASC_ISSUER_ID  — Issuer ID (App Store Connect → Users and Access → Integrations)
@@ -32,6 +37,14 @@ on:
         default: false
       powod:
         description: 'Powód pominięcia bramki (obowiązkowy przy pomin_bramke_e2e; trafia do podsumowania przebiegu)'
+        required: false
+        default: ''
+      proba_u7b:
+        description: 'PRÓBA U7-B (ADR-0038; tylko gałąź claude/proba-u7b-2026-11-30): flaga OCZKO_PROTOTYP_B, wersja 1.0.3, numer z pola numer_jawny, bez tagu; NIE DO RECENZJI'
+        type: boolean
+        default: false
+      numer_jawny:
+        description: 'Numer buildu próby (wymagany przy proba_u7b, pusty bez niej); ADR-0038 pkt 6: 1265'
         required: false
         default: ''
 permissions:
@@ -123,6 +136,18 @@ jobs:
           ASC_KEY_P8: ${{ secrets.ASC_KEY_P8 }}
         run: |
           for v in ASC_KEY_ID ASC_ISSUER_ID ASC_KEY_P8; do [ -n "${!v}" ] || { echo "::error::Brak sekretu $v w środowisku release (docs/wydanie/sklep.md §1)"; exit 1; }; done
+      - name: Wejścia próby U7-B spójne (proba_u7b ⇔ numer_jawny; tylko gałąź próby)
+        env:
+          PROBA: ${{ inputs.proba_u7b }}
+          NUMER_JAWNY: ${{ inputs.numer_jawny }}
+        run: |
+          if [ "$PROBA" = "true" ]; then
+            [ "$GITHUB_REF" = "refs/heads/claude/proba-u7b-2026-11-30" ] || { echo "::error::proba_u7b tylko z gałęzi claude/proba-u7b-2026-11-30 (jest $GITHUB_REF)"; exit 1; }
+            [[ "$NUMER_JAWNY" =~ ^[0-9]{4,6}$ ]] || { echo "::error::proba_u7b wymaga pola numer_jawny (np. 1265)"; exit 1; }
+            echo "## PRÓBA U7-B: numer $NUMER_JAWNY, wersja 1.0.3, flaga OCZKO_PROTOTYP_B — NIE DO RECENZJI" >> "$GITHUB_STEP_SUMMARY"
+          else
+            [ -z "$NUMER_JAWNY" ] || { echo "::error::numer_jawny tylko z proba_u7b"; exit 1; }
+          fi
       - run: npm ci
       - name: Testy (pełne npm run verify, jak przed każdym pushem)
         env:
@@ -148,6 +173,7 @@ jobs:
         id: nr
         env:
           PRZESUNIECIE: ${{ vars.PRZESUNIECIE || '1000' }}
+          NUMER_JAWNY: ${{ inputs.proba_u7b == true && inputs.numer_jawny || '' }}
         run: |
           N=$(node scripts/wydanie/testflight.mjs numer)
           echo "BUILD_NUMBER=$N" >> "$GITHUB_ENV"
@@ -164,18 +190,33 @@ jobs:
           for p in OczkoDziennikPlus OczkoCzasWTle; do grep -q "$p" ios/Podfile.lock || { echo "::error::brak poda $p"; exit 1; }; done
       - name: Platforma iOS zgodna z SDK (pobranie tylko, gdy jej brak)
         run: bash .github/scripts/jakosc/ensure-ios-platform.sh
-      - name: Archiwum (bez podpisu — podpis dystrybucyjny dopiero przy eksporcie, jak Trening 13.10.2026)
+      - name: Archiwum (bez podpisu — podpis dystrybucyjny dopiero przy eksporcie, jak Trening 13.10.2026; przy próbie U7-B z flagą i wersją 1.0.3)
         # Świeży runner nie ma klucza poprzedniego certyfikatu Apple Development, więc archiwum z podpisem automatycznym tworzyłoby nowy
         # certyfikat przy każdym przebiegu (Trening: limit certyfikatów). Certyfikat dystrybucyjny jest zarządzany w chmurze.
+        env:
+          PROBA: ${{ inputs.proba_u7b }}
         run: |
           set -o pipefail
           TEAM=$(node -p "require('./app.json').expo.ios.appleTeamId")
+          EXTRA=()
+          if [ "$PROBA" = "true" ]; then
+            FLAGA_PROBY='SWIFT_ACTIVE_COMPILATION_CONDITIONS=$(inherited) OCZKO_PROTOTYP_B'
+            EXTRA=("$FLAGA_PROBY" MARKETING_VERSION=1.0.3)
+          fi
           cd ios
           xcodebuild -workspace Oczko.xcworkspace -scheme Oczko -configuration Release -destination 'generic/platform=iOS' \
             -archivePath "$RUNNER_TEMP/Oczko.xcarchive" archive \
             CODE_SIGNING_ALLOWED=NO CODE_SIGNING_REQUIRED=NO DEVELOPMENT_TEAM="$TEAM" CURRENT_PROJECT_VERSION=$BUILD_NUMBER \
             SOURCEMAP_FILE="$RUNNER_TEMP/main.jsbundle.map" \
+            ${EXTRA[@]+"${EXTRA[@]}"} \
             2>&1 | tee xcodebuild.log | xcbeautify
+          if [ "$PROBA" = "true" ]; then
+            # Dowód, że flaga weszła do widżetu i do modułu aplikacji (nazwy typów Swift w binarkach archiwum; jak PB1)
+            APP="$RUNNER_TEMP/Oczko.xcarchive/Products/Applications/Oczko.app"
+            strings -a "$APP/PlugIns/OczkoWidget.appex/OczkoWidget" | grep -q KartaProbyU7B || { echo "::error::widżet bez KartaProbyU7B (flaga nie weszła)"; exit 1; }
+            strings -a "$APP/Oczko" | grep -q PrototypB || { echo "::error::aplikacja bez PrototypB (flaga nie weszła)"; exit 1; }
+            echo "Flaga w binarkach: widżet (KartaProbyU7B), aplikacja (PrototypB)" >> "$GITHUB_STEP_SUMMARY"
+          fi
       - name: Mapa źródeł JS (bez niej stos błędu z telefonu nie ma nazw funkcji; jak Trening M1-023)
         run: |
           [ -s "$RUNNER_TEMP/main.jsbundle.map" ] || { echo "::error::Brak mapy źródeł JS — SOURCEMAP_FILE nie zadziałał"; exit 1; }
@@ -212,6 +253,7 @@ jobs:
           ASC_KEY_ID: ${{ secrets.ASC_KEY_ID }}
           ASC_ISSUER_ID: ${{ secrets.ASC_ISSUER_ID }}
           PRZESUNIECIE: ${{ vars.PRZESUNIECIE || '1000' }}
+          NUMER_JAWNY: ${{ inputs.proba_u7b == true && inputs.numer_jawny || '' }}
         run: |
           set -o pipefail
           BUNDLE=$(node -p "require('./app.json').expo.ios.bundleIdentifier")
@@ -277,6 +319,14 @@ jobs:
           BUNDLE=$(node -p "require('./app.json').expo.ios.bundleIdentifier")
           ASC_KEY_PATH="$RUNNER_TEMP/AuthKey.p8" node scripts/wydanie/testflight.mjs czekaj-na-build "$BUNDLE" "$BUILD_NUMBER" 60
           echo "Build $BUILD_NUMBER przetworzony (VALID) — widoczny w aplikacji TestFlight." >> "$GITHUB_STEP_SUMMARY"
+      - name: „Co testować” próby U7-B = PRÓBA U7-B — NIE WYSYŁAĆ DO RECENZJI (ASC betaBuildLocalizations)
+        if: ${{ inputs.bez_wysylki != true && inputs.proba_u7b == true }}
+        env:
+          ASC_KEY_ID: ${{ secrets.ASC_KEY_ID }}
+          ASC_ISSUER_ID: ${{ secrets.ASC_ISSUER_ID }}
+        run: |
+          BUNDLE=$(node -p "require('./app.json').expo.ios.bundleIdentifier")
+          ASC_KEY_PATH="$RUNNER_TEMP/AuthKey.p8" node scripts/wydanie/testflight.mjs co-testowac "$BUNDLE" "$BUILD_NUMBER"
       - name: Usunięcie klucza z maszyny
         if: always()
         run: rm -f "$RUNNER_TEMP/AuthKey.p8"
@@ -305,7 +355,7 @@ jobs:
 
   tag:
     needs: build
-    if: ${{ inputs.bez_wysylki != true }}
+    if: ${{ inputs.bez_wysylki != true && inputs.proba_u7b != true }} # próba U7-B bez tagu: tag v*-b<N> zatruwałby kontrolę 3 („poprzedni build”)
     runs-on: ubuntu-latest
     timeout-minutes: 10
     permissions:

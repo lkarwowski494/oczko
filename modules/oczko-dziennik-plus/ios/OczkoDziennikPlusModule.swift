@@ -22,7 +22,13 @@ public class OczkoDziennikPlusModule: Module {
       self?.obserwatorKonca = KoniecProcesu.obserwuj(nazwa: UIApplication.willTerminateNotification) {
         for a in Activity<OczkoAtrybuty>.activities { await a.end(nil, dismissalPolicy: .immediate) }
       }
+      #if OCZKO_PROTOTYP_B // tylko build próby U7-B (ADR-0038); bez flagi kompilacji tych linii nie ma
+      PrototypB.naPierwszymPlanie()
+      #endif
     }
+    #if OCZKO_PROTOTYP_B
+    OnAppEntersForeground { PrototypB.naPierwszymPlanie() }
+    #endif
     OnDestroy { [weak self] in
       if let o = self?.obserwatorKonca { NotificationCenter.default.removeObserver(o) }
       self?.obserwatorKonca = nil
@@ -35,17 +41,29 @@ public class OczkoDziennikPlusModule: Module {
     // `staleDateMs` (ADR-0037 reguła 4): ostatnia zmiana + min(próg przypominacza, koniec), liczy go TS (`dataNieaktualnosci`, SD-01…SD-04); nil = bez `staleDate`.
     // Argument końcowy opcjonalny: wywołanie z 3 argumentami (adapter sprzed 1.0.2) dalej działa (expo-modules-core: trailing optional).
     AsyncFunction("liveStart") { (stanJson: String, urzadzenie: String, jezyk: String?, staleDateMs: Double?) async throws -> String in
+      #if OCZKO_PROTOTYP_B
+      return "" // próba U7-B: Live Activity prowadzi tylko PrototypB (aktualizacja z aplikacji unieważniłaby pomiar)
+      #else
       let stan = StanAktywnosci(stan: try StanEkranuBlokady.dekoduj(Data(stanJson.utf8)), uwaga: nil, jezyk: jezyk)
       for a in Activity<OczkoAtrybuty>.activities { await a.end(nil, dismissalPolicy: .immediate) } // jedna sesja na ekranie blokady
       let a = try Activity<OczkoAtrybuty>.request(attributes: OczkoAtrybuty(urzadzenie: urzadzenie), content: ActivityContent(state: stan, staleDate: Self.data(staleDateMs)), pushType: nil)
       return a.id
+      #endif
     }
     AsyncFunction("liveAktualizuj") { (stanJson: String, jezyk: String?, staleDateMs: Double?) async throws in
+      #if OCZKO_PROTOTYP_B
+      return
+      #else
       let stan = StanAktywnosci(stan: try StanEkranuBlokady.dekoduj(Data(stanJson.utf8)), uwaga: nil, jezyk: jezyk)
       for a in Activity<OczkoAtrybuty>.activities { await a.update(ActivityContent(state: stan, staleDate: Self.data(staleDateMs))) }
+      #endif
     }
     AsyncFunction("liveZakoncz") { () async in
+      #if OCZKO_PROTOTYP_B
+      return
+      #else
       for a in Activity<OczkoAtrybuty>.activities { await a.end(nil, dismissalPolicy: .immediate) }
+      #endif
     }
     // ADR-0037 reguła 2: „aktywna” czytana z systemu (stan `active` albo `stale`) zamiast flagi w pamięci procesu — naprawia brak powrotu po końcu systemowym (8 h).
     Function("liveAktywna") { () -> Bool in !Activity<OczkoAtrybuty>.activities.isEmpty }

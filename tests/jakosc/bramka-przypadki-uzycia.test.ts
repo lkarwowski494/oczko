@@ -118,11 +118,21 @@ describe('kontrola 3: protokół testu fizycznego (klasa F) poprzedniego wysłan
     expect(b('kontrolaProtokolu', { build: 1171, wymagane, tekst: null, wyjatki })).toEqual([]);
     expect(b('kontrolaProtokolu', { build: 1181, wymagane, tekst: null, wyjatki })).toEqual(['brak docs/jakosc/test-fizyczny/1181.md']);
   });
-  test('plik wyjątków ma najwyżej jeden wpis: 1171 z decyzją P-838, datą i powodem (lista nie rośnie)', () => {
+  test('plik wyjątków ma najwyżej dwa wpisy: 1171 (P-838) i 1261 (P-1207, KO-268, tylko gałąź próby U7-B), każdy z datą i powodem (lista nie rośnie)', () => {
     const plik = JSON.parse(readFileSync(join(root, 'docs/jakosc/test-fizyczny/wyjatki.json'), 'utf8'));
     expect(b('kontrolaWyjatkow', plik)).toEqual([]);
-    expect(b('kontrolaWyjatkow', { ...plik, 1181: { decyzja: 'P-899', data: '2026-11-20', powod: 'x' } })).toEqual(['wyjątek dla 1181: dozwolony tylko 1171 (P-838)']);
+    expect(b('kontrolaWyjatkow', { ...plik, 1181: { decyzja: 'P-899', data: '2026-11-20', powod: 'x' } })).toEqual(['wyjątek dla 1181: dozwolony tylko 1171 (P-838) i 1261 (P-1207)']);
     expect(b('kontrolaWyjatkow', { 1171: { decyzja: 'P-838', data: '2026-11-15', powod: '' } })).toEqual(['wyjątek 1171: brak powodu']);
+    expect(b('kontrolaWyjatkow', { 1261: { decyzja: 'P-1207', data: '2026-11-30', powod: 'x' } })).toEqual(['wyjątek 1261: zakres musi być „protokol-niepelny”']);
+    expect(b('kontrolaWyjatkow', { 1261: { decyzja: 'P-838', data: '2026-11-30', powod: 'x', zakres: 'protokol-niepelny' } })).toEqual(['wyjątek 1261: decyzja P-838 zamiast P-1207']);
+  });
+  test('wyjątek P-1207 (1261, protokół niepełny): kontrola 3 zielona mimo pustych wyników, ale tylko z zakresem „protokol-niepelny”; inny build i brak wyjątku bez zmian', () => {
+    const wpis = { decyzja: 'P-1207', data: '2026-11-30', powod: 'build próbny U7-B', zakres: 'protokol-niepelny' };
+    const pusty = '| PU | Wynik |\n|---|---|\n| PU-001 |  |\n';
+    expect(b('kontrolaProtokolu', { build: 1261, wymagane: ['PU-001'], tekst: pusty, wyjatki: { 1261: wpis } })).toEqual([]);
+    expect((b('kontrolaProtokolu', { build: 1261, wymagane: ['PU-001'], tekst: pusty, wyjatki: {} }) as string[]).length).toBeGreaterThan(0);
+    expect((b('kontrolaProtokolu', { build: 1261, wymagane: ['PU-001'], tekst: pusty, wyjatki: { 1261: { ...wpis, zakres: 'inny' } } }) as string[]).length).toBeGreaterThan(0);
+    expect((b('kontrolaProtokolu', { build: 1241, wymagane: ['PU-001'], tekst: pusty, wyjatki: { 1261: wpis } }) as string[]).length).toBeGreaterThan(0);
   });
   test('wymagane ID = klasa F katalogu', () => {
     const katalog = readFileSync(join(root, 'docs/jakosc/przypadki-uzycia.md'), 'utf8');
