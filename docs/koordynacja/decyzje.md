@@ -318,3 +318,6 @@ Kod 015d1b8b = 3258b386 (bramka zielona po KO-260); różnica tylko docs (ES4, k
 
 ## KO-262 (29.11.2026 08:20, M9) — build 1.0.2 z `claude/wydanie-1-0-2` (= 3258b386)
 Dispatch na 015d1b8b (kod = 3258b386, różnica tylko docs) dał 3 inne czerwone scenariusze bramki niż wcześniej, wszystkie zielone na tym samym kodzie 3 h wcześniej — bramka e2e na macOS-26 jest dziś niestabilna. Opcje: A) ponawiać przebiegi na 015d1b8b aż do zielonego (0 zł, po ~2 h każdy, wynik losowy, ponowienia asercji kłócą się z 9a); B) build z gałęzi wskazującej dokładnie na 3258b386, który ma zielony przebieg 46211151209 (jedna nowa reguła gałęzi w `release`, ten sam krok właściciela co dla integracji; dokumenty ES4 i doprecyzowanie kroku PU-008 zostają na integracji — instrukcję testu F właściciel dostaje w wiadomości). Wybrane B (jak 1.0.1: osobna gałąź wydania `claude/wydanie-1-0-1`). Niestabilność bramki → WG-39, do zadania 07 po wydaniu.
+
+## KO-263 (30.11.2026 14:12, M9) — start 1.0.3: ZK2 (zakres)
+Właściciel: „Tak zacznij” (opcja A: praca nad 1.0.3 równolegle z testem F 1261). Pierwszy krok jak w 1.0.2 (ZK1): rola 03 ustala ZM i paczkę dla 04/05. Wstępny zakres koordynatora: U7-B, U8-A, PU-057, U11–U13; sygnały 25 i 27 do 1.1 (wymagają projektu układu). Opus jak ZK1 (pułap 5 USD). Do weta właściciela.
