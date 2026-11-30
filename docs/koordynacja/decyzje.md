@@ -330,3 +330,6 @@ Wg kolejności z `docs/zakres-1-0-3.md` (ZK2): jedna sesja 05 i jedna 04 równol
 
 ## KO-266 (30.11.2026 16:36, M9) — TQ2: PU i testy przed kodem 1.0.3
 Jak TQ1 (KO-237): 07 po 04 i 05, przed 08. Zakres U8-A, U12, U13 (+ kontrola PU-057); U7-B poza — czeka na urządzenie. Opus, pułap 10 USD (TQ1 miał 12 przy większym zakresie).
+
+## KO-267 (30.11.2026 16:47, właściciel + M9) — build próbny U7-B 1.0.3 (1265): PB2
+Właściciel: „A” (zgoda). Wykonanie: PB2 (08 + zadania 10) na gałęzi od 3258b386; dispatch i zatwierdzenia po raporcie PB2. Ryzyko: ASC może nie przyjąć 1.0.3 przed recenzją 1.0.2 → wtedy U7-B do 1.1 (opcja B).
