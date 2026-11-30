@@ -1,0 +1,8 @@
+ZK2 — npm run verify (2026-11-30, rola 03 fix; drzewo = 50c4ac03, zmiany tylko w docs/)
+Kroki: typecheck, typecheck:testy, lint, jakosc:kontrole, test — wszystkie zakończone.
+Test Suites: 782 passed, 782 total
+Tests:       8658 passed, 8658 total
+Kod wyjścia: 0
+Kontrole zakresu: zakres-oczko.mjs (warsztat 03-zakres/2026-10-22-build) kod 0 przed i po (0 błędów, 4 uwagi bez zmian);
+macierz U→ZM→F→„Gotowe” i lista 1.1: przed kod 1 (8 błędów), po kod 0, mutant (ZM-33 usunięte z F-56) kod 1.
+Pierwszy przebieg (przed KO-264) przerwany ręcznie (kod 144), zastąpiony tym przebiegiem na drzewie końcowym.
