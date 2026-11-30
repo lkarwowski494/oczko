@@ -1,0 +1,22 @@
+# IM1 — npm run verify (2026-11-30, HEAD e0053a57 + dokumenty stanu)
+kod wyjścia: 0
+Test Suites: 790 passed, 790 total
+Tests:       8719 passed, 8719 total
+Time:        251.041 s
+
+## Stan wyjściowy (f7e689fa)
+kod wyjścia: 0
+Test Suites: 784 passed, 784 total
+Tests:       8673 passed, 8673 total
+
+## swift test (modules/oczko-wzor/Pakiet, Swift 6.0.3, Linux)
+przed: Executed 38 tests, with 0 failures; po U13: Executed 41 tests, with 0 failures
+czerwień U13 na zaślepce sygnatur (fragment):
+Test Case 'SkalaWzoruTests.testObrotBezGestuNieZapisuje' started at 2026-11-30 18:00:39.543
+modules/oczko-wzor/Pakiet/Tests/OczkoWzorLogikaTests/SkalaWzoruTests.swift:50: error: SkalaWzoruTests.testObrotBezGestuNieZapisuje : failed - nil, nil
+Test Case 'SkalaWzoruTests.testObrotBezGestuNieZapisuje' failed (0.001 seconds)
+modules/oczko-wzor/Pakiet/Tests/OczkoWzorLogikaTests/SkalaWzoruTests.swift:30: error: SkalaWzoruTests.testSkalaPrzyOtwarciu : failed - SK-01: nil ≠ szerokosc
+
+## npm run test:akceptacja
+przed (f7e689fa): 45 testów — znacznik 24, asercja 18, zielony-ok 3
+po U8-A i U13: testy: 6; zielony-ok: 2, asercja: 4 (po U8-A); po U13 raport zgłasza 'zielony-przed-kodem' w kontroli zm33-zm34 (WektoryRepo przeniesione z U13) — do zamknięcia przy U12
