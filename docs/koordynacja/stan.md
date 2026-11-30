@@ -120,6 +120,7 @@ Na innym koncie: sesje, przypomnienia i koszty ze starego konta nie są widoczne
 ## Sesje
 | Litera | ID | Rola, tryb | Gałąź @ SHA | Kontekst % | Koszt USD | Stan |
 |---|---|---|---|---|---|---|
+| IM1 | session_01T66VBvHk8SUxSV8Dn82zt4 | 08 build (opus) — implementacja 1.0.3: U8-A, U13, U12 (KO-269) | claude/im1-1-0-3-2026-11-30 (od f7e689fa) | — | — | **w toku**; start 17:15 30.11; `polecenia/IM1.md`; pula P-1209…1214; pułap 12 USD (STOP 15,6) |
 | PB2 | session_01T66VBzRgysP5DGf6vYNKmK | 08 fix (sonnet) — build próbny U7-B 1.0.3 (1265) (KO-267) | claude/proba-u7b-2026-11-30 (od 3258b386) | — | — | **w toku**; start 16:40 30.11; `polecenia/PB2.md`; pula P-1206…1208; pułap 6 USD (STOP 7,8) |
 | TQ2 | session_01T66VByd3pXLQLr4EPSbEWR | 07 fix (opus) — PU i testy przed kodem 1.0.3: U8-A, U12, U13 (KO-266) | claude/tq2-testy-1-0-3-2026-11-30 @ f7e689fa | ? | ? | **przyjęta 17:16** (scalenie po iOS); start 16:38 30.11; `polecenia/TQ2.md`; pula P-1201…1205; pułap 10 USD (STOP 13) |
 | AR2 | session_01T66VBxJnCRruP3EPhfX1Jw | 05 fix (opus) — architektura 1.0.3: U7-B, U8-A, U12, U13 (KO-265) | claude/ar2-architektura-1-0-3-2026-11-30 @ 0c02eae0 | 41 | 11,97 | **przyjęta 16:35, scalona (8ef43999), zarchiwizowana**; start 15:39 30.11; `polecenia/AR2.md` @ 6196458c; pula P-1186…1192; pułap 10 USD (STOP 13) |
