@@ -327,3 +327,6 @@ Rekomendacja ZK2: n=1, zmiana reguły RD-21 bez źródła konwencji, nowe pojęc
 
 ## KO-265 (30.11.2026 15:45, M9) — 1.0.3: AR2 (05), PR3 (04), FX5 (08 PU-057) równolegle
 Wg kolejności z `docs/zakres-1-0-3.md` (ZK2): jedna sesja 05 i jedna 04 równolegle, 08 od razu na PU-057 (bez 05/04). Opus dla 05/04 jak AR1/PR1 (pułapy z WG-38: 10 i 8 USD), sonnet dla 08. Alternatywa: sekwencyjnie 05 → 04 (taniej o ryzyko przeróbki, +1 dzień) — odrzucona: paczka rozdziela zakres, a U12/U13 04 projektuje regułę, 05 potwierdza wykonalność.
+
+## KO-266 (30.11.2026 16:36, M9) — TQ2: PU i testy przed kodem 1.0.3
+Jak TQ1 (KO-237): 07 po 04 i 05, przed 08. Zakres U8-A, U12, U13 (+ kontrola PU-057); U7-B poza — czeka na urządzenie. Opus, pułap 10 USD (TQ1 miał 12 przy większym zakresie).
