@@ -1,0 +1,24 @@
+{
+  "opis": "U13 (ZM-34, ADR-0041; reguła 04 P-1195, docs/design/1-0-3.md @b33ea996 § U13): skala wzoru przy otwarciu. Obszary i rama 12 pt z każdej strony (margines 24) z tabeli pomiaru 04 (strona A4 595×842 pt). dopasowanie = PDFView.scaleFactorForSizeToFit, w wektorach liczone jako dopasowanie całej strony min((szer−24)/595, (wys−24)/842) — założenie [DO USTALENIA, test A]; funkcja go nie liczy. Zapamiętana krotność ≤ 1,01 = brak (1.0.2 zapisuje tylko po zmianie skali poza autoScales; ≈1× nie odróżnia gestu „cała strona” od zapisu brzegowego — decyzja P-1190). Wynik: systemowa = autoScales jak dziś; szerokosc = scaleFactor do szerokości (nie zapisywany); zapamietana = dopasowanie × krotność.",
+  "skala": [
+    { "id": "SK-01", "opis": "iPad poziomo, kolumna 280 pt: obszar 914×752 (04: 1.0.2 ≈ 0,87 → 1.0.3 1,50)", "obszar": 914, "margines": 24, "strona": 595, "dopasowanie": 0.8646, "zapamietana": null, "min": 0.25, "max": 5, "oczekiwane": { "tryb": "szerokosc", "skala": 1.4958 } },
+    { "id": "SK-02", "opis": "iPad pionowo: obszar 834×1023 (04: 1,20 → 1,36)", "obszar": 834, "margines": 24, "strona": 595, "dopasowanie": 1.1865, "zapamietana": null, "min": 0.25, "max": 5, "oczekiwane": { "tryb": "szerokosc", "skala": 1.3613 } },
+    { "id": "SK-03", "opis": "iPad okno kompaktowe: obszar 375×663 — szerokość ogranicza już dziś (04: 0,59 bez zmian)", "obszar": 375, "margines": 24, "strona": 595, "dopasowanie": 0.5899, "zapamietana": null, "min": 0.25, "max": 5, "oczekiwane": { "tryb": "systemowa" } },
+    { "id": "SK-04", "opis": "iPhone poziomo: obszar 844×266 (04: 0,30 → 1,38)", "obszar": 844, "margines": 24, "strona": 595, "dopasowanie": 0.2874, "zapamietana": null, "min": 0.25, "max": 5, "oczekiwane": { "tryb": "szerokosc", "skala": 1.3782 } },
+    { "id": "SK-05", "opis": "iPhone pionowo: obszar 390×600 — bez zmiany wobec dziś", "obszar": 390, "margines": 24, "strona": 595, "dopasowanie": 0.6151, "zapamietana": null, "min": 0.25, "max": 5, "oczekiwane": { "tryb": "systemowa" } },
+    { "id": "SK-06", "opis": "zapamiętane powiększenie 2,0 wygrywa (iPad poziomo)", "obszar": 914, "margines": 24, "strona": 595, "dopasowanie": 0.8646, "zapamietana": 2.0, "min": 0.25, "max": 5, "oczekiwane": { "tryb": "zapamietana", "skala": 1.7292 } },
+    { "id": "SK-07", "opis": "zapamiętane 1,0 (≈ cała strona, np. z 1.0.2) = brak → szerokość", "obszar": 914, "margines": 24, "strona": 595, "dopasowanie": 0.8646, "zapamietana": 1.0, "min": 0.25, "max": 5, "oczekiwane": { "tryb": "szerokosc", "skala": 1.4958 } },
+    { "id": "SK-08", "opis": "wąska strona (100 pt) w szerokim obszarze: skala ograniczona do max", "obszar": 914, "margines": 24, "strona": 100, "dopasowanie": 0.8646, "zapamietana": null, "min": 0.25, "max": 5, "oczekiwane": { "tryb": "szerokosc", "skala": 5 } },
+    { "id": "SK-09", "opis": "strona pozioma 842 pt na iPadzie poziomo: szerokość ogranicza już dziś", "obszar": 914, "margines": 24, "strona": 842, "dopasowanie": 1.057, "zapamietana": null, "min": 0.25, "max": 5, "oczekiwane": { "tryb": "systemowa" } },
+    { "id": "SK-10", "opis": "przed układem (obszar 0): brak decyzji, czekaj na layoutSubviews", "obszar": 0, "margines": 24, "strona": 595, "dopasowanie": 0, "zapamietana": null, "min": 0.25, "max": 5, "oczekiwane": { "tryb": "czekaj" } },
+    { "id": "SK-11", "opis": "zapamiętane 1,01 (granica włącznie) = brak → szerokość", "obszar": 914, "margines": 24, "strona": 595, "dopasowanie": 0.8646, "zapamietana": 1.01, "min": 0.25, "max": 5, "oczekiwane": { "tryb": "szerokosc", "skala": 1.4958 } },
+    { "id": "SK-12", "opis": "zapamiętane 1,02 > 1,01 → zapamiętana", "obszar": 914, "margines": 24, "strona": 595, "dopasowanie": 0.8646, "zapamietana": 1.02, "min": 0.25, "max": 5, "oczekiwane": { "tryb": "zapamietana", "skala": 0.8819 } }
+  ],
+  "zgloszenie": [
+    { "id": "ZG-01", "opis": "skala = domyślna szerokość (po układzie albo obrocie) → nie zapisuj powiększenia", "skala": 1.4958, "dopasowanie": 0.8646, "domyslnaSzerokosc": 1.4958, "oczekiwane": null },
+    { "id": "ZG-02", "opis": "szczypanie do 2,5 przy domyślnej szerokości → krotność 2,5 / 0,8646", "skala": 2.5, "dopasowanie": 0.8646, "domyslnaSzerokosc": 1.4958, "oczekiwane": 2.8915 },
+    { "id": "ZG-03", "opis": "tryb systemowy (brak domyślnej szerokości), skala = dopasowanie → krotność 1 (jak dziś; przy otwarciu = brak)", "skala": 0.8646, "dopasowanie": 0.8646, "domyslnaSzerokosc": null, "oczekiwane": 1.0 },
+    { "id": "ZG-04", "opis": "w granicy 0,5% domyślnej szerokości (drgnięcie) → nie zapisuj", "skala": 1.5017, "dopasowanie": 0.8646, "domyslnaSzerokosc": 1.4958, "oczekiwane": null },
+    { "id": "ZG-05", "opis": "szczypanie w dół do całej strony → krotność 1 (przy następnym otwarciu = brak → szerokość)", "skala": 0.8646, "dopasowanie": 0.8646, "domyslnaSzerokosc": 1.4958, "oczekiwane": 1.0 }
+  ]
+}

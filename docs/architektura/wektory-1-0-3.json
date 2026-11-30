@@ -1,0 +1,22 @@
+{
+  "opis": "AR2 (rola 05 fix, KO-265, 2026-11-30): wektory 1.0.3 dla 07 i 08. CE = stanCelu (U8-A, ADR-0039; TS domena), KR = PolitykaKreski.akcja (U12, ADR-0040; Swift Pakiet). PK (U12) i SK/ZG (U13) w docs/architektura/eksperymenty/1-0-3/prostowanie/Tests/ProstowanieTests/wektory-u12.json i wektory-u13.json. Kontrola: node docs/architektura/eksperymenty/1-0-3/sprawdz.mjs.",
+  "CE": [
+    { "id": "CE-01", "opis": "brak celu → bez porównania (licznik wygląda jak dziś)", "rodzaj": "oczka", "wartosc": 48, "cel": null, "oczekiwane": { "stan": "brak" } },
+    { "id": "CE-02", "opis": "48 / 64 → poniżej, brakuje 16", "rodzaj": "oczka", "wartosc": 48, "cel": 64, "oczekiwane": { "stan": "ponizej", "roznica": 16 } },
+    { "id": "CE-03", "opis": "64 / 64 → równy (znak zgodności)", "rodzaj": "oczka", "wartosc": 64, "cel": 64, "oczekiwane": { "stan": "rowny", "roznica": 0 } },
+    { "id": "CE-04", "opis": "66 / 64 → powyżej o 2", "rodzaj": "oczka", "wartosc": 66, "cel": 64, "oczekiwane": { "stan": "powyzej", "roznica": 2 } },
+    { "id": "CE-05", "opis": "0 / 64 → poniżej, brakuje 64", "rodzaj": "oczka", "wartosc": 0, "cel": 64, "oczekiwane": { "stan": "ponizej", "roznica": 64 } },
+    { "id": "CE-06", "opis": "licznik rzędów z celem w bazie (np. z kopii) → bez porównania", "rodzaj": "rzedy", "wartosc": 10, "cel": 64, "oczekiwane": { "stan": "brak" } },
+    { "id": "CE-07", "opis": "cel 1, wartość 1 → równy (najmniejszy dozwolony cel)", "rodzaj": "oczka", "wartosc": 1, "cel": 1, "oczekiwane": { "stan": "rowny", "roznica": 0 } }
+  ],
+  "KR": [
+    { "id": "KR-01", "opis": "nowa kreska zakreślacza → prostuj i dopisz do danych, podmień płótno", "liczbaDanych": 2, "liczbaPlotna": 3, "nowaZakreslacza": true, "czekaNaPodmiane": false, "oczekiwane": "prostujIDopisz" },
+    { "id": "KR-02", "opis": "nowa kreska pióra → dopisz bez zmian (jak dziś)", "liczbaDanych": 2, "liczbaPlotna": 3, "nowaZakreslacza": false, "czekaNaPodmiane": false, "oczekiwane": "dopisz" },
+    { "id": "KR-03", "opis": "echo: płótno z krzywą kreską przed podmianą → ignoruj (bez historii i zapisu)", "liczbaDanych": 3, "liczbaPlotna": 3, "nowaZakreslacza": false, "czekaNaPodmiane": true, "oczekiwane": "echo" },
+    { "id": "KR-04", "opis": "ta sama liczba, bez podmiany → zmiana jak dziś (takieSame rozstrzyga echo przypisania)", "liczbaDanych": 3, "liczbaPlotna": 3, "nowaZakreslacza": false, "czekaNaPodmiane": false, "oczekiwane": "zmiana" },
+    { "id": "KR-05", "opis": "rozjazd ZA1 (płótno > dane + 1) → dane + ostatnia (prostowana, gdy zakreślacza)", "liczbaDanych": 2, "liczbaPlotna": 5, "nowaZakreslacza": true, "czekaNaPodmiane": false, "oczekiwane": "rozjazd" },
+    { "id": "KR-06", "opis": "gumka (płótno < dane) → zmiana jak dziś", "liczbaDanych": 3, "liczbaPlotna": 2, "nowaZakreslacza": false, "czekaNaPodmiane": false, "oczekiwane": "zmiana" },
+    { "id": "KR-07", "opis": "szybka następna kreska przed podmianą → prostuj nową, dane z odcinkiem poprzedniej", "liczbaDanych": 3, "liczbaPlotna": 4, "nowaZakreslacza": true, "czekaNaPodmiane": true, "oczekiwane": "prostujIDopisz" },
+    { "id": "KR-08", "opis": "gumka w oknie podmiany (brzegowe, ADR-0040) → zmiana", "liczbaDanych": 3, "liczbaPlotna": 2, "nowaZakreslacza": false, "czekaNaPodmiane": true, "oczekiwane": "zmiana" }
+  ]
+}

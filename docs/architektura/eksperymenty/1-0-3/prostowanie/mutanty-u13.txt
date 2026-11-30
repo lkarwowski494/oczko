@@ -1,0 +1,9 @@
+# U13 po P-1190 (≤ 1,01 = brak), 2026-11-30
+M U13-1 domyślna szerokość zgłaszana jako powiększenie: zabity
+M U13-2 szerokość zawsze (bez trybu systemowego): zabity
+M U13-3 zapamiętana względem szerokości zamiast dopasowania: zabity
+M U13-4 bez marginesu: zabity
+M U13-5 bez ograniczenia max: zabity
+M U13-6 zapamiętana ignorowana: zabity
+M U13-7 stara reguła: ≤ 1,01 = cała strona (systemowa): zabity
+M U13-8 granica zapamiętanej wyłącznie (>= zamiast >): zabity

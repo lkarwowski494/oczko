@@ -1,0 +1,42 @@
+Building for debugging...
+[0/5] Write sources
+[2/5] Copying wektory-u13.json
+[3/5] Write swift-version--355098EFFF415DEC.txt
+[5/7] Emitting module Prostowanie
+[6/7] Compiling Prostowanie SkalaWzoru.swift
+[8/10] Compiling ProstowanieTests SkalaWzoruTests.swift
+[9/10] Emitting module ProstowanieTests
+[10/16] /tmp/claude-0/-home-user-oczko/ae4ab8cf-4c61-5d9a-85a6-709e40ff3150/scratchpad/swift-build-pk/x86_64-unknown-linux-gnu/debug/ProstowaniePackageDiscoveredTests.derived/all-discovered-tests.swift
+[11/17] Write sources
+[13/20] Compiling ProstowaniePackageDiscoveredTests all-discovered-tests.swift
+[14/20] Emitting module ProstowaniePackageDiscoveredTests
+[15/20] Compiling ProstowaniePackageDiscoveredTests ProstowanieTests.swift
+[16/18] Write Objects.LinkFileList
+[17/18] Linking ProstowaniePackageTests.xctest
+Build complete! (1.85s)
+Test Suite 'All tests' started at 2026-11-30 16:20:15.632
+Test Suite 'debug.xctest' started at 2026-11-30 16:20:15.633
+Test Suite 'ProstowanieTests' started at 2026-11-30 16:20:15.633
+Test Case 'ProstowanieTests.testIdempotencja' started at 2026-11-30 16:20:15.633
+Test Case 'ProstowanieTests.testIdempotencja' passed (0.001 seconds)
+Test Case 'ProstowanieTests.testJednaKreskaNaWejsciuJednaNaWyjsciu' started at 2026-11-30 16:20:15.634
+Test Case 'ProstowanieTests.testJednaKreskaNaWejsciuJednaNaWyjsciu' passed (0.0 seconds)
+Test Case 'ProstowanieTests.testWektory' started at 2026-11-30 16:20:15.635
+Test Case 'ProstowanieTests.testWektory' passed (0.002 seconds)
+Test Suite 'ProstowanieTests' passed at 2026-11-30 16:20:15.637
+	 Executed 3 tests, with 0 failures (0 unexpected) in 0.004 (0.004) seconds
+Test Suite 'SkalaWzoruTests' started at 2026-11-30 16:20:15.637
+Test Case 'SkalaWzoruTests.testSkalaPrzyOtwarciu' started at 2026-11-30 16:20:15.637
+Test Case 'SkalaWzoruTests.testSkalaPrzyOtwarciu' passed (0.001 seconds)
+Test Case 'SkalaWzoruTests.testZgloszeniePowiekszenia' started at 2026-11-30 16:20:15.638
+Test Case 'SkalaWzoruTests.testZgloszeniePowiekszenia' passed (0.0 seconds)
+Test Suite 'SkalaWzoruTests' passed at 2026-11-30 16:20:15.639
+	 Executed 2 tests, with 0 failures (0 unexpected) in 0.001 (0.001) seconds
+Test Suite 'debug.xctest' passed at 2026-11-30 16:20:15.639
+	 Executed 5 tests, with 0 failures (0 unexpected) in 0.005 (0.005) seconds
+Test Suite 'All tests' passed at 2026-11-30 16:20:15.639
+	 Executed 5 tests, with 0 failures (0 unexpected) in 0.005 (0.005) seconds
+◇ Test run started.
+↳ Testing Library Version: 6.0.3 (18c42c19cac3faf)
+✔ Test run with 0 tests passed after 0.001 seconds.
+kod 0
