@@ -1,0 +1,12 @@
+M 1 mediana→średnia: zabity
+M 2 bez min(kat,180-kat): zabity
+M 3 bez eps (< zamiast <=): zabity
+M 4 bez potrójnych końców: zabity
+M 5 bez sprawdzenia zawrócenia: zabity
+M 6 stuknięcie po cięciwie zamiast zasięgu: PRZEŻYŁ przed PK-13; zabity po dopisaniu PK-13
+M U13-1 domyślna szerokość zgłaszana jako powiększenie: zabity
+M U13-2 szerokość zawsze (bez trybu systemowego): zabity
+M U13-3 zapamiętana względem szerokości zamiast dopasowania: zabity
+M U13-4 bez marginesu: zabity
+M U13-5 bez ograniczenia max: zabity
+M U13-6 zapamiętana ignorowana: zabity

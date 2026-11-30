@@ -1,0 +1,9 @@
+OK   prototyp zgodny z 7 CE i 8 KR
+OK   mutant zabity: CE bez warunku rodzaju
+OK   mutant zabity: CE <= zamiast <
+OK   mutant zabity: CE różnica ze znakiem
+OK   mutant zabity: KR bez echa
+OK   mutant zabity: KR prostuje też pióro
+OK   mutant zabity: KR echo także przy gumce
+OK   mutant zabity: KR bez rozjazdu
+OK: wektory CE/KR zgodne, mutanty zabite

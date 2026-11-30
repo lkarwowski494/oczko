@@ -1,0 +1,32 @@
+[0/1] Planning build
+Building for debugging...
+[0/11] Copying wektory-u13.json
+[1/11] Write sources
+[2/11] Write swift-version--355098EFFF415DEC.txt
+[4/12] Emitting module ProstowanieTests
+[5/12] Compiling ProstowanieTests SkalaWzoruTests.swift
+/home/user/oczko/docs/architektura/eksperymenty/1-0-3/prostowanie/Tests/ProstowanieTests/SkalaWzoruTests.swift:23:15: error: cannot find 'SkalaWzoru' in scope
+21 |     XCTAssertEqual(p.skala.count, 11)
+22 |     for w in p.skala {
+23 |       let d = SkalaWzoru.poczatkowa(.init(obszarSzerokosc: w.obszar, marginesPoziomy: w.margines, stronaSzerokosc: w.strona, dopasowanieSystemu: w.dopasowanie, zapamietana: w.zapamietana, minSkala: w.min, maxSkala: w.max))
+   |               `- error: cannot find 'SkalaWzoru' in scope
+24 |       switch (d, w.oczekiwane.tryb) {
+25 |       case (nil, "czekaj"), (.systemowa?, "systemowa"): break
+
+/home/user/oczko/docs/architektura/eksperymenty/1-0-3/prostowanie/Tests/ProstowanieTests/SkalaWzoruTests.swift:23:38: error: cannot infer contextual base in reference to member 'init'
+21 |     XCTAssertEqual(p.skala.count, 11)
+22 |     for w in p.skala {
+23 |       let d = SkalaWzoru.poczatkowa(.init(obszarSzerokosc: w.obszar, marginesPoziomy: w.margines, stronaSzerokosc: w.strona, dopasowanieSystemu: w.dopasowanie, zapamietana: w.zapamietana, minSkala: w.min, maxSkala: w.max))
+   |                                      `- error: cannot infer contextual base in reference to member 'init'
+24 |       switch (d, w.oczekiwane.tryb) {
+25 |       case (nil, "czekaj"), (.systemowa?, "systemowa"): break
+
+/home/user/oczko/docs/architektura/eksperymenty/1-0-3/prostowanie/Tests/ProstowanieTests/SkalaWzoruTests.swift:35:15: error: cannot find 'SkalaWzoru' in scope
+33 |     XCTAssertEqual(p.zgloszenie.count, 5)
+34 |     for w in p.zgloszenie {
+35 |       let k = SkalaWzoru.krotnoscDoZapisu(skala: w.skala, dopasowanieSystemu: w.dopasowanie, domyslnaSzerokosc: w.domyslnaSzerokosc)
+   |               `- error: cannot find 'SkalaWzoru' in scope
+36 |       if let o = w.oczekiwane { XCTAssertEqual(try XCTUnwrap(k, w.id), o, accuracy: 0.001, w.id) } else { XCTAssertNil(k, w.id) }
+37 |     }
+error: fatalError
+kod 1

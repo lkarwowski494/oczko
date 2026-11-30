@@ -1,0 +1,19 @@
+{
+  "opis": "U12 (ZM-33, ADR-0040): wektory prostowania kreski zakreślacza. Punkty w punktach strony (układ płótna nakładki PDF). Parametry domyślne [OCENA, reguła 04]: kąt przyciągania 10°, minimalna długość 9 pt (pół szerokości zakreślacza 18 pt), krok punktów kontrolnych 10 pt, próg zawrócenia 0,5.",
+  "parametry": { "katPrzyciagania": 10, "minDlugosc": 9, "krok": 10, "progZawrocenia": 0.5 },
+  "wektory": [
+    { "id": "PK-01", "opis": "prawie pozioma: fala ±4 pt, dryf 6 pt na 200 pt (1,7°) → poziomo na medianie y", "punkty": "fala:0,100,200,106,4,21", "oczekiwane": { "wynik": "odcinek", "kierunek": "poziomo", "start": [0, 103], "koniec": [200, 103] } },
+    { "id": "PK-02", "opis": "pionowa: drżenie x ±3 pt na 150 pt w dół → pionowo na medianie x", "punkty": "fala_pion:50,0,52,150,3,16", "oczekiwane": { "wynik": "odcinek", "kierunek": "pionowo", "start": [51, 0], "koniec": [51, 150] } },
+    { "id": "PK-03", "opis": "ukośna 30°: odcinek od początku do końca bez przyciągania", "punkty": [[0, 0], [43.3, 25.1], [86.6, 49.6], [129.9, 75.2], [173.2, 100]], "oczekiwane": { "wynik": "odcinek", "kierunek": "ukos", "start": [0, 0], "koniec": [173.2, 100] } },
+    { "id": "PK-04", "opis": "stuknięcie: wszystkie punkty w promieniu 2 pt → bez zmian", "punkty": [[10, 10], [11, 10.5], [11.5, 11], [10.5, 11.5]], "oczekiwane": { "wynik": "bezZmian", "powod": "stukniecie" } },
+    { "id": "PK-05", "opis": "granica kąta: dokładnie 10° → przyciągnięta (≤)", "punkty": "kat:0,0,100,10", "oczekiwane": { "wynik": "odcinek", "kierunek": "poziomo" } },
+    { "id": "PK-06", "opis": "tuż za granicą: 10,5° → ukos", "punkty": "kat:0,0,100,10.5", "oczekiwane": { "wynik": "odcinek", "kierunek": "ukos" } },
+    { "id": "PK-07", "opis": "od prawej do lewej, prawie pozioma → poziomo, kierunek zachowany (start po prawej)", "punkty": [[200, 50], [150, 52], [100, 49], [50, 51], [0, 53]], "oczekiwane": { "wynik": "odcinek", "kierunek": "poziomo", "start": [200, 51], "koniec": [0, 51] } },
+    { "id": "PK-08", "opis": "pionowa w górę → pionowo, start na dole", "punkty": [[20, 150], [21, 100], [19, 50], [20, 0]], "oczekiwane": { "wynik": "odcinek", "kierunek": "pionowo", "start": [20, 150], "koniec": [20, 0] } },
+    { "id": "PK-09", "opis": "zawrócona: w prawo 200 pt i z powrotem do 20 pt → bez zmian (cięciwa 20 < 0,5 × zasięg 200)", "punkty": [[0, 0], [100, 1], [200, 0], [100, -1], [20, 0]], "oczekiwane": { "wynik": "bezZmian", "powod": "zawrocona" } },
+    { "id": "PK-10", "opis": "jeden punkt → bez zmian", "punkty": [[5, 5]], "oczekiwane": { "wynik": "bezZmian", "powod": "zaMaloPunktow" } },
+    { "id": "PK-11", "opis": "prawie pozioma z hakiem na końcu (ostatnie 3 punkty 15 pt niżej) → mediana y nie ucieka za hakiem", "punkty": [[0, 100], [25, 101], [50, 99], [75, 100], [100, 101], [125, 99], [150, 100], [175, 115], [185, 115], [190, 102]], "oczekiwane": { "wynik": "odcinek", "kierunek": "poziomo", "start": [0, 100.5], "koniec": [190, 100.5] } },
+    { "id": "PK-12", "opis": "krótka, ale dłuższa niż próg (12 pt) → odcinek", "punkty": [[0, 0], [6, 0.5], [12, 0]], "oczekiwane": { "wynik": "odcinek", "kierunek": "poziomo" } },
+    { "id": "PK-13", "opis": "krótka zawrócona: 20 pt w prawo i z powrotem do 3 pt → bez zmian jako zawrócona, nie stuknięcie (zasięg 20 ≥ 9)", "punkty": [[0, 0], [10, 0.5], [20, 0], [10, -0.5], [3, 0]], "oczekiwane": { "wynik": "bezZmian", "powod": "zawrocona" } }
+  ]
+}

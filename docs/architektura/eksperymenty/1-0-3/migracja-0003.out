@@ -1,0 +1,20 @@
+OK   v1.db w wersji 1
+OK   baza 1.0.2: user_version 2 — 9 liczników
+OK   0003: user_version 3
+OK   0003: liczności wszystkich tabel bez zmian — 21 tabel
+OK   0003: integrity_check = ok
+OK   0003: foreign_key_check pusty
+OK   0003: każdy licznik ma cel_oczek NULL
+OK   0003: wartosc, krok, rodzaj, znaczenie, zmieniono_ms bez zmian
+OK   CHECK: 64 przyjęte
+OK   CHECK: 0 odrzucone
+OK   CHECK: -1 odrzucone
+OK   CHECK: NULL (brak celu) przyjęte
+OK   iCloud: zmiana cel_oczek nie trafia do zmiana_icloud
+OK   iCloud (kontrola): zmiana nazwy trafia do zmiana_icloud
+OK   iCloud: rekord z 1.0.2 (zmiana nazwy i rodzaju) zostawia cel_oczek — {"nazwa":"z iPada 1.0.2","rodzaj":"rzedy","cel_oczek":70}
+OK   kopia VACUUM INTO: cel_oczek = 70 i user_version 3
+OK   mutant (CHECK krzyżowy z rodzajem) zabity: zmiana rodzaju z iCloud odrzucona
+OK   przerwana 0003: ROLLBACK, wersja 2, bez kolumny
+OK   ADD COLUMN drugi raz zgłasza błąd (runner nie może go powtórzyć: filtr wersji)
+OK: 19 sprawdzeń; SQLite 3.54.1

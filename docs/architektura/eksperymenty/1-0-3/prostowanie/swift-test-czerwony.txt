@@ -1,0 +1,118 @@
+[0/1] Planning build
+Building for debugging...
+[0/11] Write swift-version--355098EFFF415DEC.txt
+error: emit-module command failed with exit code 1 (use -v to see invocation)
+[2/12] Emitting module ProstowanieTests
+/home/user/oczko/docs/architektura/eksperymenty/1-0-3/prostowanie/Tests/ProstowanieTests/ProstowanieTests.swift:22:43: error: cannot find type 'ProstowanieKreski' in scope
+20 | 
+21 | /// Generatory śladów: `fala:x0,y0,x1,y1,amplituda,n` (sinus wzdłuż osi x), `fala_pion:` (wzdłuż y), `kat:x0,y0,dx,stopnie` (prosta pod kątem, 11 punktów).
+22 | private func punkty(_ p: Plik.Punkty) -> [ProstowanieKreski.Punkt] {
+   |                                           `- error: cannot find type 'ProstowanieKreski' in scope
+23 |   switch p {
+24 |   case .lista(let l): return l.map { ProstowanieKreski.Punkt(x: $0[0], y: $0[1]) }
+[3/12] Compiling ProstowanieTests ProstowanieTests.swift
+/home/user/oczko/docs/architektura/eksperymenty/1-0-3/prostowanie/Tests/ProstowanieTests/ProstowanieTests.swift:22:43: error: cannot find type 'ProstowanieKreski' in scope
+20 | 
+21 | /// Generatory śladów: `fala:x0,y0,x1,y1,amplituda,n` (sinus wzdłuż osi x), `fala_pion:` (wzdłuż y), `kat:x0,y0,dx,stopnie` (prosta pod kątem, 11 punktów).
+22 | private func punkty(_ p: Plik.Punkty) -> [ProstowanieKreski.Punkt] {
+   |                                           `- error: cannot find type 'ProstowanieKreski' in scope
+23 |   switch p {
+24 |   case .lista(let l): return l.map { ProstowanieKreski.Punkt(x: $0[0], y: $0[1]) }
+
+/home/user/oczko/docs/architektura/eksperymenty/1-0-3/prostowanie/Tests/ProstowanieTests/ProstowanieTests.swift:46:15: error: cannot find 'ProstowanieKreski' in scope
+44 |   func testWektory() throws {
+45 |     let plik = try wczytaj()
+46 |     let par = ProstowanieKreski.Parametry(katPrzyciaganiaStopnie: plik.parametry.katPrzyciagania, minDlugosc: plik.parametry.minDlugosc, krok: plik.parametry.krok, progZawrocenia: plik.parametry.progZawrocenia)
+   |               `- error: cannot find 'ProstowanieKreski' in scope
+47 |     XCTAssertEqual(plik.wektory.count, 12)
+48 |     for w in plik.wektory {
+
+/home/user/oczko/docs/architektura/eksperymenty/1-0-3/prostowanie/Tests/ProstowanieTests/ProstowanieTests.swift:49:19: error: cannot find 'ProstowanieKreski' in scope
+47 |     XCTAssertEqual(plik.wektory.count, 12)
+48 |     for w in plik.wektory {
+49 |       let wynik = ProstowanieKreski.prostuj(punkty(w.punkty), par)
+   |                   `- error: cannot find 'ProstowanieKreski' in scope
+50 |       switch (wynik, w.oczekiwane.wynik) {
+51 |       case (.bezZmian(let powod), "bezZmian"):
+
+/home/user/oczko/docs/architektura/eksperymenty/1-0-3/prostowanie/Tests/ProstowanieTests/ProstowanieTests.swift:62:96: error: value of type 'Duration' has no member 'squareRoot'
+60 |         XCTAssertEqual(k[k.count - 1], k[k.count - 2], w.id); XCTAssertEqual(k[k.count - 2], k[k.count - 3], w.id)
+61 |         // Współliniowość: odległość każdego punktu od prostej start–koniec < 1e-9.
+62 |         let a = k.first!, b = k.last!, dx = b.x - a.x, dy = b.y - a.y, d = (dx * dx + dy * dy).squareRoot()
+   |                                                                                                `- error: value of type 'Duration' has no member 'squareRoot'
+63 |         for p in k { XCTAssertLessThan(abs((p.x - a.x) * dy - (p.y - a.y) * dx) / d, 1e-9, w.id) }
+64 |         // Parametr t (do czasu punktów) niemalejący od 0 do 1; odstęp kolejnych różnych punktów ≤ krok.
+
+/home/user/oczko/docs/architektura/eksperymenty/1-0-3/prostowanie/Tests/ProstowanieTests/ProstowanieTests.swift:75:17: error: cannot find 'ProstowanieKreski' in scope
+73 |   /// Liczba zakreśleń (PU-008): funkcja zwraca dokładnie jedną kreskę albo `bezZmian` — nigdy nie dzieli ani nie usuwa kreski.
+74 |   func testJednaKreskaNaWejsciuJednaNaWyjsciu() {
+75 |     let wynik = ProstowanieKreski.prostuj([.init(x: 0, y: 0), .init(x: 100, y: 3)], .domyslne)
+   |                 `- error: cannot find 'ProstowanieKreski' in scope
+76 |     guard case .odcinek(_, let k) = wynik else { return XCTFail("\(wynik)") }
+77 |     XCTAssertFalse(k.isEmpty)
+
+/home/user/oczko/docs/architektura/eksperymenty/1-0-3/prostowanie/Tests/ProstowanieTests/ProstowanieTests.swift:75:45: error: 'Any' cannot be constructed because it has no accessible initializers
+73 |   /// Liczba zakreśleń (PU-008): funkcja zwraca dokładnie jedną kreskę albo `bezZmian` — nigdy nie dzieli ani nie usuwa kreski.
+74 |   func testJednaKreskaNaWejsciuJednaNaWyjsciu() {
+75 |     let wynik = ProstowanieKreski.prostuj([.init(x: 0, y: 0), .init(x: 100, y: 3)], .domyslne)
+   |                                             `- error: 'Any' cannot be constructed because it has no accessible initializers
+76 |     guard case .odcinek(_, let k) = wynik else { return XCTFail("\(wynik)") }
+77 |     XCTAssertFalse(k.isEmpty)
+
+/home/user/oczko/docs/architektura/eksperymenty/1-0-3/prostowanie/Tests/ProstowanieTests/ProstowanieTests.swift:75:64: error: 'Any' cannot be constructed because it has no accessible initializers
+73 |   /// Liczba zakreśleń (PU-008): funkcja zwraca dokładnie jedną kreskę albo `bezZmian` — nigdy nie dzieli ani nie usuwa kreski.
+74 |   func testJednaKreskaNaWejsciuJednaNaWyjsciu() {
+75 |     let wynik = ProstowanieKreski.prostuj([.init(x: 0, y: 0), .init(x: 100, y: 3)], .domyslne)
+   |                                                                `- error: 'Any' cannot be constructed because it has no accessible initializers
+76 |     guard case .odcinek(_, let k) = wynik else { return XCTFail("\(wynik)") }
+77 |     XCTAssertFalse(k.isEmpty)
+
+/home/user/oczko/docs/architektura/eksperymenty/1-0-3/prostowanie/Tests/ProstowanieTests/ProstowanieTests.swift:75:86: error: cannot infer contextual base in reference to member 'domyslne'
+73 |   /// Liczba zakreśleń (PU-008): funkcja zwraca dokładnie jedną kreskę albo `bezZmian` — nigdy nie dzieli ani nie usuwa kreski.
+74 |   func testJednaKreskaNaWejsciuJednaNaWyjsciu() {
+75 |     let wynik = ProstowanieKreski.prostuj([.init(x: 0, y: 0), .init(x: 100, y: 3)], .domyslne)
+   |                                                                                      `- error: cannot infer contextual base in reference to member 'domyslne'
+76 |     guard case .odcinek(_, let k) = wynik else { return XCTFail("\(wynik)") }
+77 |     XCTAssertFalse(k.isEmpty)
+
+/home/user/oczko/docs/architektura/eksperymenty/1-0-3/prostowanie/Tests/ProstowanieTests/ProstowanieTests.swift:82:38: error: cannot find 'ProstowanieKreski' in scope
+80 |   /// Idempotencja: wyprostowana kreska prostowana drugi raz daje ten sam odcinek (ponowne zdarzenie płótna nie przesuwa pasa).
+81 |   func testIdempotencja() {
+82 |     guard case .odcinek(_, let k1) = ProstowanieKreski.prostuj((0...20).map { .init(x: Double($0) * 10, y: 100 + Double($0 % 3)) }, .domyslne),
+   |                                      `- error: cannot find 'ProstowanieKreski' in scope
+83 |           case .odcinek(_, let k2) = ProstowanieKreski.prostuj(k1.map { .init(x: $0.x, y: $0.y) }, .domyslne) else { return XCTFail("brak odcinka") }
+84 |     XCTAssertEqual(k1.first!.x, k2.first!.x, accuracy: 1e-9); XCTAssertEqual(k1.first!.y, k2.first!.y, accuracy: 1e-9)
+
+/home/user/oczko/docs/architektura/eksperymenty/1-0-3/prostowanie/Tests/ProstowanieTests/ProstowanieTests.swift:82:16: error: the compiler is unable to type-check this expression in reasonable time; try breaking up the expression into distinct sub-expressions
+80 |   /// Idempotencja: wyprostowana kreska prostowana drugi raz daje ten sam odcinek (ponowne zdarzenie płótna nie przesuwa pasa).
+81 |   func testIdempotencja() {
+82 |     guard case .odcinek(_, let k1) = ProstowanieKreski.prostuj((0...20).map { .init(x: Double($0) * 10, y: 100 + Double($0 % 3)) }, .domyslne),
+   |                `- error: the compiler is unable to type-check this expression in reasonable time; try breaking up the expression into distinct sub-expressions
+83 |           case .odcinek(_, let k2) = ProstowanieKreski.prostuj(k1.map { .init(x: $0.x, y: $0.y) }, .domyslne) else { return XCTFail("brak odcinka") }
+84 |     XCTAssertEqual(k1.first!.x, k2.first!.x, accuracy: 1e-9); XCTAssertEqual(k1.first!.y, k2.first!.y, accuracy: 1e-9)
+
+/home/user/oczko/docs/architektura/eksperymenty/1-0-3/prostowanie/Tests/ProstowanieTests/ProstowanieTests.swift:83:38: error: cannot find 'ProstowanieKreski' in scope
+81 |   func testIdempotencja() {
+82 |     guard case .odcinek(_, let k1) = ProstowanieKreski.prostuj((0...20).map { .init(x: Double($0) * 10, y: 100 + Double($0 % 3)) }, .domyslne),
+83 |           case .odcinek(_, let k2) = ProstowanieKreski.prostuj(k1.map { .init(x: $0.x, y: $0.y) }, .domyslne) else { return XCTFail("brak odcinka") }
+   |                                      `- error: cannot find 'ProstowanieKreski' in scope
+84 |     XCTAssertEqual(k1.first!.x, k2.first!.x, accuracy: 1e-9); XCTAssertEqual(k1.first!.y, k2.first!.y, accuracy: 1e-9)
+85 |     XCTAssertEqual(k1.last!.x, k2.last!.x, accuracy: 1e-9); XCTAssertEqual(k1.last!.y, k2.last!.y, accuracy: 1e-9)
+
+/home/user/oczko/docs/architektura/eksperymenty/1-0-3/prostowanie/Tests/ProstowanieTests/ProstowanieTests.swift:83:74: error: cannot infer contextual base in reference to member 'init'
+81 |   func testIdempotencja() {
+82 |     guard case .odcinek(_, let k1) = ProstowanieKreski.prostuj((0...20).map { .init(x: Double($0) * 10, y: 100 + Double($0 % 3)) }, .domyslne),
+83 |           case .odcinek(_, let k2) = ProstowanieKreski.prostuj(k1.map { .init(x: $0.x, y: $0.y) }, .domyslne) else { return XCTFail("brak odcinka") }
+   |                                                                          `- error: cannot infer contextual base in reference to member 'init'
+84 |     XCTAssertEqual(k1.first!.x, k2.first!.x, accuracy: 1e-9); XCTAssertEqual(k1.first!.y, k2.first!.y, accuracy: 1e-9)
+85 |     XCTAssertEqual(k1.last!.x, k2.last!.x, accuracy: 1e-9); XCTAssertEqual(k1.last!.y, k2.last!.y, accuracy: 1e-9)
+
+/home/user/oczko/docs/architektura/eksperymenty/1-0-3/prostowanie/Tests/ProstowanieTests/ProstowanieTests.swift:83:101: error: cannot infer contextual base in reference to member 'domyslne'
+81 |   func testIdempotencja() {
+82 |     guard case .odcinek(_, let k1) = ProstowanieKreski.prostuj((0...20).map { .init(x: Double($0) * 10, y: 100 + Double($0 % 3)) }, .domyslne),
+83 |           case .odcinek(_, let k2) = ProstowanieKreski.prostuj(k1.map { .init(x: $0.x, y: $0.y) }, .domyslne) else { return XCTFail("brak odcinka") }
+   |                                                                                                     `- error: cannot infer contextual base in reference to member 'domyslne'
+84 |     XCTAssertEqual(k1.first!.x, k2.first!.x, accuracy: 1e-9); XCTAssertEqual(k1.first!.y, k2.first!.y, accuracy: 1e-9)
+85 |     XCTAssertEqual(k1.last!.x, k2.last!.x, accuracy: 1e-9); XCTAssertEqual(k1.last!.y, k2.last!.y, accuracy: 1e-9)
+error: fatalError
+kod 1
