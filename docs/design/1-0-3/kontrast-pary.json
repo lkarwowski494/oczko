@@ -1,0 +1,150 @@
+{
+ "U8 „/ 64” tekst2 na tlo (jasny)": [
+  "#5A5048",
+  "#E6E1DA"
+ ],
+ "U8 „Zgadza się” tekst na tlo (jasny)": [
+  "#221D1A",
+  "#E6E1DA"
+ ],
+ "U8 obrys „!” tekst na tlo (jasny, element interfejsu)": [
+  "#221D1A",
+  "#E6E1DA",
+  3
+ ],
+ "U8 pole: liczba tekst na powierzchnia (jasny)": [
+  "#221D1A",
+  "#F6F4F1"
+ ],
+ "U8 pole: „Opcjonalnie” tekst2 na powierzchnia (jasny)": [
+  "#5A5048",
+  "#F6F4F1"
+ ],
+ "U8 pole: obrys fokus akcentTekst na powierzchnia (jasny, element interfejsu)": [
+  "#8A5A12",
+  "#F6F4F1",
+  3
+ ],
+ "U8 „/ 64” tekst2 na tlo (jasny zwiększony)": [
+  "#3F3731",
+  "#E6E1DA"
+ ],
+ "U8 „Zgadza się” tekst na tlo (jasny zwiększony)": [
+  "#221D1A",
+  "#E6E1DA"
+ ],
+ "U8 obrys „!” tekst na tlo (jasny zwiększony, element interfejsu)": [
+  "#221D1A",
+  "#E6E1DA",
+  3
+ ],
+ "U8 pole: liczba tekst na powierzchnia (jasny zwiększony)": [
+  "#221D1A",
+  "#F6F4F1"
+ ],
+ "U8 pole: „Opcjonalnie” tekst2 na powierzchnia (jasny zwiększony)": [
+  "#3F3731",
+  "#F6F4F1"
+ ],
+ "U8 pole: obrys fokus akcentTekst na powierzchnia (jasny zwiększony, element interfejsu)": [
+  "#6B450C",
+  "#F6F4F1",
+  3
+ ],
+ "U8 „/ 64” tekst2 na tlo (ciemny)": [
+  "#C7BCB2",
+  "#26211E"
+ ],
+ "U8 „Zgadza się” tekst na tlo (ciemny)": [
+  "#F1EDE9",
+  "#26211E"
+ ],
+ "U8 obrys „!” tekst na tlo (ciemny, element interfejsu)": [
+  "#F1EDE9",
+  "#26211E",
+  3
+ ],
+ "U8 pole: liczba tekst na powierzchnia (ciemny)": [
+  "#F1EDE9",
+  "#312B27"
+ ],
+ "U8 pole: „Opcjonalnie” tekst2 na powierzchnia (ciemny)": [
+  "#C7BCB2",
+  "#312B27"
+ ],
+ "U8 pole: obrys fokus akcentTekst na powierzchnia (ciemny, element interfejsu)": [
+  "#F0CF8A",
+  "#312B27",
+  3
+ ],
+ "U8 „/ 64” tekst2 na tlo (ciemny zwiększony)": [
+  "#E3DAD2",
+  "#26211E"
+ ],
+ "U8 „Zgadza się” tekst na tlo (ciemny zwiększony)": [
+  "#F1EDE9",
+  "#26211E"
+ ],
+ "U8 obrys „!” tekst na tlo (ciemny zwiększony, element interfejsu)": [
+  "#F1EDE9",
+  "#26211E",
+  3
+ ],
+ "U8 pole: liczba tekst na powierzchnia (ciemny zwiększony)": [
+  "#F1EDE9",
+  "#312B27"
+ ],
+ "U8 pole: „Opcjonalnie” tekst2 na powierzchnia (ciemny zwiększony)": [
+  "#E3DAD2",
+  "#312B27"
+ ],
+ "U8 pole: obrys fokus akcentTekst na powierzchnia (ciemny zwiększony, element interfejsu)": [
+  "#F8DEA6",
+  "#312B27",
+  3
+ ],
+ "U12 tekst strony #1A1A1A na zakreslacz (stała, oba motywy)": [
+  "#1A1A1A",
+  "#F6E04A"
+ ],
+ "U8 ptaszek tlo w kole tekst (jasny, element interfejsu)": [
+  "#E6E1DA",
+  "#221D1A",
+  3
+ ],
+ "U8 koło zgodności tekst przy tle (jasny, element interfejsu)": [
+  "#221D1A",
+  "#E6E1DA",
+  3
+ ],
+ "U8 ptaszek tlo w kole tekst (jasny zwiększony, element interfejsu)": [
+  "#E6E1DA",
+  "#221D1A",
+  3
+ ],
+ "U8 koło zgodności tekst przy tle (jasny zwiększony, element interfejsu)": [
+  "#221D1A",
+  "#E6E1DA",
+  3
+ ],
+ "U8 ptaszek tlo w kole tekst (ciemny, element interfejsu)": [
+  "#26211E",
+  "#F1EDE9",
+  3
+ ],
+ "U8 koło zgodności tekst przy tle (ciemny, element interfejsu)": [
+  "#F1EDE9",
+  "#26211E",
+  3
+ ],
+ "U8 ptaszek tlo w kole tekst (ciemny zwiększony, element interfejsu)": [
+  "#26211E",
+  "#F1EDE9",
+  3
+ ],
+ "U8 koło zgodności tekst przy tle (ciemny zwiększony, element interfejsu)": [
+  "#F1EDE9",
+  "#26211E",
+  3
+ ]
+}

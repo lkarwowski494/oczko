@@ -1,0 +1,20 @@
+PR3 (04 fix, 2026-11-30) — warsztat.mjs (kopia narzedzia/warsztat.mjs w scratchpadzie, Playwright z /opt/node-tools)
+
+## makiety.html @ 390 px — kod 0
+INFO wielkości tekstu (px): 13, 15, 16, 17, 20, 22, 28, 34, 43.68, 104; kolory tekstu: 6
+UWAGA odstępy poza jednostką 4 px: 1, 2, 5.24, 6, 18
+UWAGA 10 wielkości tekstu: sprawdź hierarchię (punkt wyjścia NN/g: 3)
+UWAGA 6 kolorów tekstu: sprawdź warianty kontrastu (NN/g: najwyżej 3)
+OK
+(+ 42 uwag „interlinia 1.45 poza 1,20–1,45” — tekst atrapy strony wzoru (.strona, styl z dzianina/ekrany.html), nie interfejs)
+
+## ipad.html @ 1194 px, interfejs bez atrapy strony PDF — kod 0
+INFO wielkości tekstu (px): 13, 15, 17, 20, 22, 28, 34, 56; kolory tekstu: 4
+UWAGA p.nota „Za 4 rzędy:  (5 z 8)”: 10 znaków w wierszu, mniej niż 45
+UWAGA p.nota „Za 4 rzędy:  (5 z 8)”: 10 znaków w wierszu, mniej niż 45
+UWAGA p.nota „Za 4 rzędy:  (5 z 8)”: 10 znaków w wierszu, mniej niż 45
+UWAGA odstępy poza jednostką 4 px: 6, 21
+UWAGA 8 wielkości tekstu: sprawdź hierarchię (punkt wyjścia NN/g: 3)
+OK
+
+## ipad.html @ 1194 px z atrapą strony PDF — kod 1: 672 błędów „tekst < 11 px”, wszystkie w treści pliku wzoru (.str, 10,5 px przed skalą). To treść pliku użytkownika, nie tekst interfejsu; rozmiar na ekranie = 10,5 px × skala (0,87 przed, 1,50 po U13 na iPadzie poziomo) — U13 podnosi go z ≈ 9,1 do ≈ 15,8 pt.
