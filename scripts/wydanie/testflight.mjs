@@ -166,7 +166,7 @@ async function main([cmd, ...a]) {
         console.log(`Co testować (${locale}): ustawione`);
       } catch (e) { console.log(`::warning::Co testować (${locale}): ${e.message}`); }
     }
-    if (!ustawione) { console.log('::error::Co testować nie ustawione w żadnym języku — ustaw ręcznie w App Store Connect → TestFlight → build → Test Details (napis: PRÓBA U7-B — NIE WYSYŁAĆ DO RECENZJI)'); return 1; }
+    if (ustawione < Object.keys(OSTRZEZENIE_PROBY).length) { console.log(`::error::Co testować ustawione tylko w ${ustawione} z ${Object.keys(OSTRZEZENIE_PROBY).length} języków — uzupełnij ręcznie w App Store Connect → TestFlight → build → Test Details (napis: PRÓBA U7-B — NIE WYSYŁAĆ DO RECENZJI)`); return 1; }
   } else {
     console.error('użycie: w nagłówku pliku');
     return 2;

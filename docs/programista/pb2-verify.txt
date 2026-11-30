@@ -1,12 +1,12 @@
 Komenda: npm run verify (typecheck && typecheck:testy && lint && jakosc:kontrole && npm test)
-Gałąź: claude/proba-u7b-2026-11-30, baza 3258b386; data: 2026-11-30
+Gałąź: claude/proba-u7b-2026-11-30, baza 3258b386; data: 2026-11-30 (po poprawkach z przeglądu ścieżki wrażliwej)
 --- wynik (końcówka wyjścia) ---
-PASS iOS tests/niezawodnosc/m1-058-ramki-tylko-stos.test.ts
-PASS iOS tests/wydanie/widok-wzoru-zapis-od-razu-fx4.test.ts
+PASS iOS tests/wydanie/proba-u7b.test.ts
+PASS iOS tests/jakosc/bramka-przypadki-uzycia.test.ts (15.246 s)
 
 Test Suites: 783 passed, 783 total
-Tests:       8676 passed, 8676 total
+Tests:       8679 passed, 8679 total
 Snapshots:   0 total
-Time:        246.953 s
+Time:        293.26 s
 Ran all test suites.
 kod wyjścia: 0

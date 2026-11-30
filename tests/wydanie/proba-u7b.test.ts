@@ -68,6 +68,18 @@ describe('testflight.yml: wejścia próby U7-B nie osłabiają bramek', () => {
     const z = (wf.jobs.build.steps ?? []).filter((s) => s.env?.NUMER_JAWNY !== undefined && /testflight\.mjs numer/.test(s.run ?? ''));
     expect(z).toHaveLength(2);
   });
+  test('zwykły build (proba_u7b=false) z gałęzi próby jest zabroniony — wyjątek P-1207 nie obchodzi bramki (przegląd ścieżki wrażliwej)', () => {
+    const krok = wf.jobs.build.steps?.find((s) => /Wejścia próby U7-B/.test(s.name ?? ''));
+    expect(krok?.run).toMatch(/else[\s\S]*\[ "\$GITHUB_REF" != "refs\/heads\/claude\/proba-u7b-2026-11-30" \]/);
+  });
+  test('kontrola flagi w archiwum czyta strings z pliku, nie przez `grep -q` w potoku (SIGPIPE przy pipefail)', () => {
+    const archiwum = wf.jobs.build.steps?.find((s) => /^Archiwum/.test(s.name ?? ''));
+    expect(archiwum?.run).not.toMatch(/strings[^\n]*\|\s*grep -q/);
+    expect(archiwum?.run).toContain('widzet-strings.txt');
+  });
+  test('„Co testować”: częściowy zapis (nie wszystkie języki) kończy krok błędem', () => {
+    expect(czytaj('scripts/wydanie/testflight.mjs')).toMatch(/ustawione < Object\.keys\(OSTRZEZENIE_PROBY\)\.length\) \{ console\.log\(`::error::/);
+  });
   test('„Co testować” po VALID tylko przy wysyłce próby', () => {
     const k = wf.jobs.build.steps?.find((s) => /Co testować/.test(s.name ?? ''));
     expect(k?.if).toMatch(/bez_wysylki != true/);

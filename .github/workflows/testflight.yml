@@ -147,6 +147,8 @@ jobs:
             echo "## PRÓBA U7-B: numer $NUMER_JAWNY, wersja 1.0.3, flaga OCZKO_PROTOTYP_B — NIE DO RECENZJI" >> "$GITHUB_STEP_SUMMARY"
           else
             [ -z "$NUMER_JAWNY" ] || { echo "::error::numer_jawny tylko z proba_u7b"; exit 1; }
+            # Wyjątek 1261 (P-1207) w wyjatki.json obowiązuje na tej gałęzi: zwykły build (bez próby) z niej jest zabroniony, żeby wyjątek nie obchodził bramki.
+            [ "$GITHUB_REF" != "refs/heads/claude/proba-u7b-2026-11-30" ] || { echo "::error::z gałęzi próby tylko proba_u7b=true (wyjątek P-1207 nie może obejmować zwykłego buildu)"; exit 1; }
           fi
       - run: npm ci
       - name: Testy (pełne npm run verify, jak przed każdym pushem)
@@ -213,8 +215,11 @@ jobs:
           if [ "$PROBA" = "true" ]; then
             # Dowód, że flaga weszła do widżetu i do modułu aplikacji (nazwy typów Swift w binarkach archiwum; jak PB1)
             APP="$RUNNER_TEMP/Oczko.xcarchive/Products/Applications/Oczko.app"
-            strings -a "$APP/PlugIns/OczkoWidget.appex/OczkoWidget" | grep -q KartaProbyU7B || { echo "::error::widżet bez KartaProbyU7B (flaga nie weszła)"; exit 1; }
-            strings -a "$APP/Oczko" | grep -q PrototypB || { echo "::error::aplikacja bez PrototypB (flaga nie weszła)"; exit 1; }
+            # Wynik strings do pliku, nie do potoku z grep -q: grep zamyka potok, strings dostaje SIGPIPE (141) i pipefail daje fałszywy błąd.
+            strings -a "$APP/PlugIns/OczkoWidget.appex/OczkoWidget" > "$RUNNER_TEMP/widzet-strings.txt"
+            strings -a "$APP/Oczko" > "$RUNNER_TEMP/aplikacja-strings.txt"
+            grep -q KartaProbyU7B "$RUNNER_TEMP/widzet-strings.txt" || { echo "::error::widżet bez KartaProbyU7B (flaga nie weszła)"; exit 1; }
+            grep -q PrototypB "$RUNNER_TEMP/aplikacja-strings.txt" || { echo "::error::aplikacja bez PrototypB (flaga nie weszła)"; exit 1; }
             echo "Flaga w binarkach: widżet (KartaProbyU7B), aplikacja (PrototypB)" >> "$GITHUB_STEP_SUMMARY"
           fi
       - name: Mapa źródeł JS (bez niej stos błędu z telefonu nie ma nazw funkcji; jak Trening M1-023)
