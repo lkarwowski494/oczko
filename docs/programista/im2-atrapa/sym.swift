@@ -31,4 +31,12 @@ spr(d.filter { $0.ink.inkType == .marker }.count == 3, "liczba zakreśleń = 3 (
 // 6. krótka kreska (stuknięcie)
 petla(); n.plotno.drawing = PKDrawing(strokes: d + [kreska([(50, 50), (55, 51)], .marker)]); w.canvasViewDrawingDidChange(n.plotno)
 spr(w.rysunki[0]!.strokes.count == 5 && w.rysunki[0]!.strokes[4].path.count == 2, "krótka: bez zmian")
+// 7. przegląd IM2 (P1): kreska B zakończona na płótnie, ale jeszcze niezatwierdzona w danych, gdy wykonuje się podmiana odcinkiem po kresce A
+petla(); let przed = w.rysunki[0]!.strokes
+n.plotno.drawing = PKDrawing(strokes: przed + [krzywa]); w.canvasViewDrawingDidChange(n.plotno)  // A: prostujIDopisz, czeka na podmianę
+n.plotno.drawing = PKDrawing(strokes: n.plotno.drawing.strokes + [kreska(fala.map { ($0.0, $0.1 + 100) }, .marker)])  // B na płótnie, zdarzenie jeszcze nie przyszło
+petla()
+spr(n.plotno.drawing.strokes.count == przed.count + 2, "P-1215: podmiana nie nadpisuje płótna z niezatwierdzoną kreską B")
+w.canvasViewDrawingDidChange(n.plotno); petla()  // zatwierdzenie B
+spr(w.rysunki[0]!.strokes.count == przed.count + 2 && n.plotno.drawing.strokes.count == przed.count + 2 && w.czekaNaPodmiane.isEmpty && ys(n.plotno.drawing.strokes.last!).count == 1, "P-1215: po zatwierdzeniu B obie kreski odcinkami w danych i na płótnie")
 print(bledy == 0 ? "wynik: 0 błędów" : "wynik: \(bledy) błędów"); exit(bledy == 0 ? 0 : 1)

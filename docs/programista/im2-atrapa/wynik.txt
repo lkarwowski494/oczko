@@ -8,6 +8,8 @@ OK   KR-02 / U12-W9: kreska Pen bez zmian
 OK   KR-07: obie odcinkami, 4 wpisy historii (1 na kreskę)
 OK   liczba zakreśleń = 3 (ten sam ink .marker)
 OK   krótka: bez zmian
+OK   P-1215: podmiana nie nadpisuje płótna z niezatwierdzoną kreską B
+OK   P-1215: po zatwierdzeniu B obie kreski odcinkami w danych i na płótnie
 wynik: 0 błędów
 kod 0
 == bez-echa (kod wyjścia poniżej)
@@ -19,6 +21,8 @@ OK   KR-02 / U12-W9: kreska Pen bez zmian
 BŁĄD KR-07: obie odcinkami, 4 wpisy historii (1 na kreskę)
 OK   liczba zakreśleń = 3 (ten sam ink .marker)
 OK   krótka: bez zmian
+OK   P-1215: podmiana nie nadpisuje płótna z niezatwierdzoną kreską B
+OK   P-1215: po zatwierdzeniu B obie kreski odcinkami w danych i na płótnie
 wynik: 3 błędów
 kod 1
 == dane-z-plotna (kod wyjścia poniżej)
@@ -30,5 +34,7 @@ OK   KR-02 / U12-W9: kreska Pen bez zmian
 BŁĄD KR-07: obie odcinkami, 4 wpisy historii (1 na kreskę)
 OK   liczba zakreśleń = 3 (ten sam ink .marker)
 OK   krótka: bez zmian
+OK   P-1215: podmiana nie nadpisuje płótna z niezatwierdzoną kreską B
+OK   P-1215: po zatwierdzeniu B obie kreski odcinkami w danych i na płótnie
 wynik: 1 błędów
 kod 1

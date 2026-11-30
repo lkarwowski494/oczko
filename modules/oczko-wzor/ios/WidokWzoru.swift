@@ -496,7 +496,7 @@ final class WidokWzoru: ExpoView, PDFPageOverlayViewProvider, PKCanvasViewDelega
       let prosta = prostaKreska(ostatnia)
       rysunki[s] = PKDrawing(strokes: poprzednie.strokes + [prosta]) // r. 4: zawsze z `poprzednie`, nigdy z c.drawing (r. 7: szybka następna kreska)
       czekaNaPodmiane.insert(s)
-      naprawPlotna(s, proba: 0) // r. 5: płótno dostaje odcinek poza pociągnięciem
+      naprawPlotna(s, proba: 0, tylkoRownaLiczba: true) // r. 5: płótno dostaje odcinek poza pociągnięciem
     default:
       rysunki[s] = c.drawing
     }
@@ -506,10 +506,13 @@ final class WidokWzoru: ExpoView, PDFPageOverlayViewProvider, PKCanvasViewDelega
   /// ZA1: płótno strony dostaje `rysunki[s]` po rozjeździe wykrytym w `canvasViewDrawingDidChange` — poza pociągnięciem, w następnym obiegu pętli.
   /// U12 (ADR-0040 r. 5): ta sama droga podmienia krzywą kreskę zakreślacza odcinkiem z danych; po podmianie strona przestaje czekać (koniec reguły echa).
   /// Gdy pociągnięcie trwa dłużej niż próby, podmianę ponawia koniec narzędzia albo następna kreska (r. 7).
-  private func naprawPlotna(_ s: Int, proba: Int) {
+  /// `tylkoRownaLiczba` (U12, P-1215, przegląd IM2 P1 — jak P0 przeglądu AO w `odswiezPlotna`): płótno z kreską nowszą niż dane (zakończoną, jeszcze niezatwierdzoną)
+  /// nie jest nadpisywane; podmianę zaplanuje zdarzenie jej zatwierdzenia („dane + 1” → `prostujIDopisz`). Rozjazd ZA1 (płótno > dane + 1) bez strażnika, jak dziś.
+  private func naprawPlotna(_ s: Int, proba: Int, tylkoRownaLiczba: Bool = false) {
     DispatchQueue.main.asyncAfter(deadline: .now() + (proba == 0 ? 0 : 0.2)) { [weak self] in
       guard let self = self, let k = self.nakladki[s], let r = self.rysunki[s] else { return }
-      if self.wUzyciu.contains(s) { if proba < 5 { self.naprawPlotna(s, proba: proba + 1) }; return }
+      if self.wUzyciu.contains(s) { if proba < 5 { self.naprawPlotna(s, proba: proba + 1, tylkoRownaLiczba: tylkoRownaLiczba) }; return }
+      if tylkoRownaLiczba && k.plotno.drawing.strokes.count != r.strokes.count { return }
       self.zKodu = true
       k.plotno.drawing = r
       self.zKodu = false
@@ -565,7 +568,7 @@ final class WidokWzoru: ExpoView, PDFPageOverlayViewProvider, PKCanvasViewDelega
     wUzyciu.remove(c.tag)
     // Koniec narzędzia może przyjść przed zatwierdzeniem kreski w c.drawing: planuje tylko stronę, która już czeka (zmiana jest w danych).
     if doOdswiezenia.contains(c.tag) { zaplanujOdswiezenie(c.tag) }
-    if czekaNaPodmiane.contains(c.tag) { naprawPlotna(c.tag, proba: 0) } // U12 (ADR-0040 r. 5): podmiana, której próby minęły w trakcie pociągnięcia
+    if czekaNaPodmiane.contains(c.tag) { naprawPlotna(c.tag, proba: 0, tylkoRownaLiczba: true) } // U12 (ADR-0040 r. 5): podmiana, której próby minęły w trakcie pociągnięcia
     if PolitykaZapisuRysunku.zapiszOdRazu(.koniecNarzedzia(czekaNaZapis: doZapisu.contains(c.tag))) { zapiszWNastepnymObiegu() } // FX4: pociągnięcie zakończone → zapis bez czekania na zegar
   }
   /// FX4 (KO-258, PU-008): zegar `RYSUNEK_ZAPIS_MS` zostaje górnym limitem; kreska zatwierdzona poza pociągnięciem i cofnięcie zapisują się od razu (`PolitykaZapisuRysunku`),
