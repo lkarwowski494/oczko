@@ -321,3 +321,6 @@ Dispatch na 015d1b8b (kod = 3258b386, różnica tylko docs) dał 3 inne czerwone
 
 ## KO-263 (30.11.2026 14:12, M9) — start 1.0.3: ZK2 (zakres)
 Właściciel: „Tak zacznij” (opcja A: praca nad 1.0.3 równolegle z testem F 1261). Pierwszy krok jak w 1.0.2 (ZK1): rola 03 ustala ZM i paczkę dla 04/05. Wstępny zakres koordynatora: U7-B, U8-A, PU-057, U11–U13; sygnały 25 i 27 do 1.1 (wymagają projektu układu). Opus jak ZK1 (pułap 5 USD). Do weta właściciela.
+
+## KO-264 (30.11.2026 15:25, M9) — U11 (znacznik co 2× +1) do 1.1
+Rekomendacja ZK2: n=1, zmiana reguły RD-21 bez źródła konwencji, nowe pojęcie dla użytkownika, najdłuższy łańcuch ról (01→06→04→05). Opcje: A) 1.1 (1.0.3 krótsze o ~1 dzień, prośba nie przepada); B) 1.0.3 (spełnia prośbę szybciej, wydłuża wersję i wymaga researchu konwencji). Wybrane A. Do weta właściciela.
