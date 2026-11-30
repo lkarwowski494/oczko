@@ -1,0 +1,33 @@
+OK   6.03:1 (min 4.5) U8 „/ 64” tekst2 na tlo (jasny) #5A5048 na #E6E1DA
+OK   12.83:1 (min 4.5) U8 „Zgadza się” tekst na tlo (jasny) #221D1A na #E6E1DA
+OK   12.83:1 (min 3) U8 obrys „!” tekst na tlo (jasny, element interfejsu) #221D1A na #E6E1DA
+OK   15.20:1 (min 4.5) U8 pole: liczba tekst na powierzchnia (jasny) #221D1A na #F6F4F1
+OK   7.15:1 (min 4.5) U8 pole: „Opcjonalnie” tekst2 na powierzchnia (jasny) #5A5048 na #F6F4F1
+OK   5.39:1 (min 3) U8 pole: obrys fokus akcentTekst na powierzchnia (jasny, element interfejsu) #8A5A12 na #F6F4F1
+OK   8.96:1 (min 4.5) U8 „/ 64” tekst2 na tlo (jasny zwiększony) #3F3731 na #E6E1DA
+OK   12.83:1 (min 4.5) U8 „Zgadza się” tekst na tlo (jasny zwiększony) #221D1A na #E6E1DA
+OK   12.83:1 (min 3) U8 obrys „!” tekst na tlo (jasny zwiększony, element interfejsu) #221D1A na #E6E1DA
+OK   15.20:1 (min 4.5) U8 pole: liczba tekst na powierzchnia (jasny zwiększony) #221D1A na #F6F4F1
+OK   10.61:1 (min 4.5) U8 pole: „Opcjonalnie” tekst2 na powierzchnia (jasny zwiększony) #3F3731 na #F6F4F1
+OK   7.71:1 (min 3) U8 pole: obrys fokus akcentTekst na powierzchnia (jasny zwiększony, element interfejsu) #6B450C na #F6F4F1
+OK   8.54:1 (min 4.5) U8 „/ 64” tekst2 na tlo (ciemny) #C7BCB2 na #26211E
+OK   13.67:1 (min 4.5) U8 „Zgadza się” tekst na tlo (ciemny) #F1EDE9 na #26211E
+OK   13.67:1 (min 3) U8 obrys „!” tekst na tlo (ciemny, element interfejsu) #F1EDE9 na #26211E
+OK   11.98:1 (min 4.5) U8 pole: liczba tekst na powierzchnia (ciemny) #F1EDE9 na #312B27
+OK   7.48:1 (min 4.5) U8 pole: „Opcjonalnie” tekst2 na powierzchnia (ciemny) #C7BCB2 na #312B27
+OK   9.30:1 (min 3) U8 pole: obrys fokus akcentTekst na powierzchnia (ciemny, element interfejsu) #F0CF8A na #312B27
+OK   11.55:1 (min 4.5) U8 „/ 64” tekst2 na tlo (ciemny zwiększony) #E3DAD2 na #26211E
+OK   13.67:1 (min 4.5) U8 „Zgadza się” tekst na tlo (ciemny zwiększony) #F1EDE9 na #26211E
+OK   13.67:1 (min 3) U8 obrys „!” tekst na tlo (ciemny zwiększony, element interfejsu) #F1EDE9 na #26211E
+OK   11.98:1 (min 4.5) U8 pole: liczba tekst na powierzchnia (ciemny zwiększony) #F1EDE9 na #312B27
+OK   10.11:1 (min 4.5) U8 pole: „Opcjonalnie” tekst2 na powierzchnia (ciemny zwiększony) #E3DAD2 na #312B27
+OK   10.62:1 (min 3) U8 pole: obrys fokus akcentTekst na powierzchnia (ciemny zwiększony, element interfejsu) #F8DEA6 na #312B27
+OK   12.99:1 (min 4.5) U12 tekst strony #1A1A1A na zakreslacz (stała, oba motywy) #1A1A1A na #F6E04A
+OK   12.83:1 (min 3) U8 ptaszek tlo w kole tekst (jasny, element interfejsu) #E6E1DA na #221D1A
+OK   12.83:1 (min 3) U8 koło zgodności tekst przy tle (jasny, element interfejsu) #221D1A na #E6E1DA
+OK   12.83:1 (min 3) U8 ptaszek tlo w kole tekst (jasny zwiększony, element interfejsu) #E6E1DA na #221D1A
+OK   12.83:1 (min 3) U8 koło zgodności tekst przy tle (jasny zwiększony, element interfejsu) #221D1A na #E6E1DA
+OK   13.67:1 (min 3) U8 ptaszek tlo w kole tekst (ciemny, element interfejsu) #26211E na #F1EDE9
+OK   13.67:1 (min 3) U8 koło zgodności tekst przy tle (ciemny, element interfejsu) #F1EDE9 na #26211E
+OK   13.67:1 (min 3) U8 ptaszek tlo w kole tekst (ciemny zwiększony, element interfejsu) #26211E na #F1EDE9
+OK   13.67:1 (min 3) U8 koło zgodności tekst przy tle (ciemny zwiększony, element interfejsu) #F1EDE9 na #26211E
