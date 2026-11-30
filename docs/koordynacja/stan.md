@@ -120,6 +120,7 @@ Na innym koncie: sesje, przypomnienia i koszty ze starego konta nie są widoczne
 ## Sesje
 | Litera | ID | Rola, tryb | Gałąź @ SHA | Kontekst % | Koszt USD | Stan |
 |---|---|---|---|---|---|---|
+| IM2 | session_01T66VByfjJjVRDvm4TSu3rS | 08 build (opus) — 1.0.3 U12 prosta kreska (KO-270) | claude/im2-u12-2026-11-30 (od c466cd37) | — | — | **w toku**; start 18:26 30.11; `polecenia/IM2.md`; pula P-1214…1217; pułap 13 USD (STOP 17) |
 | IM1 | session_01T66VBvHk8SUxSV8Dn82zt4 | 08 build (opus) — implementacja 1.0.3: U8-A, U13, U12 (KO-269) | claude/im1-1-0-3-2026-11-30 @ c466cd37 | ? | ~8–11? | **przyjęta 18:27, zarchiwizowana** (U12 → IM2); start 17:15 30.11; `polecenia/IM1.md`; pula P-1209…1214; pułap 12 USD (STOP 15,6) |
 | PB2 | session_01T66VBzRgysP5DGf6vYNKmK | 08 fix (sonnet) — build próbny U7-B 1.0.3 (1265) (KO-267) | claude/proba-u7b-2026-11-30 @ 88fd23ee | ? | ? | **przyjęta 17:22, zarchiwizowana** (gałąź nigdy nie scalana); start 16:40 30.11; `polecenia/PB2.md`; pula P-1206…1208; pułap 6 USD (STOP 7,8) |
 | TQ2 | session_01T66VByd3pXLQLr4EPSbEWR | 07 fix (opus) — PU i testy przed kodem 1.0.3: U8-A, U12, U13 (KO-266) | claude/tq2-testy-1-0-3-2026-11-30 @ f7e689fa | 43 | 12,27 | **przyjęta 17:16, zarchiwizowana** (scalenie po iOS); start 16:38 30.11; `polecenia/TQ2.md`; pula P-1201…1205; pułap 10 USD (STOP 13) |
