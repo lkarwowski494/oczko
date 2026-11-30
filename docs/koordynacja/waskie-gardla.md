@@ -47,3 +47,6 @@ Dowód: 3258b386 zielony po ponowieniu (46211151209), a 015d1b8b (różnica tylk
 
 ## WG-40 (30.11.2026) — create_session: skrócony SHA w `source_revision` = ref_not_found
 Sesja ZK2 (pierwsza próba) nie wystartowała: `source_revision: 9c001ef0` → „ref_not_found”, sesja zarchiwizowana od razu. Zasada: `source_revision` = pełny SHA (40 znaków) albo nazwa gałęzi; po create_session sprawdzić `get_session` (`last_init_error`) zanim zgłosi się start.
+
+### WG-38 — aktualizacja 30.11.2026
+Trzy kolejne sesje opus przekroczyły pułap przy podobnym zakresie: ZK2 6,10/5, AR2 11,97/10 (kontekst 41%), TQ2 12,27/10 (43%); PR3 7,13/8 w pułapie. Nowa norma koordynatora: pułap opus dla sesji dokumentowej z prototypami/testami = 13 USD (STOP 17), a polecenie dzieli zakres tak, by sesja kończyła przed 35% (≤ 3 usprawnienia na sesję 05/07). Sonnet (FX5 2,03, PB2 ?) w pułapach.
