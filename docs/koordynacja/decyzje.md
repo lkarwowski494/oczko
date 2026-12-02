@@ -354,3 +354,6 @@ Oba dotykają danych (eksport/import, zakreślenie po restarcie), oba zielone na
 
 ## KO-274 (02.12.2026 14:04, M9) — ponowienie cz. 4 iPhone na 1.0.3 (wyjątek nazwany od P-091 9a)
 Dowód ES5: po imporcie dane kompletne, czerwień 08 to brak osobnego elementu tekstu nazwy w zrzucie hierarchii, kod listy i scenariusz bez zmian od 1.0.2; 26 zielone w ponowieniu wbudowanym. Opcje: A) ponowić zadania z porażką (0 zł, ~1,5 h); B) sesja 08/07 nad asercją przed ponowieniem (koszt, bez dowodu wady). Wybrane A; drugi czerwony 08 → B.
+
+## KO-275 (02.12.2026 14:18, M9) — IM3: druga kreska zakreślacza (PU-292) przed wydaniem 1.0.3
+Ryzyko utraty zakreślenia (zasada: utrata danych zawsze realna do wykluczenia); ES5 nie rozstrzygnęła (hipotezy A/B). Opcje: A) 08 teraz — odczyt kodu i test na atrapie sekwencji A→B (koszt ~5–13 USD); B) czekać na test F właściciela PU-364 (tanio, ale późno i zależy od właściciela). Wybrane A; F zostaje jako dowód końcowy.
