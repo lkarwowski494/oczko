@@ -223,10 +223,15 @@ describe('ZR1 (KO-176): zrzuty_z_przebiegu — komplet z gotowych zrzutów przeb
   function uruchomKrok(job: string, re: RegExp, env: Record<string, string>, przygotuj: (kat: string) => void = () => undefined) {
     const k = krok(job, re); expect(k?.run).toBeTruthy();
     const kat = nowyKat(); fs.symlinkSync(path.join(korzen, 'scripts'), path.join(kat, 'scripts'));
+    // P-1218 (KO-272): krok `plan` liczy dzień przebiegu z `date -u +%F`, a dni 1–7 miesiąca skrypt odrzuca celowo (dniPracy) — test zależał od dnia uruchomienia
+    // (czerwony 1–7 każdego miesiąca). Stały dzień przebiegu 2026-11-17 (wtorek, ≥ 8. dzień) przez atrapę `date` tylko dla formatu +%F; reszta wywołań idzie do prawdziwego `date`.
+    const bin = path.join(kat, 'bin'); fs.mkdirSync(bin);
+    const prawdziwyDate = spawnSync('bash', ['-c', 'command -v date'], { encoding: 'utf8' }).stdout.trim();
+    fs.writeFileSync(path.join(bin, 'date'), `#!/bin/sh\ncase "$*" in *"+%F"*) echo 2026-11-17 ;; *) exec "${prawdziwyDate}" "$@" ;; esac\n`, { mode: 0o755 });
     przygotuj(kat);
     const wyjscie = path.join(kat, 'gh-output'); const podsumowanie = path.join(kat, 'gh-summary');
     fs.writeFileSync(wyjscie, ''); fs.writeFileSync(podsumowanie, '');
-    const r = spawnSync('bash', ['-e', '-c', k.run], { encoding: 'utf8', cwd: kat, env: { ...process.env, NODE_OPTIONS: '--preserve-symlinks --preserve-symlinks-main', ...env, GITHUB_OUTPUT: wyjscie, GITHUB_STEP_SUMMARY: podsumowanie } });
+    const r = spawnSync('bash', ['-e', '-c', k.run], { encoding: 'utf8', cwd: kat, env: { ...process.env, NODE_OPTIONS: '--preserve-symlinks --preserve-symlinks-main', ...env, PATH: `${bin}:${process.env.PATH}`, GITHUB_OUTPUT: wyjscie, GITHUB_STEP_SUMMARY: podsumowanie } });
     return { r, wyjscie: fs.readFileSync(wyjscie, 'utf8'), kat };
   }
   const wejscie = { ZDARZENIE: 'workflow_dispatch', KOMUNIKAT: '', WE_APP: '', WE_OG07: 'false', WE_JEZYKI: 'en,pl', WE_ZADAN: '6', WE_URZADZENIA: 'iphone,ipad', WE_UZUP: '', WE_ZRZ: '', WE_POWTORZ: '' };
