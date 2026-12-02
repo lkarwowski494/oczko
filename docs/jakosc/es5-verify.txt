@@ -1,0 +1,4 @@
+ES5 verify na f45a1a24 + docs ES5 (2026-12-02): npm run verify -> kod 0
+Test Suites: 793 passed, 793 total
+Tests:       8733 passed, 8733 total
+KOD 0
