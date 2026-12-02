@@ -351,3 +351,6 @@ Właściciel: „wznow”. Kolejność ze stanu wstrzymania: ff integracji do a5
 
 ## KO-273 (02.12.2026 13:58, M9) — ES5: diagnoza dwóch czerwonych scenariuszy bramki na 1.0.3
 Oba dotykają danych (eksport/import, zakreślenie po restarcie), oba zielone na 1.0.2 i zmienione obszary w 1.0.3 (U8-A archiwum, U12 podmiana kreski) — nie ponawiamy bez diagnozy (P-091 9a, jak KO-257/259). Sonnet jak ES3/ES4.
+
+## KO-274 (02.12.2026 14:04, M9) — ponowienie cz. 4 iPhone na 1.0.3 (wyjątek nazwany od P-091 9a)
+Dowód ES5: po imporcie dane kompletne, czerwień 08 to brak osobnego elementu tekstu nazwy w zrzucie hierarchii, kod listy i scenariusz bez zmian od 1.0.2; 26 zielone w ponowieniu wbudowanym. Opcje: A) ponowić zadania z porażką (0 zł, ~1,5 h); B) sesja 08/07 nad asercją przed ponowieniem (koszt, bez dowodu wady). Wybrane A; drugi czerwony 08 → B.
