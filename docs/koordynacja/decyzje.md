@@ -345,3 +345,6 @@ IM1 oddała U12 przy progu kontekstu (zgodnie z poleceniem). Nowa sesja opus (pu
 
 ## KO-271 (30.11.2026 18:53, właściciel) — wstrzymanie wszystkich prac
 Słowa właściciela: „Ok. Zapisz stan i wstrzymaj na razie wszystkie prace.” Wykonanie: STOP dla IM2 (zapis stanu i push), wyłączenie przypomnień koordynatora (kontrola, linie 05:00 i 14:00 — wyłączone, nie usunięte, do włączenia przy wznowieniu), bez nowych sesji, dispatchy i scaleń. Trwający przebieg iOS 46459026963 nie anulowany (bez kosztu, wynik przyda się przy wznowieniu). Stan do wznowienia: wpis 30.11 18:53 w `stan.md`.
+
+## KO-272 (02.12.2026 08:40, właściciel + M9) — wznowienie; scalenie 1.0.3 na integrację
+Właściciel: „wznow”. Kolejność ze stanu wstrzymania: ff integracji do a5bd4c13 (cała implementacja 1.0.3) zamiast ponawiania cz. 1 na 5b6ab063 — nowy przebieg iOS obejmuje PU-057 i pierwszą kompilację Swift 1.0.3. Test zależny od daty naprawiony przez koordynatora w samym teście (P-1218, do weta) — alternatywa: czekać do 8.12 albo sesja 07 (koszt, zwłoka) — odrzucona.
