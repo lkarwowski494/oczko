@@ -12,5 +12,5 @@ if sys.argv[3]=='dane-z-plotna': f=f.replace('rysunki[s] = PKDrawing(strokes: po
 open(sys.argv[2],'w').write(f)
 PY
 D="$(dirname "$0")"; { cat "$D/atrapa.swift" "$T/fragment.swift"; echo '}'; cat "$D/sym.swift"; } > "$T/main.swift"
-swiftc -o "$T/sym" "$O/ProstowanieKreski.swift" "$O/PolitykaKreski.swift" "$O/StaleWzoru.swift" "$O/StaleWzoru+Prostowanie.swift" "$T/main.swift" 2> "$T/kompilacja.txt" || { cat "$T/kompilacja.txt"; exit 2; }
+swiftc -o "$T/sym" "$O/ProstowanieKreski.swift" "$O/PolitykaKreski.swift" "$O/DiagnostykaKresek.swift" "$O/StaleWzoru.swift" "$O/StaleWzoru+Prostowanie.swift" "$T/main.swift" 2> "$T/kompilacja.txt" || { cat "$T/kompilacja.txt"; exit 2; }
 "$T/sym"

@@ -14,7 +14,7 @@ jest.mock('expo-router', () => ({ useNavigation: () => (require('../narzedzia/ex
 let mockAplikacja: unknown;
 jest.mock('../../src/kompozycja/Kontekst', () => ({ useAplikacja: () => mockAplikacja }));
 
-type ZdarzenieZakreslen = { nativeEvent: { liczba: number; rozjazdy?: number; ostatni?: string } };
+type ZdarzenieZakreslen = { nativeEvent: { liczba: number; rozjazdy?: number; ostatni?: string; zapisane?: string; diag?: string } };
 type PropsWidoku = { onZakreslenia?: (e: ZdarzenieZakreslen) => void };
 let mockWidok: PropsWidoku = {};
 const mockReact = React; // jest.mock podnosi fabrykę nad importy: odwołania muszą mieć prefiks mock
@@ -64,6 +64,22 @@ test('FX4 (KO-258): opis panelu niesie ostatni zapis pliku oczekującego („sav
   expect(opisRozjazduZakreslen({ rozjazdy: 0, ostatni: '', zapisane: 'strona=0 zakreslenia=2' })).toBe('stroke mismatches: 0; saved: strona=0 zakreslenia=2');
   expect(opisRozjazduZakreslen({ rozjazdy: 1, ostatni: 'cofniecie strona=0 platno=2 dane=1', zapisane: 'strona=0 zakreslenia=1' })).toBe('stroke mismatches: 1; last: cofniecie strona=0 platno=2 dane=1; saved: strona=0 zakreslenia=1');
   expect(opisRozjazduZakreslen({ rozjazdy: 0, ostatni: '', zapisane: '' })).toBe('stroke mismatches: 0');
+});
+test('IM3 (KO-275, PU-292): opis panelu niesie licznik zdarzeń płótna i podmian U12 („diag: …”) na końcu; bez diag nic nie dopisuje', () => {
+  expect(opisRozjazduZakreslen({ rozjazdy: 0, ostatni: '', zapisane: 'strona=0 zakreslenia=1', diag: 'zd=1 p=1 b=1 k=1 pod=1 ost=1:1' })).toBe('stroke mismatches: 0; saved: strona=0 zakreslenia=1; diag: zd=1 p=1 b=1 k=1 pod=1 ost=1:1');
+  expect(opisRozjazduZakreslen({ rozjazdy: 0, ostatni: '', diag: 'zd=0' })).toBe('stroke mismatches: 0; diag: zd=0');
+  expect(opisRozjazduZakreslen({ rozjazdy: 0, ostatni: '', diag: '' })).toBe('stroke mismatches: 0');
+});
+test('IM3 (KO-275): build E2E — `diag` ze zdarzenia `onZakreslenia` trafia do panelu `e2e-wzor-rozjazdy`', async () => {
+  // eslint-disable-next-line @typescript-eslint/no-require-imports
+  mockTryb.paneleE2e = { PanelRozjazduZakreslen: (require('../../src/kompozycja/e2e/rozjazd-zakreslen-stan') as typeof import('../../src/kompozycja/e2e/rozjazd-zakreslen-stan')).PanelRozjazduZakreslen, PanelNotatekWzoru: () => null };
+  mockTryb.diagnostykaE2e = mockTryb.paneleE2e;
+  await start();
+  render(<EkranWzoru />);
+  await waitFor(() => expect(mockWidok.onZakreslenia).toBeDefined());
+  await ustal();
+  zglos({ liczba: 1, rozjazdy: 0, ostatni: '', zapisane: '', diag: 'zd=1 p=1 b=1 k=1 pod=1 ost=1:1' });
+  expect(screen.getByTestId('e2e-wzor-rozjazdy').props.children).toBe('stroke mismatches: 0; diag: zd=1 p=1 b=1 k=1 pod=1 ost=1:1');
 });
 test('build wydania (`diagnostykaE2e` = null): panelu `e2e-wzor-rozjazdy` nie ma, zdarzenie z rozjazdem niczego nie pokazuje', async () => {
   mockTryb.paneleE2e = null;

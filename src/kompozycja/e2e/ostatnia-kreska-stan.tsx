@@ -4,10 +4,14 @@
 import React from 'react';
 import { Text } from 'react-native';
 
-export type OstatniaKreskaE2e = { readonly kierunek: string; readonly wysokosc: number };
+/** IM3 (KO-275, PU-292 „wysokosc=8”): g i h = `size` punktu wzorcowego (mediana grubości), op = jego `opacity`, oryg = wysokość obrysu kreski przed prostowaniem. */
+export type OstatniaKreskaE2e = { readonly kierunek: string; readonly wysokosc: number; readonly g?: number; readonly h?: number; readonly op?: number; readonly oryg?: number };
 
 /** Wartość panelu (osobno, żeby test nie zależał od renderowania). */
-export const opisOstatniejKreski = (k: OstatniaKreskaE2e): string => `kierunek=${k.kierunek} wysokosc=${Math.round(k.wysokosc)}`;
+export const opisOstatniejKreski = (k: OstatniaKreskaE2e): string =>
+  `kierunek=${k.kierunek} wysokosc=${Math.round(k.wysokosc)}` +
+  (k.g === undefined ? '' : ` g=${Math.round(k.g)}`) + (k.h === undefined ? '' : ` h=${Math.round(k.h)}`) +
+  (k.op === undefined ? '' : ` op=${Math.round(k.op * 100) / 100}`) + (k.oryg === undefined ? '' : ` oryg=${Math.round(k.oryg)}`);
 
 /** Mały napis pod `e2e-wzor-skala`; `pointerEvents="none"`, więc nie przechwytuje stuknięć. */
 export function PanelOstatniejKreski({ kreska }: { kreska: OstatniaKreskaE2e }): React.ReactElement {

@@ -1,0 +1,4 @@
+    ✕ delegat liczy echo przypisania i każdą akcję PolitykaKreski; echo U12 wraca przed historią (1 ms)
+    ✕ podmiana: pominięta (płótno ≠ dane) i wykonana są liczone z liczbą kresek płótna przed przypisaniem (1 ms)
+    ✕ początek i koniec narzędzia: liczniki; zgłoszenie tylko na końcu (nie w trakcie pociągnięcia)
+Tests:       3 failed, 3 passed, 6 total

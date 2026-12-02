@@ -14,7 +14,7 @@ jest.mock('expo-router', () => ({ useNavigation: () => (require('../narzedzia/ex
 let mockAplikacja: unknown;
 jest.mock('../../src/kompozycja/Kontekst', () => ({ useAplikacja: () => mockAplikacja }));
 
-type Kreska = { kierunek: string; wysokosc: number };
+type Kreska = { kierunek: string; wysokosc: number; g?: number; h?: number; op?: number; oryg?: number };
 type PropsWidoku = { onKreska?: (e: { nativeEvent: Kreska }) => void };
 let mockWidok: PropsWidoku = {};
 const mockReact = React; // jest.mock podnosi fabrykę nad importy: odwołania muszą mieć prefiks mock
@@ -67,4 +67,9 @@ test('PU-372 build wydania: `diagnostykaE2e` = null — panelu nie ma także po 
 test('PU-372 opis panelu: kierunek z widoku (poziomo, pionowo, ukos, bez_zmian), wysokość obrysu zaokrąglona do pt', () => {
   expect(opisOstatniejKreski({ kierunek: 'pionowo', wysokosc: 240.4 })).toBe('kierunek=pionowo wysokosc=240');
   expect(opisOstatniejKreski({ kierunek: 'ukos', wysokosc: 99.5 })).toBe('kierunek=ukos wysokosc=100');
+});
+
+test('IM3 (KO-275, PU-292 „wysokosc=8”): opis niesie grubość g i wysokość h punktu wzorcowego, jego krycie i wysokość obrysu kreski przed prostowaniem; stare zdarzenie bez tych pól — format bez zmian', () => {
+  expect(opisOstatniejKreski({ kierunek: 'poziomo', wysokosc: 8.4, g: 18, h: 7.6, op: 0.04, oryg: 20.2 })).toBe('kierunek=poziomo wysokosc=8 g=18 h=8 op=0.04 oryg=20');
+  expect(opisOstatniejKreski({ kierunek: 'bez_zmian', wysokosc: 21.6 })).toBe('kierunek=bez_zmian wysokosc=22');
 });

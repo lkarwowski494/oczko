@@ -234,6 +234,7 @@ final class WidokWzoru: ExpoView, PDFPageOverlayViewProvider, PKCanvasViewDelega
   private var doOdswiezenia = Set<Int>()               // 10-wydanie-019: strony, których płótno dostanie rysunek z danych (odswiezPlotna)
   private var wUzyciu = Set<Int>()                    // strony, na których trwa pociągnięcie (od canvasViewDidBeginUsingTool do ...End)
   private var czekaNaPodmiane = Set<Int>()            // U12 (ADR-0040 r. 5–6): płótno strony ma jeszcze krzywą kreskę zakreślacza, dane już odcinek
+  private var diag = DiagnostykaKresek()               // IM3 (KO-275, PU-292): liczniki zdarzeń płótna i podmian dla panelu E2E; bez wpływu na dane
   /// M1-084 (DEC-31 a): rysunki czekające na zapis do pliku — wspólne dla widoków, więc nieudany zapis przy zamknięciu ekranu albo zmianie wzoru
   /// nie ginie z widokiem; następna próba (kreska, zmiana strony, tło, otwarcie wzoru) zapisuje je pod ich wzorId. Tylko wątek główny (UIView).
   private static let kolejka = KolejkaRysunkow()
@@ -344,7 +345,7 @@ final class WidokWzoru: ExpoView, PDFPageOverlayViewProvider, PKCanvasViewDelega
       doKolejki()
       let (zKolejki, oproznijPo) = propsy.otworzWzor(nowy, kolejka: Self.kolejka) // M1-109: rysunki z kolejki przed jej zapisem
       plik = plikPdf
-      nakladki = [:]; rysunki = [:]; historia = [:]; doZapisu = []; doOdswiezenia = []; wUzyciu = []; czekaNaPodmiane = []
+      nakladki = [:]; rysunki = [:]; historia = [:]; doZapisu = []; doOdswiezenia = []; wUzyciu = []; czekaNaPodmiane = []; diag = DiagnostykaKresek()
       rysikZgloszony = false
       pdf.document = PDFDocument(url: URL(fileURLWithPath: plikPdf))
       czekajNaPodwojneStukniecie() // M1-131: rozpoznawacze PDFView po wczytaniu dokumentu
@@ -477,7 +478,7 @@ final class WidokWzoru: ExpoView, PDFPageOverlayViewProvider, PKCanvasViewDelega
   func canvasViewDrawingDidChange(_ c: PKCanvasView) {
     guard !zKodu else { return }
     let s = c.tag
-    if let poprzedni = rysunki[s], takieSame(poprzedni, c.drawing) { return } // 019: echo przypisania z odswiezPlotna — bez wpisu w historii i bez pętli
+    if let poprzedni = rysunki[s], takieSame(poprzedni, c.drawing) { diag.zdarzenie(nil); return } // 019: echo przypisania z odswiezPlotna — bez wpisu w historii i bez pętli
     // ZA1 (PU-008): jedno zdarzenie zmiany niesie najwyżej jedną nową kreskę. Więcej = płótno trzyma kreskę, której dane już nie mają (cofnięta); dane dostają stare kreski
     // + ostatnią (nową), a płótno to samo przypisanie, więc licznik i ekran zostają zgodne z danymi.
     let poprzednie = rysunki[s] ?? PKDrawing()
@@ -485,7 +486,8 @@ final class WidokWzoru: ExpoView, PDFPageOverlayViewProvider, PKCanvasViewDelega
     let ostatnia = c.drawing.strokes.last
     let akcja = PolitykaKreski.akcja(liczbaDanych: poprzednie.strokes.count, liczbaPlotna: c.drawing.strokes.count,
                                      nowaZakreslacza: narzedzie == .zakreslacz && ostatnia?.ink.inkType == .marker, czekaNaPodmiane: czekaNaPodmiane.contains(s))
-    if akcja == .echo { return } // r. 6: płótno z krzywą kreską przed podmianą — bez historii, zapisu i zmiany danych
+    diag.zdarzenie(akcja)
+    if akcja == .echo { zglosZakreslenia(); return } // r. 6: płótno z krzywą kreską przed podmianą — bez historii, zapisu i zmiany danych (IM3: tylko zgłoszenie liczników)
     historia[s, default: []].append(poprzednie)
     switch (akcja, ostatnia) {
     case (.rozjazd, let ostatnia?):
@@ -512,11 +514,13 @@ final class WidokWzoru: ExpoView, PDFPageOverlayViewProvider, PKCanvasViewDelega
     DispatchQueue.main.asyncAfter(deadline: .now() + (proba == 0 ? 0 : 0.2)) { [weak self] in
       guard let self = self, let k = self.nakladki[s], let r = self.rysunki[s] else { return }
       if self.wUzyciu.contains(s) { if proba < 5 { self.naprawPlotna(s, proba: proba + 1, tylkoRownaLiczba: tylkoRownaLiczba) }; return }
-      if tylkoRownaLiczba && k.plotno.drawing.strokes.count != r.strokes.count { return }
+      if tylkoRownaLiczba && k.plotno.drawing.strokes.count != r.strokes.count { self.diag.podmiana(plotno: k.plotno.drawing.strokes.count, dane: r.strokes.count, wykonana: false); self.zglosZakreslenia(); return }
+      let plotno = k.plotno.drawing.strokes.count
       self.zKodu = true
       k.plotno.drawing = r
       self.zKodu = false
       self.czekaNaPodmiane.remove(s)
+      self.diag.podmiana(plotno: plotno, dane: r.strokes.count, wykonana: true); self.zglosZakreslenia() // IM3: panel E2E „diag” (liczba kresek przed podmianą)
     }
   }
   /// U12 (ZM-33, ADR-0040 kontrakt 2–3; reguła 04 P-1194): kreska zakreślacza → odcinek z `ProstowanieKreski` albo ta sama kreska (krótka, nieprosta).
@@ -536,7 +540,9 @@ final class WidokWzoru: ExpoView, PDFPageOverlayViewProvider, PKCanvasViewDelega
       wynik = PKStroke(ink: k.ink, path: PKStrokePath(controlPoints: nowe, creationDate: k.path.creationDate), transform: .identity, mask: nil)
       kierunek = kier.rawValue
     }
-    onKreska(["kierunek": kierunek, "wysokosc": Double(wynik.renderBounds.height)])
+    var zdarzenie: [String: Any] = ["kierunek": kierunek, "wysokosc": Double(wynik.renderBounds.height), "oryg": Double(k.renderBounds.height)]
+    if let wzor = wzor { zdarzenie["g"] = Double(wzor.size.width); zdarzenie["h"] = Double(wzor.size.height); zdarzenie["op"] = Double(wzor.opacity) } // IM3: „wysokosc=8” (PU-292)
+    onKreska(zdarzenie)
     return wynik
   }
   /// 10-wydanie-019 (AO, P-748): pociągnięcie narysowane na płótnie z rysunkiem wczytanym z pliku trafiało do danych (licznik rósł), ale nie było
@@ -563,6 +569,7 @@ final class WidokWzoru: ExpoView, PDFPageOverlayViewProvider, PKCanvasViewDelega
   }
   func canvasViewDidBeginUsingTool(_ c: PKCanvasView) {
     wUzyciu.insert(c.tag)
+    diag.poczatekNarzedzia() // IM3: zgłaszany na końcu narzędzia, nie w trakcie pociągnięcia
   }
   func canvasViewDidEndUsingTool(_ c: PKCanvasView) {
     wUzyciu.remove(c.tag)
@@ -570,6 +577,7 @@ final class WidokWzoru: ExpoView, PDFPageOverlayViewProvider, PKCanvasViewDelega
     if doOdswiezenia.contains(c.tag) { zaplanujOdswiezenie(c.tag) }
     if czekaNaPodmiane.contains(c.tag) { naprawPlotna(c.tag, proba: 0, tylkoRownaLiczba: true) } // U12 (ADR-0040 r. 5): podmiana, której próby minęły w trakcie pociągnięcia
     if PolitykaZapisuRysunku.zapiszOdRazu(.koniecNarzedzia(czekaNaZapis: doZapisu.contains(c.tag))) { zapiszWNastepnymObiegu() } // FX4: pociągnięcie zakończone → zapis bez czekania na zegar
+    diag.koniecNarzedzia(); zglosZakreslenia() // IM3 (PU-292): czy dotyk XCUI w ogóle był pociągnięciem PencilKit (b/k), także gdy kreska nie doszła do delegata
   }
   /// FX4 (KO-258, PU-008): zegar `RYSUNEK_ZAPIS_MS` zostaje górnym limitem; kreska zatwierdzona poza pociągnięciem i cofnięcie zapisują się od razu (`PolitykaZapisuRysunku`),
   /// bo zabicie procesu zaraz po kresce (SIGKILL, bez powiadomienia o tle) gubiło ostatnią sekundę — po restarcie 1 zakreślenie zamiast 2.
@@ -622,7 +630,7 @@ final class WidokWzoru: ExpoView, PDFPageOverlayViewProvider, PKCanvasViewDelega
   }
   private func zglosZakreslenia() {
     let n = rysunki.values.reduce(0) { $0 + $1.strokes.filter { $0.ink.inkType == .marker }.count }
-    onZakreslenia(["liczba": n, "rozjazdy": rozjazdy, "ostatni": ostatniRozjazd, "zapisane": ostatniZapis])
+    onZakreslenia(["liczba": n, "rozjazdy": rozjazdy, "ostatni": ostatniRozjazd, "zapisane": ostatniZapis, "diag": diag.opis])
   }
 
   // MARK: gesty i strony

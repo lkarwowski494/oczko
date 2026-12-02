@@ -70,7 +70,7 @@ describe('10-wydanie-019 (AO): pociągnięcie użytkownika widoczne na płótnie
   });
 
   test('zgłoszenie zmiany bez zmiany kresek (echo przypisania kodem, gdyby PencilKit zgłosił je poza zKodu) nie trafia do historii ani do odświeżenia — bez pętli', () => {
-    const echo = zmiana.search(/if let poprzedni = rysunki\[s\], takieSame\(poprzedni, c\.drawing\) \{ return \}/);
+    const echo = zmiana.search(/if let poprzedni = rysunki\[s\], takieSame\(poprzedni, c\.drawing\) \{ diag\.zdarzenie\(nil\); return \}/); // IM3 (KO-275): + licznik echa dla panelu E2E, wciąż przed historią
     const historia = zmiana.indexOf('historia[s, default: []].append');
     expect([echo >= 0, historia >= 0]).toEqual([true, true]);
     expect(echo).toBeLessThan(historia);

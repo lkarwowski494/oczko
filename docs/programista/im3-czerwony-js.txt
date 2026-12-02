@@ -1,0 +1,7 @@
+    Expected: "kierunek=poziomo wysokosc=8 g=18 h=8 op=0.04 oryg=20"
+    Received: "kierunek=poziomo wysokosc=8"
+    Expected: "stroke mismatches: 0; saved: strona=0 zakreslenia=1; diag: zd=1 p=1 b=1 k=1 pod=1 ost=1:1"
+    Received: "stroke mismatches: 0; saved: strona=0 zakreslenia=1"
+    Expected: "stroke mismatches: 0; diag: zd=1 p=1 b=1 k=1 pod=1 ost=1:1"
+    Received: "stroke mismatches: 0"
+Tests:       3 failed, 7 passed, 10 total

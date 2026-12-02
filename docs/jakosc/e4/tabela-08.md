@@ -480,8 +480,8 @@ Wygenerowano: `node docs/jakosc/narzedzia/tabela-08.mjs --wynik docs/jakosc/e4/t
 | 4 ekrany (po adapterach platformy, krok 3) | `tests/ekrany/wzor-notatki-odrzuc.test.tsx` | zielony (główny zestaw) | 7 | BR-WZR-003 | `src/przypadki-uzycia/wzor-widok` | — |
 | 4 ekrany (po adapterach platformy, krok 3) | `tests/ekrany/wzor-ostrzezenie-miejsca-113.test.ts` | zielony (główny zestaw) | 5 | — | `src/dane/pliki/system`<br>`src/kompozycja/wzor-rysunki`<br>`src/konfiguracja` | — |
 | 4 ekrany (po adapterach platformy, krok 3) | `tests/ekrany/wzor-panel-notatek-e2e-bx15.test.tsx` | zielony (główny zestaw) | 3 | BR-WZR-003, P-238 | `src/przypadki-uzycia/wzor-widok` | — |
-| 4 ekrany (po adapterach platformy, krok 3) | `tests/ekrany/wzor-panel-ostatniej-kreski-u12.test.tsx` | zielony (główny zestaw) | 3 | P-238 | `src/kompozycja/e2e/ostatnia-kreska-stan` | — |
-| 4 ekrany (po adapterach platformy, krok 3) | `tests/ekrany/wzor-panel-rozjazdu-zakreslen-za1.test.tsx` | zielony (główny zestaw) | 4 | P-238 | `src/kompozycja/e2e/rozjazd-zakreslen-stan` | — |
+| 4 ekrany (po adapterach platformy, krok 3) | `tests/ekrany/wzor-panel-ostatniej-kreski-u12.test.tsx` | zielony (główny zestaw) | 4 | P-238 | `src/kompozycja/e2e/ostatnia-kreska-stan` | — |
+| 4 ekrany (po adapterach platformy, krok 3) | `tests/ekrany/wzor-panel-rozjazdu-zakreslen-za1.test.tsx` | zielony (główny zestaw) | 6 | P-238 | `src/kompozycja/e2e/rozjazd-zakreslen-stan` | — |
 | 4 ekrany (po adapterach platformy, krok 3) | `tests/ekrany/wzor-panel-skali-u13.test.tsx` | zielony (główny zestaw) | 3 | P-238 | `src/kompozycja/e2e/skala-wzoru-stan` | — |
 | 4 ekrany (po adapterach platformy, krok 3) | `tests/ekrany/wzor-pasek-dzianina.test.tsx` | zielony (główny zestaw) | 12 | P-614 | `src/domena/uklad`<br>`src/ekrany/WzorLicznik`<br>`src/ekrany/WzorPrzegladarka`<br>`src/ekrany/motyw`<br>`src/ekrany/wspolne` | Z07-22 |
 | 4 ekrany (po adapterach platformy, krok 3) | `tests/ekrany/wzor-pasek-ipad.test.tsx` | zielony (główny zestaw) | 4 | P-605 | `src/ekrany/WzorLicznik`<br>`src/ekrany/motyw`<br>`src/ekrany/wspolne` | Z07-22 |

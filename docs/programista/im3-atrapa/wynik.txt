@@ -1,0 +1,16 @@
+# bash docs/programista/im3-atrapa/uruchom.sh — Swift 6.0.3, Linux, 2026-12-02 (po zmianie IM3)
+OK   W1 fala: B zaczęta przed podmianą A — dane 2 odcinki, płótno 2, bez oczekiwania
+OK   W2 fala: A zatwierdzona w użyciu, B w oknie prób — dane 2 odcinki, płótno 2
+OK   W3 fala: echo przypisania po podmianie — bez wpisu historii, B policzona
+OK   W4 fala: A i B przed podmianą — jedna podmiana naprawia obie
+OK   W5 fala: podwójne zdarzenia A i B — bez dodatkowych wpisów historii
+OK   W1 prosta 0°: B zaczęta przed podmianą A — dane 2 odcinki, płótno 2, bez oczekiwania
+OK   W2 prosta 0°: A zatwierdzona w użyciu, B w oknie prób — dane 2 odcinki, płótno 2
+OK   W3 prosta 0°: echo przypisania po podmianie — bez wpisu historii, B policzona
+OK   W4 prosta 0°: A i B przed podmianą — jedna podmiana naprawia obie
+OK   W5 prosta 0°: podwójne zdarzenia A i B — bez dodatkowych wpisów historii
+wynik: 0 błędów
+kod 0
+== IM2 (regresja: bash docs/programista/im2-atrapa/uruchom.sh)
+wynik: 0 błędów
+kod 0

@@ -39,3 +39,27 @@ describe('U12 (P-1215): podmiana płótna odcinkiem nie nadpisuje kreski nowszej
     expect(napraw).toMatch(/self\.naprawPlotna\(s, proba: proba \+ 1, tylkoRownaLiczba: tylkoRownaLiczba\)/);
   });
 });
+
+// IM3 (08 fix, KO-275; PU-292): liczniki panelu E2E „diag” (`DiagnostykaKresek`) liczą, ale nie zmieniają decyzji: echo wraca przed wpisem historii,
+// strażnik P-1215 wraca przed przypisaniem, koniec narzędzia zgłasza liczniki po zapisie FX4. Zachowanie: docs/programista/im3-atrapa (W1–W5).
+describe('IM3 (KO-275): diagnostyka kresek dla panelu E2E bez wpływu na dane', () => {
+  const napraw = cialo(/private func naprawPlotna\(_ s: Int, proba: Int[^)]*\) \{/);
+  const zmiana = cialo(/func canvasViewDrawingDidChange\(_ c: PKCanvasView\) \{/);
+  const poczatek = cialo(/func canvasViewDidBeginUsingTool\(_ c: PKCanvasView\) \{/);
+  const koniec = cialo(/func canvasViewDidEndUsingTool\(_ c: PKCanvasView\) \{/);
+  test('delegat liczy echo przypisania i każdą akcję PolitykaKreski; echo U12 wraca przed historią', () => {
+    expect(zmiana).toMatch(/takieSame\(poprzedni, c\.drawing\) \{ diag\.zdarzenie\(nil\); return \}/);
+    const licz = zmiana.search(/diag\.zdarzenie\(akcja\)/), echo = zmiana.search(/if akcja == \.echo \{ zglosZakreslenia\(\); return \}/), hist = zmiana.search(/historia\[s, default: \[\]\]\.append/);
+    expect([licz >= 0, echo > licz, hist > echo]).toEqual([true, true, true]);
+  });
+  test('podmiana: pominięta (płótno ≠ dane) i wykonana są liczone z liczbą kresek płótna przed przypisaniem', () => {
+    expect(napraw).toMatch(/wykonana: false\); self\.zglosZakreslenia\(\); return \}/);
+    const przed = napraw.search(/let plotno = k\.plotno\.drawing\.strokes\.count/), przypisanie = napraw.search(/k\.plotno\.drawing = r\b/), licz = napraw.search(/self\.diag\.podmiana\(plotno: plotno, dane: r\.strokes\.count, wykonana: true\)/);
+    expect([przed >= 0, przypisanie > przed, licz > przypisanie]).toEqual([true, true, true]);
+  });
+  test('początek i koniec narzędzia: liczniki; zgłoszenie tylko na końcu (nie w trakcie pociągnięcia)', () => {
+    expect(poczatek).toMatch(/diag\.poczatekNarzedzia\(\)/);
+    expect(poczatek).not.toMatch(/zglosZakreslenia/);
+    expect(koniec).toMatch(/diag\.koniecNarzedzia\(\); zglosZakreslenia\(\)/);
+  });
+});

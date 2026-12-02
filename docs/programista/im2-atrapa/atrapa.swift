@@ -20,6 +20,7 @@ final class Widok {
   var zKodu = false; var rysunki: [Int: PKDrawing] = [:]; var historia: [Int: [PKDrawing]] = [:]; var nakladki: [Int: NakladkaStrony] = [:]
   var wUzyciu = Set<Int>(); var czekaNaPodmiane = Set<Int>(); var doOdswiezenia = Set<Int>(); var narzedzie: NarzedzieWzoru = .zakreslacz
   let onKreska = EventDispatcher()
+  var diag = DiagnostykaKresek(); func zglosZakreslenia() {} // IM3 (KO-275): liczniki panelu E2E w fragmencie delegata
   func zglosRozjazd(_ s: String) {}
   func zaplanujZapis(_ s: Int, _ z: PolitykaZapisuRysunku.Zdarzenie) {}
   func zaplanujOdswiezenie(_ s: Int) {}

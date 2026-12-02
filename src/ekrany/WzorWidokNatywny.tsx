@@ -55,12 +55,14 @@ export type ParametryWidokuNatywnego = {
  * w wydaniu `diagnostykaE2e` = null i nic się nie rysuje poza widokiem natywnym.
  */
 type SkalaE2e = { tryb: string; szerStrony: number; szerObszaru: number; zapis: string };
-type KreskaE2e = { kierunek: string; wysokosc: number };
-function ZDiagnostykaRozjazdu({ widok }: { widok: (zglos: (r: { rozjazdy: number; ostatni: string; zapisane: string }) => void, zglosSkale: (s: SkalaE2e) => void, zglosKreske: (k: KreskaE2e) => void) => React.ReactElement }): React.ReactElement {
-  const [r, ustaw] = React.useState({ rozjazdy: 0, ostatni: '', zapisane: '' });
+type KreskaE2e = { kierunek: string; wysokosc: number; g?: number; h?: number; op?: number; oryg?: number };
+type RozjazdE2e = { rozjazdy: number; ostatni: string; zapisane: string; diag: string };
+function ZDiagnostykaRozjazdu({ widok }: { widok: (zglos: (r: RozjazdE2e) => void, zglosSkale: (s: SkalaE2e) => void, zglosKreske: (k: KreskaE2e) => void) => React.ReactElement }): React.ReactElement {
+  const [r, ustaw] = React.useState<RozjazdE2e>({ rozjazdy: 0, ostatni: '', zapisane: '', diag: '' });
   const [skala, ustawSkale] = React.useState<SkalaE2e | null>(null); // U13 (P-1205): panel `e2e-wzor-skala` po pierwszym zdarzeniu `onSkala`
   const [kreska, ustawKreske] = React.useState<KreskaE2e | null>(null); // U12 (P-1205): panel `e2e-wzor-ostatnia-kreska` po pierwszym zdarzeniu `onKreska`
-  const zglos = (n: { rozjazdy: number; ostatni: string; zapisane: string }): void => ustaw((p) => (p.rozjazdy === n.rozjazdy && p.ostatni === n.ostatni && p.zapisane === n.zapisane ? p : n));
+  // IM3 (KO-275): `diag` tylko w buildzie E2E — w wydaniu stan się nie zmienia, więc zdarzenia diagnostyczne nie odświeżają widoku
+  const zglos = (z: RozjazdE2e): void => { const n = diagnostykaE2e ? z : { ...z, diag: '' }; ustaw((p) => (p.rozjazdy === n.rozjazdy && p.ostatni === n.ostatni && p.zapisane === n.zapisane && p.diag === n.diag ? p : n)); };
   return <>{widok(zglos, ustawSkale, ustawKreske)}{diagnostykaE2e && <diagnostykaE2e.PanelRozjazduZakreslen rozjazd={r} />}{diagnostykaE2e && skala && <diagnostykaE2e.PanelSkaliWzoru skala={skala} />}{diagnostykaE2e && kreska && <diagnostykaE2e.PanelOstatniejKreski kreska={kreska} />}</>;
 }
 
@@ -90,7 +92,7 @@ export function widokNatywnyWzoru(p: ParametryWidokuNatywnego): React.ReactEleme
       onPierwszyRysik={() => { const po = poPierwszymRysiku({ narzedzie: p.narzedzie, tylkoRysik: p.tylkoRysik }, uklad.klasa); p.ustawNarzedzie(po.narzedzie); p.ustawRysik({ tylkoRysik: po.tylkoRysik }); }} // P-327 (a), P-360: bez narzędzia Pen (compact: Highlighter)
       onSkala={(e) => zglosSkale(e.nativeEvent)}
       onKreska={(e) => zglosKreske(e.nativeEvent)}
-      onZakreslenia={(e) => { p.ustawZakreslenia(e.nativeEvent.liczba); zglosRozjazd({ rozjazdy: e.nativeEvent.rozjazdy ?? 0, ostatni: e.nativeEvent.ostatni ?? '', zapisane: e.nativeEvent.zapisane ?? '' }); }}
+      onZakreslenia={(e) => { p.ustawZakreslenia(e.nativeEvent.liczba); zglosRozjazd({ rozjazdy: e.nativeEvent.rozjazdy ?? 0, ostatni: e.nativeEvent.ostatni ?? '', zapisane: e.nativeEvent.zapisane ?? '', diag: e.nativeEvent.diag ?? '' }); }}
       onStukniecie={(e) => { // przytrzymanie: pas staje w tym miejscu, rząd zostaje (S3); pierwszy znacznik pyta o kierunek (3a) i bierze rząd w robocie (S2)
         const n = e.nativeEvent;
         if (n.wzorId !== widok.wzorId) return;
