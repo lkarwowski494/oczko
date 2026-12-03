@@ -357,3 +357,6 @@ Dowód ES5: po imporcie dane kompletne, czerwień 08 to brak osobnego elementu t
 
 ## KO-275 (02.12.2026 14:18, M9) — IM3: druga kreska zakreślacza (PU-292) przed wydaniem 1.0.3
 Ryzyko utraty zakreślenia (zasada: utrata danych zawsze realna do wykluczenia); ES5 nie rozstrzygnęła (hipotezy A/B). Opcje: A) 08 teraz — odczyt kodu i test na atrapie sekwencji A→B (koszt ~5–13 USD); B) czekać na test F właściciela PU-364 (tanio, ale późno i zależy od właściciela). Wybrane A; F zostaje jako dowód końcowy.
+
+## KO-276 (03.12.2026 07:03, M9) — ES6: panele diagnostyczne zakreśleń i czerwień cz. 3 na ed17cd43
+Przebieg diagnostyczny skończony; odczyt paneli i klasyfikacja dwóch scenariuszy bramki (oba zielone dzień wcześniej na tym samym kodzie aplikacji) przed decyzją o ponowieniu albo 08. Sonnet jak ES5.
