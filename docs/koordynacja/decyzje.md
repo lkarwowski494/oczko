@@ -360,3 +360,6 @@ Ryzyko utraty zakreślenia (zasada: utrata danych zawsze realna do wykluczenia);
 
 ## KO-276 (03.12.2026 07:03, M9) — ES6: panele diagnostyczne zakreśleń i czerwień cz. 3 na ed17cd43
 Przebieg diagnostyczny skończony; odczyt paneli i klasyfikacja dwóch scenariuszy bramki (oba zielone dzień wcześniej na tym samym kodzie aplikacji) przed decyzją o ponowieniu albo 08. Sonnet jak ES5.
+
+## KO-277 (03.12.2026 07:25, M9) — ponowienie cz. 3 (P-1230 A) i fala tłumaczeń LO2
+(1) ES6: 55 i 107 = (c), diff nie dotyka ich ekranów → ponowienie cz. 3 jako wyjątek nazwany od P-091 9a (przyczyna 55: niezamknięty arkusz, nie wartość licznika); alternatywy B (oprzeć się na f45a1a24) i C (zmiana czekań) odrzucone. (2) LO2 równolegle (jak LO1 w 1.0.2): tłumaczenia kluczy U8-A na 33 języki, powrót testów i18n do „po fali” (P-1210). Scalenie LO2 po wyniku cz. 3, żeby push nie anulował przebiegu.
