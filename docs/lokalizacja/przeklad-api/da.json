@@ -847,6 +847,15 @@
   "dane.konflikt_a11y_zrodlo_other": "Behold {{count}} rækker {{zrodlo}}, {{godzina}}",
   "wzor.podpowiedz_tekst": "Opskriften som tekst? Sæt den ind i en note — knappen “Note” på tælleren.",
   "oferty.zrealizuj_kod": "Indløs kode",
-  "oferty.kod_bez_sieci": "Der kræves en internetforbindelse."
+  "oferty.kod_bez_sieci": "Der kræves en internetforbindelse.",
+  "formularz.cel_oczek": "Ønsket antal masker",
+  "formularz.cel_oczek_opis": "Tallet fra opskriften. Tælleren viser, om antallet passer.",
+  "formularz.opcjonalnie": "Valgfrit",
+  "licznik.cel_oczek_wartosc": "/ {{cel}}",
+  "licznik.cel_oczek_zgodnosc": "Antallet passer",
+  "licznik.cel_oczek_za_duzo_one": "{{count}} maske for meget",
+  "licznik.cel_oczek_za_duzo_other": "{{count}} masker for meget",
+  "licznik.cel_oczek_a11y_one": "{{n}} af {{count}} maske",
+  "licznik.cel_oczek_a11y_other": "{{n}} af {{count}} masker"
  }
 }

@@ -74,7 +74,11 @@
     "menu_zdejmij_blokada": "ロック画面から外す",
     "menu_zdejmij_blokada_opis": "もう一度数えると戻ります。",
     "menu_zdejmij_blokada_stoper": "ストップウォッチは動き続けます。",
-    "zdjeto_z_blokady_a11y": "ロック画面から外しました"
+    "zdjeto_z_blokady_a11y": "ロック画面から外しました",
+    "cel_oczek_wartosc": "/ {{cel}}",
+    "cel_oczek_zgodnosc": "目数が一致",
+    "cel_oczek_za_duzo_other": "{{count}}目多い",
+    "cel_oczek_a11y_other": "{{count}}目中{{n}}目"
   },
   "limit": {
     "zawczasu_other": "{{miesiac}}の無料の編み物の日は残っていません。{{data}}までカウントは一時停止です。{{count}}段とすべてのデータは保存されています。",
@@ -318,7 +322,10 @@
     "podpowiedz_prog": "+1なしでこの時間が過ぎたら",
     "podpowiedz_minuty_other": "{{count}}分",
     "podpowiedz_opis": "カウンターを開いている間、+1ボタンが目立ち、端末が1回振動します。1段につき最大1回です。",
-    "rodzaj_oczka_opis": "例：鎖編みや作り目。"
+    "rodzaj_oczka_opis": "例：鎖編みや作り目。",
+    "cel_oczek": "目標の目数",
+    "cel_oczek_opis": "編み図に書かれた数。カウンターが一致しているかを表示します。",
+    "opcjonalnie": "任意"
   },
   "ukonczenie": {
     "udostepnij": "共有",

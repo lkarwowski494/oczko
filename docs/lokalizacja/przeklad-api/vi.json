@@ -773,6 +773,13 @@
   "dane.konflikt_a11y_zrodlo_other": "Giữ {{count}} hàng {{zrodlo}}, {{godzina}}",
   "wzor.podpowiedz_tekst": "Mẫu đã có dạng văn bản? Dán vào ghi chú — nút “Ghi chú” trên bộ đếm.",
   "oferty.zrealizuj_kod": "Đổi mã",
-  "oferty.kod_bez_sieci": "Cần có kết nối internet."
+  "oferty.kod_bez_sieci": "Cần có kết nối internet.",
+  "formularz.cel_oczek": "Số mũi cần đạt",
+  "formularz.cel_oczek_opis": "Con số trong mẫu. Bộ đếm cho biết số mũi có khớp không.",
+  "formularz.opcjonalnie": "Không bắt buộc",
+  "licznik.cel_oczek_wartosc": "/ {{cel}}",
+  "licznik.cel_oczek_zgodnosc": "Số mũi khớp",
+  "licznik.cel_oczek_za_duzo_other": "Thừa {{count}} mũi",
+  "licznik.cel_oczek_a11y_other": "{{n}} trên {{count}} mũi"
  }
 }

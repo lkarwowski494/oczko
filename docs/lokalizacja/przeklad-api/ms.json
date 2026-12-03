@@ -773,6 +773,13 @@
   "dane.konflikt_a11y_zrodlo_other": "Simpan {{count}} baris {{zrodlo}}, {{godzina}}",
   "wzor.podpowiedz_tekst": "Corak ditulis sebagai teks? Tampalkannya ke dalam nota — butang “Nota” pada pembilang.",
   "oferty.zrealizuj_kod": "Tebus kod",
-  "oferty.kod_bez_sieci": "Sambungan internet diperlukan."
+  "oferty.kod_bez_sieci": "Sambungan internet diperlukan.",
+  "formularz.cel_oczek": "Jumlah gelungan sasaran",
+  "formularz.cel_oczek_opis": "Nombor daripada corak. Pembilang menunjukkan sama ada jumlah itu sepadan.",
+  "formularz.opcjonalnie": "Pilihan",
+  "licznik.cel_oczek_wartosc": "/ {{cel}}",
+  "licznik.cel_oczek_zgodnosc": "Jumlah sepadan",
+  "licznik.cel_oczek_za_duzo_other": "Lebih {{count}} gelungan",
+  "licznik.cel_oczek_a11y_other": "{{n}} daripada {{count}} gelungan"
  }
 }

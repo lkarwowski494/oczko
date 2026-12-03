@@ -74,7 +74,11 @@
     "menu_zdejmij_blokada": "Alih keluar daripada Skrin Kunci",
     "menu_zdejmij_blokada_opis": "Ia muncul semula apabila anda mengira lagi.",
     "menu_zdejmij_blokada_stoper": "Jam randik terus berjalan.",
-    "zdjeto_z_blokady_a11y": "Dialih keluar daripada Skrin Kunci"
+    "zdjeto_z_blokady_a11y": "Dialih keluar daripada Skrin Kunci",
+    "cel_oczek_wartosc": "/ {{cel}}",
+    "cel_oczek_zgodnosc": "Jumlah sepadan",
+    "cel_oczek_za_duzo_other": "Lebih {{count}} gelungan",
+    "cel_oczek_a11y_other": "{{n}} daripada {{count}} gelungan"
   },
   "limit": {
     "zawczasu_other": "Tiada hari berkraf percuma lagi pada {{miesiac}}. Pengiraan dijeda sehingga {{data}}. {{count}} baris anda dan semua yang lain disimpan.",
@@ -318,7 +322,10 @@
     "podpowiedz_prog": "Selepas tanpa +1 selama ini",
     "podpowiedz_minuty_other": "{{count}} min",
     "podpowiedz_opis": "Semasa pembilang dibuka, butang +1 menonjol dan telefon anda bergetar sekali. Paling banyak sekali bagi setiap baris.",
-    "rodzaj_oczka_opis": "Contohnya, kait tali air atau mula mata kait."
+    "rodzaj_oczka_opis": "Contohnya, kait tali air atau mula mata kait.",
+    "cel_oczek": "Jumlah gelungan sasaran",
+    "cel_oczek_opis": "Nombor daripada corak. Pembilang menunjukkan sama ada jumlah itu sepadan.",
+    "opcjonalnie": "Pilihan"
   },
   "ukonczenie": {
     "udostepnij": "Kongsi",

@@ -93,7 +93,13 @@
     "menu_zdejmij_blokada": "Kilit Ekranı’ndan kaldır",
     "menu_zdejmij_blokada_opis": "Tekrar saydığınızda geri gelir.",
     "menu_zdejmij_blokada_stoper": "Kronometre çalışmaya devam eder.",
-    "zdjeto_z_blokady_a11y": "Kilit Ekranı’ndan kaldırıldı"
+    "zdjeto_z_blokady_a11y": "Kilit Ekranı’ndan kaldırıldı",
+    "cel_oczek_wartosc": "/ {{cel}}",
+    "cel_oczek_zgodnosc": "Sayı tutuyor",
+    "cel_oczek_za_duzo_one": "{{count}} ilmek fazla",
+    "cel_oczek_za_duzo_other": "{{count}} ilmek fazla",
+    "cel_oczek_a11y_one": "{{count}} ilmekten {{n}} tanesi",
+    "cel_oczek_a11y_other": "{{count}} ilmekten {{n}} tanesi"
   },
   "limit": {
     "zawczasu_one": "Ücretsiz el işi günü kalmadı ({{miesiac}}). Sayım şu tarihe kadar durdu: {{data}}. {{count}} sıranız ve diğer her şey saklanıyor.",
@@ -358,7 +364,10 @@
     "podpowiedz_minuty_one": "{{count}} dk",
     "podpowiedz_minuty_other": "{{count}} dk",
     "podpowiedz_opis": "Sayaç açıkken +1 düğmesi öne çıkar ve telefonunuz bir kez titrer. Sıra başına en fazla bir kez.",
-    "rodzaj_oczka_opis": "Örneğin zincir ilmek veya ilmek atma."
+    "rodzaj_oczka_opis": "Örneğin zincir ilmek veya ilmek atma.",
+    "cel_oczek": "Hedef ilmek sayısı",
+    "cel_oczek_opis": "Tarifteki sayı. Sayaç, sayının tutup tutmadığını gösterir.",
+    "opcjonalnie": "İsteğe bağlı"
   },
   "ukonczenie": {
     "udostepnij": "Paylaş",

@@ -93,7 +93,13 @@
     "menu_zdejmij_blokada": "Verwijder van toegangsscherm",
     "menu_zdejmij_blokada_opis": "Komt terug als je weer telt.",
     "menu_zdejmij_blokada_stoper": "De stopwatch loopt door.",
-    "zdjeto_z_blokady_a11y": "Verwijderd van toegangsscherm"
+    "zdjeto_z_blokady_a11y": "Verwijderd van toegangsscherm",
+    "cel_oczek_wartosc": "/ {{cel}}",
+    "cel_oczek_zgodnosc": "Aantal klopt",
+    "cel_oczek_za_duzo_one": "{{count}} steek te veel",
+    "cel_oczek_za_duzo_other": "{{count}} steken te veel",
+    "cel_oczek_a11y_one": "{{n}} van {{count}} steek",
+    "cel_oczek_a11y_other": "{{n}} van {{count}} steken"
   },
   "limit": {
     "zawczasu_one": "Geen gratis handwerkdagen meer in {{miesiac}}. Tellen is gepauzeerd tot {{data}}. Je {{count}} rij en al het andere blijven bewaard.",
@@ -358,7 +364,10 @@
     "podpowiedz_minuty_one": "{{count}} min",
     "podpowiedz_minuty_other": "{{count}} min",
     "podpowiedz_opis": "Terwijl de teller open is, valt de +1-knop op en trilt je telefoon één keer. Hooguit één keer per rij.",
-    "rodzaj_oczka_opis": "Bijvoorbeeld een losse of opzetten."
+    "rodzaj_oczka_opis": "Bijvoorbeeld een losse of opzetten.",
+    "cel_oczek": "Gewenst aantal steken",
+    "cel_oczek_opis": "Het getal uit het patroon. De teller laat zien of het klopt.",
+    "opcjonalnie": "Optioneel"
   },
   "ukonczenie": {
     "udostepnij": "Deel",

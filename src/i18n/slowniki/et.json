@@ -93,7 +93,13 @@
     "menu_zdejmij_blokada": "Eemalda lukustusekraanilt",
     "menu_zdejmij_blokada_opis": "See tuleb tagasi, kui loed uuesti.",
     "menu_zdejmij_blokada_stoper": "Stopper töötab edasi.",
-    "zdjeto_z_blokady_a11y": "Eemaldatud lukustusekraanilt"
+    "zdjeto_z_blokady_a11y": "Eemaldatud lukustusekraanilt",
+    "cel_oczek_wartosc": "/ {{cel}}",
+    "cel_oczek_zgodnosc": "Arv klapib",
+    "cel_oczek_za_duzo_one": "{{count}} silmus liiga palju",
+    "cel_oczek_za_duzo_other": "{{count}} silmust liiga palju",
+    "cel_oczek_a11y_one": "{{n}} silmust {{count}} silmusest",
+    "cel_oczek_a11y_other": "{{n}} silmust {{count}} silmusest"
   },
   "limit": {
     "zawczasu_one": "Tasuta käsitööpäevi ({{miesiac}}) pole enam alles. Loendamine on peatatud kuni {{data}}. Sinu {{count}} rida ja kõik muu jääb alles.",
@@ -358,7 +364,10 @@
     "podpowiedz_minuty_one": "{{count}} min",
     "podpowiedz_minuty_other": "{{count}} min",
     "podpowiedz_opis": "Kui loendur on avatud, tõuseb +1 nupp esile ja telefon vibreerib korra. Kuni üks kord rea kohta.",
-    "rodzaj_oczka_opis": "Näiteks ahelsilmus või silmuste ülesloomine."
+    "rodzaj_oczka_opis": "Näiteks ahelsilmus või silmuste ülesloomine.",
+    "cel_oczek": "Silmuste sihtarv",
+    "cel_oczek_opis": "Arv juhendist. Loendur näitab, kas see klapib.",
+    "opcjonalnie": "Valikuline"
   },
   "ukonczenie": {
     "udostepnij": "Jaga",

@@ -93,7 +93,13 @@
     "menu_zdejmij_blokada": "Eltávolítás a zárolási képernyőről",
     "menu_zdejmij_blokada_opis": "Visszakerül, ha újra számolsz.",
     "menu_zdejmij_blokada_stoper": "A stopper tovább fut.",
-    "zdjeto_z_blokady_a11y": "Eltávolítva a zárolási képernyőről"
+    "zdjeto_z_blokady_a11y": "Eltávolítva a zárolási képernyőről",
+    "cel_oczek_wartosc": "/ {{cel}}",
+    "cel_oczek_zgodnosc": "A szemszám egyezik",
+    "cel_oczek_za_duzo_one": "{{count}} szem túl sok",
+    "cel_oczek_za_duzo_other": "{{count}} szem túl sok",
+    "cel_oczek_a11y_one": "{{count}} szemből {{n}} szem",
+    "cel_oczek_a11y_other": "{{count}} szemből {{n}} szem"
   },
   "limit": {
     "zawczasu_one": "Nincs több ingyenes alkotónap ebben a hónapban: {{miesiac}}. A számlálás eddig szünetel: {{data}}. A(z) {{count}} sor és minden más megmarad.",
@@ -358,7 +364,10 @@
     "podpowiedz_minuty_one": "{{count}} min",
     "podpowiedz_minuty_other": "{{count}} min",
     "podpowiedz_opis": "Amíg a sorszámláló nyitva van, a +1 gomb kiemelkedik, és a telefon egyszer rezeg. Soronként legfeljebb egyszer.",
-    "rodzaj_oczka_opis": "Például láncszem vagy szemfelszedés."
+    "rodzaj_oczka_opis": "Például láncszem vagy szemfelszedés.",
+    "cel_oczek": "Szemek célszáma",
+    "cel_oczek_opis": "A szám a leírásból. A számláló jelzi, hogy egyezik-e.",
+    "opcjonalnie": "Nem kötelező"
   },
   "ukonczenie": {
     "udostepnij": "Megosztás",

@@ -93,7 +93,13 @@
     "menu_zdejmij_blokada": "Махни от заключения екран",
     "menu_zdejmij_blokada_opis": "Връща се, когато броите отново.",
     "menu_zdejmij_blokada_stoper": "Хронометърът продължава да върви.",
-    "zdjeto_z_blokady_a11y": "Махнато от заключения екран"
+    "zdjeto_z_blokady_a11y": "Махнато от заключения екран",
+    "cel_oczek_wartosc": "/ {{cel}}",
+    "cel_oczek_zgodnosc": "Съвпада",
+    "cel_oczek_za_duzo_one": "{{count}} бримка в повече",
+    "cel_oczek_za_duzo_other": "{{count}} бримки в повече",
+    "cel_oczek_a11y_one": "{{n}} от {{count}} бримка",
+    "cel_oczek_a11y_other": "{{n}} от {{count}} бримки"
   },
   "limit": {
     "zawczasu_one": "Няма безплатни дни за ръкоделие през {{miesiac}}. Броенето е на пауза до {{data}}. Вашият {{count}} ред и всичко друго се пазят.",
@@ -358,7 +364,10 @@
     "podpowiedz_minuty_one": "{{count}} мин",
     "podpowiedz_minuty_other": "{{count}} мин",
     "podpowiedz_opis": "Докато броячът е отворен, бутонът +1 се откроява и телефонът ви вибрира веднъж. Най-много веднъж на ред.",
-    "rodzaj_oczka_opis": "Например въздушна бримка или набиране на бримки."
+    "rodzaj_oczka_opis": "Например въздушна бримка или набиране на бримки.",
+    "cel_oczek": "Желан брой бримки",
+    "cel_oczek_opis": "Числото от модела. Броячът показва дали броят съвпада.",
+    "opcjonalnie": "По избор"
   },
   "ukonczenie": {
     "udostepnij": "Сподели",

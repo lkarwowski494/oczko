@@ -847,6 +847,15 @@
   "dane.konflikt_a11y_zrodlo_other": "{{count}} Reihen {{zrodlo}}, {{godzina}} behalten",
   "wzor.podpowiedz_tekst": "Anleitung als Text? Füge sie in eine Notiz ein — mit der Taste „Notiz“ am Zähler.",
   "oferty.zrealizuj_kod": "Code einlösen",
-  "oferty.kod_bez_sieci": "Eine Internetverbindung ist erforderlich."
+  "oferty.kod_bez_sieci": "Eine Internetverbindung ist erforderlich.",
+  "formularz.cel_oczek": "Gewünschte Maschenzahl",
+  "formularz.cel_oczek_opis": "Die Zahl aus der Anleitung. Der Zähler zeigt, ob sie stimmt.",
+  "formularz.opcjonalnie": "Optional",
+  "licznik.cel_oczek_wartosc": "/ {{cel}}",
+  "licznik.cel_oczek_zgodnosc": "Maschenzahl stimmt",
+  "licznik.cel_oczek_za_duzo_one": "{{count}} Masche zu viel",
+  "licznik.cel_oczek_za_duzo_other": "{{count}} Maschen zu viel",
+  "licznik.cel_oczek_a11y_one": "{{n}} von {{count}} Masche",
+  "licznik.cel_oczek_a11y_other": "{{n}} von {{count}} Maschen"
  }
 }

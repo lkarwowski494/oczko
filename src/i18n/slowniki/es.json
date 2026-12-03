@@ -112,7 +112,15 @@
     "menu_zdejmij_blokada": "Quitar de la pantalla de bloqueo",
     "menu_zdejmij_blokada_opis": "Vuelve al contar de nuevo.",
     "menu_zdejmij_blokada_stoper": "El cronómetro sigue en marcha.",
-    "zdjeto_z_blokady_a11y": "Quitado de la pantalla de bloqueo"
+    "zdjeto_z_blokady_a11y": "Quitado de la pantalla de bloqueo",
+    "cel_oczek_wartosc": "/ {{cel}}",
+    "cel_oczek_zgodnosc": "El número coincide",
+    "cel_oczek_za_duzo_one": "{{count}} punto de más",
+    "cel_oczek_za_duzo_many": "{{count}} de puntos de más",
+    "cel_oczek_za_duzo_other": "{{count}} puntos de más",
+    "cel_oczek_a11y_one": "{{n}} de {{count}} punto",
+    "cel_oczek_a11y_many": "{{n}} de {{count}} de puntos",
+    "cel_oczek_a11y_other": "{{n}} de {{count}} puntos"
   },
   "limit": {
     "zawczasu_one": "No quedan días de manualidades gratis en {{miesiac}}. El conteo está en pausa hasta el {{data}}. Tu {{count}} vuelta y todo lo demás se conservan.",
@@ -398,7 +406,10 @@
     "podpowiedz_minuty_many": "{{count}} min",
     "podpowiedz_minuty_other": "{{count}} min",
     "podpowiedz_opis": "Con el cuentavueltas abierto, el botón +1 resalta y el móvil vibra una vez. Como máximo una vez por vuelta.",
-    "rodzaj_oczka_opis": "Por ejemplo, una cadeneta o montar puntos."
+    "rodzaj_oczka_opis": "Por ejemplo, una cadeneta o montar puntos.",
+    "cel_oczek": "Puntos objetivo",
+    "cel_oczek_opis": "El número del patrón. El cuentavueltas te dirá si coincide.",
+    "opcjonalnie": "Opcional"
   },
   "ukonczenie": {
     "udostepnij": "Compartir",

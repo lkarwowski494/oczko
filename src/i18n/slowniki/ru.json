@@ -131,7 +131,17 @@
     "menu_zdejmij_blokada": "Убрать с экрана блокировки",
     "menu_zdejmij_blokada_opis": "Вернётся, когда снова начнёте считать.",
     "menu_zdejmij_blokada_stoper": "Секундомер продолжит работать.",
-    "zdjeto_z_blokady_a11y": "Убрано с экрана блокировки"
+    "zdjeto_z_blokady_a11y": "Убрано с экрана блокировки",
+    "cel_oczek_wartosc": "/ {{cel}}",
+    "cel_oczek_zgodnosc": "Число совпадает",
+    "cel_oczek_za_duzo_one": "{{count}} лишняя петля",
+    "cel_oczek_za_duzo_few": "{{count}} лишние петли",
+    "cel_oczek_za_duzo_many": "{{count}} лишних петель",
+    "cel_oczek_za_duzo_other": "{{count}} лишней петли",
+    "cel_oczek_a11y_one": "{{n}} из {{count}} петли",
+    "cel_oczek_a11y_few": "{{n}} из {{count}} петель",
+    "cel_oczek_a11y_many": "{{n}} из {{count}} петель",
+    "cel_oczek_a11y_other": "{{n}} из {{count}} петли"
   },
   "limit": {
     "zawczasu_one": "Бесплатные дни рукоделия на {{miesiac}} закончились. Счёт приостановлен до {{data}}. Ваш {{count}} ряд и всё остальное сохранены.",
@@ -438,7 +448,10 @@
     "podpowiedz_minuty_many": "{{count}} мин",
     "podpowiedz_minuty_other": "{{count}} мин",
     "podpowiedz_opis": "Пока счётчик открыт, кнопка +1 выделяется, и телефон один раз вибрирует. Не чаще раза за ряд.",
-    "rodzaj_oczka_opis": "Например, воздушные петли или набор петель."
+    "rodzaj_oczka_opis": "Например, воздушные петли или набор петель.",
+    "cel_oczek": "Целевое число петель",
+    "cel_oczek_opis": "Число из описания. Счётчик покажет, совпадает ли оно.",
+    "opcjonalnie": "Необязательно"
   },
   "ukonczenie": {
     "udostepnij": "Поделиться",

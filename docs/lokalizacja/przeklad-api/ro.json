@@ -921,6 +921,17 @@
   "dane.konflikt_a11y_zrodlo_other": "Păstrează {{count}} de rânduri {{zrodlo}}, {{godzina}}",
   "wzor.podpowiedz_tekst": "Modelul e scris ca text? Lipește-l într-o notiță — butonul „Notiță” de pe numărător.",
   "oferty.zrealizuj_kod": "Valorifică codul",
-  "oferty.kod_bez_sieci": "Este necesară o conexiune la internet."
+  "oferty.kod_bez_sieci": "Este necesară o conexiune la internet.",
+  "formularz.cel_oczek": "Ochiuri țintă",
+  "formularz.cel_oczek_opis": "Numărul din model. Numărătorul arată dacă se potrivește.",
+  "formularz.opcjonalnie": "Opțional",
+  "licznik.cel_oczek_wartosc": "/ {{cel}}",
+  "licznik.cel_oczek_zgodnosc": "Numărul se potrivește",
+  "licznik.cel_oczek_za_duzo_one": "{{count}} ochi în plus",
+  "licznik.cel_oczek_za_duzo_few": "{{count}} ochiuri în plus",
+  "licznik.cel_oczek_za_duzo_other": "{{count}} de ochiuri în plus",
+  "licznik.cel_oczek_a11y_one": "{{n}} din {{count}} ochi",
+  "licznik.cel_oczek_a11y_few": "{{n}} din {{count}} ochiuri",
+  "licznik.cel_oczek_a11y_other": "{{n}} din {{count}} de ochiuri"
  }
 }

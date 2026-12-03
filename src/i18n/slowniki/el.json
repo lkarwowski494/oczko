@@ -93,7 +93,13 @@
     "menu_zdejmij_blokada": "Αφαίρεση από οθόνη κλειδώματος",
     "menu_zdejmij_blokada_opis": "Επανέρχεται όταν μετρήσετε ξανά.",
     "menu_zdejmij_blokada_stoper": "Το χρονόμετρο συνεχίζει να μετράει.",
-    "zdjeto_z_blokady_a11y": "Αφαιρέθηκε από την οθόνη κλειδώματος"
+    "zdjeto_z_blokady_a11y": "Αφαιρέθηκε από την οθόνη κλειδώματος",
+    "cel_oczek_wartosc": "/ {{cel}}",
+    "cel_oczek_zgodnosc": "Ο αριθμός ταιριάζει",
+    "cel_oczek_za_duzo_one": "{{count}} πόντος παραπάνω",
+    "cel_oczek_za_duzo_other": "{{count}} πόντοι παραπάνω",
+    "cel_oczek_a11y_one": "{{n}} από {{count}} πόντο",
+    "cel_oczek_a11y_other": "{{n}} από {{count}} πόντους"
   },
   "limit": {
     "zawczasu_one": "Δεν απομένουν δωρεάν ημέρες χειροτεχνίας ({{miesiac}}). Η καταμέτρηση είναι σε παύση έως {{data}}. Η {{count}} σειρά σας και όλα τα άλλα διατηρούνται.",
@@ -358,7 +364,10 @@
     "podpowiedz_minuty_one": "{{count}} λεπ.",
     "podpowiedz_minuty_other": "{{count}} λεπ.",
     "podpowiedz_opis": "Όσο ο μετρητής είναι ανοιχτός, το κουμπί +1 ξεχωρίζει και το τηλέφωνό σας δονείται μία φορά. Το πολύ μία φορά ανά σειρά.",
-    "rodzaj_oczka_opis": "Π.χ. αλυσίδα ή ρίξιμο πόντων."
+    "rodzaj_oczka_opis": "Π.χ. αλυσίδα ή ρίξιμο πόντων.",
+    "cel_oczek": "Στόχος πόντων",
+    "cel_oczek_opis": "Ο αριθμός από το πατρόν. Ο μετρητής δείχνει αν συμφωνεί.",
+    "opcjonalnie": "Προαιρετικό"
   },
   "ukonczenie": {
     "udostepnij": "Κοινοποίηση",

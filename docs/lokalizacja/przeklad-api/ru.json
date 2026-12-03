@@ -995,6 +995,19 @@
   "dane.konflikt_a11y_zrodlo_other": "Оставить {{count}} ряда {{zrodlo}}, {{godzina}}",
   "wzor.podpowiedz_tekst": "Описание записано текстом? Вставьте его в заметку — кнопка «Заметка» на счётчике.",
   "oferty.zrealizuj_kod": "Активировать код",
-  "oferty.kod_bez_sieci": "Требуется подключение к интернету."
+  "oferty.kod_bez_sieci": "Требуется подключение к интернету.",
+  "formularz.cel_oczek": "Целевое число петель",
+  "formularz.cel_oczek_opis": "Число из описания. Счётчик покажет, совпадает ли оно.",
+  "formularz.opcjonalnie": "Необязательно",
+  "licznik.cel_oczek_wartosc": "/ {{cel}}",
+  "licznik.cel_oczek_zgodnosc": "Число совпадает",
+  "licznik.cel_oczek_za_duzo_one": "{{count}} лишняя петля",
+  "licznik.cel_oczek_za_duzo_few": "{{count}} лишние петли",
+  "licznik.cel_oczek_za_duzo_many": "{{count}} лишних петель",
+  "licznik.cel_oczek_za_duzo_other": "{{count}} лишней петли",
+  "licznik.cel_oczek_a11y_one": "{{n}} из {{count}} петли",
+  "licznik.cel_oczek_a11y_few": "{{n}} из {{count}} петель",
+  "licznik.cel_oczek_a11y_many": "{{n}} из {{count}} петель",
+  "licznik.cel_oczek_a11y_other": "{{n}} из {{count}} петли"
  }
 }

@@ -131,7 +131,17 @@
     "menu_zdejmij_blokada": "Odstrániť zo zamknutej obrazovky",
     "menu_zdejmij_blokada_opis": "Vráti sa, keď budete opäť počítať.",
     "menu_zdejmij_blokada_stoper": "Stopky stále bežia.",
-    "zdjeto_z_blokady_a11y": "Odstránené zo zamknutej obrazovky"
+    "zdjeto_z_blokady_a11y": "Odstránené zo zamknutej obrazovky",
+    "cel_oczek_wartosc": "/ {{cel}}",
+    "cel_oczek_zgodnosc": "Počet sa zhoduje",
+    "cel_oczek_za_duzo_one": "{{count}} očko navyše",
+    "cel_oczek_za_duzo_few": "{{count}} očká navyše",
+    "cel_oczek_za_duzo_many": "{{count}} očka navyše",
+    "cel_oczek_za_duzo_other": "{{count}} očiek navyše",
+    "cel_oczek_a11y_one": "{{n}} z {{count}} očka",
+    "cel_oczek_a11y_few": "{{n}} z {{count}} očiek",
+    "cel_oczek_a11y_many": "{{n}} z {{count}} očka",
+    "cel_oczek_a11y_other": "{{n}} z {{count}} očiek"
   },
   "limit": {
     "zawczasu_one": "Na {{miesiac}} už nezostali bezplatné tvorivé dni. Počítanie je pozastavené do {{data}}. Zachované: {{count}} riadok a všetko ostatné.",
@@ -438,7 +448,10 @@
     "podpowiedz_minuty_many": "{{count}} min",
     "podpowiedz_minuty_other": "{{count}} min",
     "podpowiedz_opis": "Kým je počítadlo otvorené, tlačidlo +1 vynikne a telefón raz zavibruje. Najviac raz za riadok.",
-    "rodzaj_oczka_opis": "Napríklad retiazkové očká alebo nahodenie očiek."
+    "rodzaj_oczka_opis": "Napríklad retiazkové očká alebo nahodenie očiek.",
+    "cel_oczek": "Cieľový počet očiek",
+    "cel_oczek_opis": "Číslo z návodu. Počítadlo ukáže, či sa zhoduje.",
+    "opcjonalnie": "Voliteľné"
   },
   "ukonczenie": {
     "udostepnij": "Zdieľať",

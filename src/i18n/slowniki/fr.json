@@ -112,7 +112,15 @@
     "menu_zdejmij_blokada": "Retirer de l’écran verrouillé",
     "menu_zdejmij_blokada_opis": "Revient quand vous recomptez.",
     "menu_zdejmij_blokada_stoper": "Le chronomètre continue.",
-    "zdjeto_z_blokady_a11y": "Retiré de l’écran verrouillé"
+    "zdjeto_z_blokady_a11y": "Retiré de l’écran verrouillé",
+    "cel_oczek_wartosc": "/ {{cel}}",
+    "cel_oczek_zgodnosc": "Le nombre correspond",
+    "cel_oczek_za_duzo_one": "{{count}} maille en trop",
+    "cel_oczek_za_duzo_many": "{{count}} de mailles en trop",
+    "cel_oczek_za_duzo_other": "{{count}} mailles en trop",
+    "cel_oczek_a11y_one": "{{n}} sur {{count}} maille",
+    "cel_oczek_a11y_many": "{{n}} sur {{count}} de mailles",
+    "cel_oczek_a11y_other": "{{n}} sur {{count}} mailles"
   },
   "limit": {
     "zawczasu_one": "Plus aucun jour d’ouvrage gratuit en {{miesiac}}. Le comptage est en pause jusqu’au {{data}}. Votre {{count}} rang et tout le reste sont conservés.",
@@ -398,7 +406,10 @@
     "podpowiedz_minuty_many": "{{count}} min",
     "podpowiedz_minuty_other": "{{count}} min",
     "podpowiedz_opis": "Quand le compteur est ouvert, le bouton +1 se met en avant et le téléphone vibre une fois. Une fois par rang au maximum.",
-    "rodzaj_oczka_opis": "Par exemple, une maille en l’air ou le montage des mailles."
+    "rodzaj_oczka_opis": "Par exemple, une maille en l’air ou le montage des mailles.",
+    "cel_oczek": "Nombre de mailles visé",
+    "cel_oczek_opis": "Le nombre indiqué dans le modèle. Le compteur montre s’il correspond.",
+    "opcjonalnie": "Facultatif"
   },
   "ukonczenie": {
     "udostepnij": "Partager",

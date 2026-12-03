@@ -847,6 +847,15 @@
   "dane.konflikt_a11y_zrodlo_other": "Запази {{count}} реда {{zrodlo}}, {{godzina}}",
   "wzor.podpowiedz_tekst": "Моделът е написан като текст? Поставете го в бележка — бутонът „Бележка“ на брояча.",
   "oferty.zrealizuj_kod": "Използвай код",
-  "oferty.kod_bez_sieci": "Нужна е връзка с интернет."
+  "oferty.kod_bez_sieci": "Нужна е връзка с интернет.",
+  "formularz.cel_oczek": "Желан брой бримки",
+  "formularz.cel_oczek_opis": "Числото от модела. Броячът показва дали броят съвпада.",
+  "formularz.opcjonalnie": "По избор",
+  "licznik.cel_oczek_wartosc": "/ {{cel}}",
+  "licznik.cel_oczek_zgodnosc": "Съвпада",
+  "licznik.cel_oczek_za_duzo_one": "{{count}} бримка в повече",
+  "licznik.cel_oczek_za_duzo_other": "{{count}} бримки в повече",
+  "licznik.cel_oczek_a11y_one": "{{n}} от {{count}} бримка",
+  "licznik.cel_oczek_a11y_other": "{{n}} от {{count}} бримки"
  }
 }

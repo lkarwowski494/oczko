@@ -93,7 +93,13 @@
     "menu_zdejmij_blokada": "Vom Sperrbildschirm entfernen",
     "menu_zdejmij_blokada_opis": "Kommt zurück, sobald du wieder zählst.",
     "menu_zdejmij_blokada_stoper": "Die Stoppuhr läuft weiter.",
-    "zdjeto_z_blokady_a11y": "Vom Sperrbildschirm entfernt"
+    "zdjeto_z_blokady_a11y": "Vom Sperrbildschirm entfernt",
+    "cel_oczek_wartosc": "/ {{cel}}",
+    "cel_oczek_zgodnosc": "Maschenzahl stimmt",
+    "cel_oczek_za_duzo_one": "{{count}} Masche zu viel",
+    "cel_oczek_za_duzo_other": "{{count}} Maschen zu viel",
+    "cel_oczek_a11y_one": "{{n}} von {{count}} Masche",
+    "cel_oczek_a11y_other": "{{n}} von {{count}} Maschen"
   },
   "limit": {
     "zawczasu_one": "Keine freien Handarbeitstage mehr im {{miesiac}}. Zählen pausiert bis {{data}}. Deine {{count}} Reihe und alles andere bleiben erhalten.",
@@ -358,7 +364,10 @@
     "podpowiedz_minuty_one": "{{count}} min",
     "podpowiedz_minuty_other": "{{count}} min",
     "podpowiedz_opis": "Solange der Zähler offen ist, wird die +1-Taste hervorgehoben und dein Telefon vibriert einmal. Höchstens einmal pro Reihe.",
-    "rodzaj_oczka_opis": "Zum Beispiel Luftmasche oder Anschlag."
+    "rodzaj_oczka_opis": "Zum Beispiel Luftmasche oder Anschlag.",
+    "cel_oczek": "Gewünschte Maschenzahl",
+    "cel_oczek_opis": "Die Zahl aus der Anleitung. Der Zähler zeigt, ob sie stimmt.",
+    "opcjonalnie": "Optional"
   },
   "ukonczenie": {
     "udostepnij": "Teilen",

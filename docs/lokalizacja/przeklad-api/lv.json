@@ -921,6 +921,17 @@
   "dane.konflikt_a11y_zrodlo_other": "Paturēt {{count}} rindas {{zrodlo}}, {{godzina}}",
   "wzor.podpowiedz_tekst": "Apraksts tekstā? Ielīmējiet to piezīmē — skaitītāja pogā „Piezīme“.",
   "oferty.zrealizuj_kod": "Izmantot kodu",
-  "oferty.kod_bez_sieci": "Nepieciešams interneta savienojums."
+  "oferty.kod_bez_sieci": "Nepieciešams interneta savienojums.",
+  "formularz.cel_oczek": "Valdziņu mērķa skaits",
+  "formularz.cel_oczek_opis": "Skaitlis no apraksta. Skaitītājs parāda, vai tas sakrīt.",
+  "formularz.opcjonalnie": "Neobligāti",
+  "licznik.cel_oczek_wartosc": "/ {{cel}}",
+  "licznik.cel_oczek_zgodnosc": "Skaits sakrīt",
+  "licznik.cel_oczek_za_duzo_one": "{{count}} valdziņš par daudz",
+  "licznik.cel_oczek_za_duzo_zero": "{{count}} valdziņu par daudz",
+  "licznik.cel_oczek_za_duzo_other": "{{count}} valdziņi par daudz",
+  "licznik.cel_oczek_a11y_one": "{{n}} no {{count}} valdziņa",
+  "licznik.cel_oczek_a11y_zero": "{{n}} no {{count}} valdziņiem",
+  "licznik.cel_oczek_a11y_other": "{{n}} no {{count}} valdziņiem"
  }
 }

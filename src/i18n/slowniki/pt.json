@@ -112,7 +112,15 @@
     "menu_zdejmij_blokada": "Remover do ecrã de bloqueio",
     "menu_zdejmij_blokada_opis": "Volta quando voltar a contar.",
     "menu_zdejmij_blokada_stoper": "O cronómetro continua a contar.",
-    "zdjeto_z_blokady_a11y": "Removido do ecrã de bloqueio"
+    "zdjeto_z_blokady_a11y": "Removido do ecrã de bloqueio",
+    "cel_oczek_wartosc": "/ {{cel}}",
+    "cel_oczek_zgodnosc": "O número coincide",
+    "cel_oczek_za_duzo_one": "{{count}} malha a mais",
+    "cel_oczek_za_duzo_many": "{{count}} de malhas a mais",
+    "cel_oczek_za_duzo_other": "{{count}} malhas a mais",
+    "cel_oczek_a11y_one": "{{n}} de {{count}} malha",
+    "cel_oczek_a11y_many": "{{n}} de {{count}} de malhas",
+    "cel_oczek_a11y_other": "{{n}} de {{count}} malhas"
   },
   "limit": {
     "zawczasu_one": "Já não há dias de lavores gratuitos em {{miesiac}}. A contagem está em pausa até {{data}}. A sua {{count}} carreira e tudo o resto ficam guardados.",
@@ -398,7 +406,10 @@
     "podpowiedz_minuty_many": "{{count}} min",
     "podpowiedz_minuty_other": "{{count}} min",
     "podpowiedz_opis": "Com o contador aberto, o botão +1 destaca-se e o telemóvel vibra uma vez. No máximo uma vez por carreira.",
-    "rodzaj_oczka_opis": "Por exemplo, uma corrente ou montar malhas."
+    "rodzaj_oczka_opis": "Por exemplo, uma corrente ou montar malhas.",
+    "cel_oczek": "Malhas pretendidas",
+    "cel_oczek_opis": "O número do modelo. O contador mostra se coincide.",
+    "opcjonalnie": "Opcional"
   },
   "ukonczenie": {
     "udostepnij": "Partilhar",

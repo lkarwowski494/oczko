@@ -995,6 +995,19 @@
   "dane.konflikt_a11y_zrodlo_other": "Ohrani {{count}} vrst {{zrodlo}}, {{godzina}}",
   "wzor.podpowiedz_tekst": "Navodila so zapisana kot besedilo? Prilepite jih v opombo – gumb „Opomba“ na števcu.",
   "oferty.zrealizuj_kod": "Unovči kodo",
-  "oferty.kod_bez_sieci": "Potrebna je internetna povezava."
+  "oferty.kod_bez_sieci": "Potrebna je internetna povezava.",
+  "formularz.cel_oczek": "Ciljno število zank",
+  "formularz.cel_oczek_opis": "Število iz navodil. Števec pokaže, ali se ujema.",
+  "formularz.opcjonalnie": "Neobvezno",
+  "licznik.cel_oczek_wartosc": "/ {{cel}}",
+  "licznik.cel_oczek_zgodnosc": "Število se ujema",
+  "licznik.cel_oczek_za_duzo_one": "{{count}} zanka preveč",
+  "licznik.cel_oczek_za_duzo_two": "{{count}} zanki preveč",
+  "licznik.cel_oczek_za_duzo_few": "{{count}} zanke preveč",
+  "licznik.cel_oczek_za_duzo_other": "{{count}} zank preveč",
+  "licznik.cel_oczek_a11y_one": "{{n}} od {{count}} zanke",
+  "licznik.cel_oczek_a11y_two": "{{n}} od {{count}} zank",
+  "licznik.cel_oczek_a11y_few": "{{n}} od {{count}} zank",
+  "licznik.cel_oczek_a11y_other": "{{n}} od {{count}} zank"
  }
 }

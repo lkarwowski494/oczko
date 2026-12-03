@@ -847,6 +847,15 @@
   "dane.konflikt_a11y_zrodlo_other": "{{count}} sor megtartása {{zrodlo}}, {{godzina}}",
   "wzor.podpowiedz_tekst": "Megvan a leírás szövegként? Illeszd be egy jegyzetbe – a számláló „Jegyzet” gombjával.",
   "oferty.zrealizuj_kod": "Kód beváltása",
-  "oferty.kod_bez_sieci": "Internetkapcsolat szükséges."
+  "oferty.kod_bez_sieci": "Internetkapcsolat szükséges.",
+  "formularz.cel_oczek": "Szemek célszáma",
+  "formularz.cel_oczek_opis": "A szám a leírásból. A számláló jelzi, hogy egyezik-e.",
+  "formularz.opcjonalnie": "Nem kötelező",
+  "licznik.cel_oczek_wartosc": "/ {{cel}}",
+  "licznik.cel_oczek_zgodnosc": "A szemszám egyezik",
+  "licznik.cel_oczek_za_duzo_one": "{{count}} szem túl sok",
+  "licznik.cel_oczek_za_duzo_other": "{{count}} szem túl sok",
+  "licznik.cel_oczek_a11y_one": "{{count}} szemből {{n}} szem",
+  "licznik.cel_oczek_a11y_other": "{{count}} szemből {{n}} szem"
  }
 }

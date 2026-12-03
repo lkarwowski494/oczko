@@ -74,7 +74,11 @@
     "menu_zdejmij_blokada": "Gỡ khỏi Màn hình khóa",
     "menu_zdejmij_blokada_opis": "Sẽ hiện lại khi bạn đếm tiếp.",
     "menu_zdejmij_blokada_stoper": "Bấm giờ vẫn tiếp tục chạy.",
-    "zdjeto_z_blokady_a11y": "Đã gỡ khỏi Màn hình khóa"
+    "zdjeto_z_blokady_a11y": "Đã gỡ khỏi Màn hình khóa",
+    "cel_oczek_wartosc": "/ {{cel}}",
+    "cel_oczek_zgodnosc": "Số mũi khớp",
+    "cel_oczek_za_duzo_other": "Thừa {{count}} mũi",
+    "cel_oczek_a11y_other": "{{n}} trên {{count}} mũi"
   },
   "limit": {
     "zawczasu_other": "Hết ngày đan móc miễn phí trong {{miesiac}}. Việc đếm tạm dừng đến {{data}}. {{count}} hàng của bạn và mọi thứ khác vẫn được giữ nguyên.",
@@ -318,7 +322,10 @@
     "podpowiedz_prog": "Sau khoảng này không +1",
     "podpowiedz_minuty_other": "{{count}} phút",
     "podpowiedz_opis": "Khi bộ đếm đang mở, nút +1 nổi bật lên và điện thoại rung một lần. Tối đa một lần mỗi hàng.",
-    "rodzaj_oczka_opis": "Ví dụ: mũi xích hoặc lên mũi."
+    "rodzaj_oczka_opis": "Ví dụ: mũi xích hoặc lên mũi.",
+    "cel_oczek": "Số mũi cần đạt",
+    "cel_oczek_opis": "Con số trong mẫu. Bộ đếm cho biết số mũi có khớp không.",
+    "opcjonalnie": "Không bắt buộc"
   },
   "ukonczenie": {
     "udostepnij": "Chia sẻ",

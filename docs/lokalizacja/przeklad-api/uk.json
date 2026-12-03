@@ -995,6 +995,19 @@
   "dane.konflikt_a11y_zrodlo_other": "Залишити {{count}} ряду {{zrodlo}}, {{godzina}}",
   "wzor.podpowiedz_tekst": "Опис записано текстом? Вставте його в нотатку — кнопка «Нотатка» на лічильнику.",
   "oferty.zrealizuj_kod": "Активувати код",
-  "oferty.kod_bez_sieci": "Потрібне підключення до інтернету."
+  "oferty.kod_bez_sieci": "Потрібне підключення до інтернету.",
+  "formularz.cel_oczek": "Скільки має бути петель",
+  "formularz.cel_oczek_opis": "Число з опису. Лічильник покаже, чи воно збігається.",
+  "formularz.opcjonalnie": "Необов'язково",
+  "licznik.cel_oczek_wartosc": "/ {{cel}}",
+  "licznik.cel_oczek_zgodnosc": "Кількість збігається",
+  "licznik.cel_oczek_za_duzo_one": "{{count}} зайва петля",
+  "licznik.cel_oczek_za_duzo_few": "{{count}} зайві петлі",
+  "licznik.cel_oczek_za_duzo_many": "{{count}} зайвих петель",
+  "licznik.cel_oczek_za_duzo_other": "{{count}} зайвої петлі",
+  "licznik.cel_oczek_a11y_one": "{{n}} з {{count}} петлі",
+  "licznik.cel_oczek_a11y_few": "{{n}} з {{count}} петель",
+  "licznik.cel_oczek_a11y_many": "{{n}} з {{count}} петель",
+  "licznik.cel_oczek_a11y_other": "{{n}} з {{count}} петлі"
  }
 }

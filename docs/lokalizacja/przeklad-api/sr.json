@@ -921,6 +921,17 @@
   "dane.konflikt_a11y_zrodlo_other": "Задржи {{count}} редова {{zrodlo}}, {{godzina}}",
   "wzor.podpowiedz_tekst": "Мустра записана као текст? Налепите је у белешку — дугме „Белешка“ на бројачу.",
   "oferty.zrealizuj_kod": "Искористи код",
-  "oferty.kod_bez_sieci": "Потребна је интернет веза."
+  "oferty.kod_bez_sieci": "Потребна је интернет веза.",
+  "formularz.cel_oczek": "Циљни број петљи",
+  "formularz.cel_oczek_opis": "Број из мустре. Бројач показује да ли се подудара.",
+  "formularz.opcjonalnie": "Необавезно",
+  "licznik.cel_oczek_wartosc": "/ {{cel}}",
+  "licznik.cel_oczek_zgodnosc": "Број се подудара",
+  "licznik.cel_oczek_za_duzo_one": "{{count}} петља вишка",
+  "licznik.cel_oczek_za_duzo_few": "{{count}} петље вишка",
+  "licznik.cel_oczek_za_duzo_other": "{{count}} петљи вишка",
+  "licznik.cel_oczek_a11y_one": "{{n}} од {{count}} петље",
+  "licznik.cel_oczek_a11y_few": "{{n}} од {{count}} петљи",
+  "licznik.cel_oczek_a11y_other": "{{n}} од {{count}} петљи"
  }
 }

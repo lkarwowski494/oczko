@@ -74,7 +74,11 @@
     "menu_zdejmij_blokada": "Lepas dari Layar Kunci",
     "menu_zdejmij_blokada_opis": "Muncul lagi saat Anda menghitung lagi.",
     "menu_zdejmij_blokada_stoper": "Stopwatch tetap berjalan.",
-    "zdjeto_z_blokady_a11y": "Dilepas dari Layar Kunci"
+    "zdjeto_z_blokady_a11y": "Dilepas dari Layar Kunci",
+    "cel_oczek_wartosc": "/ {{cel}}",
+    "cel_oczek_zgodnosc": "Jumlah sesuai",
+    "cel_oczek_za_duzo_other": "Kelebihan {{count}} tusuk",
+    "cel_oczek_a11y_other": "{{n}} dari {{count}} tusuk"
   },
   "limit": {
     "zawczasu_other": "Hari berkarya gratis di {{miesiac}} sudah habis. Penghitungan dijeda hingga {{data}}. {{count}} baris Anda dan semua data lain tetap tersimpan.",
@@ -318,7 +322,10 @@
     "podpowiedz_prog": "Setelah selama ini tanpa +1",
     "podpowiedz_minuty_other": "{{count}} mnt",
     "podpowiedz_opis": "Saat penghitung terbuka, tombol +1 menonjol dan ponsel Anda bergetar sekali. Paling banyak sekali per baris.",
-    "rodzaj_oczka_opis": "Misalnya tusuk rantai atau cast on."
+    "rodzaj_oczka_opis": "Misalnya tusuk rantai atau cast on.",
+    "cel_oczek": "Jumlah tusuk target",
+    "cel_oczek_opis": "Angka dari pola. Penghitung menunjukkan apakah jumlahnya sesuai.",
+    "opcjonalnie": "Opsional"
   },
   "ukonczenie": {
     "udostepnij": "Bagikan",

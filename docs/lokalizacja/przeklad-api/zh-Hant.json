@@ -773,6 +773,13 @@
   "dane.konflikt_a11y_zrodlo_other": "保留{{zrodlo}}的 {{count}} 段，{{godzina}}",
   "wzor.podpowiedz_tekst": "織法已寫成文字？貼到筆記中——計數器上的「筆記」按鈕。",
   "oferty.zrealizuj_kod": "兌換代碼",
-  "oferty.kod_bez_sieci": "需要網際網路連線。"
+  "oferty.kod_bez_sieci": "需要網際網路連線。",
+  "formularz.cel_oczek": "目標針數",
+  "formularz.cel_oczek_opis": "織圖上的數字。計數器會顯示是否相符。",
+  "formularz.opcjonalnie": "選填",
+  "licznik.cel_oczek_wartosc": "/ {{cel}}",
+  "licznik.cel_oczek_zgodnosc": "針數相符",
+  "licznik.cel_oczek_za_duzo_other": "多了 {{count}} 針",
+  "licznik.cel_oczek_a11y_other": "{{count}} 針中的 {{n}} 針"
  }
 }

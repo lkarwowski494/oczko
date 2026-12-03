@@ -40,18 +40,3 @@ export const brakiPrzekladu = (baza: string, jezyki: string[] = JEZYKI_FALI): st
 /** Wszystkie teksty bazy w języku (jeden albo formy). */
 export const teksty = (kod: string, baza: string): string[] => { const p = przeklad(kod, baza); return p === undefined ? [] : typeof p === 'string' ? [p] : Object.values(p); };
 export const jestFormaKlucza = (k: string): boolean => FORMA.test(k);
-
-/**
- * IM1 08 (P-1210 — KO-269, wyjątek nazwany jak 1.0.2 P-1126/P-1133, 2026-11-30): klucze 1.0.3 (U8-A, cel liczby oczek) dodane tylko w en i pl, czekające na falę
- * przekładu 09. Dopóki lista oczekujących ma tylko te klucze, testy „po fali” (pierwsze-w-fali-154, krytyczne, pu-175) oczekują, że `--wydanie` odrzuca właśnie
- * niepustą listę (bramka TestFlight zostaje); klucz spoza tej listy w `oczekujace.json` jest błędem. Po fali 09 lista jest pusta i testy wracają do stanu „po fali”.
- */
-export const OCZEKUJACE_DO_FALI_1_0_3: string[] = [
-  'formularz.cel_oczek',
-  'formularz.cel_oczek_opis',
-  'formularz.opcjonalnie',
-  'licznik.cel_oczek_a11y',
-  'licznik.cel_oczek_wartosc',
-  'licznik.cel_oczek_za_duzo',
-  'licznik.cel_oczek_zgodnosc',
-];

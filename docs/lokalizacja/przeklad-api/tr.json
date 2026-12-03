@@ -847,6 +847,15 @@
   "dane.konflikt_a11y_zrodlo_other": "{{zrodlo}} gelen {{count}} sırayı tut, {{godzina}}",
   "wzor.podpowiedz_tekst": "Tarif metin olarak mı yazılı? Bir nota yapıştırın — sayaçtaki “Not” düğmesi.",
   "oferty.zrealizuj_kod": "Kodu kullan",
-  "oferty.kod_bez_sieci": "İnternet bağlantısı gerekli."
+  "oferty.kod_bez_sieci": "İnternet bağlantısı gerekli.",
+  "formularz.cel_oczek": "Hedef ilmek sayısı",
+  "formularz.cel_oczek_opis": "Tarifteki sayı. Sayaç, sayının tutup tutmadığını gösterir.",
+  "formularz.opcjonalnie": "İsteğe bağlı",
+  "licznik.cel_oczek_wartosc": "/ {{cel}}",
+  "licznik.cel_oczek_zgodnosc": "Sayı tutuyor",
+  "licznik.cel_oczek_za_duzo_one": "{{count}} ilmek fazla",
+  "licznik.cel_oczek_za_duzo_other": "{{count}} ilmek fazla",
+  "licznik.cel_oczek_a11y_one": "{{count}} ilmekten {{n}} tanesi",
+  "licznik.cel_oczek_a11y_other": "{{count}} ilmekten {{n}} tanesi"
  }
 }

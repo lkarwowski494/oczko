@@ -921,6 +921,17 @@
   "dane.konflikt_a11y_zrodlo_other": "Manter {{count}} carreiras {{zrodlo}}, {{godzina}}",
   "wzor.podpowiedz_tekst": "Modelo em texto? Colar numa nota — botão “Nota” no contador.",
   "oferty.zrealizuj_kod": "Resgatar código",
-  "oferty.kod_bez_sieci": "É necessária uma ligação à internet."
+  "oferty.kod_bez_sieci": "É necessária uma ligação à internet.",
+  "formularz.cel_oczek": "Malhas pretendidas",
+  "formularz.cel_oczek_opis": "O número do modelo. O contador mostra se coincide.",
+  "formularz.opcjonalnie": "Opcional",
+  "licznik.cel_oczek_wartosc": "/ {{cel}}",
+  "licznik.cel_oczek_zgodnosc": "O número coincide",
+  "licznik.cel_oczek_za_duzo_one": "{{count}} malha a mais",
+  "licznik.cel_oczek_za_duzo_many": "{{count}} de malhas a mais",
+  "licznik.cel_oczek_za_duzo_other": "{{count}} malhas a mais",
+  "licznik.cel_oczek_a11y_one": "{{n}} de {{count}} malha",
+  "licznik.cel_oczek_a11y_many": "{{n}} de {{count}} de malhas",
+  "licznik.cel_oczek_a11y_other": "{{n}} de {{count}} malhas"
  }
 }

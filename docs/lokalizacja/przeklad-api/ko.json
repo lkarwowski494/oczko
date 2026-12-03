@@ -773,6 +773,13 @@
   "dane.konflikt_a11y_zrodlo_other": "{{zrodlo}}, {{godzina}}의 {{count}}단 유지",
   "wzor.podpowiedz_tekst": "도안이 텍스트인가요? 메모에 붙여 넣으세요 — 카운터의 “메모” 버튼입니다.",
   "oferty.zrealizuj_kod": "코드 사용",
-  "oferty.kod_bez_sieci": "인터넷 연결이 필요합니다."
+  "oferty.kod_bez_sieci": "인터넷 연결이 필요합니다.",
+  "formularz.cel_oczek": "목표 코 수",
+  "formularz.cel_oczek_opis": "도안에 적힌 숫자입니다. 카운터가 일치하는지 표시합니다.",
+  "formularz.opcjonalnie": "선택",
+  "licznik.cel_oczek_wartosc": "/ {{cel}}",
+  "licznik.cel_oczek_zgodnosc": "코 수 일치",
+  "licznik.cel_oczek_za_duzo_other": "{{count}}코 초과",
+  "licznik.cel_oczek_a11y_other": "{{count}}코 중 {{n}}코"
  }
 }

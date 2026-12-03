@@ -995,6 +995,19 @@
   "dane.konflikt_a11y_zrodlo_other": "Ponechat {{count}} řad {{zrodlo}}, {{godzina}}",
   "wzor.podpowiedz_tekst": "Návod zapsaný jako text? Vložte ho do poznámky — tlačítko „Poznámka“ na počítadle.",
   "oferty.zrealizuj_kod": "Uplatnit kód",
-  "oferty.kod_bez_sieci": "Je potřeba připojení k internetu."
+  "oferty.kod_bez_sieci": "Je potřeba připojení k internetu.",
+  "formularz.cel_oczek": "Cílový počet ok",
+  "formularz.cel_oczek_opis": "Číslo z návodu. Počítadlo ukáže, zda souhlasí.",
+  "formularz.opcjonalnie": "Volitelné",
+  "licznik.cel_oczek_wartosc": "/ {{cel}}",
+  "licznik.cel_oczek_zgodnosc": "Počet souhlasí",
+  "licznik.cel_oczek_za_duzo_one": "{{count}} oko navíc",
+  "licznik.cel_oczek_za_duzo_few": "{{count}} oka navíc",
+  "licznik.cel_oczek_za_duzo_many": "{{count}} oka navíc",
+  "licznik.cel_oczek_za_duzo_other": "{{count}} ok navíc",
+  "licznik.cel_oczek_a11y_one": "{{n}} z {{count}} oka",
+  "licznik.cel_oczek_a11y_few": "{{n}} z {{count}} ok",
+  "licznik.cel_oczek_a11y_many": "{{n}} z {{count}} oka",
+  "licznik.cel_oczek_a11y_other": "{{n}} z {{count}} ok"
  }
 }

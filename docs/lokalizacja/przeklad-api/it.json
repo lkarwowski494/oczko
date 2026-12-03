@@ -921,6 +921,17 @@
   "dane.konflikt_a11y_zrodlo_other": "Mantieni {{count}} righe {{zrodlo}}, {{godzina}}",
   "wzor.podpowiedz_tekst": "Spiegazione scritta come testo? Incollala in una nota — il pulsante “Nota” sul contagiri.",
   "oferty.zrealizuj_kod": "Riscatta codice",
-  "oferty.kod_bez_sieci": "È necessaria una connessione a internet."
+  "oferty.kod_bez_sieci": "È necessaria una connessione a internet.",
+  "formularz.cel_oczek": "Maglie previste",
+  "formularz.cel_oczek_opis": "Il numero indicato nella spiegazione. Il contagiri mostra se corrisponde.",
+  "formularz.opcjonalnie": "Facoltativo",
+  "licznik.cel_oczek_wartosc": "/ {{cel}}",
+  "licznik.cel_oczek_zgodnosc": "Il numero corrisponde",
+  "licznik.cel_oczek_za_duzo_one": "{{count}} maglia in più",
+  "licznik.cel_oczek_za_duzo_many": "{{count}} di maglie in più",
+  "licznik.cel_oczek_za_duzo_other": "{{count}} maglie in più",
+  "licznik.cel_oczek_a11y_one": "{{n}} su {{count}} maglia",
+  "licznik.cel_oczek_a11y_many": "{{n}} su {{count}} di maglie",
+  "licznik.cel_oczek_a11y_other": "{{n}} su {{count}} maglie"
  }
 }

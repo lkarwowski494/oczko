@@ -847,6 +847,15 @@
   "dane.konflikt_a11y_zrodlo_other": "Behold {{count}} rader {{zrodlo}}, {{godzina}}",
   "wzor.podpowiedz_tekst": "Oppskriften som tekst? Lim den inn i et notat – «Notat»-knappen på telleren.",
   "oferty.zrealizuj_kod": "Løs inn kode",
-  "oferty.kod_bez_sieci": "Du trenger internettforbindelse."
+  "oferty.kod_bez_sieci": "Du trenger internettforbindelse.",
+  "formularz.cel_oczek": "Ønsket antall masker",
+  "formularz.cel_oczek_opis": "Tallet fra oppskriften. Telleren viser om antallet stemmer.",
+  "formularz.opcjonalnie": "Valgfritt",
+  "licznik.cel_oczek_wartosc": "/ {{cel}}",
+  "licznik.cel_oczek_zgodnosc": "Antallet stemmer",
+  "licznik.cel_oczek_za_duzo_one": "{{count}} maske for mye",
+  "licznik.cel_oczek_za_duzo_other": "{{count}} masker for mye",
+  "licznik.cel_oczek_a11y_one": "{{n}} av {{count}} maske",
+  "licznik.cel_oczek_a11y_other": "{{n}} av {{count}} masker"
  }
 }

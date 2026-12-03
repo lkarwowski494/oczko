@@ -131,7 +131,17 @@
     "menu_zdejmij_blokada": "Прибрати з екрана блокування",
     "menu_zdejmij_blokada_opis": "Повернеться, коли ви знову рахуватимете.",
     "menu_zdejmij_blokada_stoper": "Секундомір продовжує працювати.",
-    "zdjeto_z_blokady_a11y": "Прибрано з екрана блокування"
+    "zdjeto_z_blokady_a11y": "Прибрано з екрана блокування",
+    "cel_oczek_wartosc": "/ {{cel}}",
+    "cel_oczek_zgodnosc": "Кількість збігається",
+    "cel_oczek_za_duzo_one": "{{count}} зайва петля",
+    "cel_oczek_za_duzo_few": "{{count}} зайві петлі",
+    "cel_oczek_za_duzo_many": "{{count}} зайвих петель",
+    "cel_oczek_za_duzo_other": "{{count}} зайвої петлі",
+    "cel_oczek_a11y_one": "{{n}} з {{count}} петлі",
+    "cel_oczek_a11y_few": "{{n}} з {{count}} петель",
+    "cel_oczek_a11y_many": "{{n}} з {{count}} петель",
+    "cel_oczek_a11y_other": "{{n}} з {{count}} петлі"
   },
   "limit": {
     "zawczasu_one": "Безкоштовних днів рукоділля на {{miesiac}} не залишилося. Підрахунок призупинено до {{data}}. Збережено {{count}} ряд і все інше.",
@@ -438,7 +448,10 @@
     "podpowiedz_minuty_many": "{{count}} хв",
     "podpowiedz_minuty_other": "{{count}} хв",
     "podpowiedz_opis": "Поки лічильник відкрито, кнопка +1 виділяється, а телефон один раз вібрує. Не частіше одного разу на ряд.",
-    "rodzaj_oczka_opis": "Наприклад, повітряні петлі або набір петель."
+    "rodzaj_oczka_opis": "Наприклад, повітряні петлі або набір петель.",
+    "cel_oczek": "Скільки має бути петель",
+    "cel_oczek_opis": "Число з опису. Лічильник покаже, чи воно збігається.",
+    "opcjonalnie": "Необов'язково"
   },
   "ukonczenie": {
     "udostepnij": "Поділитися",

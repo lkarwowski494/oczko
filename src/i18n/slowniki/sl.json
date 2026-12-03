@@ -131,7 +131,17 @@
     "menu_zdejmij_blokada": "Odstrani z zaklenjenega zaslona",
     "menu_zdejmij_blokada_opis": "Vrne se, ko spet štejete.",
     "menu_zdejmij_blokada_stoper": "Štoparica teče naprej.",
-    "zdjeto_z_blokady_a11y": "Odstranjeno z zaklenjenega zaslona"
+    "zdjeto_z_blokady_a11y": "Odstranjeno z zaklenjenega zaslona",
+    "cel_oczek_wartosc": "/ {{cel}}",
+    "cel_oczek_zgodnosc": "Število se ujema",
+    "cel_oczek_za_duzo_one": "{{count}} zanka preveč",
+    "cel_oczek_za_duzo_two": "{{count}} zanki preveč",
+    "cel_oczek_za_duzo_few": "{{count}} zanke preveč",
+    "cel_oczek_za_duzo_other": "{{count}} zank preveč",
+    "cel_oczek_a11y_one": "{{n}} od {{count}} zanke",
+    "cel_oczek_a11y_two": "{{n}} od {{count}} zank",
+    "cel_oczek_a11y_few": "{{n}} od {{count}} zank",
+    "cel_oczek_a11y_other": "{{n}} od {{count}} zank"
   },
   "limit": {
     "zawczasu_one": "Brezplačnih ustvarjalnih dni za {{miesiac}} ni več. Štetje je ustavljeno do {{data}}. Ohranjena: {{count}} vrsta in vse drugo.",
@@ -438,7 +448,10 @@
     "podpowiedz_minuty_few": "{{count}} min",
     "podpowiedz_minuty_other": "{{count}} min",
     "podpowiedz_opis": "Ko je števec odprt, gumb +1 izstopa in telefon enkrat zavibrira. Največ enkrat na vrsto.",
-    "rodzaj_oczka_opis": "Na primer verižne petlje ali nasnutek zank."
+    "rodzaj_oczka_opis": "Na primer verižne petlje ali nasnutek zank.",
+    "cel_oczek": "Ciljno število zank",
+    "cel_oczek_opis": "Število iz navodil. Števec pokaže, ali se ujema.",
+    "opcjonalnie": "Neobvezno"
   },
   "ukonczenie": {
     "udostepnij": "Deli",

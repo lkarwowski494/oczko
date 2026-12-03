@@ -131,7 +131,17 @@
     "menu_zdejmij_blokada": "Pašalinti iš užrakinimo ekrano",
     "menu_zdejmij_blokada_opis": "Grįš, kai vėl skaičiuosite.",
     "menu_zdejmij_blokada_stoper": "Chronometras toliau veikia.",
-    "zdjeto_z_blokady_a11y": "Pašalinta iš užrakinimo ekrano"
+    "zdjeto_z_blokady_a11y": "Pašalinta iš užrakinimo ekrano",
+    "cel_oczek_wartosc": "/ {{cel}}",
+    "cel_oczek_zgodnosc": "Skaičius sutampa",
+    "cel_oczek_za_duzo_one": "{{count}} akis per daug",
+    "cel_oczek_za_duzo_few": "{{count}} akys per daug",
+    "cel_oczek_za_duzo_many": "{{count}} akies per daug",
+    "cel_oczek_za_duzo_other": "{{count}} akių per daug",
+    "cel_oczek_a11y_one": "{{n}} iš {{count}} akies",
+    "cel_oczek_a11y_few": "{{n}} iš {{count}} akių",
+    "cel_oczek_a11y_many": "{{n}} iš {{count}} akies",
+    "cel_oczek_a11y_other": "{{n}} iš {{count}} akių"
   },
   "limit": {
     "zawczasu_one": "{{miesiac}}: nemokamų rankdarbio dienų nebėra. Skaičiavimas sustabdytas iki {{data}}. Jūsų {{count}} eilė ir visa kita išsaugota.",
@@ -438,7 +448,10 @@
     "podpowiedz_minuty_many": "{{count}} min.",
     "podpowiedz_minuty_other": "{{count}} min.",
     "podpowiedz_opis": "Kol skaitiklis atidarytas, mygtukas +1 išsiskiria, o telefonas vieną kartą suvibruoja. Daugiausia vieną kartą per eilę.",
-    "rodzaj_oczka_opis": "Pavyzdžiui, oro akis arba akių uždėjimas."
+    "rodzaj_oczka_opis": "Pavyzdžiui, oro akis arba akių uždėjimas.",
+    "cel_oczek": "Tikslinis akių skaičius",
+    "cel_oczek_opis": "Skaičius iš aprašymo. Skaitiklis parodo, ar jis sutampa.",
+    "opcjonalnie": "Nebūtina"
   },
   "ukonczenie": {
     "udostepnij": "Dalintis",

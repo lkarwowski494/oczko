@@ -93,7 +93,13 @@
     "menu_zdejmij_blokada": "Fjern fra låseskjermen",
     "menu_zdejmij_blokada_opis": "Kommer tilbake når du teller igjen.",
     "menu_zdejmij_blokada_stoper": "Stoppeklokken går videre.",
-    "zdjeto_z_blokady_a11y": "Fjernet fra låseskjermen"
+    "zdjeto_z_blokady_a11y": "Fjernet fra låseskjermen",
+    "cel_oczek_wartosc": "/ {{cel}}",
+    "cel_oczek_zgodnosc": "Antallet stemmer",
+    "cel_oczek_za_duzo_one": "{{count}} maske for mye",
+    "cel_oczek_za_duzo_other": "{{count}} masker for mye",
+    "cel_oczek_a11y_one": "{{n}} av {{count}} maske",
+    "cel_oczek_a11y_other": "{{n}} av {{count}} masker"
   },
   "limit": {
     "zawczasu_one": "Ingen gratis håndarbeidsdager igjen i {{miesiac}}. Tellingen er satt på pause til {{data}}. Din {{count}} rad og alt annet er bevart.",
@@ -358,7 +364,10 @@
     "podpowiedz_minuty_one": "{{count}} min",
     "podpowiedz_minuty_other": "{{count}} min",
     "podpowiedz_opis": "Mens telleren er åpen, fremheves +1-knappen, og telefonen vibrerer én gang. Maks én gang per rad.",
-    "rodzaj_oczka_opis": "For eksempel en luftmaske eller det å legge opp."
+    "rodzaj_oczka_opis": "For eksempel en luftmaske eller det å legge opp.",
+    "cel_oczek": "Ønsket antall masker",
+    "cel_oczek_opis": "Tallet fra oppskriften. Telleren viser om antallet stemmer.",
+    "opcjonalnie": "Valgfritt"
   },
   "ukonczenie": {
     "udostepnij": "Del",

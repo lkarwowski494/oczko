@@ -847,6 +847,15 @@
   "dane.konflikt_a11y_zrodlo_other": "Bewaar {{count}} rijen {{zrodlo}}, {{godzina}}",
   "wzor.podpowiedz_tekst": "Patroon als tekst? Plak het in een notitie — de knop “Notitie” op de teller.",
   "oferty.zrealizuj_kod": "Code inwisselen",
-  "oferty.kod_bez_sieci": "Een internetverbinding is nodig."
+  "oferty.kod_bez_sieci": "Een internetverbinding is nodig.",
+  "formularz.cel_oczek": "Gewenst aantal steken",
+  "formularz.cel_oczek_opis": "Het getal uit het patroon. De teller laat zien of het klopt.",
+  "formularz.opcjonalnie": "Optioneel",
+  "licznik.cel_oczek_wartosc": "/ {{cel}}",
+  "licznik.cel_oczek_zgodnosc": "Aantal klopt",
+  "licznik.cel_oczek_za_duzo_one": "{{count}} steek te veel",
+  "licznik.cel_oczek_za_duzo_other": "{{count}} steken te veel",
+  "licznik.cel_oczek_a11y_one": "{{n}} van {{count}} steek",
+  "licznik.cel_oczek_a11y_other": "{{n}} van {{count}} steken"
  }
 }

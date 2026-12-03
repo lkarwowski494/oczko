@@ -921,6 +921,17 @@
   "dane.konflikt_a11y_zrodlo_other": "Garder {{count}} rangs {{zrodlo}}, {{godzina}}",
   "wzor.podpowiedz_tekst": "Explications écrites en texte ? Collez-les dans une note : le bouton « Note » du compteur.",
   "oferty.zrealizuj_kod": "Utiliser un code",
-  "oferty.kod_bez_sieci": "Une connexion à internet est nécessaire."
+  "oferty.kod_bez_sieci": "Une connexion à internet est nécessaire.",
+  "formularz.cel_oczek": "Nombre de mailles visé",
+  "formularz.cel_oczek_opis": "Le nombre indiqué dans le modèle. Le compteur montre s’il correspond.",
+  "formularz.opcjonalnie": "Facultatif",
+  "licznik.cel_oczek_wartosc": "/ {{cel}}",
+  "licznik.cel_oczek_zgodnosc": "Le nombre correspond",
+  "licznik.cel_oczek_za_duzo_one": "{{count}} maille en trop",
+  "licznik.cel_oczek_za_duzo_many": "{{count}} de mailles en trop",
+  "licznik.cel_oczek_za_duzo_other": "{{count}} mailles en trop",
+  "licznik.cel_oczek_a11y_one": "{{n}} sur {{count}} maille",
+  "licznik.cel_oczek_a11y_many": "{{n}} sur {{count}} de mailles",
+  "licznik.cel_oczek_a11y_other": "{{n}} sur {{count}} mailles"
  }
 }

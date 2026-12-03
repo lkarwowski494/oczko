@@ -1,0 +1,6 @@
+LO2 verify (npm run verify) 2026-12-03 na gałęzi claude/lo2-fala-1-0-3-2026-12-03 (baza 6895f482 + zmiany fali)
+Test Suites: 793 passed, 793 total
+Tests:       8739 passed, 8739 total
+kod wyjścia: 0
+błędy: 0, uwagi: 1284; języki: bg, cs, da, de, el, en, es, es-419, et, fi, fr, hr, hu, id, it, ja, ko, lt, lv, ms, nb, nl, pl, pt, pt-BR, ro, ru, sk, sl, sr, sv, tr, uk, vi, zh-Hant; kluczy w źródle: 955
+sprawdz-i18n --wydanie kod: 0

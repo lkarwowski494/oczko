@@ -112,7 +112,15 @@
     "menu_zdejmij_blokada": "Remover da Tela de Bloqueio",
     "menu_zdejmij_blokada_opis": "Volta quando você contar de novo.",
     "menu_zdejmij_blokada_stoper": "O cronômetro continua rodando.",
-    "zdjeto_z_blokady_a11y": "Removido da Tela de Bloqueio"
+    "zdjeto_z_blokady_a11y": "Removido da Tela de Bloqueio",
+    "cel_oczek_wartosc": "/ {{cel}}",
+    "cel_oczek_zgodnosc": "O número bate",
+    "cel_oczek_za_duzo_one": "{{count}} ponto a mais",
+    "cel_oczek_za_duzo_many": "{{count}} de pontos a mais",
+    "cel_oczek_za_duzo_other": "{{count}} pontos a mais",
+    "cel_oczek_a11y_one": "{{n}} de {{count}} ponto",
+    "cel_oczek_a11y_many": "{{n}} de {{count}} de pontos",
+    "cel_oczek_a11y_other": "{{n}} de {{count}} pontos"
   },
   "limit": {
     "zawczasu_one": "Sem dias de artesanato grátis em {{miesiac}}. A contagem fica em pausa até {{data}}. Sua {{count}} carreira e todo o resto ficam guardados.",
@@ -398,7 +406,10 @@
     "podpowiedz_minuty_many": "{{count}} min",
     "podpowiedz_minuty_other": "{{count}} min",
     "podpowiedz_opis": "Com o contador aberto, o botão +1 se destaca e o celular vibra uma vez. No máximo uma vez por carreira.",
-    "rodzaj_oczka_opis": "Por exemplo, uma correntinha ou montar os pontos."
+    "rodzaj_oczka_opis": "Por exemplo, uma correntinha ou montar os pontos.",
+    "cel_oczek": "Meta de pontos",
+    "cel_oczek_opis": "O número da receita. O contador avisa se bate.",
+    "opcjonalnie": "Opcional"
   },
   "ukonczenie": {
     "udostepnij": "Compartilhar",

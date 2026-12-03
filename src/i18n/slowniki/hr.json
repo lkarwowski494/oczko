@@ -112,7 +112,15 @@
     "menu_zdejmij_blokada": "Ukloni sa zaključanog zaslona",
     "menu_zdejmij_blokada_opis": "Vraća se kad ponovno brojite.",
     "menu_zdejmij_blokada_stoper": "Štoperica i dalje radi.",
-    "zdjeto_z_blokady_a11y": "Uklonjeno sa zaključanog zaslona"
+    "zdjeto_z_blokady_a11y": "Uklonjeno sa zaključanog zaslona",
+    "cel_oczek_wartosc": "/ {{cel}}",
+    "cel_oczek_zgodnosc": "Broj se podudara",
+    "cel_oczek_za_duzo_one": "{{count}} očica viška",
+    "cel_oczek_za_duzo_few": "{{count}} očice viška",
+    "cel_oczek_za_duzo_other": "{{count}} očica viška",
+    "cel_oczek_a11y_one": "{{n}} od {{count}} očice",
+    "cel_oczek_a11y_few": "{{n}} od {{count}} očica",
+    "cel_oczek_a11y_other": "{{n}} od {{count}} očica"
   },
   "limit": {
     "zawczasu_one": "Nema više besplatnih dana ručnog rada za {{miesiac}}. Brojanje miruje do {{data}}. Tvoj {{count}} red i sve ostalo ostaje.",
@@ -398,7 +406,10 @@
     "podpowiedz_minuty_few": "{{count}} min",
     "podpowiedz_minuty_other": "{{count}} min",
     "podpowiedz_opis": "Dok je brojač otvoren, gumb +1 se ističe i telefon jednom zavibrira. Najviše jednom po redu.",
-    "rodzaj_oczka_opis": "Na primjer, lančić ili nametanje očica."
+    "rodzaj_oczka_opis": "Na primjer, lančić ili nametanje očica.",
+    "cel_oczek": "Željeni broj očica",
+    "cel_oczek_opis": "Broj iz uputa. Brojač pokazuje podudara li se.",
+    "opcjonalnie": "Neobavezno"
   },
   "ukonczenie": {
     "udostepnij": "Podijeli",

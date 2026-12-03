@@ -93,7 +93,13 @@
     "menu_zdejmij_blokada": "Fjern fra Låseskærmen",
     "menu_zdejmij_blokada_opis": "Den kommer tilbage, når du tæller igen.",
     "menu_zdejmij_blokada_stoper": "Stopuret kører videre.",
-    "zdjeto_z_blokady_a11y": "Fjernet fra Låseskærmen"
+    "zdjeto_z_blokady_a11y": "Fjernet fra Låseskærmen",
+    "cel_oczek_wartosc": "/ {{cel}}",
+    "cel_oczek_zgodnosc": "Antallet passer",
+    "cel_oczek_za_duzo_one": "{{count}} maske for meget",
+    "cel_oczek_za_duzo_other": "{{count}} masker for meget",
+    "cel_oczek_a11y_one": "{{n}} af {{count}} maske",
+    "cel_oczek_a11y_other": "{{n}} af {{count}} masker"
   },
   "limit": {
     "zawczasu_one": "Ingen gratis håndarbejdsdage tilbage i {{miesiac}}. Tællingen er på pause til {{data}}. Din {{count}} række og alt andet bliver gemt.",
@@ -358,7 +364,10 @@
     "podpowiedz_minuty_one": "{{count}} min",
     "podpowiedz_minuty_other": "{{count}} min",
     "podpowiedz_opis": "Mens tælleren er åben, fremhæves +1-knappen, og din telefon vibrerer én gang. Højst én gang pr. række.",
-    "rodzaj_oczka_opis": "Fx luftmasker eller opslag af masker."
+    "rodzaj_oczka_opis": "Fx luftmasker eller opslag af masker.",
+    "cel_oczek": "Ønsket antal masker",
+    "cel_oczek_opis": "Tallet fra opskriften. Tælleren viser, om antallet passer.",
+    "opcjonalnie": "Valgfrit"
   },
   "ukonczenie": {
     "udostepnij": "Del",

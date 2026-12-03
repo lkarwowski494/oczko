@@ -921,6 +921,17 @@
   "dane.konflikt_a11y_zrodlo_other": "Manter {{count}} carreiras {{zrodlo}}, {{godzina}}",
   "wzor.podpowiedz_tekst": "Receita em texto? Cole em uma nota — o botão “Nota” no contador.",
   "oferty.zrealizuj_kod": "Resgatar código",
-  "oferty.kod_bez_sieci": "É necessária uma conexão com a internet."
+  "oferty.kod_bez_sieci": "É necessária uma conexão com a internet.",
+  "formularz.cel_oczek": "Meta de pontos",
+  "formularz.cel_oczek_opis": "O número da receita. O contador avisa se bate.",
+  "formularz.opcjonalnie": "Opcional",
+  "licznik.cel_oczek_wartosc": "/ {{cel}}",
+  "licznik.cel_oczek_zgodnosc": "O número bate",
+  "licznik.cel_oczek_za_duzo_one": "{{count}} ponto a mais",
+  "licznik.cel_oczek_za_duzo_many": "{{count}} de pontos a mais",
+  "licznik.cel_oczek_za_duzo_other": "{{count}} pontos a mais",
+  "licznik.cel_oczek_a11y_one": "{{n}} de {{count}} ponto",
+  "licznik.cel_oczek_a11y_many": "{{n}} de {{count}} de pontos",
+  "licznik.cel_oczek_a11y_other": "{{n}} de {{count}} pontos"
  }
 }

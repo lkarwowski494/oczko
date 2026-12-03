@@ -847,6 +847,15 @@
   "dane.konflikt_a11y_zrodlo_other": "Behåll {{count}} varv {{zrodlo}}, {{godzina}}",
   "wzor.podpowiedz_tekst": "Har du mönstret som text? Klistra in det i en anteckning – knappen ”Anteckning” på räknaren.",
   "oferty.zrealizuj_kod": "Lös in kod",
-  "oferty.kod_bez_sieci": "En internetanslutning krävs."
+  "oferty.kod_bez_sieci": "En internetanslutning krävs.",
+  "formularz.cel_oczek": "Önskat antal maskor",
+  "formularz.cel_oczek_opis": "Talet från mönstret. Räknaren visar om det stämmer.",
+  "formularz.opcjonalnie": "Valfritt",
+  "licznik.cel_oczek_wartosc": "/ {{cel}}",
+  "licznik.cel_oczek_zgodnosc": "Antalet stämmer",
+  "licznik.cel_oczek_za_duzo_one": "{{count}} maska för mycket",
+  "licznik.cel_oczek_za_duzo_other": "{{count}} maskor för många",
+  "licznik.cel_oczek_a11y_one": "{{n}} av {{count}} maska",
+  "licznik.cel_oczek_a11y_other": "{{n}} av {{count}} maskor"
  }
 }

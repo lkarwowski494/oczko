@@ -847,6 +847,15 @@
   "dane.konflikt_a11y_zrodlo_other": "Säilytä {{count}} kerrosta {{zrodlo}}, {{godzina}}",
   "wzor.podpowiedz_tekst": "Ohje kirjoitettuna tekstinä? Liitä se muistioon – kerroslaskimen “Muistio”-painike.",
   "oferty.zrealizuj_kod": "Lunasta koodi",
-  "oferty.kod_bez_sieci": "Internetyhteys tarvitaan."
+  "oferty.kod_bez_sieci": "Internetyhteys tarvitaan.",
+  "formularz.cel_oczek": "Silmukoiden tavoite",
+  "formularz.cel_oczek_opis": "Luku ohjeesta. Kerroslaskin näyttää, täsmääkö määrä.",
+  "formularz.opcjonalnie": "Valinnainen",
+  "licznik.cel_oczek_wartosc": "/ {{cel}}",
+  "licznik.cel_oczek_zgodnosc": "Määrä täsmää",
+  "licznik.cel_oczek_za_duzo_one": "{{count}} silmukka liikaa",
+  "licznik.cel_oczek_za_duzo_other": "{{count}} silmukkaa liikaa",
+  "licznik.cel_oczek_a11y_one": "{{n}} silmukkaa, tavoite {{count}}",
+  "licznik.cel_oczek_a11y_other": "{{n}} silmukkaa, tavoite {{count}}"
  }
 }

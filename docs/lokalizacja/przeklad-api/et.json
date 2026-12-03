@@ -847,6 +847,15 @@
   "dane.konflikt_a11y_zrodlo_other": "Jäta {{count}} rida {{zrodlo}}, {{godzina}}",
   "wzor.podpowiedz_tekst": "Juhend kirjutatud tekstina? Kleebi see märkesse – nupp „Märge“ loenduril.",
   "oferty.zrealizuj_kod": "Lunasta kood",
-  "oferty.kod_bez_sieci": "Vajalik on internetiühendus."
+  "oferty.kod_bez_sieci": "Vajalik on internetiühendus.",
+  "formularz.cel_oczek": "Silmuste sihtarv",
+  "formularz.cel_oczek_opis": "Arv juhendist. Loendur näitab, kas see klapib.",
+  "formularz.opcjonalnie": "Valikuline",
+  "licznik.cel_oczek_wartosc": "/ {{cel}}",
+  "licznik.cel_oczek_zgodnosc": "Arv klapib",
+  "licznik.cel_oczek_za_duzo_one": "{{count}} silmus liiga palju",
+  "licznik.cel_oczek_za_duzo_other": "{{count}} silmust liiga palju",
+  "licznik.cel_oczek_a11y_one": "{{n}} silmust {{count}} silmusest",
+  "licznik.cel_oczek_a11y_other": "{{n}} silmust {{count}} silmusest"
  }
 }

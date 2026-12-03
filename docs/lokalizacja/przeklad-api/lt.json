@@ -995,6 +995,19 @@
   "dane.konflikt_a11y_zrodlo_other": "Palikti {{count}} eilių {{zrodlo}}, {{godzina}}",
   "wzor.podpowiedz_tekst": "Aprašymas tekstu? Įklijuokite jį į pastabą — skaitiklio mygtukas „Pastaba“.",
   "oferty.zrealizuj_kod": "Panaudoti kodą",
-  "oferty.kod_bez_sieci": "Reikalingas interneto ryšys."
+  "oferty.kod_bez_sieci": "Reikalingas interneto ryšys.",
+  "formularz.cel_oczek": "Tikslinis akių skaičius",
+  "formularz.cel_oczek_opis": "Skaičius iš aprašymo. Skaitiklis parodo, ar jis sutampa.",
+  "formularz.opcjonalnie": "Nebūtina",
+  "licznik.cel_oczek_wartosc": "/ {{cel}}",
+  "licznik.cel_oczek_zgodnosc": "Skaičius sutampa",
+  "licznik.cel_oczek_za_duzo_one": "{{count}} akis per daug",
+  "licznik.cel_oczek_za_duzo_few": "{{count}} akys per daug",
+  "licznik.cel_oczek_za_duzo_many": "{{count}} akies per daug",
+  "licznik.cel_oczek_za_duzo_other": "{{count}} akių per daug",
+  "licznik.cel_oczek_a11y_one": "{{n}} iš {{count}} akies",
+  "licznik.cel_oczek_a11y_few": "{{n}} iš {{count}} akių",
+  "licznik.cel_oczek_a11y_many": "{{n}} iš {{count}} akies",
+  "licznik.cel_oczek_a11y_other": "{{n}} iš {{count}} akių"
  }
 }

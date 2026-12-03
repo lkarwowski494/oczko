@@ -93,7 +93,13 @@
     "menu_zdejmij_blokada": "Poista lukitusnäytöltä",
     "menu_zdejmij_blokada_opis": "Palaa, kun lasket uudelleen.",
     "menu_zdejmij_blokada_stoper": "Sekuntikello jatkaa käyntiä.",
-    "zdjeto_z_blokady_a11y": "Poistettu lukitusnäytöltä"
+    "zdjeto_z_blokady_a11y": "Poistettu lukitusnäytöltä",
+    "cel_oczek_wartosc": "/ {{cel}}",
+    "cel_oczek_zgodnosc": "Määrä täsmää",
+    "cel_oczek_za_duzo_one": "{{count}} silmukka liikaa",
+    "cel_oczek_za_duzo_other": "{{count}} silmukkaa liikaa",
+    "cel_oczek_a11y_one": "{{n}} silmukkaa, tavoite {{count}}",
+    "cel_oczek_a11y_other": "{{n}} silmukkaa, tavoite {{count}}"
   },
   "limit": {
     "zawczasu_one": "Ilmaiset käsityöpäivät on käytetty ({{miesiac}}). Laskenta on tauolla {{data}} asti. Tallessa säilyy {{count}} kerros ja kaikki muu.",
@@ -358,7 +364,10 @@
     "podpowiedz_minuty_one": "{{count}} min",
     "podpowiedz_minuty_other": "{{count}} min",
     "podpowiedz_opis": "Kun kerroslaskin on auki, +1-painike korostuu ja puhelin värähtää kerran. Enintään kerran kerrosta kohti.",
-    "rodzaj_oczka_opis": "Esimerkiksi ketjusilmukka tai silmukoiden luominen."
+    "rodzaj_oczka_opis": "Esimerkiksi ketjusilmukka tai silmukoiden luominen.",
+    "cel_oczek": "Silmukoiden tavoite",
+    "cel_oczek_opis": "Luku ohjeesta. Kerroslaskin näyttää, täsmääkö määrä.",
+    "opcjonalnie": "Valinnainen"
   },
   "ukonczenie": {
     "udostepnij": "Jaa",

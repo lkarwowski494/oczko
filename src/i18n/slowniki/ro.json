@@ -112,7 +112,15 @@
     "menu_zdejmij_blokada": "Elimină de pe ecranul de blocare",
     "menu_zdejmij_blokada_opis": "Revine când numeri din nou.",
     "menu_zdejmij_blokada_stoper": "Cronometrul rulează în continuare.",
-    "zdjeto_z_blokady_a11y": "Eliminat de pe ecranul de blocare"
+    "zdjeto_z_blokady_a11y": "Eliminat de pe ecranul de blocare",
+    "cel_oczek_wartosc": "/ {{cel}}",
+    "cel_oczek_zgodnosc": "Numărul se potrivește",
+    "cel_oczek_za_duzo_one": "{{count}} ochi în plus",
+    "cel_oczek_za_duzo_few": "{{count}} ochiuri în plus",
+    "cel_oczek_za_duzo_other": "{{count}} de ochiuri în plus",
+    "cel_oczek_a11y_one": "{{n}} din {{count}} ochi",
+    "cel_oczek_a11y_few": "{{n}} din {{count}} ochiuri",
+    "cel_oczek_a11y_other": "{{n}} din {{count}} de ochiuri"
   },
   "limit": {
     "zawczasu_one": "Nu mai ai zile de lucru de mână gratuite în {{miesiac}}. Numărarea e oprită până la {{data}}. Rândul tău ({{count}}) și restul se păstrează.",
@@ -398,7 +406,10 @@
     "podpowiedz_minuty_few": "{{count}} min",
     "podpowiedz_minuty_other": "{{count}} min",
     "podpowiedz_opis": "Cât timp numărătorul e deschis, butonul +1 iese în evidență, iar telefonul vibrează o dată. Cel mult o dată pe rând.",
-    "rodzaj_oczka_opis": "De exemplu, un ochi liber sau montarea ochiurilor."
+    "rodzaj_oczka_opis": "De exemplu, un ochi liber sau montarea ochiurilor.",
+    "cel_oczek": "Ochiuri țintă",
+    "cel_oczek_opis": "Numărul din model. Numărătorul arată dacă se potrivește.",
+    "opcjonalnie": "Opțional"
   },
   "ukonczenie": {
     "udostepnij": "Distribuie",

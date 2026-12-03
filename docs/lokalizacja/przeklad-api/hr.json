@@ -921,6 +921,17 @@
   "dane.konflikt_a11y_zrodlo_other": "Zadrži {{count}} redova {{zrodlo}}, {{godzina}}",
   "wzor.podpowiedz_tekst": "Upute napisane kao tekst? Zalijepi ih u bilješku – gumb „Bilješka” na brojaču.",
   "oferty.zrealizuj_kod": "Iskoristi kôd",
-  "oferty.kod_bez_sieci": "Potrebna je internetska veza."
+  "oferty.kod_bez_sieci": "Potrebna je internetska veza.",
+  "formularz.cel_oczek": "Željeni broj očica",
+  "formularz.cel_oczek_opis": "Broj iz uputa. Brojač pokazuje podudara li se.",
+  "formularz.opcjonalnie": "Neobavezno",
+  "licznik.cel_oczek_wartosc": "/ {{cel}}",
+  "licznik.cel_oczek_zgodnosc": "Broj se podudara",
+  "licznik.cel_oczek_za_duzo_one": "{{count}} očica viška",
+  "licznik.cel_oczek_za_duzo_few": "{{count}} očice viška",
+  "licznik.cel_oczek_za_duzo_other": "{{count}} očica viška",
+  "licznik.cel_oczek_a11y_one": "{{n}} od {{count}} očice",
+  "licznik.cel_oczek_a11y_few": "{{n}} od {{count}} očica",
+  "licznik.cel_oczek_a11y_other": "{{n}} od {{count}} očica"
  }
 }

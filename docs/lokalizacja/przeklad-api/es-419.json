@@ -921,6 +921,17 @@
   "dane.konflikt_a11y_zrodlo_other": "Conservar {{count}} vueltas {{zrodlo}}, {{godzina}}",
   "wzor.podpowiedz_tekst": "¿Patrón escrito como texto? Pégalo en una nota — con el botón “Nota” del contador.",
   "oferty.zrealizuj_kod": "Canjear código",
-  "oferty.kod_bez_sieci": "Se necesita conexión a internet."
+  "oferty.kod_bez_sieci": "Se necesita conexión a internet.",
+  "formularz.cel_oczek": "Número de puntos meta",
+  "formularz.cel_oczek_opis": "El número del patrón. El cuentavueltas te avisa si coincide.",
+  "formularz.opcjonalnie": "Opcional",
+  "licznik.cel_oczek_wartosc": "/ {{cel}}",
+  "licznik.cel_oczek_zgodnosc": "El número coincide",
+  "licznik.cel_oczek_za_duzo_one": "{{count}} punto de más",
+  "licznik.cel_oczek_za_duzo_many": "{{count}} de puntos de más",
+  "licznik.cel_oczek_za_duzo_other": "{{count}} puntos de más",
+  "licznik.cel_oczek_a11y_one": "{{n}} de {{count}} punto",
+  "licznik.cel_oczek_a11y_many": "{{n}} de {{count}} de puntos",
+  "licznik.cel_oczek_a11y_other": "{{n}} de {{count}} puntos"
  }
 }

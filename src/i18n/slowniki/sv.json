@@ -93,7 +93,13 @@
     "menu_zdejmij_blokada": "Ta bort från låsskärmen",
     "menu_zdejmij_blokada_opis": "Det kommer tillbaka när du räknar igen.",
     "menu_zdejmij_blokada_stoper": "Stoppuret fortsätter gå.",
-    "zdjeto_z_blokady_a11y": "Borttaget från låsskärmen"
+    "zdjeto_z_blokady_a11y": "Borttaget från låsskärmen",
+    "cel_oczek_wartosc": "/ {{cel}}",
+    "cel_oczek_zgodnosc": "Antalet stämmer",
+    "cel_oczek_za_duzo_one": "{{count}} maska för mycket",
+    "cel_oczek_za_duzo_other": "{{count}} maskor för många",
+    "cel_oczek_a11y_one": "{{n}} av {{count}} maska",
+    "cel_oczek_a11y_other": "{{n}} av {{count}} maskor"
   },
   "limit": {
     "zawczasu_one": "Inga gratis handarbetsdagar kvar i {{miesiac}}. Räkningen är pausad till {{data}}. Ditt {{count}} varv och allt annat finns kvar.",
@@ -358,7 +364,10 @@
     "podpowiedz_minuty_one": "{{count}} min",
     "podpowiedz_minuty_other": "{{count}} min",
     "podpowiedz_opis": "Medan räknaren är öppen framhävs +1-knappen och telefonen vibrerar en gång. Högst en gång per varv.",
-    "rodzaj_oczka_opis": "Till exempel luftmaskor eller att lägga upp."
+    "rodzaj_oczka_opis": "Till exempel luftmaskor eller att lägga upp.",
+    "cel_oczek": "Önskat antal maskor",
+    "cel_oczek_opis": "Talet från mönstret. Räknaren visar om det stämmer.",
+    "opcjonalnie": "Valfritt"
   },
   "ukonczenie": {
     "udostepnij": "Dela",

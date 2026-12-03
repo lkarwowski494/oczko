@@ -773,6 +773,13 @@
   "dane.konflikt_a11y_zrodlo_other": "Pertahankan {{count}} baris {{zrodlo}}, {{godzina}}",
   "wzor.podpowiedz_tekst": "Pola sudah berbentuk teks? Tempel ke catatan — tombol “Catatan” di penghitung.",
   "oferty.zrealizuj_kod": "Tukarkan kode",
-  "oferty.kod_bez_sieci": "Diperlukan koneksi internet."
+  "oferty.kod_bez_sieci": "Diperlukan koneksi internet.",
+  "formularz.cel_oczek": "Jumlah tusuk target",
+  "formularz.cel_oczek_opis": "Angka dari pola. Penghitung menunjukkan apakah jumlahnya sesuai.",
+  "formularz.opcjonalnie": "Opsional",
+  "licznik.cel_oczek_wartosc": "/ {{cel}}",
+  "licznik.cel_oczek_zgodnosc": "Jumlah sesuai",
+  "licznik.cel_oczek_za_duzo_other": "Kelebihan {{count}} tusuk",
+  "licznik.cel_oczek_a11y_other": "{{n}} dari {{count}} tusuk"
  }
 }

@@ -773,6 +773,13 @@
   "dane.konflikt_a11y_zrodlo_other": "{{zrodlo}}{{count}}段を残す（{{godzina}}）",
   "wzor.podpowiedz_tekst": "編み図がテキストなら、メモに貼り付けられます。カウンターの「メモ」ボタンから。",
   "oferty.zrealizuj_kod": "コードを使う",
-  "oferty.kod_bez_sieci": "インターネット接続が必要です。"
+  "oferty.kod_bez_sieci": "インターネット接続が必要です。",
+  "formularz.cel_oczek": "目標の目数",
+  "formularz.cel_oczek_opis": "編み図に書かれた数。カウンターが一致しているかを表示します。",
+  "formularz.opcjonalnie": "任意",
+  "licznik.cel_oczek_wartosc": "/ {{cel}}",
+  "licznik.cel_oczek_zgodnosc": "目数が一致",
+  "licznik.cel_oczek_za_duzo_other": "{{count}}目多い",
+  "licznik.cel_oczek_a11y_other": "{{count}}目中{{n}}目"
  }
 }

@@ -112,7 +112,15 @@
     "menu_zdejmij_blokada": "Rimuovi dalla Schermata di blocco",
     "menu_zdejmij_blokada_opis": "Torna quando conti di nuovo.",
     "menu_zdejmij_blokada_stoper": "Il cronometro continua.",
-    "zdjeto_z_blokady_a11y": "Rimossa dalla Schermata di blocco"
+    "zdjeto_z_blokady_a11y": "Rimossa dalla Schermata di blocco",
+    "cel_oczek_wartosc": "/ {{cel}}",
+    "cel_oczek_zgodnosc": "Il numero corrisponde",
+    "cel_oczek_za_duzo_one": "{{count}} maglia in più",
+    "cel_oczek_za_duzo_many": "{{count}} di maglie in più",
+    "cel_oczek_za_duzo_other": "{{count}} maglie in più",
+    "cel_oczek_a11y_one": "{{n}} su {{count}} maglia",
+    "cel_oczek_a11y_many": "{{n}} su {{count}} di maglie",
+    "cel_oczek_a11y_other": "{{n}} su {{count}} maglie"
   },
   "limit": {
     "zawczasu_one": "Nessun giorno creativo gratuito rimasto in {{miesiac}}. Conteggio in pausa fino al {{data}}. Resta salvata {{count}} riga, con tutto il resto.",
@@ -398,7 +406,10 @@
     "podpowiedz_minuty_many": "{{count}} min",
     "podpowiedz_minuty_other": "{{count}} min",
     "podpowiedz_opis": "Con il contagiri aperto, il pulsante +1 risalta e il telefono vibra una volta. Al massimo una volta per riga.",
-    "rodzaj_oczka_opis": "Ad esempio una catenella o avviare le maglie."
+    "rodzaj_oczka_opis": "Ad esempio una catenella o avviare le maglie.",
+    "cel_oczek": "Maglie previste",
+    "cel_oczek_opis": "Il numero indicato nella spiegazione. Il contagiri mostra se corrisponde.",
+    "opcjonalnie": "Facoltativo"
   },
   "ukonczenie": {
     "udostepnij": "Condividi",

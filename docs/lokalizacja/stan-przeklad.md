@@ -110,3 +110,6 @@ Wykonawca: sesja 09 (kopia `claude/kopia-09-2026-10-30`). Bez API (P-309 zastęp
 - **Metoda (bez API):** 2 klucze z Treningu (`oferty.*`, es-419 i pt-BR przez bazę es/pt), 26 przetłumaczonych przez 6 subagentów sonnet z opisem kontekstu i istniejącymi przekładami powiązanych kluczy; `przyjmij` 33/33 × 26; drugi przegląd AI: 3 subagenci w świeżym kontekście, 9 poprawek wysokiej pewności przyjętych (es, fi, fr, lt, nb, sk, sl ×2, tr ×2), uwagi średnie w `uwagi-fala-1-0-2.md`.
 - **Dowód:** `sprawdz-i18n --wydanie` kod 0; `slownik.mjs --slowniki` błędy 0; `npx jest tests/i18n tests/adaptery` 1936 zielonych; `Teksty.swift` (widżet, zegarek) przegenerowane. SHA en.json `99827c924314…`, en.kontekst.json `b82d317137d6…` (bez zmian).
 - **Nie sprawdzono:** przegląd rodzimy; długość przy 320 pt/AX5; ekran blokady i zegarek na urządzeniu.
+
+## Fala 09 build 6 (2026-12-03, LO2, KO-277, P-1231…P-1234)
+7 kluczy bazowych 1.0.3 (U8-A, cel liczby oczek) × 33 języki: maszynowe (sesja 09, sonnet), drugi przegląd AI 3 subagentami (19 poprawek przyjętych, 1 odrzucona; `uwagi-fala-1-0-3.md`); `oczekujace.json` pusta, wyjątek P-1210 zdjęty. Stan języków: wyłącznie `jezyki.md`; stan sesji: `lo2-stan.md`.

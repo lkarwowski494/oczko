@@ -847,6 +847,15 @@
   "dane.konflikt_a11y_zrodlo_other": "Διατήρηση {{count}} σειρών {{zrodlo}}, {{godzina}}",
   "wzor.podpowiedz_tekst": "Το πατρόν είναι γραμμένο ως κείμενο; Επικολλήστε το σε σημείωση — με το κουμπί “Σημείωση” στον μετρητή.",
   "oferty.zrealizuj_kod": "Εξαργύρωση κωδικού",
-  "oferty.kod_bez_sieci": "Απαιτείται σύνδεση στο διαδίκτυο."
+  "oferty.kod_bez_sieci": "Απαιτείται σύνδεση στο διαδίκτυο.",
+  "formularz.cel_oczek": "Στόχος πόντων",
+  "formularz.cel_oczek_opis": "Ο αριθμός από το πατρόν. Ο μετρητής δείχνει αν συμφωνεί.",
+  "formularz.opcjonalnie": "Προαιρετικό",
+  "licznik.cel_oczek_wartosc": "/ {{cel}}",
+  "licznik.cel_oczek_zgodnosc": "Ο αριθμός ταιριάζει",
+  "licznik.cel_oczek_za_duzo_one": "{{count}} πόντος παραπάνω",
+  "licznik.cel_oczek_za_duzo_other": "{{count}} πόντοι παραπάνω",
+  "licznik.cel_oczek_a11y_one": "{{n}} από {{count}} πόντο",
+  "licznik.cel_oczek_a11y_other": "{{n}} από {{count}} πόντους"
  }
 }

@@ -74,7 +74,11 @@
     "menu_zdejmij_blokada": "從鎖定畫面移除",
     "menu_zdejmij_blokada_opis": "再次計數時會回來。",
     "menu_zdejmij_blokada_stoper": "碼錶持續執行中。",
-    "zdjeto_z_blokady_a11y": "已從鎖定畫面移除"
+    "zdjeto_z_blokady_a11y": "已從鎖定畫面移除",
+    "cel_oczek_wartosc": "/ {{cel}}",
+    "cel_oczek_zgodnosc": "針數相符",
+    "cel_oczek_za_duzo_other": "多了 {{count}} 針",
+    "cel_oczek_a11y_other": "{{count}} 針中的 {{n}} 針"
   },
   "limit": {
     "zawczasu_other": "{{miesiac}}已沒有免費手作日。暫停計數至 {{data}}。你的 {{count}} 段和其他內容都會保留。",
@@ -318,7 +322,10 @@
     "podpowiedz_prog": "多久沒 +1 之後",
     "podpowiedz_minuty_other": "{{count}} 分鐘",
     "podpowiedz_opis": "計數器開啟時，+1 按鈕會突顯，手機震動一次。每段最多一次。",
-    "rodzaj_oczka_opis": "例如：鎖針或起針。"
+    "rodzaj_oczka_opis": "例如：鎖針或起針。",
+    "cel_oczek": "目標針數",
+    "cel_oczek_opis": "織圖上的數字。計數器會顯示是否相符。",
+    "opcjonalnie": "選填"
   },
   "ukonczenie": {
     "udostepnij": "分享",

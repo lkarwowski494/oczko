@@ -112,7 +112,15 @@
     "menu_zdejmij_blokada": "Noņemt no bloķēšanas ekrāna",
     "menu_zdejmij_blokada_opis": "Atgriezīsies, kad atkal skaitīsiet.",
     "menu_zdejmij_blokada_stoper": "Sekundometrs turpina darboties.",
-    "zdjeto_z_blokady_a11y": "Noņemts no bloķēšanas ekrāna"
+    "zdjeto_z_blokady_a11y": "Noņemts no bloķēšanas ekrāna",
+    "cel_oczek_wartosc": "/ {{cel}}",
+    "cel_oczek_zgodnosc": "Skaits sakrīt",
+    "cel_oczek_za_duzo_one": "{{count}} valdziņš par daudz",
+    "cel_oczek_za_duzo_zero": "{{count}} valdziņu par daudz",
+    "cel_oczek_za_duzo_other": "{{count}} valdziņi par daudz",
+    "cel_oczek_a11y_one": "{{n}} no {{count}} valdziņa",
+    "cel_oczek_a11y_zero": "{{n}} no {{count}} valdziņiem",
+    "cel_oczek_a11y_other": "{{n}} no {{count}} valdziņiem"
   },
   "limit": {
     "zawczasu_zero": "{{miesiac}}: bezmaksas rokdarbu dienu vairs nav. Skaitīšana ir apturēta līdz {{data}}. Jūsu {{count}} rindu un viss pārējais ir saglabāts.",
@@ -398,7 +406,10 @@
     "podpowiedz_minuty_one": "{{count}} min.",
     "podpowiedz_minuty_other": "{{count}} min.",
     "podpowiedz_opis": "Kamēr skaitītājs ir atvērts, poga +1 izceļas, un tālrunis vienreiz vibrē. Ne vairāk kā vienreiz uz rindu.",
-    "rodzaj_oczka_opis": "Piemēram, gaisa valdziņš vai valdziņu uzmešana."
+    "rodzaj_oczka_opis": "Piemēram, gaisa valdziņš vai valdziņu uzmešana.",
+    "cel_oczek": "Valdziņu mērķa skaits",
+    "cel_oczek_opis": "Skaitlis no apraksta. Skaitītājs parāda, vai tas sakrīt.",
+    "opcjonalnie": "Neobligāti"
   },
   "ukonczenie": {
     "udostepnij": "Kopīgot",

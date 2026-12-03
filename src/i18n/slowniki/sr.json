@@ -112,7 +112,15 @@
     "menu_zdejmij_blokada": "Уклони са закључаног екрана",
     "menu_zdejmij_blokada_opis": "Враћа се кад поново бројите.",
     "menu_zdejmij_blokada_stoper": "Штоперица и даље ради.",
-    "zdjeto_z_blokady_a11y": "Уклоњено са закључаног екрана"
+    "zdjeto_z_blokady_a11y": "Уклоњено са закључаног екрана",
+    "cel_oczek_wartosc": "/ {{cel}}",
+    "cel_oczek_zgodnosc": "Број се подудара",
+    "cel_oczek_za_duzo_one": "{{count}} петља вишка",
+    "cel_oczek_za_duzo_few": "{{count}} петље вишка",
+    "cel_oczek_za_duzo_other": "{{count}} петљи вишка",
+    "cel_oczek_a11y_one": "{{n}} од {{count}} петље",
+    "cel_oczek_a11y_few": "{{n}} од {{count}} петљи",
+    "cel_oczek_a11y_other": "{{n}} од {{count}} петљи"
   },
   "limit": {
     "zawczasu_one": "Нема више бесплатних дана ручног рада за {{miesiac}}. Бројање је паузирано до {{data}}. Ваш {{count}} ред и све остало остају сачувани.",
@@ -398,7 +406,10 @@
     "podpowiedz_minuty_few": "{{count}} мин",
     "podpowiedz_minuty_other": "{{count}} мин",
     "podpowiedz_opis": "Док је бројач отворен, дугме +1 се истиче, а телефон једном завибрира. Највише једном по реду.",
-    "rodzaj_oczka_opis": "На пример ланчић или наметање петљи."
+    "rodzaj_oczka_opis": "На пример ланчић или наметање петљи.",
+    "cel_oczek": "Циљни број петљи",
+    "cel_oczek_opis": "Број из мустре. Бројач показује да ли се подудара.",
+    "opcjonalnie": "Необавезно"
   },
   "ukonczenie": {
     "udostepnij": "Подели",
