@@ -1,14 +1,14 @@
-// Dowód WY1 (KO-203, P-1040) i WY3 (KO-251, P-1154): różnica względem bazowego commita wydania (WY1: a830eb21 = tag v1.0.0-b1221; WY3: ba89f648 = kod 1.0.2 po JQ1) dotyczy wyłącznie pól wersji
+// Dowód WY1 (KO-203, P-1040), WY3 (KO-251, P-1154) i WY4 (KO-278, P-1235): różnica względem bazowego commita wydania (WY1: a830eb21 = tag v1.0.0-b1221; WY3: ba89f648 = kod 1.0.2 po JQ1; WY4: cff8cbc1 = kod 1.0.3 po LO2) dotyczy wyłącznie pól wersji
 // (app.json expo.version, package.json version, package-lock.json version × 2), testu wersji i dokumentów w docs/wydanie/.
 // Kod aplikacji (app/, src/, modules/, targets/, plugins/, locales/, assets/, e2e/, cloudkit/, .github/, scripts/ poza tym plikiem) ma być bajt w bajt identyczny.
-// Użycie: node scripts/wydanie/roznica-wersji.mjs [--baza <ref>] [--wersja 1.0.2] [--zapis <plik.md>]   Wyjście: 0 zgodne, 1 naruszenia, 2 zły argument.
+// Użycie: node scripts/wydanie/roznica-wersji.mjs [--baza <ref>] [--wersja 1.0.3] [--zapis <plik.md>]   Wyjście: 0 zgodne, 1 naruszenia, 2 zły argument.
 import { execFileSync } from 'node:child_process';
 import { writeFileSync } from 'node:fs';
 import { isDeepStrictEqual } from 'node:util';
 import { fileURLToPath } from 'node:url';
 
-export const BAZA_DOMYSLNA = 'ba89f648';
-export const WERSJA_DOMYSLNA = '1.0.2';
+export const BAZA_DOMYSLNA = 'cff8cbc1';
+export const WERSJA_DOMYSLNA = '1.0.3';
 const TEN_PLIK = 'scripts/wydanie/roznica-wersji.mjs';
 const TEST_PLIK = 'tests/wydanie/roznica-wersji.test.ts';
 const POLA_WERSJI = [
@@ -17,8 +17,8 @@ const POLA_WERSJI = [
   { plik: 'package-lock.json', sciezka: ['version'] },
   { plik: 'package-lock.json', sciezka: ['packages', '', 'version'] },
 ];
-// Poza polami wersji dozwolone: test wersji (zmiana oczekiwanej wartości), ten skrypt i jego test, dokumenty wydania (docs/wydanie/, w tym plik „What’s New” w metadane/), testy „What’s New” (co-nowego-1-0-2; wyłączenie z listy plików w metadane-przeklad i eula-w-opisie; asc-metadane: kontrola P-300 bez releaseNotes, P-1155), docs/sztafeta.md i docs/decyzje.md.
-const DOZWOLONE = [/^tests\/jakosc\/wersja-wydania\.test\.ts$/, /^docs\/wydanie\//, /^tests\/wydanie\/co-nowego-1-0-[12]\.test\.ts$/, /^tests\/wydanie\/metadane-przeklad\.test\.ts$/, /^tests\/wydanie\/eula-w-opisie\.test\.ts$/, /^tests\/wydanie\/asc-metadane\.test\.ts$/, /^docs\/sztafeta\.md$/, /^docs\/decyzje\.md$/, new RegExp(`^${TEN_PLIK.replace(/[.]/g, '\\.')}$`), new RegExp(`^${TEST_PLIK.replace(/[.]/g, '\\.')}$`)];
+// Poza polami wersji dozwolone: test wersji (zmiana oczekiwanej wartości), ten skrypt i jego test, dokumenty wydania (docs/wydanie/, w tym plik „What’s New” w metadane/), testy „What’s New” (co-nowego-1-0-3; wyłączenie z listy plików w metadane-przeklad i eula-w-opisie; asc-metadane: kontrola P-300 bez releaseNotes, P-1155), docs/sztafeta.md i docs/decyzje.md; od WY4 także protokół F kandydata (docs/jakosc/test-fizyczny/<N>.md) i linia „Przegląd: build” w katalogu PU.
+const DOZWOLONE = [/^tests\/jakosc\/wersja-wydania\.test\.ts$/, /^docs\/wydanie\//, /^tests\/wydanie\/co-nowego-1-0-[123]\.test\.ts$/, /^tests\/wydanie\/metadane-przeklad\.test\.ts$/, /^tests\/wydanie\/eula-w-opisie\.test\.ts$/, /^tests\/wydanie\/asc-metadane\.test\.ts$/, /^docs\/sztafeta\.md$/, /^docs\/jakosc\/test-fizyczny\/\d+\.md$/, /^docs\/jakosc\/przypadki-uzycia\.md$/, /^docs\/decyzje\.md$/, new RegExp(`^${TEN_PLIK.replace(/[.]/g, '\\.')}$`), new RegExp(`^${TEST_PLIK.replace(/[.]/g, '\\.')}$`)];
 
 const ustaw = (o, sciezka, w) => {
   const k = structuredClone(o);

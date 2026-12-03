@@ -10,7 +10,7 @@ Main flow
 4. Share to Oczko: in Safari, Files or Photos tap Share, then Oczko, then pick a project.
 5. Settings (the gear icon at the top of "Today"): "Export all data", "Import a backup", "Delete all data", "Report a problem" (shows a preview, the user sends it through the share sheet).
 
-New in this version (1.0.2): (1) Lock Screen, Dynamic Island: "−1" next to "+1". (2) Counter ••• > "Counter settings" > "Step" "+2": one tap adds two rows (also on Lock Screen, Watch). (3) Same sheet, "Nudge me if I forget +1", off by default: counter open, one vibration and highlighted "+1" after the set time. (4) Settings > "Oczko Pro" > "Redeem code": system offer code sheet. (5) Counter ••• > "Remove from Lock Screen". (6) New counters default to "The row I’m on"; old unchanged.
+New in this version (1.0.3): (1) Counter ••• > "Counter settings" > "Target stitch count" (stitch counters, optional): counter shows "48 / 64", "Count matches" at the target or "2 stitches too many" above it; stored on the device. (2) Pattern > "Highlighter": a slightly crooked stroke becomes a straight band on lift; scribbles stay. (3) A first-opened pattern fits the width of the pattern area (iPad: beside the counter); saved zoom kept. (4) Word patterns no longer end with an empty last page.
 
 In-App Purchases (on "Today" tap the gear icon for Settings, then "Oczko Pro")
 - Free use is limited to 5 crafting days per calendar month. A crafting day starts with the first row counted that day. Work in progress is never interrupted.

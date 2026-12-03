@@ -1,0 +1,13 @@
+npm run verify — WY4 (KO-278), 2026-12-03, drzewo robocze na cff8cbc1 + zmiany WY4 (przed commitem); kod wyjścia 0
+Zestawy: 793 passed; testy: 8739 passed; czas testów 224,6 s
+
+> oczko@1.0.3 verify
+> oczko@1.0.3 typecheck
+> oczko@1.0.3 typecheck:testy
+> oczko@1.0.3 lint
+> oczko@1.0.3 jakosc:kontrole
+wszystkie kontrole OK
+> oczko@1.0.3 test
+Test Suites: 793 passed, 793 total
+Tests:       8739 passed, 8739 total
+EXIT=0
