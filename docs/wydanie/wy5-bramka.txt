@@ -1,0 +1,13 @@
+# WY5 bramka — 2026-12-13T20:41:02Z · gałąź claude/wy5-wydanie-1-0-3-2026-12-13 · HEAD 3ba1d9dd
+
+$ node scripts/jakosc/bramka-przypadki-uzycia.mjs recenzja 1261
+Protokół F buildu 1261 przed App Review (67 PU klasy F, katalog z tagu v1.0.2-b1261): zielona
+kod=0
+
+$ POMIN=true node scripts/jakosc/bramka-przypadki-uzycia.mjs bramka   (kontrole 2 i 3 jak testflight.yml; kontrola 1 pomijana lokalnie — wymaga przebiegu "Jakość · iOS" na GitHubie)
+::warning::Kontrola 1: pominięta (pomin_bramke_e2e z powodem w zadaniu bramka — awaria maszyny); kontrole 2 i 3 biegną
+Kontrola 2: katalog spójny z kodem, każdy PU klasy B z testem (P-837): zielona
+Kontrola 3: protokół testu fizycznego buildu 1261 (67 PU klasy F, katalog z tagu v1.0.2-b1261): zielona
+kod=0
+
+Uwaga: kontrola 1 (zestaw PU z przebiegu „Jakość · iOS”) nie biegła lokalnie (POMIN=true) — wymaga przebiegu na GitHubie; w dispatchu (a)/(b) biegnie sama. Kontrole 2 i 3 zielone lokalnie; kontrola 3 czyta protokół 1261 (najwyższy tag v*-b*).
