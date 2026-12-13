@@ -1,0 +1,15 @@
+Kontrola metadanych repo — WY5 (KO-279), 2026-12-13: testy tests/wydanie (co-nowego-1-0-3, metadane-przeklad, asc-metadane, eula-w-opisie i pozostałe); sprawdz-wydanie.mjs nie istnieje (P-510), kontrolę robią testy i walidacja scripts/asc/metadane.mjs (limity, adresy) wywoływana z testów
+PASS iOS tests/wydanie/m1-195-inwentarz-plikow.test.ts
+PASS iOS tests/wydanie/widok-wzoru-podmiana-u12.test.ts
+
+Test Suites: 72 passed, 72 total
+Tests:       1176 passed, 1176 total
+Snapshots:   0 total
+Time:        44.387 s, estimated 46 s
+Ran all test suites matching /tests\/wydanie/i.
+EXIT=0
+
+Lokalizacje „What’s New” 1.0.3 w repo (33), znaki (limit 4000), żadna pusta, żadna ponad limit: pl 1421, cs 1409, sk 1426, hr 1460, sl 1431, uk 1576, ru 1520, hu 1632, ro 1542, de-DE 1639, fr-FR 1744, it 1665, es-ES 1705, es-MX 1659, pt-PT 1551, pt-BR 1573, nl-NL 1637, sv 1462, da 1496, no 1462, fi 1510, tr 1479, el 1712, id 1626, ms 1700, vi 1372, ja 729, ko 802, zh-Hant 565, en-US 1476, en-GB 1476, en-AU 1476, en-CA 1476
+Zapisywane przez asc-metadane: 32 (LOCALE_MAP w scripts/asc/metadane.mjs: sl = null, pomijany do pierwszego podglądu, jak w Treningu L-003).
+Języki interfejsu bez lokalizacji sklepu w repo i w LOCALE_MAP (fakt z plików: src/i18n/slowniki vs scripts/asc/metadane.mjs): bg, et, lt, lv, sr. Czy ASC je obsługuje — nieodczytane [DO USTALENIA].
+sprawdz-i18n --wydanie: błędy 0 (35 języków; w src/app brak zmian względem 3ba1d9dd).

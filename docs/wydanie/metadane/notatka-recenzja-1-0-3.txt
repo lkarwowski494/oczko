@@ -1,29 +1,29 @@
-Purpose: Oczko is a row counter for knitting and crochet. Users keep a pattern next to the counter. No account, no server, no ads.
-Account: none needed. There is no sign-in, so there are no demo credentials.
+Purpose: Oczko is a row counter for knitting and crochet; the pattern sits next to the counter. No account, no server, no ads.
+Account: none needed (no sign-in, so no demo credentials).
 
-How Oczko differs from a plain tally counter: the counter sits next to the user's own pattern (PDF, Word file, scan or saved web page) on one screen, with a marker on the current row. Every change goes into a history with its time, and a burst of stray taps can be undone with one tap. Everything works without an account, and data stays on the device.
+How Oczko differs from a plain tally counter: the counter sits next to the user's own pattern (PDF, Word file, scan or saved web page) on one screen, with a marker on the current row. Every change goes into a timed history; stray taps can be undone at once.
 
 Main flow
-1. Open the app: it starts on "Today" with the current project card. Tap "+1" on the card (on a fresh install the card is titled "First counter"): the row count goes up with a vibration. Tap "Continue" ("Open counter" on a fresh install) to open the counter, where "+1 row" does the same, "−1" takes one back and "History" lists every change with its time.
-2. Projects: "New project" (name, optional parts). To add a pattern, open the project and tap "Add pattern" below its patterns (the "Add pattern" tile on "Today" leads there too), then "Choose file (PDF or Word)", "Scan pages" (camera) or "Web page link…".
-3. Open the pattern: tap and hold on a line to mark the current row; "Highlighter" draws with a finger (iPad: Apple Pencil).
-4. Share to Oczko: in Safari, Files or Photos tap Share, then Oczko, then pick a project.
-5. Settings (the gear icon at the top of "Today"): "Export all data", "Import a backup", "Delete all data", "Report a problem" (shows a preview, the user sends it through the share sheet).
+1. Open the app: it starts on "Today" with the current project card. Tap "+1" on the card (fresh install: card "First counter"): the row count goes up with a vibration. "Continue" ("Open counter" on a fresh install) opens the counter: "+1 row" does the same, "−1" takes one back, "History" lists every change.
+2. Projects: "New project" (name, optional parts). To add a pattern, open the project, tap "Add pattern" below its patterns (the "Add pattern" tile on "Today" leads there too), then "Choose file (PDF or Word)", "Scan pages" (camera) or "Web page link…".
+3. Open the pattern: tap and hold a line to mark the current row; "Highlighter" draws with a finger (iPad: Apple Pencil).
+4. Share to Oczko: Share in Safari, Files or Photos, then Oczko, then a project.
+5. Settings (gear icon on "Today"): "Export all data", "Import a backup", "Delete all data", "Report a problem" (preview, sent through the share sheet).
 
-New in this version (1.0.3): (1) Counter ••• > "Counter settings" > "Target stitch count" (stitch counters, optional): counter shows "48 / 64", "Count matches" at the target or "2 stitches too many" above it; stored on the device. (2) Pattern > "Highlighter": a slightly crooked stroke becomes a straight band on lift; scribbles stay. (3) A first-opened pattern fits the width of the pattern area (iPad: beside the counter); saved zoom kept. (4) Word patterns no longer end with an empty last page.
+New in this version (1.0.3 also carries 1.0.2, which was not submitted separately). From 1.0.3: (1) Counter ••• > "Counter settings" > "Target stitch count" (stitch counters, optional): shows "48 / 64", then "Count matches" or "2 stitches too many"; stored on the device. (2) "Highlighter": a slightly crooked stroke becomes a straight band on lift; scribbles stay. (3) A pattern opened for the first time fits the width of its area (iPad: beside the counter); saved zoom kept. (4) Word patterns no longer end with an empty last page. From 1.0.2: (5) Lock Screen, Dynamic Island: "−1" next to "+1". (6) "Counter settings" > "Step" "+2": one tap adds two rows (also Lock Screen, Watch). (7) Same sheet, "Nudge me if I forget +1" (off by default): one vibration and a highlighted "+1" after the set time. (8) "Oczko Pro" > "Redeem code": system offer-code sheet. (9) Counter ••• > "Remove from Lock Screen". (10) New counters default to "The row I’m on"; old unchanged.
 
 In-App Purchases (on "Today" tap the gear icon for Settings, then "Oczko Pro")
-- Free use is limited to 5 crafting days per calendar month. A crafting day starts with the first row counted that day. Work in progress is never interrupted.
+- Free use: 5 crafting days per calendar month; a crafting day starts with the first row counted that day. Work in progress is never interrupted.
 - "Oczko Pro" removes the limit: Monthly and Yearly auto-renewing subscriptions, and a Lifetime non-consumable. Subscriptions have no introductory offer.
-- "Restore purchases" is on the same screen; "Manage subscription" appears there after subscribing. You can buy without waiting for the limit.
-- The app is actively developed and updated regularly; users who prefer not to subscribe can choose the one-time Lifetime unlock instead.
+- "Restore purchases" is on the same screen; "Manage subscription" appears after subscribing. Buying needs no limit reached.
+- The app is updated regularly; the one-time Lifetime unlock is the alternative to subscribing.
 
 Non-obvious features
-- Camera: used only when the user taps to take a photo of a pattern, project or yarn label. The permission text explains this.
-- Lock Screen / Dynamic Island: a Live Activity shows the active counter with +1 and −1 buttons while the user counts.
-- The iCloud (CloudKit) entitlement is used only by optional iCloud sync with the user's own private iCloud database. In this build the iCloud sync switch is hidden (it will be enabled in an update after device testing), so the app does not use the network for sync and declares no background modes. The app shows no push alerts and does not ask for notification permission.
-- Apple Watch app: shows the same counter; optional.
-- "Add pattern" > "Web page link…": the app loads the address the user enters in an off-screen web view, once, without cookies, and saves the page as a PDF pattern. Any address can be entered, so the age rating answers Unrestricted Web Access: Yes (16+).
+- Camera: only when the user taps to photograph a pattern, project or yarn label; the permission text explains it.
+- Lock Screen / Dynamic Island: a Live Activity shows the active counter with +1 and −1 buttons while counting.
+- iCloud (CloudKit) entitlement: only for optional sync with the user's own private iCloud database. In this build the sync switch is hidden (enabled in a later update after device testing), so there is no sync traffic and no background modes. No push alerts; no notification permission is requested.
+- Apple Watch app: the same counter; optional.
+- "Add pattern" > "Web page link…": loads the entered address once in an off-screen web view, without cookies, and saves the page as a PDF pattern. Any address can be entered, so the age rating answers Unrestricted Web Access: Yes (16+).
 
 Data
-Nothing is sent to the developer. Data stays on the device unless the user turns on iCloud sync or exports a backup. When the user shares a web page link, Oczko downloads that page once to save it as a pattern. App Privacy: Data Not Collected. No tracking.
+Nothing is sent to the developer. Data stays on the device unless the user turns on iCloud sync or exports a backup. App Privacy: Data Not Collected. No tracking.
