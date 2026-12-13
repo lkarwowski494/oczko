@@ -366,3 +366,9 @@ Przebieg diagnostyczny skończony; odczyt paneli i klasyfikacja dwóch scenarius
 
 ## KO-278 (03.12.2026 07:45, M9) — WY4: przygotowanie wydania 1.0.3 (rola 10 z JAK-19)
 Jak WY3+JQ1 w 1.0.2, w jednej sesji sonnet (zakres mniejszy). Przygotowanie bez wysyłki; build dopiero po zgodzie właściciela. Ryzyko jawne: protokół F 1261 pusty → bramka przypadków zablokuje build 1.0.3 (do decyzji właściciela).
+
+## KO-279 (13.12.2026 20:40, właściciel) — jedno wydanie 1.0.3; protokół 1261 zastąpiony testem F 1281
+Słowa właściciela: „Jedno 1.0.3, protokół 1261 zastąpiony testem 1281, wznów koordynację” (opcja C z `docs/wydanie/lista-1-0-3.md` §1, rekomendacja koordynatora i roli 10). 1.0.2 (1261) nie idzie do App Review; 67 pozycji 1261 = `pominięte` z uzasadnieniem słowami właściciela (zasada 22, bez zmiany skryptu bramki); blok 1.0.2 w teście F 1281 obowiązkowy. Odrzucone: A (dwa testy, dwie recenzje), B (zmiana kodu bramki, niesprawdzone 1.0.2). Wstrzymanie KO-271 zdjęte.
+
+## KO-280 (13.12.2026 20:45, M9) — WY5: domknięcie kandydata 1.0.3 wg KO-279
+Jak WY4 (rola 10 build, sonnet, pułap 6 USD): wpisy 1261, P-1239 w `docs/decyzje.md`, blok 1.0.2 w 1281, What's New z funkcjami 1.0.2, lista-1-0-3. Alternatywa: koordynator sam wpisuje 1261 (szybciej o ~10 min) — odrzucona: What's New w 30 lokalizacjach to praca roli 10 (zasada roli 1), a oba kroki dają jeden commit i jedną bramkę iOS.
