@@ -7,6 +7,7 @@ import { Tabs } from 'expo-router';
 import { SymbolSf, type NazwaSymbolu } from '../../src/ekrany/SymbolSf';
 import { MAX_SKALA_KAPSULY, ROZMIAR_SYMBOLU, typografiaDzianiny, useKolory } from '../../src/ekrany/motyw';
 import { useAplikacja } from '../../src/kompozycja/Kontekst';
+import { DostawcaWizytyProsby, useOznaczPrzelaczeniePalcem } from '../../src/ekrany/ProsbaWizyty';
 import type { Klucz } from '../../src/i18n/typy';
 
 // Symbole z design-spec.md:48 (P-577): Dziś sun.max (z pary calendar.day.timeline.left / sun.max, [DO USTALENIA] okiem na urządzeniu), Projekty square.stack,
@@ -18,8 +19,16 @@ const ZAKLADKI: { trasa: string; klucz: Klucz; symbol: NazwaSymbolu; testID: str
   { trasa: 'dni', klucz: 'zakladki.historia', symbol: 'calendar', testID: 'nav-historia' },
 ];
 
+// Zakładki, na których może paść drugi moment prośby o ocenę (1.0.4, P-1250): trasa → ekran wizyty.
+const EKRAN_PROSBY: Record<string, 'projekty' | 'historia'> = { projekty: 'projekty', dni: 'historia' };
+
 export default function Zakladki(): React.ReactElement {
+  return <DostawcaWizytyProsby><PasekZakladek /></DostawcaWizytyProsby>;
+}
+
+function PasekZakladek(): React.ReactElement {
   const k = useKolory();
+  const oznaczPalcem = useOznaczPrzelaczeniePalcem();
   const { kontener } = useAplikacja();
   const t = kontener.j.t;
   return (
@@ -34,7 +43,10 @@ export default function Zakladki(): React.ReactElement {
       tabBarAllowFontScaling: true,
     }}>
       {ZAKLADKI.map((z) => (
-        <Tabs.Screen key={z.trasa} name={z.trasa} options={{
+        <Tabs.Screen key={z.trasa} name={z.trasa}
+          // Świadome przełączenie palcem na Projekty albo Historię (nie dotknięcie już aktywnej zakładki) uzbraja „wejście” drugiego momentu prośby o ocenę (P-1250).
+          listeners={({ navigation }) => ({ tabPress: () => { const e = EKRAN_PROSBY[z.trasa]; if (e && !navigation.isFocused()) oznaczPalcem(e); } })}
+          options={{
           title: t(z.klucz),
           tabBarAccessibilityLabel: t(z.klucz),
           tabBarButtonTestID: z.testID,

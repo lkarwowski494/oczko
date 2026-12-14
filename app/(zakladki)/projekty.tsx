@@ -5,6 +5,7 @@ import { ActionSheetIOS } from 'react-native';
 import { useFocusEffect, useIsFocused, useRouter } from 'expo-router';
 import { ListaProjektow, type StanListyProjektow } from '../../src/ekrany/ListaProjektow';
 import { StanWczytywania } from '../../src/ekrany/StanWczytywania';
+import { useOknoUczciweZasady, useProsbaEkranu } from '../../src/ekrany/ProsbaWizyty';
 import { useAplikacja } from '../../src/kompozycja/Kontekst';
 import { Bezpieczny } from '../../src/kompozycja/Bezpieczny';
 import { projektyDoSkrzynki, stanListy } from '../../src/kompozycja/projekty';
@@ -27,6 +28,9 @@ export default function EkranProjektow(): React.ReactElement {
   const [widok, ustawWidok] = useState<WidokProjektow | null>(null);
   const [blad, ustawBlad] = useState(false); // E2-137-A1: odczyt się nie udał (wyjątek albo wynik „nie ok”) — do pierwszych danych ekran pokazuje błąd z ponowieniem, nie pustą planszę
   const [zapytanie, ustawZapytanie] = useState('');
+  // Drugi moment prośby o ocenę (P-1250): stan typowy = co najmniej jeden projekt; wejścia, wyjścia i okna zgłasza wizyta (src/ekrany/ProsbaWizyty.tsx).
+  const zglosProsbie = useProsbaEkranu('projekty', !widok ? (blad ? 'blad' : 'ladowanie') : widok.wToku.length + widok.ukonczone.length === 0 ? 'pusty' : 'typowy');
+  const oknoUczciweZasady = useOknoUczciweZasady();
   const wczytaj = useCallback(async (zywy: () => boolean): Promise<void> => {
     const w = await widokProjektow(kontener.z).catch(() => null);
     if (!zywy()) return;
@@ -41,10 +45,10 @@ export default function EkranProjektow(): React.ReactElement {
   useEffect(() => {
     let zywy = true;
     void pokazacOknoUczciweZasady(kontener.z, { poziom: kontener.dostep.stan().poziom, ekran: 'projekty' }).then((o) => {
-      if (zywy && o.ok && o.wartosc) router.push('/uczciwe-zasady');
+      if (zywy && o.ok && o.wartosc) { oknoUczciweZasady(); router.push('/uczciwe-zasady'); } // okno w wizycie wyklucza prośbę do jej końca (P-1251)
     });
     return () => { zywy = false; };
-  }, [kontener, router]);
+  }, [kontener, router, oknoUczciweZasady]);
   if (!widok) {
     return (
       <Bezpieczny>
@@ -59,6 +63,7 @@ export default function EkranProjektow(): React.ReactElement {
     const nazwa = [...stan.wToku, ...stan.ukonczone].find((x) => x.id === id)?.nazwa;
     if (nazwa === undefined) return;
     const t = kontener.j.t;
+    zglosProsbie('menu'); // arkusz systemowy anuluje opóźnioną prośbę
     const d = dzienLokalny(ch.ms, ch.strefa);
     const doDnia = d.ok ? krotkaData(dodajDni(d.wartosc, KOSZ_DNI), kontener.j.jezyk()) : '';
     ActionSheetIOS.showActionSheetWithOptions({ title: t('usun.tytul', { nazwa }), message: t('usun.projekt_opis', { data: doDnia }),
@@ -88,7 +93,7 @@ export default function EkranProjektow(): React.ReactElement {
         naMenuWiersza={menuWiersza}
       />
       {/* Partia 6 (R2, scenariusz 52): arkusz „N patterns to add” nad listą — zlecenia ze skrzynki bez projektu; nie nad licznikiem (P-046). */}
-      <SkrzynkaNaEkranie wz={kontener.wzor.k} t={kontener.j.t} aktywny={naWierzchu} projekty={() => projektyDoSkrzynki(kontener.z, kontener.j)}
+      <SkrzynkaNaEkranie wz={kontener.wzor.k} t={kontener.j.t} aktywny={naWierzchu} naZdarzenie={zglosProsbie} projekty={() => projektyDoSkrzynki(kontener.z, kontener.j)}
         naPoWyborze={() => void widokProjektow(kontener.z).then((w) => { if (w.ok) ustawWidok(w.wartosc); })} />
     </Bezpieczny>
   );

@@ -11,7 +11,7 @@ import type { StanSkrzynki } from './wzor';
 
 export type ZrodloSkrzynki = { stan(): StanSkrzynki; naZmiane(f: () => void): () => void; wybierzProjekt(id: string | null): Promise<Wynik<number>>; nieTeraz(): void; potwierdzBlad(id: string): Promise<unknown> };
 
-export function SkrzynkaNaEkranie(p: { wz: ZrodloSkrzynki; t: Tlumacz; aktywny?: boolean; projekty(): Promise<{ id: string; nazwa: string; film?: boolean }[]>; naPoWyborze(): void }): React.ReactElement | null {
+export function SkrzynkaNaEkranie(p: { wz: ZrodloSkrzynki; t: Tlumacz; aktywny?: boolean; naZdarzenie?(z: 'arkusz' | 'alert'): void; projekty(): Promise<{ id: string; nazwa: string; film?: boolean }[]>; naPoWyborze(): void }): React.ReactElement | null {
   const { wz, t } = p;
   const aktywny = p.aktywny ?? true; // trasa pod inną w stosie (np. lista pod projektem): bez arkusza i alertu — jeden naraz
   const [stan, ustawStan] = useState(wz.stan());
@@ -25,8 +25,10 @@ export function SkrzynkaNaEkranie(p: { wz: ZrodloSkrzynki; t: Tlumacz; aktywny?:
     return () => { zywy = false; };
   }, [czeka]); // eslint-disable-line react-hooks/exhaustive-deps -- lista przy pojawieniu się pozycji
   const blad = aktywny ? stan.bledy[0] : undefined;
+  useEffect(() => { if (czeka) p.naZdarzenie?.('arkusz'); }, [czeka]); // eslint-disable-line react-hooks/exhaustive-deps -- 1.0.4: arkusz nad listą anuluje opóźnioną prośbę o ocenę (P-1250)
   useEffect(() => { // błąd pozycji: alert z przyczyną, po „OK” pozycja znika ze skrzynki (R2)
     if (!blad) return;
+    p.naZdarzenie?.('alert');
     const przyczyna = blad.powod === 'uszkodzony' ? t('skrzynka.uszkodzony') : alertImportu(blad.powod, blad.zlecenie.nazwa, t)?.opis ?? '';
     Alert.alert(t('skrzynka.nie_dodano', { plik: blad.zlecenie.nazwa }), przyczyna, [{ text: t('wspolne.ok'), onPress: () => void wz.potwierdzBlad(blad.zlecenie.id) }]);
   }, [blad, t, wz]);

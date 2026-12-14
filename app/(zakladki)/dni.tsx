@@ -4,6 +4,7 @@ import React, { useCallback, useState } from 'react';
 import { useFocusEffect, useRouter } from 'expo-router';
 import { HistoriaDni, type StanHistorii } from '../../src/ekrany/HistoriaDni';
 import { StanWczytywania } from '../../src/ekrany/StanWczytywania';
+import { useProsbaEkranu } from '../../src/ekrany/ProsbaWizyty';
 import { useAplikacja } from '../../src/kompozycja/Kontekst';
 import { Bezpieczny } from '../../src/kompozycja/Bezpieczny';
 import { stanHistorii } from '../../src/kompozycja/historia';
@@ -21,6 +22,8 @@ export default function EkranHistoriiDni(): React.ReactElement {
   const [wybor, ustawWybor] = useState({ miesiac: dzis.slice(0, 7), dzien: dzis });
   const [stan, ustaw] = useState<StanHistorii | null>(null);
   const [blad, ustawBlad] = useState(false); // M1-007: odczyt `{ ok: false }` albo wyjątek → błąd z „Try again”, nie pusta plansza
+  // Drugi moment prośby o ocenę (P-1250): stan typowy = miesiąc, w którym widać co najmniej jeden dzień z robótką; przewijanie i zmiana miesiąca nie anulują.
+  useProsbaEkranu('historia', !stan ? (blad ? 'blad' : 'ladowanie') : stan.pierwsze || !stan.komorki.some((c) => c.robotka) ? 'pusty' : 'typowy');
   const wczytaj = useCallback(async () => {
     const w = await widokHistorii(kontener.z, wybor).catch(() => null);
     if (!w?.ok) { ustawBlad(true); return; }
