@@ -1,0 +1,10 @@
+# WY6: bramka przypadków użycia (2026-12-14)
+$ node scripts/jakosc/bramka-przypadki-uzycia.mjs recenzja 1281
+Protokół F buildu 1281 przed App Review (70 PU klasy F, katalog z tagu v1.0.3-b1281): zielona
+kod=0
+
+$ POMIN=true node scripts/jakosc/bramka-przypadki-uzycia.mjs bramka
+::warning::Kontrola 1: pominięta (pomin_bramke_e2e z powodem w zadaniu bramka — awaria maszyny); kontrole 2 i 3 biegną
+Kontrola 2: katalog spójny z kodem, każdy PU klasy B z testem (P-837): zielona
+Kontrola 3: protokół testu fizycznego buildu 1281 (70 PU klasy F, katalog z tagu v1.0.3-b1281): zielona
+kod=0
