@@ -1,13 +1,17 @@
 // Prośba o ocenę w sklepie (P-150 E2-1a, P-156): bramka `czyProsicOOcene` — czysta funkcja, bez I/O (ARCH-03).
-// Kontrakt: docs/architektura/moduly.md „Prośba o ocenę”; wyrocznia: docs/architektura/wektory-prosby-o-ocene.json (PO-01–PO-11).
-// Typy: rola 05 (fix-5, P-156 Q2a); funkcja: 08 partia 4 (NZ-05-F5-08, P-160).
+// Kontrakt: docs/architektura/moduly.md „Prośba o ocenę”; wyrocznia: docs/architektura/wektory-prosby-o-ocene.json (PO-01–PO-11 w `wektory`; PO-12–PO-27 w `wektory_drugi_moment`, 1.0.4).
+// Typy: rola 05 (fix-5, P-156 Q2a; AR5, P-1253: drugi moment); funkcja: 08 partia 4 (NZ-05-F5-08, P-160); gałąź drugiego momentu: 08 (1.0.4).
 // Test (przeniesiony przez 08 w partii 4): tests/domena/prosba-o-ocene.test.ts.
 import { ODSTEP_PROSBY_DNI, PROSB_NA_WERSJE } from '../konfiguracja';
 
-/** Chwila, w której przypadek użycia pyta bramkę; `true` możliwe tylko przy 'zamknieto_karte_ukonczenia' (BR-DAN-012, P-150). */
+/**
+ * Chwila, w której przypadek użycia pyta bramkę; `true` możliwe tylko przy 'zamknieto_karte_ukonczenia' (BR-DAN-012, P-150)
+ * i 'wejscie_na_spokojny_ekran' (drugi moment, P-1246; 1.0.4: dodatkowo próg dni z robótką, `PROG_DNI_PROSBY`).
+ */
 export type ZdarzenieProsby =
   | 'start'
   | 'zamknieto_karte_ukonczenia'
+  | 'wejscie_na_spokojny_ekran'
   | 'plus'
   | 'minus'
   | 'komunikat_limitu'
@@ -24,6 +28,12 @@ export interface WejscieProsby {
   ostatniaProsba?: unknown;  // odczyt klucza bez walidacji: brak albo zły kształt = jak brak prośby (PO-11)
   dzis: string;              // Zegar.teraz().dzien, RRRR-MM-DD
   dostepna: boolean;         // StoreReview.isAvailableAsync(); false w TestFlight (PO-08)
+  // Pola drugiego momentu (1.0.4, P-1253). Dla 'zamknieto_karte_ukonczenia' nie wpływają na wynik (PO-21, PO-22); dla 'wejscie_na_spokojny_ekran'
+  // brak albo zły kształt któregokolwiek = false (wątpliwość → nie prosimy, PO-17). Opcjonalne w typie, by moment 1 i istniejące wywołania nie wymagały zmian.
+  dniZRobotka?: unknown;           // liczba różnych dni z robótką łącznie z dziś (całkowita ≥ PROG_DNI_PROSBY); repozytorium może ją obciąć do progu (P-1254)
+  ostatniDzienZRobotka?: unknown;  // najpóźniejszy dzień z robótką RRRR-MM-DD z całej historii; musi równać się `dzis` (PO-14, PO-15)
+  limitWyczerpany?: boolean;       // `mozeZaczacDzien(...).limitZawczasu` (limit.ts, P-1255); true = nie prosimy (PO-18)
+  inneOkno?: boolean;              // w tym wejściu pokazuje się okno „Uczciwe zasady” (PO-19); true = nie prosimy
 }
 
 export type CzyProsicOOcene = (w: WejscieProsby) => boolean;

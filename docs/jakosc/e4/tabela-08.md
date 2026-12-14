@@ -548,6 +548,7 @@ Wygenerowano: `node docs/jakosc/narzedzia/tabela-08.mjs --wynik docs/jakosc/e4/t
 | 9 ? | `tests/adaptery/xctest-krok-minus-1-0-2.test.ts` | zielony (główny zestaw) | 3 | — | `src/przypadki-uzycia/ekran-blokady` | — |
 | 9 ? | `tests/adaptery/zdjecia.test.ts` | zielony (główny zestaw) | 4 | P-191, P-218 | `src/konfiguracja`<br>`src/platforma/zdjecia` | — |
 | 9 ? | `tests/adaptery/zm33-zm34-swift.test.ts` | zielony (główny zestaw) | 5 | — | `src/domena/miejsce` | — |
+| 9 ? | `tests/akceptacja/domena/prosba-o-ocene-drugi-moment.test.ts` | oczekuje | 5 | BR-DAN-012 | `src/domena/ocena`<br>`src/domena/zaslepka`<br>`src/konfiguracja` | — |
 | 9 ? | `tests/domena/co-dalej.test.ts` | zielony (główny zestaw) | 5 | RD-13 | `src/domena/co-dalej` | — |
 | 9 ? | `tests/domena/icloud/icloud-odwzorowanie.test.ts` | zielony (główny zestaw) | 11 | P-221, P-274 | `src/domena/icloud/kontrakt`<br>`src/domena/icloud/odwzorowanie` | — |
 | 9 ? | `tests/domena/icloud/wektory-swift.test.ts` | zielony (główny zestaw) | 3 | — | `src/domena/icloud/kontrakt`<br>`src/domena/icloud/odwzorowanie`<br>`src/domena/porty` | Z07-22 |
@@ -573,4 +574,4 @@ Wygenerowano: `node docs/jakosc/narzedzia/tabela-08.mjs --wynik docs/jakosc/e4/t
 | 9 ? | `tests/domena/zm27-aktywnosc.test.ts` | zielony (główny zestaw) | 3 | — | `src/konfiguracja` | — |
 | 9 ? | `tests/domena/zm30-stan-celu.test.ts` | zielony (główny zestaw) | 5 | — | `src/przypadki-uzycia/licznik` | Z07-22 |
 
-Razem plików testów: 569; zależnych od poprawek: 354.
+Razem plików testów: 570; zależnych od poprawek: 354.

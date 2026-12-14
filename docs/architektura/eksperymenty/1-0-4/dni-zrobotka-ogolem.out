@@ -1,0 +1,35 @@
+równoważność: 200 losowych baz × 3 wartości „najwyżej” — niezgodności: 0
+sqlite 3.54.1, node v22.23.5, zdarzeń 150000, dni 1000
+pełne count + max po historii: p50 101.1 ms, p95 110.7 ms; wynik [{"n":1000,"ostatni":"2026-09-26"}]
+  plan: CO-ROUTINE (subquery-3)
+  plan: MERGE (UNION)
+  plan: LEFT
+  plan: SCAN z USING INDEX zdarzenie_dzien
+  plan: LIST SUBQUERY 1
+  plan: SCAN c
+  plan: SCAN j VIRTUAL TABLE INDEX 1:
+  plan: CREATE BLOOM FILTER
+  plan: SEARCH l USING INDEX sqlite_autoindex_licznik_1 (id=?)
+  plan: RIGHT
+  plan: SCAN s USING INDEX sesja_dzien
+  plan: SCAN (subquery-3)
+ograniczone (GROUP BY … LIMIT, najwyżej 3): p50 7.4 ms, p95 11.0 ms; wynik [{"dzien":"2026-09-26"},{"dzien":"2026-09-25"},{"dzien":"2026-09-24"}]
+  plan: CO-ROUTINE (subquery-5)
+  plan: MERGE (UNION)
+  plan: LEFT
+  plan: CO-ROUTINE (subquery-2)
+  plan: SCAN z USING INDEX zdarzenie_dzien
+  plan: LIST SUBQUERY 1
+  plan: SCAN c
+  plan: SCAN j VIRTUAL TABLE INDEX 1:
+  plan: CREATE BLOOM FILTER
+  plan: SEARCH l USING INDEX sqlite_autoindex_licznik_1 (id=?)
+  plan: SCAN (subquery-2)
+  plan: USE TEMP B-TREE FOR ORDER BY
+  plan: RIGHT
+  plan: CO-ROUTINE (subquery-4)
+  plan: SCAN s USING INDEX sesja_dzien
+  plan: SCAN (subquery-4)
+  plan: USE TEMP B-TREE FOR ORDER BY
+  plan: SCAN (subquery-5)
+  plan: USE TEMP B-TREE FOR ORDER BY
