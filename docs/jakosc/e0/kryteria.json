@@ -321,7 +321,7 @@
   "wyrocznia": "S-39; OG-15",
   "poziom_sugerowany": "ekran-RNTL",
   "uwagi": "mock requestReview: 1 wywołanie po zamknięciu karty; czy system pokaże: poza kontrolą. Chwila prośby: OP-33 otwarte (docs/brd/README.md:123)",
-  "plik": "docs/brd/wymagania-dane.md:201",
+  "plik": "docs/brd/wymagania-dane.md:202",
   "rodzaj": "BR"
  },
  {
@@ -334,7 +334,7 @@
   "wyrocznia": "brak",
   "poziom_sugerowany": "ekran-RNTL",
   "uwagi": "0 wywołań w wymienionych czynnościach",
-  "plik": "docs/brd/wymagania-dane.md:205",
+  "plik": "docs/brd/wymagania-dane.md:206",
   "rodzaj": "BR"
  },
  {
@@ -347,7 +347,7 @@
   "wyrocznia": "S-39",
   "poziom_sugerowany": "ekran-RNTL",
   "uwagi": "mock Linking: URL z action=write-review",
-  "plik": "docs/brd/wymagania-dane.md:209",
+  "plik": "docs/brd/wymagania-dane.md:210",
   "rodzaj": "BR"
  },
  {
@@ -360,7 +360,7 @@
   "wyrocznia": "W-02",
   "poziom_sugerowany": "domena-Node",
   "uwagi": "logika dostępu w Node; realna reinstalacja: TestFlight (docs/monetyzacja.md:586)",
-  "plik": "docs/brd/wymagania-dane.md:223",
+  "plik": "docs/brd/wymagania-dane.md:280",
   "rodzaj": "BR"
  },
  {
@@ -373,7 +373,7 @@
   "wyrocznia": "W-03, W-18; L-10 (L-13 opisowy, docs/monetyzacja.md:156)",
   "poziom_sugerowany": "domena-Node",
   "uwagi": "L-13 nie ma wektora w wektory-limitu.json (opis pliku: poza funkcją)",
-  "plik": "docs/brd/wymagania-dane.md:227",
+  "plik": "docs/brd/wymagania-dane.md:284",
   "rodzaj": "BR"
  },
  {
@@ -386,7 +386,7 @@
   "wyrocznia": "W-09; KP-08",
   "poziom_sugerowany": "domena-Node",
   "uwagi": "TestFlight (docs/monetyzacja.md:588)",
-  "plik": "docs/brd/wymagania-dane.md:231",
+  "plik": "docs/brd/wymagania-dane.md:288",
   "rodzaj": "BR"
  },
  {
@@ -399,7 +399,7 @@
   "wyrocznia": "L-10, L-18; OP-22",
   "poziom_sugerowany": "tylko-urządzenie",
   "uwagi": "odczyt Pro na zegarku: ADR-0009; brak wektora W dla zegarka",
-  "plik": "docs/brd/wymagania-dane.md:235",
+  "plik": "docs/brd/wymagania-dane.md:292",
   "rodzaj": "BR"
  },
  {
@@ -412,7 +412,7 @@
   "wyrocznia": "W-10",
   "poziom_sugerowany": "tylko-urządzenie",
   "uwagi": "Family Sharing tylko TestFlight (docs/monetyzacja.md:591)",
-  "plik": "docs/brd/wymagania-dane.md:239",
+  "plik": "docs/brd/wymagania-dane.md:296",
   "rodzaj": "BR"
  },
  {
@@ -425,7 +425,7 @@
   "wyrocznia": "W-14; KP-02",
   "poziom_sugerowany": "domena-Node",
   "uwagi": "realne odebranie: TestFlight",
-  "plik": "docs/brd/wymagania-dane.md:243",
+  "plik": "docs/brd/wymagania-dane.md:300",
   "rodzaj": "BR"
  },
  {
@@ -438,7 +438,7 @@
   "wyrocznia": "NFR-PRY-001; KP-11",
   "poziom_sugerowany": "dane-node:sqlite",
   "uwagi": "przegląd zależności (lista SDK) + szpieg sieci w testach; etykieta App Privacy: rola 10",
-  "plik": "docs/brd/wymagania-dane.md:252",
+  "plik": "docs/brd/wymagania-dane.md:309",
   "rodzaj": "BR"
  },
  {
@@ -451,7 +451,7 @@
   "wyrocznia": "W-15/W-17; KP-01",
   "poziom_sugerowany": "domena-Node",
   "uwagi": "",
-  "plik": "docs/brd/wymagania-dane.md:261",
+  "plik": "docs/brd/wymagania-dane.md:318",
   "rodzaj": "BR"
  },
  {
@@ -464,7 +464,7 @@
   "wyrocznia": "KP-01 (LIMIT_DNI ≥ poprzednie wydanie)",
   "poziom_sugerowany": "domena-Node",
   "uwagi": "kontrola przed wydaniem: porównanie LIMIT_DNI i listy „zawsze działa” z poprzednim tagiem",
-  "plik": "docs/brd/wymagania-dane.md:265",
+  "plik": "docs/brd/wymagania-dane.md:322",
   "rodzaj": "BR"
  },
  {
@@ -477,7 +477,7 @@
   "wyrocznia": "KP-04",
   "poziom_sugerowany": "ekran-RNTL",
   "uwagi": "",
-  "plik": "docs/brd/wymagania-dane.md:274",
+  "plik": "docs/brd/wymagania-dane.md:331",
   "rodzaj": "BR"
  },
  {
@@ -490,7 +490,7 @@
   "wyrocznia": "L-01",
   "poziom_sugerowany": "domena-Node",
   "uwagi": "",
-  "plik": "docs/brd/wymagania-dane.md:301",
+  "plik": "docs/brd/wymagania-dane.md:358",
   "rodzaj": "BR"
  },
  {
@@ -503,7 +503,7 @@
   "wyrocznia": "L-02",
   "poziom_sugerowany": "domena-Node",
   "uwagi": "",
-  "plik": "docs/brd/wymagania-dane.md:305",
+  "plik": "docs/brd/wymagania-dane.md:362",
   "rodzaj": "BR"
  },
  {
@@ -516,7 +516,7 @@
   "wyrocznia": "L-04, L-04b",
   "poziom_sugerowany": "domena-Node",
   "uwagi": "",
-  "plik": "docs/brd/wymagania-dane.md:309",
+  "plik": "docs/brd/wymagania-dane.md:366",
   "rodzaj": "BR"
  },
  {
@@ -529,7 +529,7 @@
   "wyrocznia": "L-03; Z-02",
   "poziom_sugerowany": "domena-Node",
   "uwagi": "",
-  "plik": "docs/brd/wymagania-dane.md:314",
+  "plik": "docs/brd/wymagania-dane.md:371",
   "rodzaj": "BR"
  },
  {
@@ -542,7 +542,7 @@
   "wyrocznia": "L-08; S-06",
   "poziom_sugerowany": "domena-Node",
   "uwagi": "",
-  "plik": "docs/brd/wymagania-dane.md:318",
+  "plik": "docs/brd/wymagania-dane.md:375",
   "rodzaj": "BR"
  },
  {
@@ -555,7 +555,7 @@
   "wyrocznia": "L-06",
   "poziom_sugerowany": "domena-Node",
   "uwagi": "",
-  "plik": "docs/brd/wymagania-dane.md:322",
+  "plik": "docs/brd/wymagania-dane.md:379",
   "rodzaj": "BR"
  },
  {
@@ -568,7 +568,7 @@
   "wyrocznia": "S-09 (L-07 opisowy)",
   "poziom_sugerowany": "domena-Node",
   "uwagi": "L-07 nie ma wektora startDnia; pokrywa S-09 + test „kalkulator nie woła strażnika”",
-  "plik": "docs/brd/wymagania-dane.md:326",
+  "plik": "docs/brd/wymagania-dane.md:383",
   "rodzaj": "BR"
  },
  {
@@ -581,7 +581,7 @@
   "wyrocznia": "L-05",
   "poziom_sugerowany": "domena-Node",
   "uwagi": "",
-  "plik": "docs/brd/wymagania-dane.md:330",
+  "plik": "docs/brd/wymagania-dane.md:387",
   "rodzaj": "BR"
  },
  {
@@ -594,7 +594,7 @@
   "wyrocznia": "L-10",
   "poziom_sugerowany": "domena-Node",
   "uwagi": "",
-  "plik": "docs/brd/wymagania-dane.md:334",
+  "plik": "docs/brd/wymagania-dane.md:391",
   "rodzaj": "BR"
  },
  {
@@ -607,7 +607,7 @@
   "wyrocznia": "L-11",
   "poziom_sugerowany": "domena-Node",
   "uwagi": "",
-  "plik": "docs/brd/wymagania-dane.md:338",
+  "plik": "docs/brd/wymagania-dane.md:395",
   "rodzaj": "BR"
  },
  {
@@ -620,7 +620,7 @@
   "wyrocznia": "S-02",
   "poziom_sugerowany": "domena-Node",
   "uwagi": "",
-  "plik": "docs/brd/wymagania-dane.md:342",
+  "plik": "docs/brd/wymagania-dane.md:399",
   "rodzaj": "BR"
  },
  {
@@ -633,7 +633,7 @@
   "wyrocznia": "S-07, S-08",
   "poziom_sugerowany": "domena-Node",
   "uwagi": "",
-  "plik": "docs/brd/wymagania-dane.md:346",
+  "plik": "docs/brd/wymagania-dane.md:403",
   "rodzaj": "BR"
  },
  {
@@ -646,7 +646,7 @@
   "wyrocznia": "L-18",
   "poziom_sugerowany": "domena-Node",
   "uwagi": "reguła w Node; UI zegarka E2E para symulatorów albo urządzenie",
-  "plik": "docs/brd/wymagania-dane.md:350",
+  "plik": "docs/brd/wymagania-dane.md:407",
   "rodzaj": "BR"
  },
  {
@@ -659,7 +659,7 @@
   "wyrocznia": "L-16, L-17; KP-15",
   "poziom_sugerowany": "domena-Node",
   "uwagi": "",
-  "plik": "docs/brd/wymagania-dane.md:354",
+  "plik": "docs/brd/wymagania-dane.md:411",
   "rodzaj": "BR"
  },
  {
@@ -672,7 +672,7 @@
   "wyrocznia": "L-15",
   "poziom_sugerowany": "domena-Node",
   "uwagi": "",
-  "plik": "docs/brd/wymagania-dane.md:358",
+  "plik": "docs/brd/wymagania-dane.md:415",
   "rodzaj": "BR"
  },
  {
@@ -685,7 +685,7 @@
   "wyrocznia": "Z-02; KP-13; tekst docs/design/design-spec.md:16",
   "poziom_sugerowany": "ekran-RNTL",
   "uwagi": "zrzut wzorcowy `limit-zawczasu`",
-  "plik": "docs/brd/wymagania-dane.md:369",
+  "plik": "docs/brd/wymagania-dane.md:426",
   "rodzaj": "BR"
  },
  {
@@ -698,7 +698,7 @@
   "wyrocznia": "Z-03; L-04",
   "poziom_sugerowany": "ekran-RNTL",
   "uwagi": "",
-  "plik": "docs/brd/wymagania-dane.md:374",
+  "plik": "docs/brd/wymagania-dane.md:431",
   "rodzaj": "BR"
  },
  {
@@ -711,7 +711,7 @@
   "wyrocznia": "L-03; tekst docs/design/design-spec.md:17",
   "poziom_sugerowany": "ekran-RNTL",
   "uwagi": "zrzut wzorcowy `limit`",
-  "plik": "docs/brd/wymagania-dane.md:378",
+  "plik": "docs/brd/wymagania-dane.md:435",
   "rodzaj": "BR"
  },
  {
@@ -724,7 +724,7 @@
   "wyrocznia": "KP-10, KP-13",
   "poziom_sugerowany": "E2E-symulator",
   "uwagi": "przejście przepływów bez ekranu zakupu",
-  "plik": "docs/brd/wymagania-dane.md:383",
+  "plik": "docs/brd/wymagania-dane.md:440",
   "rodzaj": "BR"
  },
  {
@@ -737,7 +737,7 @@
   "wyrocznia": "Z-07; KP-13",
   "poziom_sugerowany": "ekran-RNTL",
   "uwagi": "",
-  "plik": "docs/brd/wymagania-dane.md:387",
+  "plik": "docs/brd/wymagania-dane.md:444",
   "rodzaj": "BR"
  },
  {
@@ -750,7 +750,7 @@
   "wyrocznia": "Z-06",
   "poziom_sugerowany": "ekran-RNTL",
   "uwagi": "brak zrzutu wzorcowego (tekst w docs/design/design-spec.md:18)",
-  "plik": "docs/brd/wymagania-dane.md:391",
+  "plik": "docs/brd/wymagania-dane.md:448",
   "rodzaj": "BR"
  },
  {
@@ -763,7 +763,7 @@
   "wyrocznia": "W-15; KP-03, KP-14",
   "poziom_sugerowany": "ekran-RNTL",
   "uwagi": "showManageSubscriptions: mock; stan „do E4” w macierzy (docs/design/design-spec.md:56)",
-  "plik": "docs/brd/wymagania-dane.md:395",
+  "plik": "docs/brd/wymagania-dane.md:452",
   "rodzaj": "BR"
  },
  {
@@ -776,7 +776,7 @@
   "wyrocznia": "L-09",
   "poziom_sugerowany": "domena-Node",
   "uwagi": "",
-  "plik": "docs/brd/wymagania-dane.md:428",
+  "plik": "docs/brd/wymagania-dane.md:485",
   "rodzaj": "BR"
  },
  {
@@ -789,7 +789,7 @@
   "wyrocznia": "W-05, W-06, W-16; KP-02",
   "poziom_sugerowany": "domena-Node",
   "uwagi": "tabela „tylko telefon” (docs/monetyzacja.md:591–592) ma oczekiwanie „dane do odczytu” z modelu B — sprzeczne z KP-02 V4",
-  "plik": "docs/brd/wymagania-dane.md:432",
+  "plik": "docs/brd/wymagania-dane.md:489",
   "rodzaj": "BR"
  },
  {
