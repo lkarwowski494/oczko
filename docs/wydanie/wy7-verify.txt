@@ -1,0 +1,14 @@
+npm run verify — WY7 (KO-289), 2026-12-14, drzewo robocze na 28a55e68 (po commitach WY7, przed generowaniem 1-0-4-roznica.md); kod wyjścia 0
+Zestawy: 796 passed; testy: 8860 passed; czas testów 226,7 s
+
+> oczko@1.0.4 verify
+> oczko@1.0.4 typecheck
+> oczko@1.0.4 typecheck:testy
+> oczko@1.0.4 lint
+> oczko@1.0.4 jakosc:kontrole
+wszystkie kontrole OK
+> oczko@1.0.4 test
+Test Suites: 796 passed, 796 total
+Tests:       8860 passed, 8860 total
+Time:        226.743 s
+EXIT 0
