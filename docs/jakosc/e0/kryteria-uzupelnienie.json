@@ -1444,7 +1444,7 @@
    "typ": "id-w-tescie",
    "pliki": [
     "tests/dane/prosba-o-ocene-zapis.test.ts",
-    "tests/akceptacja/domena/prosba-o-ocene-drugi-moment.test.ts"
+    "tests/domena/prosba-o-ocene.test.ts"
    ]
   }
  },
@@ -1459,10 +1459,10 @@
   "pokrycie": {
    "typ": "id-w-tescie",
    "pliki": [
-    "tests/akceptacja/domena/prosba-o-ocene-drugi-moment.test.ts",
-    "tests/akceptacja/dane/prosba-drugi-moment-przypadek.test.ts",
-    "tests/akceptacja/ekrany/prosba-wizyty.test.ts",
-    "tests/akceptacja/dane/dni-z-robotka-ogolem.test.ts"
+    "tests/domena/prosba-o-ocene.test.ts",
+    "tests/dane/prosba-drugi-moment-przypadek.test.ts",
+    "tests/ekrany/prosba-wizyty.test.ts",
+    "tests/dane/dni-z-robotka-ogolem.test.ts"
    ]
   }
  },
@@ -1477,9 +1477,9 @@
   "pokrycie": {
    "typ": "id-w-tescie",
    "pliki": [
-    "tests/akceptacja/domena/prosba-o-ocene-drugi-moment.test.ts",
-    "tests/akceptacja/dane/prosba-drugi-moment-przypadek.test.ts",
-    "tests/akceptacja/dane/dni-z-robotka-ogolem.test.ts"
+    "tests/domena/prosba-o-ocene.test.ts",
+    "tests/dane/prosba-drugi-moment-przypadek.test.ts",
+    "tests/dane/dni-z-robotka-ogolem.test.ts"
    ]
   }
  },
@@ -1494,9 +1494,9 @@
   "pokrycie": {
    "typ": "id-w-tescie",
    "pliki": [
-    "tests/akceptacja/domena/prosba-o-ocene-drugi-moment.test.ts",
-    "tests/akceptacja/dane/prosba-drugi-moment-przypadek.test.ts",
-    "tests/akceptacja/dane/dni-z-robotka-ogolem.test.ts"
+    "tests/domena/prosba-o-ocene.test.ts",
+    "tests/dane/prosba-drugi-moment-przypadek.test.ts",
+    "tests/dane/dni-z-robotka-ogolem.test.ts"
    ]
   }
  },
@@ -1511,9 +1511,9 @@
   "pokrycie": {
    "typ": "id-w-tescie",
    "pliki": [
-    "tests/akceptacja/domena/prosba-o-ocene-drugi-moment.test.ts",
-    "tests/akceptacja/dane/prosba-drugi-moment-przypadek.test.ts",
-    "tests/akceptacja/dane/dni-z-robotka-ogolem.test.ts"
+    "tests/domena/prosba-o-ocene.test.ts",
+    "tests/dane/prosba-drugi-moment-przypadek.test.ts",
+    "tests/dane/dni-z-robotka-ogolem.test.ts"
    ]
   }
  },
@@ -1528,8 +1528,8 @@
   "pokrycie": {
    "typ": "id-w-tescie",
    "pliki": [
-    "tests/akceptacja/domena/prosba-o-ocene-drugi-moment.test.ts",
-    "tests/akceptacja/ekrany/prosba-wizyty.test.ts"
+    "tests/domena/prosba-o-ocene.test.ts",
+    "tests/ekrany/prosba-wizyty.test.ts"
    ]
   }
  },
@@ -1544,9 +1544,9 @@
   "pokrycie": {
    "typ": "id-w-tescie",
    "pliki": [
-    "tests/akceptacja/domena/prosba-o-ocene-drugi-moment.test.ts",
-    "tests/akceptacja/dane/prosba-drugi-moment-przypadek.test.ts",
-    "tests/akceptacja/ekrany/prosba-wizyty.test.ts"
+    "tests/domena/prosba-o-ocene.test.ts",
+    "tests/dane/prosba-drugi-moment-przypadek.test.ts",
+    "tests/ekrany/prosba-wizyty.test.ts"
    ]
   }
  },
@@ -1561,7 +1561,7 @@
   "pokrycie": {
    "typ": "id-w-tescie",
    "pliki": [
-    "tests/akceptacja/ekrany/prosba-wizyty.test.ts"
+    "tests/ekrany/prosba-wizyty.test.ts"
    ]
   }
  },
@@ -1576,8 +1576,8 @@
   "pokrycie": {
    "typ": "id-w-tescie",
    "pliki": [
-    "tests/akceptacja/domena/prosba-o-ocene-drugi-moment.test.ts",
-    "tests/akceptacja/dane/prosba-drugi-moment-przypadek.test.ts",
+    "tests/domena/prosba-o-ocene.test.ts",
+    "tests/dane/prosba-drugi-moment-przypadek.test.ts",
     "tests/dane/prosba-o-ocene-zapis.test.ts"
    ]
   }
@@ -1593,9 +1593,9 @@
   "pokrycie": {
    "typ": "id-w-tescie",
    "pliki": [
-    "tests/akceptacja/domena/prosba-o-ocene-drugi-moment.test.ts",
-    "tests/akceptacja/dane/prosba-drugi-moment-przypadek.test.ts",
-    "tests/akceptacja/dane/dni-z-robotka-ogolem.test.ts"
+    "tests/domena/prosba-o-ocene.test.ts",
+    "tests/dane/prosba-drugi-moment-przypadek.test.ts",
+    "tests/dane/dni-z-robotka-ogolem.test.ts"
    ]
   }
  },
@@ -1610,8 +1610,8 @@
   "pokrycie": {
    "typ": "id-w-tescie",
    "pliki": [
-    "tests/akceptacja/domena/prosba-o-ocene-drugi-moment.test.ts",
-    "tests/akceptacja/dane/prosba-drugi-moment-przypadek.test.ts"
+    "tests/domena/prosba-o-ocene.test.ts",
+    "tests/dane/prosba-drugi-moment-przypadek.test.ts"
    ]
   }
  },
@@ -1626,8 +1626,8 @@
   "pokrycie": {
    "typ": "id-w-tescie",
    "pliki": [
-    "tests/akceptacja/domena/prosba-o-ocene-drugi-moment.test.ts",
-    "tests/akceptacja/dane/prosba-drugi-moment-przypadek.test.ts"
+    "tests/domena/prosba-o-ocene.test.ts",
+    "tests/dane/prosba-drugi-moment-przypadek.test.ts"
    ]
   }
  },
@@ -1642,8 +1642,8 @@
   "pokrycie": {
    "typ": "id-w-tescie",
    "pliki": [
-    "tests/akceptacja/domena/prosba-o-ocene-drugi-moment.test.ts",
-    "tests/akceptacja/dane/prosba-drugi-moment-przypadek.test.ts"
+    "tests/domena/prosba-o-ocene.test.ts",
+    "tests/dane/prosba-drugi-moment-przypadek.test.ts"
    ]
   }
  }

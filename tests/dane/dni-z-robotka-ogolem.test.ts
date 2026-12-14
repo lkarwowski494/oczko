@@ -1,19 +1,20 @@
+// PU-374 (katalog przypadków użycia; okno systemowe i VoiceOver: PU-373, F).
 // Test oczekujący (DS-02): źródło liczby i ostatniego dnia z robótką dla drugiego momentu prośby o ocenę (1.0.4; P-1254, P-1256; BR-DAN-012/S5–S9).
 // Rola 07 (JK7, KO-287, 2026-12-14); rola 08 przenosi go do tests/dane/ w commicie, który go zazielenia (dopisuje `dniZRobotkaOgolem` do src/dane/repozytoria/kalendarz.ts).
 // Kontrakt: docs/architektura/moduly.md „Drugi moment”, `dniZRobotkaOgolem(baza, najwyzej)` → { liczba, ostatni }; SQL wzorcowy i pomiar: docs/architektura/eksperymenty/1-0-4/dni-zrobotka-ogolem.mjs.
 // Wyrocznia: definicja dnia z robótką (docs/brd/wymagania-dni.md „Dzień z robótką”, P-195 Q3b; RD-15) i ręcznie wyliczone wyniki scenariuszy poniżej; nie kod ani SQL funkcji.
 // Poziom: prawdziwy SQLite (node:sqlite przez utworzPortNode + migracje aplikacji), nie atrapa (P-1254; strategia.md §3).
 // Czerwień z właściwego powodu: dopóki eksportu nie ma, każdy przypadek pada na znaczniku NIEZAIMPLEMENTOWANE (nie na imporcie ani typie).
-import { SESJA_DNIA_MIN_MS } from '../../../src/konfiguracja';
-import type { PortBazy } from '../../../src/domena/porty';
-import { niezaimplementowane } from '../../../src/domena/zaslepka';
-import { operacjaZapisu, OK } from '../../../src/przypadki-uzycia/zapis';
-import { czesc, licznik, projekt, zdarzenie, type Instr } from '../../dane/pomocnicze/dane-wejsciowe';
-import { MIN, T0, przygotuj, wykonaj } from '../../dane/pomocnicze/srodowisko';
+import { SESJA_DNIA_MIN_MS } from '../../src/konfiguracja';
+import type { PortBazy } from '../../src/domena/porty';
+import { niezaimplementowane } from '../../src/domena/zaslepka';
+import { operacjaZapisu, OK } from '../../src/przypadki-uzycia/zapis';
+import { czesc, licznik, projekt, zdarzenie, type Instr } from './pomocnicze/dane-wejsciowe';
+import { MIN, T0, przygotuj, wykonaj } from './pomocnicze/srodowisko';
 
 type DniOgolem = { liczba: number; ostatni: string | null };
 type Funkcja = (baza: PortBazy, najwyzej: number) => Promise<DniOgolem>;
-const modul = jest.requireActual('../../../src/dane/repozytoria/kalendarz') as { dniZRobotkaOgolem?: Funkcja };
+const modul = jest.requireActual('../../src/dane/repozytoria/kalendarz') as { dniZRobotkaOgolem?: Funkcja };
 const dniZRobotkaOgolem: Funkcja = modul.dniZRobotkaOgolem ?? (async () => niezaimplementowane('P-1254 dniZRobotkaOgolem'));
 
 /** Chwila UTC dla południa czasu lokalnego Europe/Warsaw w grudniu 2026 (CET, UTC+1). */
@@ -38,6 +39,7 @@ async function baza(instr: Instr[] = []) {
   return s;
 }
 
+// PU-374: scenariusze drugiego momentu prośby o ocenę (katalog przypadków użycia).
 describe('BR-DAN-012/S5 P-1254 dniZRobotkaOgolem: liczba dni z robótką i ostatni dzień z całej historii', () => {
   test('BR-DAN-012/S8 P-1254: pusta historia (dziś bez robótki: `ostatni` null) → { liczba: 0, ostatni: null }', async () => {
     const s = await baza();

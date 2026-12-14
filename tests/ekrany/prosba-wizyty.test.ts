@@ -1,3 +1,4 @@
+// PU-374 (katalog przypadków użycia; okno systemowe i VoiceOver: PU-373, F).
 // Test oczekujący (DS-02): miejsce, opóźnienie i anulowanie drugiego momentu prośby o ocenę — testy ekranu a–g z `docs/design/1-0-4.md` „Dla 07”
 // (P-1250, P-1251; BR-DAN-012/S5, S9, S10, S11). Rola 07 (JK7, KO-287, 2026-12-14); rola 08 przenosi go do tests/ekrany/ w commicie, który go zazielenia.
 // KSZTAŁT JEST PROPOZYCJĄ 07: `design/1-0-4.md` mówi tylko „funkcja zwraca anulowanie, wzór Trening `onSummaryShown`”, bez sygnatury, a rola 07 nie pisze kodu aplikacji.
@@ -8,8 +9,8 @@
 // Wyrocznia: decyzje P-1250 i P-1251 (opóźnienie z parametru OPOZNIENIE_PROSBY_MS, nie z liczby; test sprawdza zachowanie względem parametru), tabele „Ekrany i stany zakazane”
 // i „Anulowanie” w docs/design/1-0-4.md; zasada „jedna próba na wizytę” i „anulowana próba zużywa próbę wizyty” (P-1250 (3)).
 // Czerwień z właściwego powodu: bez modułu każdy przypadek pada na znaczniku NIEZAIMPLEMENTOWANE.
-import { OPOZNIENIE_PROSBY_MS } from '../../../src/konfiguracja';
-import { niezaimplementowane } from '../../../src/domena/zaslepka';
+import { OPOZNIENIE_PROSBY_MS } from '../../src/konfiguracja';
+import { niezaimplementowane } from '../../src/domena/zaslepka';
 
 type EkranProsby = 'dzis' | 'licznik' | 'wzor' | 'projekty' | 'historia' | 'szczegol-projektu' | 'stoper' | 'narzedzia' | 'ustawienia' | 'oferta-pro' | 'sesje' | 'korekta-sesji' | 'ostatnio-usuniete';
 type StanEkranu = 'typowy' | 'pusty' | 'ladowanie' | 'blad' | 'ostrzezenie' | 'import-w-toku' | 'synchronizacja-w-toku';
@@ -25,7 +26,7 @@ interface Wizyta {
 type Utworz = (o: { popros: () => void | Promise<void> }) => Wizyta;
 // Brak modułu (przed kodem 08) to znacznik, nie błąd importu: ładowanie przez try/catch, tylko MODULE_NOT_FOUND tego pliku jest połykane.
 const wczytaj = (): { utworzWizyteProsby?: Utworz } => {
-  try { return jest.requireActual('../../../src/ekrany/prosba-wizyty'); } catch (e) {
+  try { return jest.requireActual('../../src/ekrany/prosba-wizyty'); } catch (e) {
     if ((e as { code?: string }).code === 'MODULE_NOT_FOUND' && String((e as Error).message).includes('prosba-wizyty')) return {};
     throw e;
   }
@@ -46,6 +47,7 @@ afterEach(() => { jest.clearAllTimers(); jest.useRealTimers(); });
 const czekaj = (ms: number) => jest.advanceTimersByTime(ms);
 const palcem = (ekran: EkranProsby, stan: StanEkranu = 'typowy') => wizyta.ekranWidoczny({ ekran, stan, palcem: true });
 
+// PU-374: scenariusze drugiego momentu prośby o ocenę (katalog przypadków użycia).
 describe('BR-DAN-012/S5 P-1250 (a): wejście palcem na Projekty albo Historię → jedno wywołanie po OPOZNIENIE_PROSBY_MS', () => {
   test.each(BAZOWE)('BR-DAN-012/S5 P-1250 (a): %s w stanie typowym — 0 wywołań tuż przed opóźnieniem, 1 po nim', (ekran) => {
     palcem(ekran);

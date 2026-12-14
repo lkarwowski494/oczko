@@ -32,6 +32,28 @@ export async function dniZRobotka(baza: PortBazy, miesiac: string): Promise<stri
   return w.map((r) => tekst(r, 'dzien'));
 }
 
+/**
+ * Najpóźniejsze `najwyzej` (całkowite ≥ 1) różnych dni z robótką z całej historii (definicja jak w `dniZRobotka`; dni z importu i iCloud liczą się, P-1256):
+ * `liczba` = ile ich jest (≤ `najwyzej`), `ostatni` = najpóźniejszy z nich (null bez żadnego). Źródło drugiego momentu prośby o ocenę (P-1254).
+ * Każde źródło (zdarzenia, sesje) jest obcinane `GROUP BY dzien … LIMIT` przed połączeniem, więc koszt nie rośnie z długością historii (pomiar: eksperymenty/1-0-4).
+ */
+export async function dniZRobotkaOgolem(baza: PortBazy, najwyzej: number): Promise<{ liczba: number; ostatni: string | null }> {
+  if (!Number.isInteger(najwyzej) || najwyzej < 1) throw new Error(`dniZRobotkaOgolem: najwyzej musi być liczbą całkowitą ≥ 1, jest ${String(najwyzej)}`);
+  const w = await wiersze(baza.all(
+    `SELECT dzien FROM (
+       SELECT dzien FROM (SELECT z.dzien AS dzien FROM zdarzenie z JOIN licznik l ON l.id = z.licznik_id
+         WHERE l.rodzaj = 'rzedy' AND z.rodzaj IN ('plus', 'minus')
+           AND z.id NOT IN (SELECT j.value FROM zdarzenie c, json_each(c.cofa) j WHERE c.rodzaj = 'cofniecie')
+         GROUP BY z.dzien ORDER BY z.dzien DESC LIMIT ?)
+       UNION
+       SELECT dzien FROM (SELECT s.dzien AS dzien FROM sesja s
+         WHERE s.stan = 'zakonczona' AND s.koniec_ms - s.start_ms - s.przerwy_ms >= ?
+         GROUP BY s.dzien ORDER BY s.dzien DESC LIMIT ?))
+     ORDER BY dzien DESC LIMIT ?`, [najwyzej, SESJA_DNIA_MIN_MS, najwyzej, najwyzej]), 'dniZRobotkaOgolem');
+  const dni = w.map((r) => tekst(r, 'dzien'));
+  return { liczba: dni.length, ostatni: dni[0] ?? null };
+}
+
 /** `czasMs` = suma sesji stopera projektu z dniem `dzien`; null, gdy sesji nie było (P-048 (6)). */
 export type ProjektDnia = { projektId: string; nazwa: string; rzedy: number; czasMs: number | null };
 const CZAS_SESJI = "CASE WHEN s.stan = 'zakonczona' THEN max(0, s.koniec_ms - s.start_ms - s.przerwy_ms) ELSE 0 END";

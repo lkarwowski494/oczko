@@ -1,3 +1,4 @@
+// PU-374 (katalog przypadków użycia; okno systemowe i VoiceOver: PU-373, F).
 // Test oczekujący (DS-02): przypadek użycia drugiego momentu prośby o ocenę (1.0.4; P-1246, P-1250, P-1251, P-1253…P-1256; BR-DAN-012/S5–S16).
 // Rola 07 (JK7, KO-287, 2026-12-14); rola 08 przenosi go do tests/dane/ w commicie, który go zazielenia (dopisuje przypadek użycia do src/przypadki-uzycia/ocena.ts).
 // KSZTAŁT PRZYPADKU UŻYCIA JEST PROPOZYCJĄ 07 (moduly.md „kształt portu ustala 08”): `prosbaNaSpokojnymEkranie(z, o: PortOceny, w: { inneOkno: boolean })`
@@ -6,17 +7,17 @@
 // Wyrocznia: scenariusze BR-DAN-012 (docs/brd/wymagania-dane.md), wektory PO-12…PO-27 (docs/architektura/wektory-prosby-o-ocene.json), zasada „zapis po udanym wywołaniu” (moduly.md, P-156 Q1a).
 // Dane: prawdziwy SQLite (przygotuj → migracje aplikacji); „dziś” = T0 = 2026-10-22 (zegar testowy), dni z robótką to zdarzenia „+1” rzędów albo sesje stopera ≥ 1 min.
 // Czerwień z właściwego powodu: bez przypadku użycia każdy test pada na znaczniku NIEZAIMPLEMENTOWANE.
-import { PROG_DNI_PROSBY, ODSTEP_PROSBY_DNI } from '../../../src/konfiguracja';
-import type { Zaleznosci } from '../../../src/przypadki-uzycia/zaleznosci';
-import type { PortOceny } from '../../../src/przypadki-uzycia/ocena';
-import { niezaimplementowane } from '../../../src/domena/zaslepka';
-import { odczytajUstawienie, zapiszUstawienie } from '../../../src/dane/repozytoria/ustawienia';
-import { czesc, dzienLimitu, licznik, projekt, type Instr } from '../../dane/pomocnicze/dane-wejsciowe';
-import { DOBA, MIN, T0, dzienLokalny, przygotuj, wykonaj, type Srodowisko } from '../../dane/pomocnicze/srodowisko';
+import { PROG_DNI_PROSBY, ODSTEP_PROSBY_DNI } from '../../src/konfiguracja';
+import type { Zaleznosci } from '../../src/przypadki-uzycia/zaleznosci';
+import type { PortOceny } from '../../src/przypadki-uzycia/ocena';
+import { niezaimplementowane } from '../../src/domena/zaslepka';
+import { odczytajUstawienie, zapiszUstawienie } from '../../src/dane/repozytoria/ustawienia';
+import { czesc, dzienLimitu, licznik, projekt, type Instr } from './pomocnicze/dane-wejsciowe';
+import { DOBA, MIN, T0, dzienLokalny, przygotuj, wykonaj, type Srodowisko } from './pomocnicze/srodowisko';
 
 type Wynik = 'poproszono' | 'bez-prosby';
 type Przypadek = (z: Zaleznosci, o: PortOceny, w: { inneOkno: boolean }) => Promise<Wynik>;
-const modul = jest.requireActual('../../../src/przypadki-uzycia/ocena') as { prosbaNaSpokojnymEkranie?: Przypadek; prosbaPoUkonczeniu?: (z: Zaleznosci, o: PortOceny) => Promise<Wynik> };
+const modul = jest.requireActual('../../src/przypadki-uzycia/ocena') as { prosbaNaSpokojnymEkranie?: Przypadek; prosbaPoUkonczeniu?: (z: Zaleznosci, o: PortOceny) => Promise<Wynik> };
 const prosbaNaSpokojnymEkranie: Przypadek = modul.prosbaNaSpokojnymEkranie ?? (async () => niezaimplementowane('P-1246 prosbaNaSpokojnymEkranie'));
 const prosbaPoUkonczeniu = modul.prosbaPoUkonczeniu!;
 
@@ -43,6 +44,7 @@ async function srodowisko(instr: Instr[]): Promise<Srodowisko> {
 }
 const zapis = (s: Srodowisko) => odczytajUstawienie(s.baza, KLUCZ);
 
+// PU-374: scenariusze drugiego momentu prośby o ocenę (katalog przypadków użycia).
 describe('BR-DAN-012/S5 P-1246 drugi moment: dzień z robótką, próg PROG_DNI_PROSBY dni', () => {
   test('BR-DAN-012/S5 P-1246: dziś robótka + 2 wcześniejsze dni (= PROG_DNI_PROSBY, 3) → jedno wywołanie requestReview i zapis { wersja, dzien: dziś } po wywołaniu', async () => {
     expect(PROG_DNI_PROSBY).toBe(3); // tło scenariusza; sam próg jako parametr: asercje niżej liczą od PROG_DNI_PROSBY
