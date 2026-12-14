@@ -5,7 +5,8 @@ import { prosbaPoUkonczeniu, type PortOceny } from '../../src/przypadki-uzycia/o
 import { odczytajUstawienie, zapiszUstawienie } from '../../src/dane/repozytoria/ustawienia';
 import { zastapZKopii } from '../../src/dane/baza/przeniesienie';
 import { przyTle } from '../../src/przypadki-uzycia/start';
-import { przygotuj } from './pomocnicze/srodowisko';
+import { czesc, licznik, projekt } from './pomocnicze/dane-wejsciowe';
+import { DOBA, T0, przygotuj, wykonaj } from './pomocnicze/srodowisko';
 
 const port = (o: Partial<{ dostepna: boolean; blad: boolean }> = {}) => {
   const wywolania: string[] = [];
@@ -44,5 +45,26 @@ describe('prosbaPoUkonczeniu', () => {
     await zapiszUstawienie(s.baza, 'ostatnia_prosba_o_ocene', { wersja: '1.0.0', dzien: '2026-10-22' }, 1);
     await zastapZKopii(s.baza, join(zrodlo.katalog, 'oczko.db'));
     expect(await odczytajUstawienie(s.baza, 'ostatnia_prosba_o_ocene')).toEqual({ wersja: '1.0.0', dzien: '2026-10-22' });
+  });
+
+  // Regresja momentu 1 po dodaniu drugiego momentu (1.0.4, P-1246, P-1257; BR-DAN-012/S4, S12): bez progu dni i ze wspólnym limitem. Oba testy zielone przed kodem 1.0.4.
+  test('BR-DAN-012/S4 P-1246 (PO-21): ukończenie projektu przy 1 dniu z robótką → prośba bez progu dni', async () => {
+    const s = await przygotuj();
+    await wykonaj(s.baza, [projekt('p', 'Sweter', T0), czesc('c', 'p', 'Część', 1), ...licznik('l1', 'c', 1, { t: T0 })]); // 1 dzień z robótką (dziś)
+    const a = port();
+    expect(await prosbaPoUkonczeniu(s.z, a.p)).toBe('poproszono');
+    expect(a.wywolania).toEqual(['popros']);
+  });
+
+  test('BR-DAN-012/S12 P-1246 (PO-03, PO-16): wspólny limit — prośba z drugiego momentu w tej wersji (ten sam klucz) → zamknięcie karty ukończenia bez prośby; po 14 dniach i w nowej wersji prosi', async () => {
+    const s = await przygotuj();
+    await zapiszUstawienie(s.baza, 'ostatnia_prosba_o_ocene', { wersja: '1.0.0', dzien: '2026-10-22' }, 1); // jak po drugim momencie dziś
+    const a = port();
+    expect(await prosbaPoUkonczeniu(s.z, a.p)).toBe('bez-prosby');
+    expect(a.wywolania).toEqual([]);
+    s.zegar.przesun(14 * DOBA);
+    expect(await prosbaPoUkonczeniu(s.z, a.p)).toBe('bez-prosby'); // ta sama wersja: 1 na wersję, nawet po 14 dniach
+    const nowa = { dostepna: async () => true, wersja: () => '1.0.1', popros: async () => { a.wywolania.push('popros'); } };
+    expect(await prosbaPoUkonczeniu(s.z, nowa)).toBe('poproszono');
   });
 });

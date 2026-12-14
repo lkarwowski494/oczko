@@ -38,7 +38,10 @@ describe('Ukonczenie', () => {
 
   // P-150 / P-160 (moduly.md „Prośba o ocenę”): „Done” woła przypadek użycia; wywołanie systemowe zależy od bramki czyProsicOOcene
   // (tests/domena/prosba-o-ocene.test.ts, tests/dane/prosba-o-ocene-zapis.test.ts), więc ekran sam go nie wykonuje (zmiana 08, odsyłacz P-150).
-  test('BR-DAN-012/S1: po zamknięciu karty „Done” jedno wywołanie przypadku użycia, bez bezpośredniej prośby z ekranu (ekrany.html:209, P-150)', () => {
+  // JK7 (07, KO-287, P-1259): po P-1246/P-1257 moment 1 dzieli limit (klucz `ostatnia_prosba_o_ocene`, 1 na wersję, 14 dni) z drugim momentem. Ekran nie zna limitu ani progu dni
+  // i nie ma go znać: sprzeczny ze wspólnym limitem byłby ekran wołający `prosbaOOcene` przy każdym zamknięciu karty — ten test pilnuje, że tego nie robi (0 wywołań z ekranu przy
+  // każdym zamknięciu). Wspólny limit (S12) i brak progu dni w momencie 1 (S4) sprawdzają testy przypadku użycia: tests/dane/prosba-o-ocene-zapis.test.ts.
+  test('BR-DAN-012/S1: po zamknięciu karty „Done” jedno wywołanie przypadku użycia, bez bezpośredniej prośby z ekranu — limit wspólny i brak progu rozstrzyga bramka (ekrany.html:209, P-150, P-1257)', () => {
     const { system, w } = pokaz();
     fireEvent.press(przycisk('Done', 'button'));
     expect(w.naGotowe).toHaveBeenCalledTimes(1);
