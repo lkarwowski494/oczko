@@ -196,10 +196,11 @@ Stan: STOP E3 · Aktualizacja: 2026-10-21 · Przepływy w `wymagania.md`. Zasady
 ### BR-DAN-012: Prośba o ocenę i odnośnik „Oceń”
 - Przepływ: PR-15, PR-07
 - Dowód potrzeby: pętla opinii wersji 1 w kontrakcie zakresu przyjętym przez właściciela (P-052; `docs/scope-contract.md`, „Główna praca i pętla”), obok „Zgłoś problem” (BR-DAN-010); P-059 (3a); OG-15. Przeciw natręctwu: „it keeps asking me to rate the app after I already rated and it’s like every other click!” (kntd, id14475942102); „As soon as I opened the app it asks me to rate it” (YarnPal AU, id13575008695, 1★) · ER-25
-- Dokładna chwila po ukończeniu i ewentualny własny limit poza systemowym: [DO WYJAŚNIENIA] (OP-33); teksty i miejsce „Oceń”: rola 04
+- Dowód potrzeby drugiego momentu (ER-73, 2026-12-14): projekt dziewiarski trwa tygodnie, nie każdy kończy się ukończeniem, więc prośba tylko po karcie ukończenia pada rzadko albo wcale (KO-283; P-1246, wybór właściciela „B” z 14.12.2026)
+- Chwile i limit (OP-33 zamknięte, ER-73, P-1257): **moment 1** — zamknięcie karty ukończenia, bez progu dni (P-150 E2-1a); **moment 2** — pierwsze w wizycie (jedno przejście aplikacji na pierwszy plan, od aktywacji do tła) świadome przełączenie palcem na zakładkę Projekty albo Historię w stanie typowym (P-1250; powrót z tła i powrót z „‹ Projekty” albo „Wybierz projekt ›” z „Dziś” nie są wejściem), po 4 s na widocznej zakładce, w dniu z robótką (BR-DNI-001), gdy dni z robótką łącznie z dzisiejszym jest co najmniej `PROG_DNI_PROSBY` = 3 (P-1246; liczba [OCENA] z analogii Treningu, P-087, bez źródła dziedzinowego; weto właściciela możliwe). **Wspólny limit własny obu momentów:** najwyżej 1 prośba na wersję aplikacji i co najmniej 14 dni od poprzedniej (`PROSB_NA_WERSJE`, `ODSTEP_PROSBY_DNI`; klucz `ostatnia_prosba_o_ocene`); który moment padnie pierwszy, ten zużywa prośbę wersji (P-1246). Obok limitu własnego obowiązuje systemowy: najwyżej 3 razy w 365 dniach (S-39); aplikacja nie wie, czy system pokazał okno, i zapisuje prośbę w chwili wywołania. Prośba momentu 2 jest anulowana przez wyjście z ekranu, arkusz, menu, okno lub alert, tło i blokadę ekranu; anulowana próba zużywa próbę wizyty (jedna próba na wizytę; P-1250). Okno „Uczciwe zasady” pokazane w wizycie na dowolnej zakładce wyklucza prośbę momentu 2 do końca wizyty (P-1251). Okno wyłącznie systemowe, bez własnego tekstu, nagrody i zachęty (OG-15); teksty i miejsce „Oceń”: rola 04; ekran, opóźnienie i anulowanie momentu 2: `docs/design/1-0-4.md` (P-1250, P-1251; liczba 4 s [OCENA]); liczba dni z importu `.oczko` i iCloud: OP-44
 - Kryteria akceptacji:
   - Scenariusz: Prośba po ukończeniu projektu
-    - Zakładając, że użytkownik oznacza projekt jako ukończony (BR-PRJ-006)
+    - Zakładając, że użytkownik oznacza projekt jako ukończony (BR-PRJ-006), a wspólny limit prośby nie jest zajęty (scenariusz „Wspólny limit obu momentów”)
     - Gdy zamyka kartę ukończenia (BR-PRJ-015)
     - Wtedy aplikacja woła systemową prośbę o ocenę, którą system może pokazać albo pominąć (S-39), i nie pokazuje żadnego własnego okna z prośbą o ocenę (OG-15)
   - Scenariusz: Nigdy w trakcie pracy ani przy płatnościach
@@ -210,6 +211,62 @@ Stan: STOP E3 · Aktualizacja: 2026-10-21 · Przepływy w `wymagania.md`. Zasady
     - Zakładając, że użytkownik jest w Ustawieniach
     - Gdy stuka „Oceń”
     - Wtedy aplikacja otwiera stronę Oczka w App Store z formularzem recenzji (`action=write-review`), a nie systemową prośbę (S-39)
+  - Scenariusz: Moment po ukończeniu bez progu dni (ER-73)
+    - Zakładając, że użytkownik ma dopiero 1 dzień z robótką, ukończył projekt i wspólny limit prośby nie jest zajęty
+    - Gdy zamyka kartę ukończenia
+    - Wtedy aplikacja woła systemową prośbę o ocenę mimo że dni z robótką jest mniej niż 3 (próg dotyczy tylko momentu 2, P-1246)
+  - Scenariusz: Drugi moment — spokojny ekran w dniu z robótką (ER-73)
+    - Zakładając, że użytkownik ma 3 różne dni z robótką łącznie z dzisiejszym (próg `PROG_DNI_PROSBY` = 3, P-1246), dziś liczył rzędy lub miał sesję stopera co najmniej 1 minutę (BR-DNI-001), wspólny limit prośby nie jest zajęty, darmowe dni miesiąca nie są wyczerpane, a system udostępnia prośbę
+    - Gdy po raz pierwszy w tej wizycie przełącza palcem zakładkę na Projekty albo Historię w stanie typowym (P-1250) i zostaje na niej 4 sekundy
+    - Wtedy aplikacja woła systemową prośbę o ocenę, którą system może pokazać albo pominąć (S-39)
+    - Oraz nie pokazuje żadnego własnego okna, tekstu zachęty ani nagrody za ocenę (OG-15)
+  - Scenariusz: Drugi moment — dużo dni z robótką (ER-73)
+    - Zakładając, że użytkownik ma 40 różnych dni z robótką łącznie z dzisiejszym i spełnione są pozostałe warunki z scenariusza „Drugi moment — spokojny ekran w dniu z robótką”
+    - Gdy po raz pierwszy w wizycie przełącza zakładkę na Projekty albo Historię i zostaje na niej 4 sekundy
+    - Wtedy aplikacja woła systemową prośbę o ocenę tak samo jak przy 3 dniach (próg jest dolny, nie jedyny)
+  - Scenariusz: Za mało dni z robótką (granica progu, ER-73)
+    - Zakładając, że użytkownik ma 2 różne dni z robótką łącznie z dzisiejszym, a pozostałe warunki momentu 2 są spełnione
+    - Gdy przełącza zakładkę na Projekty albo Historię i zostaje na niej dłużej niż 4 sekundy
+    - Wtedy aplikacja nie woła prośby o ocenę i nie zapisuje, że prosiła
+  - Scenariusz: Dziś bez robótki (ER-73)
+    - Zakładając, że użytkownik ma co najmniej 3 dni z robótką, ale dzisiaj jeszcze nie liczył rzędów ani nie miał sesji stopera (ostatni dzień z robótką jest wcześniejszy niż dziś)
+    - Gdy przełącza zakładkę na Projekty albo Historię i zostaje na niej
+    - Wtedy aplikacja nie woła prośby o ocenę
+  - Scenariusz: Nigdy w trakcie pracy, na ofercie ani przy komunikacie limitu (ER-73)
+    - Zakładając, że użytkownik spełnia wszystkie warunki momentu 2
+    - Gdy jest na „Dziś” (także na karcie z „+1”), na liczniku, na wzorze, na ekranie oferty Pro, w arkuszu, w szczególe projektu, na stoperze, w Narzędziach lub w Ustawieniach, na Projektach albo Historii w stanie pustym, ładowania, błędu albo przy imporcie lub synchronizacji w toku, wraca z tła albo wraca z „Dziś” przez „‹ Projekty” lub „Wybierz projekt ›”, otwiera aplikację, stuka przycisk oceny albo widzi komunikat limitu
+    - Wtedy aplikacja nie woła prośby o ocenę w żadnym z tych miejsc ani w odpowiedzi na stuknięcie (S-39)
+  - Scenariusz: Pierwszeństwo okna „Uczciwe zasady” (ER-73, P-1251)
+    - Zakładając, że użytkownik spełnia wszystkie warunki momentu 2, a w tej wizycie aplikacji pokazało się okno „Uczciwe zasady” (BR-ZAK-006) na którejkolwiek zakładce
+    - Gdy w tej samej wizycie przełącza zakładkę na Projekty albo Historię i zostaje na niej 4 sekundy
+    - Wtedy aplikacja nie woła prośby o ocenę do końca tej wizyty
+    - Oraz przy kolejnej wizycie prośba może paść, jeśli warunki nadal są spełnione
+  - Scenariusz: Anulowanie przed końcem opóźnienia (ER-73, P-1250)
+    - Zakładając, że użytkownik spełnia wszystkie warunki momentu 2 i właśnie przełączył zakładkę na Projekty albo Historię
+    - Gdy w ciągu 4 sekund opuszcza ekran, otwiera arkusz, menu, okno lub alert, przechodzi do tła albo blokuje ekran
+    - Wtedy aplikacja nie woła prośby o ocenę
+    - Oraz ta anulowana próba zużywa próbę tej wizyty, a przewijanie ekranu prośby nie anuluje
+  - Scenariusz: Wspólny limit obu momentów (ER-73, P-1246)
+    - Zakładając, że aplikacja wołała prośbę o ocenę w tej wersji aplikacji (po ukończeniu projektu albo w dniu z robótką), albo mniej niż 14 dni temu w poprzedniej wersji
+    - Gdy użytkownik zamyka kartę ukończenia albo wchodzi na spokojny ekran w dniu z robótką z progiem spełnionym
+    - Wtedy aplikacja nie woła prośby o ocenę
+    - Oraz po wydaniu nowej wersji i po co najmniej 14 dniach od poprzedniej prośby pierwszy z obu momentów, który wystąpi, woła prośbę i zużywa limit wersji (granica: dokładnie 14 dni — woła, 13 dni — nie woła)
+  - Scenariusz: Brak wiarygodnych danych albo cofnięty zegar (ER-73)
+    - Zakładając, że liczba dni z robótką jest nieodczytana, ujemna albo ułamkowa, albo ostatni dzień z robótką jest późniejszy niż dziś, albo data ostatniej prośby jest późniejsza niż dziś (zegar cofnięty)
+    - Gdy użytkownik przełącza zakładkę na Projekty albo Historię w momencie 2
+    - Wtedy aplikacja nie woła prośby o ocenę (wątpliwość → nie prosimy)
+  - Scenariusz: Uszkodzony albo brakujący zapis ostatniej prośby (ER-73)
+    - Zakładając, że zapis ostatniej prośby (`ostatnia_prosba_o_ocene`) nie istnieje albo jest nieczytelny, a pozostałe warunki momentu 2 są spełnione i dane o dniach są wiarygodne
+    - Gdy użytkownik przełącza zakładkę na Projekty albo Historię i zostaje na niej 4 sekundy
+    - Wtedy aplikacja woła prośbę jak przy braku wcześniejszej prośby i zapisuje nowy zapis w chwili wywołania
+  - Scenariusz: Darmowe dni miesiąca wyczerpane (ER-73)
+    - Zakładając, że użytkownik bez Pro wykorzystał darmowe dni miesiąca (BR-ZAK-005) i spełnia pozostałe warunki momentu 2
+    - Gdy przełącza zakładkę na Projekty albo Historię i zostaje na niej
+    - Wtedy aplikacja nie woła prośby o ocenę, żeby prośba nie padała przy blokadzie
+  - Scenariusz: System nie udostępnia prośby (ER-73)
+    - Zakładając, że system zgłasza prośbę jako niedostępną (`isAvailableAsync()` = false, np. wersja z TestFlight; PO-08 w P-150) a próg momentu 2 jest spełniony
+    - Gdy użytkownik przełącza zakładkę na Projekty albo Historię
+    - Wtedy aplikacja nie woła prośby o ocenę i nie zapisuje, że prosiła
 
 ## Zakup (ZAK)
 Model i ceny: P-057 (2026-10-22, model V4; ER-26): cała aplikacja darmowa od pierwszego uruchomienia w limicie dni limitu w miesiącu kalendarzowym; Pro (subskrypcja odnawiana miesięczna albo roczna, bez oferty wprowadzającej, albo zakup dożywotni) znosi limit. Produkty, ceny i wymagania KP-01–KP-15: kontrakt płatności `docs/monetyzacja.md`, „Sesja 3, E3”; obowiązują razem z BR-ZAK. Reguła liczenia dni limitu: `docs/monetyzacja/limit.mjs` i wektory L w `docs/monetyzacja/wektory-limitu.json` (rola 02); BRD odsyła do nich i ich nie kopiuje (P-059).
