@@ -198,3 +198,4 @@ Przegląd 28.11 11:35: sesje opus (ZK1 6,61, RS1 8,33, PR1 9,37, AR1 13,20) — 
 | FX3 | 08 fix | 3 | 0,78 | 15 | 21:40 → 21:40 → 21:48 → 21:54 → 21:56 | 0 | pasek ofert |
 | ES2 | 07 fix | 6 | 3,84 | 32 | 21:31 → 21:31 → 21:37 → 21:55 → 22:05 | 0 | druga partia scenariuszy + scalenie FX3 |
 | WY5 | 10 build | 6 | 3,34 | 51 | 20:39 → 20:39 → 20:42 → 20:58 → 21:00 | 0 | domknięcie kandydata 1.0.3 (1261 pominięte, What's New z 1.0.2) |
+| WY6 | 10 build | 3 | 1,03 | 32 | 12:23 → 12:24 → 12:3x → — → 12:38 | 0 | protokół F 1281 słowami właściciela |
