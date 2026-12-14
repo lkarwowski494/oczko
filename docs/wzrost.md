@@ -215,7 +215,7 @@ Wersja 1.0 nie ma powiadomień push ani lokalnych: przypomnienie „co N rzędó
 | filtrowanie opinii | „Oceń” i „Zgłoś problem” to dwa niezależne wejścia | **zasada:** nigdy pytanie o zadowolenie przed prośbą ani rozwidlenie „podoba się → oceń / nie → zgłoś” (sekcja 3: „filtered”, 5.6.3) |
 
 ### Prośba o ocenę — OP-33 (propozycja ZM do 03)
-Stan: BR-DAN-012 (MVP, F-64) — systemowa prośba po zamknięciu karty ukończenia; test akceptacyjny woła ją przy każdym zamknięciu (`tests/akceptacja/ekrany/ukonczenie.test.tsx:38`). Otwarte: dokładna chwila i własny limit (OP-33).
+Stan: BR-DAN-012 (MVP, F-64) — systemowa prośba po zamknięciu karty ukończenia; test akceptacyjny woła ją przy każdym zamknięciu (`tests/akceptacja/ekrany/ukonczenie.test.tsx:38`). Chwila i własny limit: P-150 E2-1a (niżej); drugi moment (dni z robótką): P-1246, 1.0.4.
 
 Reguły z dnia pracy (odczyt 2026-10-26): „a maximum of three times within a 365-day period”, „don’t call it in response to a button tap or other user action”, w TestFlight „this method has no effect” (StoreKit, RequestReviewAction); „Avoid asking for a rating on first launch or during onboarding”, „Consider allowing at least a week or two between requests” (HIG, Ratings and reviews).
 
@@ -239,6 +239,43 @@ Czysta funkcja `czyProsicOOcene({ zdarzenie, wersja, ostatniaProsba, dzis, doste
 | PO-11 | brak albo uszkodzony zapis `ostatniaProsba` | jak brak prośby (PO-02), zapis po wywołaniu |
 
 Koszt [OCENA]: 05 pole konfiguracji 0,25 h, 08 funkcja i wywołanie 0,5 h, 07 test z wektorów 0,25 h. Bez nowego tekstu (okno systemowe). Czy zapis `ostatniaProsba` wymaga zgody z PKE art. 399 (wyjątek usługi „żądanej”), `[DO USTALENIA]` jak w module; Trening przechowuje takie pole w ustawieniach.
+
+#### Drugi moment: dni z robótką (P-1246, P-1247; 1.0.4; 2026-12-14)
+Problem (KO-283): projekt trwa tygodnie, nie każdy oznacza ukończenie, więc prośba tylko po zamknięciu karty ukończenia pada rzadko albo wcale. Właściciel 14.12.2026: „B” (drugi moment po kilku dniach aktywnego liczenia, poza liczeniem, te same limity).
+
+Źródła z dnia pracy (odczyt 2026-12-14, surowy JSON stron dokumentacji Apple): HIG „Ratings and reviews” — „Ask for a rating only after people have demonstrated engagement with your app or game”, „some possible ways to do this involve looking at how many times or how frequently people launch your app, the number of features someone explores, or the number of tasks they complete”, „Look for natural breaks or stopping points”; StoreKit „Requesting App Store reviews” — „Avoid showing a request for a review immediately when a user launches your app, even if it isn’t the first time it launches”, w przykładzie warunek „at least four times. This number is arbitrary”, a prośba pada po kilku sekundach na ekranie końca („must pause on the Process Completed scene for a few seconds”); RequestReviewAction — limit 3 w 365 dniach, „don’t call it in response to a button tap or other user action”. Trening (`trening/docs/26-prosba-o-ocene.md`, `lib/review.ts`): po ukończonym treningu, próg 3 (przed blokadą przy 5 darmowych dniach), 14 dni, 1 na wersję.
+
+| Opcja zdarzenia | Kompromis |
+|---|---|
+| **A (wybrana): pierwsze wejście na zakładkę bez „+1” (Projekty, Historia) w dniu z robótką, po kilku sekundach** | obejmuje liczenie z „Dziś”, licznika, zegarka i ekranu blokady; naturalna przerwa (osoba odeszła od liczenia); miejsce jak okno „Uczciwe zasady” (`docs/design/design-spec.md:107`, KP-16). Kto nie opuszcza „Dziś”, nie dostanie prośby z tego momentu |
+| B: wyjście z ekranu licznika po ≥ 1 rzędzie | najbliżej Treningu (koniec sesji), ale pomija kartę „+1” na „Dziś” (P-545) i zegarek; ekran docelowy to zwykle „Dziś” z „+1” |
+| C: koniec sesji stopera | tylko osoby ze stoperem (F-21) |
+
+Próg: `PROG_DNI_PROSBY = 3` różne dni z robótką (definicja z `docs/brd/wymagania-dni.md`, P-195 Q3b; ta sama co kalendarz Historii) łącznie z dziś — analogia Treningu (P-087), liczba [OCENA] bez źródła dziedzinowego; 5 = limit darmowych dni (prośba przy blokadzie), 7 = darmowa osoba czeka ok. 2 miesiące. Wspólny limit z momentem 1: klucz `ostatnia_prosba_o_ocene`, 1 na wersję, 14 dni. Dodatkowe `false`: darmowe dni miesiąca wyczerpane; w tym wejściu pokazuje się okno „Uczciwe zasady” (najwyżej jedno okno, jak Trening `onSummaryShown`).
+
+**Wektory — propozycja roli 11** (wyrocznię JSON zapisuje 05 w `docs/architektura/wektory-prosby-o-ocene.json`; nazwy pól wejścia ustala 05). Wspólne wejście, jeśli wiersz nie mówi inaczej: `zdarzenie = wejscie_na_spokojny_ekran`, `wersja = 1.0.4`, `dzis = 2026-12-20`, `dostepna = true`, brak `ostatniaProsba`, dni z robótką = 3, ostatni dzień z robótką = `2026-12-20`, limit niewyczerpany, bez innego okna.
+| ID | Stan | Oczekiwane |
+|---|---|---|
+| PO-12 | wspólne wejście (próg N = 3, dziś dzień z robótką) | tak |
+| PO-13 | dni z robótką = 2 (N − 1) | nie |
+| PO-13b | dni z robótką = 40 (dużo ponad próg) | tak |
+| PO-14 | ostatni dzień z robótką `2026-12-19` (dziś bez robótki) | nie |
+| PO-15 | ostatni dzień z robótką `2026-12-21`, później niż `dzis` (zegar cofnięty) | nie |
+| PO-15b | `ostatniaProsba = { 1.0.3, 2027-01-05 }`, później niż `dzis` (zegar cofnięty), próg spełniony | nie |
+| PO-16 | ten sam dzień: `ostatniaProsba = { 1.0.4, 2026-12-20 }` (prośba po ukończeniu dziś) | nie |
+| PO-16b | ten sam dzień, inna wersja: `ostatniaProsba = { 1.0.3, 2026-12-20 }` (0 dni < 14) | nie |
+| PO-17 | brak danych o dniach: liczba dni nieobecna, `null`, `NaN`, ujemna, ułamek; ostatni dzień nieobecny albo nie data RRRR-MM-DD | nie (każdy wariant) |
+| PO-18 | darmowe dni miesiąca wyczerpane | nie |
+| PO-19 | w tym wejściu pokazuje się okno „Uczciwe zasady” | nie |
+| PO-20 | `ostatniaProsba = { 1.0.3, 2026-12-06 }` (inna wersja, dokładnie 14 dni), próg spełniony | tak |
+| PO-20b | `ostatniaProsba = { 1.0.3, 2026-12-07 }` (13 dni) | nie |
+| PO-21 | `zdarzenie = zamknieto_karte_ukonczenia`, dni z robótką = 1 (moment 1 bez progu — PO-02 bez zmian) | tak |
+| PO-21b | `zdarzenie = plus` / `start` / `komunikat_limitu` przy spełnionym progu | nie |
+| PO-21c | `dostepna = false` (TestFlight) przy spełnionym progu | nie |
+
+**Miara skutku (P-1247):** liczba ocen per storefront w App Store Connect → Apps → Oczko → Ratings and Reviews (kraj lub region z menu w lewym górnym rogu; App Store Connect Help „View ratings and reviews”, odczyt 2026-12-14). Odczyt bazowy w dniu wydania 1.0.4, potem po 28 i 56 dniach; 5 storefrontów z największą liczbą pobrań w App Analytics w dniu bazowym; dane poza repo (`oczko-warsztat/11-wzrost/`). Werdykt opisowy (przyrost ocen w 28 dniach przed i po) — progu brak, H wymaga decyzji właściciela. Bez resetu podsumowania ocen przy 1.0.4 (decyzja 10, WYD-04).
+
+Przekazanie: `docs/wzrost/oc1-paczka.md` (04 miejsce i opóźnienie, 05 kontrakt i wyrocznia, 01 OP-33 w BRD).
 
 ### Opinie i recenzje
 - **Pętla opinii wersji 1** (moduł, kontrakt 03): systemowa prośba (F-64), „Oceń” w Ustawieniach (BR-DAN-012), „Zgłoś problem” bez konta (F-57) — wszystkie MVP; sprawdzenie w wydanej wersji: po premierze (07 audit przed wydaniem, rola 11 w reaudycie).
