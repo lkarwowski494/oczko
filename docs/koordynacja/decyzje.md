@@ -384,3 +384,6 @@ Stan 1.0.3 (odczyt kodu 3f4f663a): systemowa prośba tylko po zamknięciu karty 
 
 ## KO-284 (14.12.2026 13:32, M9) — start 1.0.4: OC1 (rola 11 fix) dla KO-283
 Właściciel: „ok zacznij prace nad wersja 1.0.4” — start teraz, nie po wydaniu 1.0.3 (słowa właściciela zmieniają plan KO-283). Pierwszy krok jak w 1.0.2/1.0.3 (najpierw rozstrzygnięcie zakresu, potem 04/05): rola 11 rozstrzyga OP-33 (zdarzenie i próg) z analogią do Treningu; opus jak ZK1/ZK2 (decyzja produktowa ze źródłami), pułap 4 USD. Praca na integracji od 3f4f663a; `claude/wydanie-1-0-3` zamrożona do decyzji Apple (ewentualna poprawka po odrzuceniu idzie z niej).
+
+## KO-285 (14.12.2026 13:44, M9) — OC1 przyjęta; 04, 05, 01 równolegle (PR4, AR5, BR3)
+OC1 (5d43cbc4, 3,80 USD): P-1246 — drugi moment `wejscie_na_spokojny_ekran` (Projekty/Historia, w dniu z robótką, po kilku sekundach), próg 3 dni z robótką [OCENA, analogia Trening MIN_WORKOUTS=3], wspólny limit 1/wersję i 14 dni; P-1247 miara: oceny per storefront w ASC przed i 28/56 dni po. Następny krok wg paczki: 04 (miejsce, opóźnienie), 05 (kontrakt, dane, wyrocznia), 01 (BR-DAN-012, OP-33) — rozłączne pliki poza `docs/decyzje.md`, więc równolegle (oszczędność czasu); każda rebase na integrację przed przekazaniem, koordynator przesuwa integrację po kolei. Sonnet (zakres wąski, wzorzec gotowy); pułapy 3/4/2 USD. 08 i 07 po 04+05.
