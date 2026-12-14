@@ -50,3 +50,6 @@ Sesja ZK2 (pierwsza próba) nie wystartowała: `source_revision: 9c001ef0` → �
 
 ### WG-38 — aktualizacja 30.11.2026
 Trzy kolejne sesje opus przekroczyły pułap przy podobnym zakresie: ZK2 6,10/5, AR2 11,97/10 (kontekst 41%), TQ2 12,27/10 (43%); PR3 7,13/8 w pułapie. Nowa norma koordynatora: pułap opus dla sesji dokumentowej z prototypami/testami = 13 USD (STOP 17), a polecenie dzieli zakres tak, by sesja kończyła przed 35% (≤ 3 usprawnienia na sesję 05/07). Sonnet (FX5 2,03, PB2 ?) w pułapach.
+
+### WG-39 — aktualizacja 14.12.2026
+| WG-39 | Bramka e2e macOS-26 czerwona na kodzie identycznym z zielonym | 14.12: Jakość · iOS 49163154874 cz. 4 iPhone — 6 porażek w niezwiązanych scenariuszach (log: „GL pipe … software mode”), kod aplikacji = zielony 3ba1d9dd; ponowienie +113 min (23:31 → 01:24); wcześniej KO-262/274/277 (29.11–03.12) | niestabilna maszyna/symulator w jednej części | ponowienie jako wyjątek nazwany (KO-281); zadanie 07 po wydaniu 1.0.3: klasyfikacja „zator symulatora” w kroku Scenariusze → automatyczne jedno ponowienie części | zmienia kontrolę → KO przy zleceniu 07 | otwarte, 14.12 |
