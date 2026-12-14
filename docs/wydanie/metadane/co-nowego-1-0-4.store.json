@@ -1,0 +1,94 @@
+{
+  "_opis": "„What’s New in This Version” dla wydania 1.0.3 (WY4 KO-278 P-1235; rozszerzone w WY5, KO-279/KO-280, P-1239): 1.0.2 nie idzie do App Review (słowa właściciela 13.12.2026: „Jedno 1.0.3, protokół 1261 zastąpiony testem 1281”), więc użytkownik 1.0.1 dostaje w 1.0.3 po raz pierwszy także 6 funkcji i 2 poprawki 1.0.2 (2.3.12, 2.3.1(a)). Teksty: trzy punkty 1.0.3 (U8-A „Ile oczek ma być”, U12 prosta kreska zakreślacza, U13 pełna szerokość wzoru) + sześć punktów 1.0.2 (−1 na ekranie blokady i w Dynamic Island, krok „+2”, „Podpowiedz, gdy zapomnę +1”, „Zrealizuj kod”, domyślnie „rząd w trakcie”, „Zdejmij z ekranu blokady”) + jedna linia poprawek (liczba po odblokowaniu, zakreślenia po cofnięciu kreski, Word bez pustej strony). Składane mechanicznie z zatwierdzonych tekstów 1.0.2 (co-nowego-1-0-2.store.json @ cff8cbc1, dwa przeglądy AI wg D-027) i 1.0.3 — bez nowego przekładu; łączenie linii poprawek separatorem językowym (; · ； albo kolejne zdanie w ja/ko/zh-Hant). Bez U7-B (przypominacz na ekranie blokady — poza buildem, ADR-0038) i bez U11 (1.1); kod 1.0.2 (3d7f639a) jest przodkiem kandydata. Dotyczy 29 lokalizacji bez en-*; teksty en-US/GB/AU/CA są w en.store.json (releaseNotes, to samo źródło EN). Limit 4000 znaków: App Store Connect Help, „Platform version information” („Limited to 4000 characters”, odczyt 2026-11-28; sprawdź ponownie w dniu wysyłki). Napisy interfejsu w tekście dosłownie ze słowników aplikacji (src/i18n/slowniki; sprawdza tests/wydanie/co-nowego-1-0-3.test.ts). Część 1.0.3 w 28 językach: 4 subagenci AI (4 × 7); przegląd części 1.0.3 w WY5 — patrz P-1240 `[DO USTALENIA]` przeglądu człowieka. Po wydaniu 1.0.3 plik usuń albo zastąp tekstem następnej wersji. Niczego nie wysyła.",
+  "apple": {
+    "info": {
+      "pl": {
+        "releaseNotes": "Nowości w 1.0.4\n• Prośba o ocenę: po kilku dniach z robótką system może zapytać, czy chcesz ocenić Oczko — tylko wtedy, gdy spokojnie przeglądasz ekran „Projekty” albo „Historia”, nigdy w trakcie liczenia."
+      },
+      "cs": {
+        "releaseNotes": "Novinky ve verzi 1.0.4\n• Žádost o hodnocení: po několika dnech s rukodělnou prací se vás systém může zeptat, zda chcete Oczko ohodnotit — jen když si v klidu prohlížíte „Projekty“ nebo „Historie“, nikdy při počítání."
+      },
+      "sk": {
+        "releaseNotes": "Novinky vo verzii 1.0.4\n• Žiadosť o hodnotenie: po niekoľkých dňoch s ručnou prácou sa vás systém môže opýtať, či chcete Oczko ohodnotiť — iba keď si v pokoji prezeráte „Projekty“ alebo „História“, nikdy pri počítaní."
+      },
+      "hr": {
+        "releaseNotes": "Novosti u verziji 1.0.4\n• Zahtjev za ocjenu: nakon nekoliko dana rada na rukotvorini sustav vas može pitati želite li ocijeniti Oczko — samo dok mirno pregledavate „Projekti“ ili „Povijest“, nikad tijekom brojanja."
+      },
+      "sl": {
+        "releaseNotes": "Novosti v različici 1.0.4\n• Prošnja za oceno: po nekaj dneh ročnega dela vas lahko sistem vpraša, ali želite oceniti Oczko — samo ko mirno pregledujete „Projekti“ ali „Zgodovina“, nikoli med štetjem."
+      },
+      "uk": {
+        "releaseNotes": "Що нового у версії 1.0.4\n• Прохання про оцінку: після кількох днів рукоділля система може запитати, чи хочете ви оцінити Oczko — лише коли ви спокійно переглядаєте «Проєкти» або «Історія», і ніколи під час підрахунку."
+      },
+      "ru": {
+        "releaseNotes": "Что нового в версии 1.0.4\n• Просьба об оценке: после нескольких дней рукоделия система может спросить, не хотите ли вы оценить Oczko, — только когда вы спокойно просматриваете «Проекты» или «История», и никогда во время подсчёта."
+      },
+      "hu": {
+        "releaseNotes": "Újdonságok az 1.0.4 verzióban\n• Értékelési kérés: néhány kézimunkázós nap után a rendszer megkérdezheti, szeretné-e értékelni az Oczkót – csak akkor, ha nyugodtan nézegeti a „Projektek” vagy az „Előzmények” képernyőt, számolás közben soha."
+      },
+      "ro": {
+        "releaseNotes": "Noutăți în 1.0.4\n• Cerere de evaluare: după câteva zile de lucru manual, sistemul te poate întreba dacă vrei să evaluezi Oczko — doar când răsfoiești liniștit „Proiecte” sau „Istoric”, niciodată în timp ce numeri."
+      },
+      "de-DE": {
+        "releaseNotes": "Neuerungen in 1.0.4\n• Bewertungsanfrage: Nach einigen Tagen mit Handarbeit kann das System dich fragen, ob du Oczko bewerten möchtest – nur, wenn du in Ruhe „Projekte“ oder „Verlauf“ ansiehst, nie während du zählst."
+      },
+      "fr-FR": {
+        "releaseNotes": "Nouveautés de la version 1.0.4\n• Demande d’avis : après quelques jours d’ouvrage, le système peut vous proposer de noter Oczko – uniquement quand vous parcourez tranquillement « Projets » ou « Historique », jamais pendant que vous comptez."
+      },
+      "it": {
+        "releaseNotes": "Novità della versione 1.0.4\n• Richiesta di valutazione: dopo alcuni giorni di lavoro il sistema può chiederti se vuoi valutare Oczko — solo mentre sfogli con calma “Progetti” o “Cronologia”, mai mentre conti."
+      },
+      "es-ES": {
+        "releaseNotes": "Novedades de la versión 1.0.4\n• Petición de valoración: tras unos días de labor, el sistema puede preguntarte si quieres valorar Oczko, solo mientras miras con calma «Proyectos» o «Historial» y nunca mientras cuentas."
+      },
+      "es-MX": {
+        "releaseNotes": "Novedades de la versión 1.0.4\n• Solicitud de calificación: después de unos días de tejido, el sistema puede preguntarte si quieres calificar Oczko, solo mientras revisas con calma “Proyectos” o “Historial” y nunca mientras cuentas."
+      },
+      "pt-PT": {
+        "releaseNotes": "Novidades da versão 1.0.4\n• Pedido de avaliação: após alguns dias de trabalho, o sistema pode perguntar-te se queres avaliar o Oczko — só enquanto consultas com calma «Projetos» ou «Histórico», nunca enquanto contas."
+      },
+      "pt-BR": {
+        "releaseNotes": "Novidades na 1.0.4\n• Pedido de avaliação: depois de alguns dias de trabalho, o sistema pode perguntar se você quer avaliar o Oczko — só enquanto você navega com calma por “Projetos” ou “Histórico”, nunca enquanto conta."
+      },
+      "nl-NL": {
+        "releaseNotes": "Nieuw in 1.0.4\n• Verzoek om een beoordeling: na een paar dagen handwerken kan het systeem je vragen of je Oczko wilt beoordelen — alleen als je rustig “Projecten” of “Geschiedenis” bekijkt, nooit terwijl je telt."
+      },
+      "sv": {
+        "releaseNotes": "Nytt i 1.0.4\n• Förfrågan om betyg: efter några dagar med handarbete kan systemet fråga om du vill betygsätta Oczko – bara medan du lugnt tittar i ”Projekt” eller ”Historik”, aldrig medan du räknar."
+      },
+      "da": {
+        "releaseNotes": "Nyt i 1.0.4\n• Anmodning om bedømmelse: efter nogle dages håndarbejde kan systemet spørge, om du vil bedømme Oczko – kun mens du i ro og mag kigger på »Projekter« eller »Historik«, aldrig mens du tæller."
+      },
+      "no": {
+        "releaseNotes": "Nytt i 1.0.4\n• Forespørsel om vurdering: etter noen dager med håndarbeid kan systemet spørre om du vil vurdere Oczko – bare mens du i ro og mak ser på «Prosjekter» eller «Historikk», aldri mens du teller."
+      },
+      "fi": {
+        "releaseNotes": "Uutta versiossa 1.0.4\n• Arvostelupyyntö: muutaman käsityöpäivän jälkeen järjestelmä voi kysyä, haluatko arvostella Oczkon – vain kun selaat rauhassa kohtaa ”Projektit” tai ”Historia”, ei koskaan laskiessasi."
+      },
+      "tr": {
+        "releaseNotes": "1.0.4 sürümündeki yenilikler\n• Değerlendirme isteği: birkaç el işi gününden sonra sistem, Oczko’yu değerlendirmek isteyip istemediğinizi sorabilir — yalnızca “Projeler” veya “Geçmiş” ekranına sakin sakin bakarken, asla sayım yaparken değil."
+      },
+      "el": {
+        "releaseNotes": "Νέα στην 1.0.4\n• Αίτημα αξιολόγησης: μετά από μερικές ημέρες χειροτεχνίας, το σύστημα μπορεί να σας ρωτήσει αν θέλετε να αξιολογήσετε το Oczko — μόνο όταν περιηγείστε ήρεμα στην ενότητα «Έργα» ή «Ιστορικό», ποτέ την ώρα της μέτρησης."
+      },
+      "id": {
+        "releaseNotes": "Yang baru di 1.0.4\n• Permintaan penilaian: setelah beberapa hari berkarya, sistem dapat menanyakan apakah Anda ingin menilai Oczko — hanya saat Anda santai melihat “Proyek” atau “Riwayat”, tidak pernah saat Anda sedang menghitung."
+      },
+      "ms": {
+        "releaseNotes": "Perkara baharu dalam 1.0.4\n• Permintaan penilaian: selepas beberapa hari berkraf, sistem boleh bertanya sama ada anda mahu menilai Oczko — hanya apabila anda sedang melihat “Projek” atau “Sejarah” dengan tenang, tidak pernah ketika anda sedang mengira."
+      },
+      "vi": {
+        "releaseNotes": "Có gì mới trong 1.0.4\n• Yêu cầu đánh giá: sau vài ngày làm đồ thủ công, hệ thống có thể hỏi bạn có muốn đánh giá Oczko không — chỉ khi bạn đang thong thả xem “Dự án” hoặc “Lịch sử”, không bao giờ khi bạn đang đếm."
+      },
+      "ja": {
+        "releaseNotes": "1.0.4の新機能\n• 評価のお願い：数日ほど編み物や手芸をすると、システムがOczkoの評価をお願いすることがあります。表示されるのは「プロジェクト」または「履歴」をゆっくり見ているときだけで、カウント中には表示されません。"
+      },
+      "ko": {
+        "releaseNotes": "1.0.4의 새로운 기능\n• 평가 요청: 며칠 작업한 뒤에 시스템이 Oczko 평가를 요청할 수 있습니다. “프로젝트” 또는 “기록”를 차분히 보고 있을 때만 나타나며, 카운트하는 중에는 나타나지 않습니다."
+      },
+      "zh-Hant": {
+        "releaseNotes": "1.0.4 新內容\n• 評分請求：使用 Oczko 進行編織或手作數日後，系統可能會詢問您是否願意為 Oczko 評分。只會在您安靜地瀏覽「專案」或「歷史記錄」時出現，絕不會在計數期間出現。"
+      }
+    }
+  }
+}
