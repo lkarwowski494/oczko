@@ -201,3 +201,4 @@ Przegląd 28.11 11:35: sesje opus (ZK1 6,61, RS1 8,33, PR1 9,37, AR1 13,20) — 
 | WY6 | 10 build | 3 | 1,03 | 32 | 12:23 → 12:24 → 12:3x → — → 12:38 | 0 | protokół F 1281 słowami właściciela |
 | OC1 | 11 fix | 4 | 3,80 | 45 | 13:32 → 13:32 → ~13:40 → — → 13:43 | 0 | drugi moment prośby o ocenę (P-1246) |
 | PR4 | 04 fix | 3 | ? (nieodczytany) | ? | 13:44 → 13:44 → ~13:48 → — → 13:50 | 0 | miejsce prośby o ocenę (P-1250/1251) |
+| BR3 | 01 fix | 2 | 3,61 | 61 | 13:44 → 13:44 → 13:47 → — → 14:10 | 20 min: transport łaty (hak P-260, KO-286) | BRD drugi moment (P-1257); pułap przekroczony |
