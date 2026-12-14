@@ -98,6 +98,9 @@ Makiety: `dzianina/ekrany.html` (`projekt`, `projekt-menu`, `projekt-edycja`, `p
 - **Tytuł wzoru z ▾ (B3-02, P-663):** limit ×1,8 jak tytuł bez ▾, najwyżej 2 wiersze; ▾ z tym samym limitem, nigdy nie ucinany.
 - **Licznik, cel osiągnięty (B3-03, P-664):** „Next part” (`licznik-nastepna-czesc`) w stałej strefie (`licznik-strefa`) jako pierwszy element — nad rzędem akcji, od AX3 nad −1/+1; odstęp do następnego elementu `odstepy.l`; z przewijanej treści znika; bez animacji; VoiceOver: ogłoszenie „Goal reached” przy „+1”, które osiąga cel, fokus bez zmian. Wzorzec `licznik-cel` (wzorce-zrzuty) nieaktualny w tym elemencie — zrzut po: `fix11-2026-11-10/zrzuty/licznik-strefa-po-*`.
 
+## Prośba o ocenę — reguła miejsca (drugi moment, 1.0.4; P-1250, P-1251; szczegóły i testy: `1-0-4.md`)
+Okno jest wyłącznie systemowe (`StoreReview.requestReview()`), bez własnego ekranu, tekstu i nagrody. Pada najwyżej raz na wizytę, 4 s po świadomym przełączeniu zakładki na **Projekty** albo **Historię** w stanie typowym, i tylko gdy kontrakt danych (05) pozwala. Nigdy: Dziś, Licznik, Wzór, szczegół projektu, stoper, Narzędzia, Ustawienia, oferta, arkusz, menu, okno, stan pusty/ładowania/błędu/ostrzeżenia; nigdy po powrocie z tła ani z „‹ Projekty”; nigdy w wizycie, w której pokazało się okno „Uczciwe zasady”. Wyjście z ekranu, arkusz, tło i blokada ekranu anulują próbę wizyty; przewijanie nie. Zasada jak okno „Uczciwe zasady” w macierzy stanów (Dziś): nic nie zasłania „+1”, nic nie przerywa zadania.
+
 ## Słownik interakcji (bez zmian względem projektu; teksty przez rolę 09)
 Anuluj / Zapisz / Dodaj w arkuszach; „Odrzucić zmiany?”; „Cofnij” dla serii rzędów (strażnik, F-47); usuwanie projektu, licznika, części → kosz 30 dni z datą (WD-3, potwierdzenie); „Usuń wszystko” z potwierdzeniem. Nowe słowa: „Kontynuuj” (karta), „Otwórz licznik” (pierwsze uruchomienie), „Projekt ›”, „Co dalej”, „Ten tydzień”.
 
