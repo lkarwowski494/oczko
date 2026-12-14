@@ -204,3 +204,4 @@ Przegląd 28.11 11:35: sesje opus (ZK1 6,61, RS1 8,33, PR1 9,37, AR1 13,20) — 
 | BR3 | 01 fix | 2 | 3,61 | 61 | 13:44 → 13:44 → 13:47 → — → 14:10 | 20 min: transport łaty (hak P-260, KO-286) | BRD drugi moment (P-1257); pułap przekroczony |
 | AR5 | 05 fix | 4 | 3,00 | 55 | 13:44 → 13:44 → ~14:00 → — → 14:11 | 0 | kontrakt i wyrocznia drugiego momentu |
 | JK7 | 07 fix | 4 | 4,42 | 68 | 14:11 → 14:11 → ~14:20 → — → 14:48 | 0 | łata BR3, inwentarz, testy przed kodem |
+| IM4 | 08 fix | 6 | 3,20 | 60 | 14:48 → 14:48 → ~15:05 → — → 15:15 | 0 | kod drugiego momentu prośby o ocenę |
