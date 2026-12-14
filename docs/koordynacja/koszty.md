@@ -200,3 +200,4 @@ Przegląd 28.11 11:35: sesje opus (ZK1 6,61, RS1 8,33, PR1 9,37, AR1 13,20) — 
 | WY5 | 10 build | 6 | 3,34 | 51 | 20:39 → 20:39 → 20:42 → 20:58 → 21:00 | 0 | domknięcie kandydata 1.0.3 (1261 pominięte, What's New z 1.0.2) |
 | WY6 | 10 build | 3 | 1,03 | 32 | 12:23 → 12:24 → 12:3x → — → 12:38 | 0 | protokół F 1281 słowami właściciela |
 | OC1 | 11 fix | 4 | 3,80 | 45 | 13:32 → 13:32 → ~13:40 → — → 13:43 | 0 | drugi moment prośby o ocenę (P-1246) |
+| PR4 | 04 fix | 3 | ? (nieodczytany) | ? | 13:44 → 13:44 → ~13:48 → — → 13:50 | 0 | miejsce prośby o ocenę (P-1250/1251) |
