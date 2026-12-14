@@ -1,0 +1,27 @@
+# WY7 (KO-289): dowody bramki przypadków użycia dla kandydata 1301 — 2026-12-14 18:15 UTC; gałąź claude/wy7-wydanie-1-0-4-2026-12-14; tagi pobrane (git fetch origin --tags): najwyższy tag v1.0.3-b1281
+
+$ git tag -l "v*-b*" | sort -V | tail -3
+v1.0.1-b1241
+v1.0.2-b1261
+v1.0.3-b1281
+
+$ node scripts/jakosc/bramka-przypadki-uzycia.mjs recenzja 1281
+Protokół F buildu 1281 przed App Review (70 PU klasy F, katalog z tagu v1.0.3-b1281): zielona
+kod wyjścia: 0
+
+$ POMIN=true node scripts/jakosc/bramka-przypadki-uzycia.mjs bramka   (kontrola 1 tylko w CI; kontrole 2 i 3 lokalnie; kontrola 3 czyta protokół najwyższego tagu = 1281)
+::warning::Kontrola 1: pominięta (pomin_bramke_e2e z powodem w zadaniu bramka — awaria maszyny); kontrole 2 i 3 biegną
+Kontrola 2: katalog spójny z kodem, każdy PU klasy B z testem (P-837): zielona
+Kontrola 3: protokół testu fizycznego buildu 1281 (70 PU klasy F, katalog z tagu v1.0.3-b1281): zielona
+kod wyjścia: 0
+
+$ node scripts/jakosc/bramka-przypadki-uzycia.mjs recenzja 1301   (OCZEKIWANE: kod 1 do czasu testu F właściciela — protokół 1301 ma 71 pustych wierszy, agent ich nie wypełnia)
+Protokół F buildu 1301 przed App Review (71 PU klasy F, katalog bieżący (w tagu go nie ma)): CZERWONA (71)
+::error::Protokół F buildu 1301 przed App Review (71 PU klasy F, katalog bieżący (w tagu go nie ma)): PU-001: wynik „” nie jest „zrobione: …” ani „pominięte: …”
+::error::Protokół F buildu 1301 przed App Review (71 PU klasy F, katalog bieżący (w tagu go nie ma)): PU-002: wynik „” nie jest „zrobione: …” ani „pominięte: …”
+::error::Protokół F buildu 1301 przed App Review (71 PU klasy F, katalog bieżący (w tagu go nie ma)): PU-006: wynik „” nie jest „zrobione: …” ani „pominięte: …”
+kod wyjścia: 1 (liczba czerwonych: 71)
+
+$ node scripts/jakosc/bramka-przypadki-uzycia.mjs katalog
+Kontrola 2: zielona
+kod wyjścia: 0
