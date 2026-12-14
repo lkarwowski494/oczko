@@ -33,7 +33,7 @@ export interface WejscieProsby {
   dniZRobotka?: unknown;           // liczba różnych dni z robótką łącznie z dziś (całkowita ≥ PROG_DNI_PROSBY); repozytorium może ją obciąć do progu (P-1254)
   ostatniDzienZRobotka?: unknown;  // najpóźniejszy dzień z robótką RRRR-MM-DD z całej historii; musi równać się `dzis` (PO-14, PO-15)
   limitWyczerpany?: boolean;       // `mozeZaczacDzien(...).limitZawczasu` (limit.ts, P-1255); true = nie prosimy (PO-18)
-  inneOkno?: boolean;              // w tym wejściu pokazuje się okno „Uczciwe zasady” (PO-19); true = nie prosimy
+  inneOkno?: boolean;              // w tej wizycie (P-1251) pokazało się okno „Uczciwe zasady” (PO-19); true = nie prosimy
 }
 
 export type CzyProsicOOcene = (w: WejscieProsby) => boolean;

@@ -31,6 +31,7 @@ export const ZEGAREK_POTWIERDZENIA_MAKS = 256; // id; [OCENA] roli 05 (fix-4, P-
 export const ODSTEP_PROSBY_DNI = 14; // dni kalendarzowe; P-150 E2-1a (jak Trening REVIEW.MIN_GAP_DAYS; HIG: „a week or two between requests”)
 export const PROSB_NA_WERSJE = 1; // prośby na wersję aplikacji; P-150 E2-1a (jak Trening); inna wartość wymaga licznika w zapisie (zmiana kontraktu)
 export const PROG_DNI_PROSBY = 3; // różne dni z robótką łącznie z dziś, od których drugi moment prośby o ocenę (`wejscie_na_spokojny_ekran`) może paść; P-1246 (analogia Trening `REVIEW.MIN_WORKOUTS = 3`), [OCENA] bez źródła dziedzinowego
+export const OPOZNIENIE_PROSBY_MS = 4000; // ms; P-1250 (04): tyle zakładka Projekty/Historia musi być widoczna, zanim drugi moment prośby o ocenę może paść; [OCENA] — Apple: „a few seconds” bez wartości
 export const PARTIA_SYNCHRONIZACJI = 200; // wiersze na transakcję; [OCENA] roli 05
 export const POCZEKALNIA_EKRANU_MS = 86_400_000; // ms (24 h); P-1080 (EB1): tyle linia +1 z ekranu blokady bez rodzica czeka w poczekalni na rodzica (od pierwszego przyjścia); potem dołącza do bieżącej głowy licznika (rząd nie ginie)
 export const POCZEKALNIA_DNI = 7; // dni; P-110 (Q1a): rekord z iCloud dłużej w poczekalni → „niepełna historia” w Data and sync, rekord zostaje
