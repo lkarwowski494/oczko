@@ -1431,5 +1431,220 @@
     "e2e/scenariusze/47-br-wzr-008-s4-ipad-bez-rysika.yaml"
    ]
   }
+ },
+ {
+  "id": "BR-DAN-012/S4",
+  "br": "BR-DAN-012",
+  "f": "F-64",
+  "tytul": "Prośba o ocenę i odnośnik „Oceń”: Moment po ukończeniu bez progu dni (ER-73)",
+  "zakres": "MVP",
+  "rodzaj": "BR",
+  "plik": null,
+  "pokrycie": {
+   "typ": "id-w-tescie",
+   "pliki": [
+    "tests/dane/prosba-o-ocene-zapis.test.ts",
+    "tests/akceptacja/domena/prosba-o-ocene-drugi-moment.test.ts"
+   ]
+  }
+ },
+ {
+  "id": "BR-DAN-012/S5",
+  "br": "BR-DAN-012",
+  "f": "F-64",
+  "tytul": "Prośba o ocenę i odnośnik „Oceń”: Drugi moment — spokojny ekran w dniu z robótką (ER-73)",
+  "zakres": "MVP",
+  "rodzaj": "BR",
+  "plik": null,
+  "pokrycie": {
+   "typ": "id-w-tescie",
+   "pliki": [
+    "tests/akceptacja/domena/prosba-o-ocene-drugi-moment.test.ts",
+    "tests/akceptacja/dane/prosba-drugi-moment-przypadek.test.ts",
+    "tests/akceptacja/ekrany/prosba-wizyty.test.ts",
+    "tests/akceptacja/dane/dni-z-robotka-ogolem.test.ts"
+   ]
+  }
+ },
+ {
+  "id": "BR-DAN-012/S6",
+  "br": "BR-DAN-012",
+  "f": "F-64",
+  "tytul": "Prośba o ocenę i odnośnik „Oceń”: Drugi moment — dużo dni z robótką (ER-73)",
+  "zakres": "MVP",
+  "rodzaj": "BR",
+  "plik": null,
+  "pokrycie": {
+   "typ": "id-w-tescie",
+   "pliki": [
+    "tests/akceptacja/domena/prosba-o-ocene-drugi-moment.test.ts",
+    "tests/akceptacja/dane/prosba-drugi-moment-przypadek.test.ts",
+    "tests/akceptacja/dane/dni-z-robotka-ogolem.test.ts"
+   ]
+  }
+ },
+ {
+  "id": "BR-DAN-012/S7",
+  "br": "BR-DAN-012",
+  "f": "F-64",
+  "tytul": "Prośba o ocenę i odnośnik „Oceń”: Za mało dni z robótką (granica progu, ER-73)",
+  "zakres": "MVP",
+  "rodzaj": "BR",
+  "plik": null,
+  "pokrycie": {
+   "typ": "id-w-tescie",
+   "pliki": [
+    "tests/akceptacja/domena/prosba-o-ocene-drugi-moment.test.ts",
+    "tests/akceptacja/dane/prosba-drugi-moment-przypadek.test.ts",
+    "tests/akceptacja/dane/dni-z-robotka-ogolem.test.ts"
+   ]
+  }
+ },
+ {
+  "id": "BR-DAN-012/S8",
+  "br": "BR-DAN-012",
+  "f": "F-64",
+  "tytul": "Prośba o ocenę i odnośnik „Oceń”: Dziś bez robótki (ER-73)",
+  "zakres": "MVP",
+  "rodzaj": "BR",
+  "plik": null,
+  "pokrycie": {
+   "typ": "id-w-tescie",
+   "pliki": [
+    "tests/akceptacja/domena/prosba-o-ocene-drugi-moment.test.ts",
+    "tests/akceptacja/dane/prosba-drugi-moment-przypadek.test.ts",
+    "tests/akceptacja/dane/dni-z-robotka-ogolem.test.ts"
+   ]
+  }
+ },
+ {
+  "id": "BR-DAN-012/S9",
+  "br": "BR-DAN-012",
+  "f": "F-64",
+  "tytul": "Prośba o ocenę i odnośnik „Oceń”: Nigdy w trakcie pracy, na ofercie ani przy komunikacie limitu (ER-73)",
+  "zakres": "MVP",
+  "rodzaj": "BR",
+  "plik": null,
+  "pokrycie": {
+   "typ": "id-w-tescie",
+   "pliki": [
+    "tests/akceptacja/domena/prosba-o-ocene-drugi-moment.test.ts",
+    "tests/akceptacja/ekrany/prosba-wizyty.test.ts"
+   ]
+  }
+ },
+ {
+  "id": "BR-DAN-012/S10",
+  "br": "BR-DAN-012",
+  "f": "F-64",
+  "tytul": "Prośba o ocenę i odnośnik „Oceń”: Pierwszeństwo okna „Uczciwe zasady” (ER-73, P-1251)",
+  "zakres": "MVP",
+  "rodzaj": "BR",
+  "plik": null,
+  "pokrycie": {
+   "typ": "id-w-tescie",
+   "pliki": [
+    "tests/akceptacja/domena/prosba-o-ocene-drugi-moment.test.ts",
+    "tests/akceptacja/dane/prosba-drugi-moment-przypadek.test.ts",
+    "tests/akceptacja/ekrany/prosba-wizyty.test.ts"
+   ]
+  }
+ },
+ {
+  "id": "BR-DAN-012/S11",
+  "br": "BR-DAN-012",
+  "f": "F-64",
+  "tytul": "Prośba o ocenę i odnośnik „Oceń”: Anulowanie przed końcem opóźnienia (ER-73, P-1250)",
+  "zakres": "MVP",
+  "rodzaj": "BR",
+  "plik": null,
+  "pokrycie": {
+   "typ": "id-w-tescie",
+   "pliki": [
+    "tests/akceptacja/ekrany/prosba-wizyty.test.ts"
+   ]
+  }
+ },
+ {
+  "id": "BR-DAN-012/S12",
+  "br": "BR-DAN-012",
+  "f": "F-64",
+  "tytul": "Prośba o ocenę i odnośnik „Oceń”: Wspólny limit obu momentów (ER-73, P-1246)",
+  "zakres": "MVP",
+  "rodzaj": "BR",
+  "plik": null,
+  "pokrycie": {
+   "typ": "id-w-tescie",
+   "pliki": [
+    "tests/akceptacja/domena/prosba-o-ocene-drugi-moment.test.ts",
+    "tests/akceptacja/dane/prosba-drugi-moment-przypadek.test.ts",
+    "tests/dane/prosba-o-ocene-zapis.test.ts"
+   ]
+  }
+ },
+ {
+  "id": "BR-DAN-012/S13",
+  "br": "BR-DAN-012",
+  "f": "F-64",
+  "tytul": "Prośba o ocenę i odnośnik „Oceń”: Brak wiarygodnych danych albo cofnięty zegar (ER-73)",
+  "zakres": "MVP",
+  "rodzaj": "BR",
+  "plik": null,
+  "pokrycie": {
+   "typ": "id-w-tescie",
+   "pliki": [
+    "tests/akceptacja/domena/prosba-o-ocene-drugi-moment.test.ts",
+    "tests/akceptacja/dane/prosba-drugi-moment-przypadek.test.ts",
+    "tests/akceptacja/dane/dni-z-robotka-ogolem.test.ts"
+   ]
+  }
+ },
+ {
+  "id": "BR-DAN-012/S14",
+  "br": "BR-DAN-012",
+  "f": "F-64",
+  "tytul": "Prośba o ocenę i odnośnik „Oceń”: Uszkodzony albo brakujący zapis ostatniej prośby (ER-73)",
+  "zakres": "MVP",
+  "rodzaj": "BR",
+  "plik": null,
+  "pokrycie": {
+   "typ": "id-w-tescie",
+   "pliki": [
+    "tests/akceptacja/domena/prosba-o-ocene-drugi-moment.test.ts",
+    "tests/akceptacja/dane/prosba-drugi-moment-przypadek.test.ts"
+   ]
+  }
+ },
+ {
+  "id": "BR-DAN-012/S15",
+  "br": "BR-DAN-012",
+  "f": "F-64",
+  "tytul": "Prośba o ocenę i odnośnik „Oceń”: Darmowe dni miesiąca wyczerpane (ER-73)",
+  "zakres": "MVP",
+  "rodzaj": "BR",
+  "plik": null,
+  "pokrycie": {
+   "typ": "id-w-tescie",
+   "pliki": [
+    "tests/akceptacja/domena/prosba-o-ocene-drugi-moment.test.ts",
+    "tests/akceptacja/dane/prosba-drugi-moment-przypadek.test.ts"
+   ]
+  }
+ },
+ {
+  "id": "BR-DAN-012/S16",
+  "br": "BR-DAN-012",
+  "f": "F-64",
+  "tytul": "Prośba o ocenę i odnośnik „Oceń”: System nie udostępnia prośby (ER-73)",
+  "zakres": "MVP",
+  "rodzaj": "BR",
+  "plik": null,
+  "pokrycie": {
+   "typ": "id-w-tescie",
+   "pliki": [
+    "tests/akceptacja/domena/prosba-o-ocene-drugi-moment.test.ts",
+    "tests/akceptacja/dane/prosba-drugi-moment-przypadek.test.ts"
+   ]
+  }
  }
 ]
