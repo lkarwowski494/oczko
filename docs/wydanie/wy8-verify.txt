@@ -1,0 +1,14 @@
+npm run verify — WY8 (KO-294), 2026-12-16, drzewo robocze na 38033803 + zmiany WY8 (nieskomitowane w chwili uruchomienia: protokół 1302, linia Przegląd, lista-1-0-4, dziennik, CLAUDE.md, _opis, decyzje P-1273…P-1275); kod wyjścia 0
+Zestawy: 796 passed; testy: 8860 passed; czas testów 286.495 s
+
+> oczko@1.0.4 verify
+> oczko@1.0.4 typecheck
+> oczko@1.0.4 typecheck:testy
+> oczko@1.0.4 lint
+> oczko@1.0.4 jakosc:kontrole
+wszystkie kontrole OK
+> oczko@1.0.4 test
+Test Suites: 796 passed, 796 total
+Tests:       8860 passed, 8860 total
+Time:        286.495 s
+EXIT 0
