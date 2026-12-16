@@ -416,3 +416,6 @@ Fakt: run 30 (49568914156) po Approve właściciela: `build` „not acquired by 
 
 ## KO-294 (16.12.2026 18:00, M9) — build 1302 gotowy; WY8 (10) protokół 1302 i domknięcie 1.0.3
 Run 30 attempt 2: build ✓ 17:49, tag v1.0.4-b1302 → 38033803 (ls-remote). WY8 (sonnet, 4 USD): git mv 1301→1302 (wyjątek KO-293), dziennik 1.0.3 + „Etap”, `_opis`, dowody. Równolegle właściciel: test F na 1302 (1 punkt). Kroki ASC 1.0.4 po WY8.
+
+## KO-295 (16.12.2026 18:18, M9) — WY8 przyjęta
+WY8 (ff5b1ff0, 1 commit noreply bez stopek, 1,66 USD, kontekst 40%): protokół 1302 (wyjątek KO-293), Przegląd → 1302, lista-1-0-4, dziennik 1.0.3 (lookup PL: 1.0.3 od 14.12 19:11:54 UTC), Etap w CLAUDE.md, `_opis` 1.0.4, P-1273…P-1276; M9 sprawdził: diff tylko docs/CLAUDE.md, brak zmian w src/app/modules/targets; WY8: verify kod 0 (8860), recenzja 1281 kod 0, recenzja 1302 kod 1 (oczekiwane). Integracja → ff5b1ff0 (bez ścieżek bramki iOS); `claude/wydanie-1-0-4` zostaje na 38033803 (= tag v1.0.4-b1302). Wiersz TestFlight 1302 w dzienniku: Approve właściciela „gotowe” 16.12 ~17:00 UTC — dopisze następna sesja 10 razem z wynikiem testu F i krokami ASC.
