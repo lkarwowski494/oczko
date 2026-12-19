@@ -419,3 +419,6 @@ Run 30 attempt 2: build ✓ 17:49, tag v1.0.4-b1302 → 38033803 (ls-remote). WY
 
 ## KO-295 (16.12.2026 18:18, M9) — WY8 przyjęta
 WY8 (ff5b1ff0, 1 commit noreply bez stopek, 1,66 USD, kontekst 40%): protokół 1302 (wyjątek KO-293), Przegląd → 1302, lista-1-0-4, dziennik 1.0.3 (lookup PL: 1.0.3 od 14.12 19:11:54 UTC), Etap w CLAUDE.md, `_opis` 1.0.4, P-1273…P-1276; M9 sprawdził: diff tylko docs/CLAUDE.md, brak zmian w src/app/modules/targets; WY8: verify kod 0 (8860), recenzja 1281 kod 0, recenzja 1302 kod 1 (oczekiwane). Integracja → ff5b1ff0 (bez ścieżek bramki iOS); `claude/wydanie-1-0-4` zostaje na 38033803 (= tag v1.0.4-b1302). Wiersz TestFlight 1302 w dzienniku: Approve właściciela „gotowe” 16.12 ~17:00 UTC — dopisze następna sesja 10 razem z wynikiem testu F i krokami ASC.
+
+## KO-296 (19.12.2026 04:55, M9) — tryb oczekiwania: jedna linia dziennie (wyjątek nazwany)
+Od 16.12 ~18:20 brak odpowiedzi właściciela (test F 1302, grupa EN); sesji ról 0. Opcje: (A) dalej dwie linie dziennie — powtarzana ta sama treść, szum dla właściciela; (B) tylko linia 05:00 do pierwszej wiadomości właściciela, linia 14:00 wstrzymana. **Wybór: B** — wyjątek od mandatu (dwie linie), tańsza kontrola: linia 05:00 sprawdza stan i przypomina jednym zdaniem; po wiadomości właściciela wracają obie linie. Build 1302 w TestFlight ważny 90 dni — bez presji czasu.
