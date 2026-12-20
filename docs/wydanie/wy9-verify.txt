@@ -1,0 +1,14 @@
+npm run verify — WY9 (KO-297…KO-300), 2026-12-20, kod 0; uruchomione na commicie ef510f9c (drzewo czyste; gałąź claude/wy9-1-0-4-kandydat-2026-12-20, od 812e3425)
+Zestawy: 797 passed; testy: 8878 passed (IM5: 796 / 8866; WY9 dodało 1 zestaw i 12 testów: co-nowego-1-0-4-b2, roznica-wersji --kod-od)
+
+> oczko@1.0.4 verify
+> oczko@1.0.4 typecheck
+> oczko@1.0.4 typecheck:testy
+> oczko@1.0.4 lint
+> oczko@1.0.4 jakosc:kontrole
+wszystkie kontrole OK
+> oczko@1.0.4 test
+Test Suites: 797 passed, 797 total
+Tests:       8878 passed, 8878 total
+Time:        237.063 s
+KOD:0
