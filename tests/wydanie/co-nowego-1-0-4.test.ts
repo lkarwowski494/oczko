@@ -60,6 +60,7 @@ describe('co-nowego-1-0-4.store.json (WY7)', () => {
     expect(n).toContain('New in this version (1.0.4)');
     for (const f of ['SKStoreReviewController', 'requestReview', 'Projects', 'History', 'never requested while counting', 'No own rating dialog', 'The system decides']) expect(n).toContain(f);
     expect(n).not.toMatch(/New in this version \(1\.0\.3 also carries/); // wpis 1.0.3 zastąpiony
+    for (const f of ['Also new in 1.0.4', 'authenticationPolicy = .alwaysAllowed', 'Lock Screen', 'iOS decides']) expect(n).toContain(f); // WY9 (P-1290): poprawka ekranu blokady (IM5, ADR-0042 A)
     expect(notatki['en-US'].releaseNotes).toContain('“Projects”');
     expect(notatki['en-US'].releaseNotes).toContain('“History”');
   });

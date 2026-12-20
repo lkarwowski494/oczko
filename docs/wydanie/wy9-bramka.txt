@@ -1,0 +1,39 @@
+# WY9 (KO-297…KO-300): dowody bramki przypadków użycia dla kandydata 1311 — 2026-12-20 16:15 UTC; gałąź claude/wy9-1-0-4-kandydat-2026-12-20 (od 812e3425); tagi pobrane (git fetch origin --tags): najwyższy tag v1.0.4-b1302
+
+$ git tag -l "v*-b*" | sort -V | tail -4
+v1.0.1-b1241
+v1.0.2-b1261
+v1.0.3-b1281
+v1.0.4-b1302
+
+$ git ls-remote origin refs/tags/v1.0.4-b1302
+380338033dc25e672164ba8937972f0bc462157d	refs/tags/v1.0.4-b1302
+
+$ node scripts/jakosc/bramka-przypadki-uzycia.mjs recenzja 1281   (OCZEKIWANE: kod 0)
+Protokół F buildu 1281 przed App Review (70 PU klasy F, katalog z tagu v1.0.3-b1281): zielona
+kod wyjścia: 0
+
+$ node scripts/jakosc/bramka-przypadki-uzycia.mjs katalog   (OCZEKIWANE: kod 0)
+Kontrola 2: zielona
+kod wyjścia: 0
+
+$ node scripts/jakosc/bramka-przypadki-uzycia.mjs recenzja 1311   (OCZEKIWANE: kod 1 do czasu testu F właściciela — protokół 1311 ma 71 pustych wierszy, agent ich nie wypełnia)
+Protokół F buildu 1311 przed App Review (71 PU klasy F, katalog bieżący (w tagu go nie ma)): CZERWONA (71)
+::error::Protokół F buildu 1311 przed App Review (71 PU klasy F, katalog bieżący (w tagu go nie ma)): PU-001: wynik „” nie jest „zrobione: …” ani „pominięte: …”
+::error::Protokół F buildu 1311 przed App Review (71 PU klasy F, katalog bieżący (w tagu go nie ma)): PU-002: wynik „” nie jest „zrobione: …” ani „pominięte: …”
+::error::Protokół F buildu 1311 przed App Review (71 PU klasy F, katalog bieżący (w tagu go nie ma)): PU-006: wynik „” nie jest „zrobione: …” ani „pominięte: …”
+kod wyjścia: 1
+
+$ POMIN=true node scripts/jakosc/bramka-przypadki-uzycia.mjs bramka   (kontrola 1 tylko w CI; kontrole 2 i 3 lokalnie; kontrola 3 czyta protokół najwyższego tagu = 1302 — P-1291: CZERWONA, bo wyniki 1302 puste)
+::warning::Kontrola 1: pominięta (pomin_bramke_e2e z powodem w zadaniu bramka — awaria maszyny); kontrole 2 i 3 biegną
+Kontrola 2: katalog spójny z kodem, każdy PU klasy B z testem (P-837): zielona
+Kontrola 3: protokół testu fizycznego buildu 1302 (71 PU klasy F, katalog z tagu v1.0.4-b1302): CZERWONA (71)
+::error::Kontrola 3: protokół testu fizycznego buildu 1302 (71 PU klasy F, katalog z tagu v1.0.4-b1302): PU-001: wynik „” nie jest „zrobione: …” ani „pominięte: …”
+::error::Kontrola 3: protokół testu fizycznego buildu 1302 (71 PU klasy F, katalog z tagu v1.0.4-b1302): PU-002: wynik „” nie jest „zrobione: …” ani „pominięte: …”
+::error::Kontrola 3: protokół testu fizycznego buildu 1302 (71 PU klasy F, katalog z tagu v1.0.4-b1302): PU-006: wynik „” nie jest „zrobione: …” ani „pominięte: …”
+::error::Kontrola 3: protokół testu fizycznego buildu 1302 (71 PU klasy F, katalog z tagu v1.0.4-b1302): PU-009: wynik „” nie jest „zrobione: …” ani „pominięte: …”
+kod wyjścia: 1
+
+$ node scripts/wydanie/roznica-wersji.mjs --kod-od 38033803 --oczekiwane targets/widget/_shared/Stuknij.swift   (OCZEKIWANE: kod 0)
+## Wynik: OK — poza docs/, tests/, CLAUDE.md i tym skryptem różni się tylko: targets/widget/_shared/Stuknij.swift
+kod wyjścia: 0

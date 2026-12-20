@@ -1,0 +1,106 @@
+{
+ "_opis": "Wariant B2 „What’s New in This Version” dla wydania 1.0.4 (WY9, KO-297…KO-300, P-1290): TO SAMO CO OBECNY PUNKT (opcja B, P-1271; prośba o ocenę) + drugi punkt o poprawce ekranu blokady (IM5, ADR-0042 A): „na ekranie blokady +1 i −1 działają teraz bez odblokowania telefonu i bez Face ID”. Obecny plik co-nowego-1-0-4.store.json i en.store.json NIE są zmieniane. Ten plik ma nazwę „.wariant.json” (nie „.store.json”), więc scripts/asc/metadane.mjs go nie wczyta (loadStoreFiles czyta tylko *.store.json z katalogu metadane/) — niczego nie wysyła i nie koliduje z obecnym tekstem. WYBÓR WARIANTU PO K4 (koordynator): drugi punkt twierdzi, że poprawka działa na urządzeniu; do wyniku K4 (PU-126, protokół 1311) to twierdzenie jest niesprawdzone. Jeśli K4 = „Face ID/kod się pojawia” (opcja B z ADR-0042) → NIE używać tego wariantu (twierdzenie byłoby fałszywe), zostaje obecny tekst. Podmiana po K4 = „OK”: przepisz releaseNotes z tego pliku do co-nowego-1-0-4.store.json (29 lokalizacji) i en.store.json (en-US/GB/AU/CA) oraz popraw tests/wydanie/co-nowego-1-0-4.test.ts (układ: nagłówek + 2 punkty, cyfry tylko w 1.0.4, +1 i −1). Układ: nagłówek, obecny punkt, nowy punkt (zamiana kolejności = zmiana kolejności linii). Przekład: PL i EN rola 10; 28 pozostałych języków jednym przebiegiem AI bez drugiego przeglądu (jak w obecnym pliku; przegląd drugim modelem i człowiekiem [DO USTALENIA], docs/wydanie/lista-1-0-4.md §4). Test: tests/wydanie/co-nowego-1-0-4-b2.test.ts.",
+ "apple": {
+  "info": {
+   "pl": {
+    "releaseNotes": "Nowości w 1.0.4\n• Prośba o ocenę: po kilku dniach z robótką system może zapytać, czy chcesz ocenić Oczko — tylko wtedy, gdy spokojnie przeglądasz ekran „Projekty” albo „Historia”, nigdy w trakcie liczenia.\n• Na ekranie blokady +1 i −1 działają teraz bez odblokowania telefonu i bez Face ID."
+   },
+   "en-US": {
+    "releaseNotes": "What’s new in 1.0.4\n• Rating request: after a few days of crafting, the system may ask whether you’d like to rate Oczko — only while you’re calmly browsing “Projects” or “History”, never while you’re counting.\n• On the Lock Screen, +1 and −1 now work without unlocking your phone and without Face ID."
+   },
+   "en-GB": {
+    "releaseNotes": "What’s new in 1.0.4\n• Rating request: after a few days of crafting, the system may ask whether you’d like to rate Oczko — only while you’re calmly browsing “Projects” or “History”, never while you’re counting.\n• On the Lock Screen, +1 and −1 now work without unlocking your phone and without Face ID."
+   },
+   "en-AU": {
+    "releaseNotes": "What’s new in 1.0.4\n• Rating request: after a few days of crafting, the system may ask whether you’d like to rate Oczko — only while you’re calmly browsing “Projects” or “History”, never while you’re counting.\n• On the Lock Screen, +1 and −1 now work without unlocking your phone and without Face ID."
+   },
+   "en-CA": {
+    "releaseNotes": "What’s new in 1.0.4\n• Rating request: after a few days of crafting, the system may ask whether you’d like to rate Oczko — only while you’re calmly browsing “Projects” or “History”, never while you’re counting.\n• On the Lock Screen, +1 and −1 now work without unlocking your phone and without Face ID."
+   },
+   "cs": {
+    "releaseNotes": "Novinky ve verzi 1.0.4\n• Žádost o hodnocení: po několika dnech s rukodělnou prací se vás systém může zeptat, zda chcete Oczko ohodnotit — jen když si v klidu prohlížíte „Projekty“ nebo „Historie“, nikdy při počítání.\n• Na zamčené obrazovce nyní +1 a −1 fungují bez odemknutí telefonu a bez Face ID."
+   },
+   "sk": {
+    "releaseNotes": "Novinky vo verzii 1.0.4\n• Žiadosť o hodnotenie: po niekoľkých dňoch s ručnou prácou sa vás systém môže opýtať, či chcete Oczko ohodnotiť — iba keď si v pokoji prezeráte „Projekty“ alebo „História“, nikdy pri počítaní.\n• Na zamknutej obrazovke teraz +1 a −1 fungujú bez odomknutia telefónu a bez Face ID."
+   },
+   "hr": {
+    "releaseNotes": "Novosti u verziji 1.0.4\n• Zahtjev za ocjenu: nakon nekoliko dana rada na rukotvorini sustav vas može pitati želite li ocijeniti Oczko — samo dok mirno pregledavate „Projekti“ ili „Povijest“, nikad tijekom brojanja.\n• Na zaključanom zaslonu +1 i −1 sada rade bez otključavanja telefona i bez Face ID-a."
+   },
+   "sl": {
+    "releaseNotes": "Novosti v različici 1.0.4\n• Prošnja za oceno: po nekaj dneh ročnega dela vas lahko sistem vpraša, ali želite oceniti Oczko — samo ko mirno pregledujete „Projekti“ ali „Zgodovina“, nikoli med štetjem.\n• Na zaklenjenem zaslonu +1 in −1 zdaj delujeta brez odklepanja telefona in brez Face ID."
+   },
+   "uk": {
+    "releaseNotes": "Що нового у версії 1.0.4\n• Прохання про оцінку: після кількох днів рукоділля система може запитати, чи хочете ви оцінити Oczko — лише коли ви спокійно переглядаєте «Проєкти» або «Історія», і ніколи під час підрахунку.\n• На екрані блокування +1 і −1 тепер працюють без розблокування телефона й без Face ID."
+   },
+   "ru": {
+    "releaseNotes": "Что нового в версии 1.0.4\n• Просьба об оценке: после нескольких дней рукоделия система может спросить, не хотите ли вы оценить Oczko, — только когда вы спокойно просматриваете «Проекты» или «История», и никогда во время подсчёта.\n• На экране блокировки +1 и −1 теперь работают без разблокировки телефона и без Face ID."
+   },
+   "hu": {
+    "releaseNotes": "Újdonságok az 1.0.4 verzióban\n• Értékelési kérés: néhány kézimunkázós nap után a rendszer megkérdezheti, szeretné-e értékelni az Oczkót – csak akkor, ha nyugodtan nézegeti a „Projektek” vagy az „Előzmények” képernyőt, számolás közben soha.\n• A zárolási képernyőn a +1 és a −1 mostantól a telefon feloldása és a Face ID nélkül is működik."
+   },
+   "ro": {
+    "releaseNotes": "Noutăți în 1.0.4\n• Cerere de evaluare: după câteva zile de lucru manual, sistemul te poate întreba dacă vrei să evaluezi Oczko — doar când răsfoiești liniștit „Proiecte” sau „Istoric”, niciodată în timp ce numeri.\n• Pe ecranul de blocare, +1 și −1 funcționează acum fără deblocarea telefonului și fără Face ID."
+   },
+   "de-DE": {
+    "releaseNotes": "Neuerungen in 1.0.4\n• Bewertungsanfrage: Nach einigen Tagen mit Handarbeit kann das System dich fragen, ob du Oczko bewerten möchtest – nur, wenn du in Ruhe „Projekte“ oder „Verlauf“ ansiehst, nie während du zählst.\n• Auf dem Sperrbildschirm funktionieren +1 und −1 jetzt ohne Entsperren des Telefons und ohne Face ID."
+   },
+   "fr-FR": {
+    "releaseNotes": "Nouveautés de la version 1.0.4\n• Demande d’avis : après quelques jours d’ouvrage, le système peut vous proposer de noter Oczko – uniquement quand vous parcourez tranquillement « Projets » ou « Historique », jamais pendant que vous comptez.\n• Sur l’écran verrouillé, +1 et −1 fonctionnent désormais sans déverrouiller le téléphone et sans Face ID."
+   },
+   "it": {
+    "releaseNotes": "Novità della versione 1.0.4\n• Richiesta di valutazione: dopo alcuni giorni di lavoro il sistema può chiederti se vuoi valutare Oczko — solo mentre sfogli con calma “Progetti” o “Cronologia”, mai mentre conti.\n• Nella schermata di blocco, +1 e −1 ora funzionano senza sbloccare il telefono e senza Face ID."
+   },
+   "es-ES": {
+    "releaseNotes": "Novedades de la versión 1.0.4\n• Petición de valoración: tras unos días de labor, el sistema puede preguntarte si quieres valorar Oczko, solo mientras miras con calma «Proyectos» o «Historial» y nunca mientras cuentas.\n• En la pantalla de bloqueo, +1 y −1 ahora funcionan sin desbloquear el teléfono y sin Face ID."
+   },
+   "es-MX": {
+    "releaseNotes": "Novedades de la versión 1.0.4\n• Solicitud de calificación: después de unos días de tejido, el sistema puede preguntarte si quieres calificar Oczko, solo mientras revisas con calma “Proyectos” o “Historial” y nunca mientras cuentas.\n• En la pantalla de bloqueo, +1 y −1 ahora funcionan sin desbloquear el teléfono y sin Face ID."
+   },
+   "pt-PT": {
+    "releaseNotes": "Novidades da versão 1.0.4\n• Pedido de avaliação: após alguns dias de trabalho, o sistema pode perguntar-te se queres avaliar o Oczko — só enquanto consultas com calma «Projetos» ou «Histórico», nunca enquanto contas.\n• No ecrã de bloqueio, +1 e −1 funcionam agora sem desbloquear o telemóvel e sem Face ID."
+   },
+   "pt-BR": {
+    "releaseNotes": "Novidades na 1.0.4\n• Pedido de avaliação: depois de alguns dias de trabalho, o sistema pode perguntar se você quer avaliar o Oczko — só enquanto você navega com calma por “Projetos” ou “Histórico”, nunca enquanto conta.\n• Na tela de bloqueio, +1 e −1 agora funcionam sem desbloquear o celular e sem Face ID."
+   },
+   "nl-NL": {
+    "releaseNotes": "Nieuw in 1.0.4\n• Verzoek om een beoordeling: na een paar dagen handwerken kan het systeem je vragen of je Oczko wilt beoordelen — alleen als je rustig “Projecten” of “Geschiedenis” bekijkt, nooit terwijl je telt.\n• Op het vergrendelscherm werken +1 en −1 nu zonder je telefoon te ontgrendelen en zonder Face ID."
+   },
+   "sv": {
+    "releaseNotes": "Nytt i 1.0.4\n• Förfrågan om betyg: efter några dagar med handarbete kan systemet fråga om du vill betygsätta Oczko – bara medan du lugnt tittar i ”Projekt” eller ”Historik”, aldrig medan du räknar.\n• På låsskärmen fungerar +1 och −1 nu utan att låsa upp telefonen och utan Face ID."
+   },
+   "da": {
+    "releaseNotes": "Nyt i 1.0.4\n• Anmodning om bedømmelse: efter nogle dages håndarbejde kan systemet spørge, om du vil bedømme Oczko – kun mens du i ro og mag kigger på »Projekter« eller »Historik«, aldrig mens du tæller.\n• På låseskærmen fungerer +1 og −1 nu uden at låse telefonen op og uden Face ID."
+   },
+   "no": {
+    "releaseNotes": "Nytt i 1.0.4\n• Forespørsel om vurdering: etter noen dager med håndarbeid kan systemet spørre om du vil vurdere Oczko – bare mens du i ro og mak ser på «Prosjekter» eller «Historikk», aldri mens du teller.\n• På låseskjermen fungerer +1 og −1 nå uten å låse opp telefonen og uten Face ID."
+   },
+   "fi": {
+    "releaseNotes": "Uutta versiossa 1.0.4\n• Arvostelupyyntö: muutaman käsityöpäivän jälkeen järjestelmä voi kysyä, haluatko arvostella Oczkon – vain kun selaat rauhassa kohtaa ”Projektit” tai ”Historia”, ei koskaan laskiessasi.\n• Lukitusnäytöllä +1 ja −1 toimivat nyt ilman puhelimen avaamista ja ilman Face ID:tä."
+   },
+   "tr": {
+    "releaseNotes": "1.0.4 sürümündeki yenilikler\n• Değerlendirme isteği: birkaç el işi gününden sonra sistem, Oczko’yu değerlendirmek isteyip istemediğinizi sorabilir — yalnızca “Projeler” veya “Geçmiş” ekranına sakin sakin bakarken, asla sayım yaparken değil.\n• Kilit ekranında +1 ve −1 artık telefonun kilidini açmadan ve Face ID olmadan çalışır."
+   },
+   "el": {
+    "releaseNotes": "Νέα στην 1.0.4\n• Αίτημα αξιολόγησης: μετά από μερικές ημέρες χειροτεχνίας, το σύστημα μπορεί να σας ρωτήσει αν θέλετε να αξιολογήσετε το Oczko — μόνο όταν περιηγείστε ήρεμα στην ενότητα «Έργα» ή «Ιστορικό», ποτέ την ώρα της μέτρησης.\n• Στην οθόνη κλειδώματος, τα +1 και −1 λειτουργούν πλέον χωρίς ξεκλείδωμα του τηλεφώνου και χωρίς Face ID."
+   },
+   "id": {
+    "releaseNotes": "Yang baru di 1.0.4\n• Permintaan penilaian: setelah beberapa hari berkarya, sistem dapat menanyakan apakah Anda ingin menilai Oczko — hanya saat Anda santai melihat “Proyek” atau “Riwayat”, tidak pernah saat Anda sedang menghitung.\n• Di layar kunci, +1 dan −1 kini berfungsi tanpa membuka kunci ponsel dan tanpa Face ID."
+   },
+   "ms": {
+    "releaseNotes": "Perkara baharu dalam 1.0.4\n• Permintaan penilaian: selepas beberapa hari berkraf, sistem boleh bertanya sama ada anda mahu menilai Oczko — hanya apabila anda sedang melihat “Projek” atau “Sejarah” dengan tenang, tidak pernah ketika anda sedang mengira.\n• Pada skrin kunci, +1 dan −1 kini berfungsi tanpa membuka kunci telefon dan tanpa Face ID."
+   },
+   "vi": {
+    "releaseNotes": "Có gì mới trong 1.0.4\n• Yêu cầu đánh giá: sau vài ngày làm đồ thủ công, hệ thống có thể hỏi bạn có muốn đánh giá Oczko không — chỉ khi bạn đang thong thả xem “Dự án” hoặc “Lịch sử”, không bao giờ khi bạn đang đếm.\n• Trên màn hình khóa, +1 và −1 giờ hoạt động mà không cần mở khóa điện thoại và không cần Face ID."
+   },
+   "ja": {
+    "releaseNotes": "1.0.4の新機能\n• 評価のお願い：数日ほど編み物や手芸をすると、システムがOczkoの評価をお願いすることがあります。表示されるのは「プロジェクト」または「履歴」をゆっくり見ているときだけで、カウント中には表示されません。\n• ロック画面の +1 と −1 が、iPhoneのロックを解除せず、Face IDなしで使えるようになりました。"
+   },
+   "ko": {
+    "releaseNotes": "1.0.4의 새로운 기능\n• 평가 요청: 며칠 작업한 뒤에 시스템이 Oczko 평가를 요청할 수 있습니다. “프로젝트” 또는 “기록”를 차분히 보고 있을 때만 나타나며, 카운트하는 중에는 나타나지 않습니다.\n• 잠금 화면에서 +1과 −1이 이제 휴대폰 잠금을 해제하지 않고 Face ID 없이도 작동합니다."
+   },
+   "zh-Hant": {
+    "releaseNotes": "1.0.4 新內容\n• 評分請求：使用 Oczko 進行編織或手作數日後，系統可能會詢問您是否願意為 Oczko 評分。只會在您安靜地瀏覽「專案」或「歷史記錄」時出現，絕不會在計數期間出現。\n• 鎖定畫面上的 +1 與 −1 現在不需解鎖手機，也不需要 Face ID。"
+   }
+  }
+ }
+}

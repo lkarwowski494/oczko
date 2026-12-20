@@ -2,6 +2,8 @@
 // (app.json expo.version, package.json version, package-lock.json version × 2), testu wersji i dokumentów w docs/wydanie/.
 // Kod aplikacji (app/, src/, modules/, targets/, plugins/, locales/, assets/, e2e/, cloudkit/, .github/, scripts/ poza tym plikiem) ma być bajt w bajt identyczny.
 // Użycie: node scripts/wydanie/roznica-wersji.mjs [--baza <ref>] [--wersja 1.0.4] [--zapis <plik.md>]   Wyjście: 0 zgodne, 1 naruszenia, 2 zły argument.
+// Tryb WY9 (KO-297…KO-300, P-1289): node scripts/wydanie/roznica-wersji.mjs --kod-od <ref> --oczekiwane <plik[,plik…]> [--zapis <plik.md>] — kandydat po poprawce (nie po samej zmianie wersji):
+// poza docs/, tests/, CLAUDE.md i tym skryptem różnią się względem <ref> dokładnie wskazane pliki (pola wersji bez zmiany, bo nie są na liście). Wyjście: 0 zgodne, 1 naruszenia, 2 zły argument.
 import { execFileSync } from 'node:child_process';
 import { writeFileSync } from 'node:fs';
 import { isDeepStrictEqual } from 'node:util';
@@ -52,10 +54,21 @@ export function ocenListe(pliki) {
   return naruszenia;
 }
 
+// Tryb „kod od <ref>”: pliki poza dokumentami, testami, CLAUDE.md i tym skryptem to „kod”; ich zbiór ma być równy oczekiwanemu (usunięcie też liczy się jako zmiana).
+export const POZA_KODEM = [/^docs\//, /^tests\//, /^CLAUDE\.md$/, new RegExp(`^${TEN_PLIK.replace(/[.]/g, '\\.')}$`)];
+export function ocenKod(pliki, oczekiwane) {
+  const kod = pliki.map(([f]) => f).filter((f) => !POZA_KODEM.some((r) => r.test(f)));
+  const naruszenia = [];
+  for (const f of kod) if (!oczekiwane.includes(f)) naruszenia.push(`${f}: zmiana kodu poza oczekiwaną listą`);
+  for (const f of oczekiwane) if (!kod.includes(f)) naruszenia.push(`${f}: oczekiwana zmiana kodu nie występuje w różnicy`);
+  return { kod, naruszenia };
+}
+
 function git(...a) { return execFileSync('git', a, { encoding: 'utf8', maxBuffer: 1 << 28 }); }
 
 function main() {
   const arg = (n, d) => { const i = process.argv.indexOf(n); if (i < 0) return d; if (!process.argv[i + 1]) { console.error(`BŁĄD ARGUMENTU: brak wartości ${n}`); process.exit(2); } return process.argv[i + 1]; };
+  if (process.argv.includes('--kod-od')) return mainKod(arg);
   const baza = arg('--baza', BAZA_DOMYSLNA), wersja = arg('--wersja', WERSJA_DOMYSLNA), zapis = arg('--zapis');
   const glowa = git('rev-parse', 'HEAD').trim();
   const pelnaBaza = git('rev-parse', `${baza}^{commit}`).trim();
@@ -73,6 +86,25 @@ function main() {
     '## Pliki (git diff --name-status)', '', '```', ...pliki.map(([f, s]) => `${s}\t${f}`), '```', '',
     '## Linie wersji (app.json, package.json, package-lock.json, test wersji; git diff -U0)', '', '```', ...wersjeLinii, '```', '', '## git diff --stat', '', '```', stat, '```', '');
   const tekst = linie.join('\n');
+  if (zapis) writeFileSync(zapis, tekst);
+  console.log(tekst);
+  process.exit(naruszenia.length ? 1 : 0);
+}
+
+function mainKod(arg) {
+  const od = arg('--kod-od'), zapis = arg('--zapis'), oczekiwane = String(arg('--oczekiwane', '')).split(',').map((x) => x.trim()).filter(Boolean);
+  if (!oczekiwane.length) { console.error('BŁĄD ARGUMENTU: --kod-od wymaga --oczekiwane <plik[,plik…]>'); process.exit(2); }
+  const glowa = git('rev-parse', 'HEAD').trim();
+  let pelna;
+  try { pelna = git('rev-parse', `${od}^{commit}`).trim(); } catch { console.error(`BŁĄD ARGUMENTU: nieznany commit ${od}`); process.exit(2); }
+  const pliki = git('diff', '--name-status', '--no-renames', `${pelna}..HEAD`).split('\n').filter(Boolean).map((l) => { const [s, ...r] = l.split('\t'); return [r.join('\t'), s]; });
+  const { kod, naruszenia } = ocenKod(pliki, oczekiwane);
+  const stat = git('diff', '--stat', `${pelna}..HEAD`, '--', ...kod).trimEnd();
+  const tekst = [`# Różnica kodu względem ${od}`, '', `Baza: \`${pelna}\` · głowa: \`${glowa}\` · skrypt: \`node ${TEN_PLIK} --kod-od ${od} --oczekiwane ${oczekiwane.join(',')}\` (test: \`${TEST_PLIK}\`)`, '',
+    `## Wynik: ${naruszenia.length ? `NARUSZENIA (${naruszenia.length})` : `OK — poza docs/, tests/, CLAUDE.md i tym skryptem różni się tylko: ${oczekiwane.join(', ')}`}`, '', ...naruszenia.map((n) => `- ${n}`), '',
+    '## Pliki poza docs/, tests/, CLAUDE.md i tym skryptem (git diff --name-status)', '', '```', ...pliki.filter(([f]) => kod.includes(f)).map(([f, s]) => `${s}\t${f}`), '```', '',
+    '## Wszystkie zmienione pliki (liczba wg katalogu)', '', '```', `docs/: ${pliki.filter(([f]) => f.startsWith('docs/')).length} · tests/: ${pliki.filter(([f]) => f.startsWith('tests/')).length} · inne: ${pliki.filter(([f]) => !f.startsWith('docs/') && !f.startsWith('tests/')).length}`, '```', '',
+    '## git diff --stat (tylko kod)', '', '```', stat, '```', ''].join('\n');
   if (zapis) writeFileSync(zapis, tekst);
   console.log(tekst);
   process.exit(naruszenia.length ? 1 : 0);

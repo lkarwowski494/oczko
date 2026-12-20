@@ -10,13 +10,14 @@ Main flow
 4. Share to Oczko: Share in Safari, Files or Photos, then Oczko, then a project.
 5. Settings (gear icon on "Today"): "Export all data", "Import a backup", "Delete all data", "Report a problem" (preview, sent through the share sheet).
 
-New in this version (1.0.4): a second moment for the standard system rating dialog (SKStoreReviewController, requestReview). It can appear only after the user has crafted on at least 3 different days (today included) and then calmly looks at the "Projects" or "History" tab for about 4 seconds after switching to it by tapping the tab bar. It is never requested while counting, on "Today", in the counter, a pattern, "Tools", "Settings", the "Oczko Pro" screen or any purchase screen, in empty, loading or error states, or while a sheet, menu or alert is open; leaving the screen cancels it. At most once per app version and per 14 days (shared with the existing request after completing a project). No own rating dialog, no custom text, no reward; the "Rate Oczko" row in Settings is unchanged. The system decides whether the dialog is shown; builds from TestFlight never show it. It needs three crafting days, so it will most likely not appear during review.
+New in this version (1.0.4): a second moment for the standard system rating dialog (SKStoreReviewController, requestReview). It can appear only after the user has crafted on at least 3 different days (today included) and then calmly looks at the "Projects" or "History" tab for about 4 seconds after switching to it by tapping the tab bar. It is never requested while counting, on "Today", in the counter, a pattern, "Tools", "Settings", the "Oczko Pro" screen or any purchase screen, in empty, loading or error states, or while a sheet, menu or alert is open; leaving the screen cancels it. At most once per app version and per 14 days. No own rating dialog, no custom text, no reward. The system decides whether the dialog is shown; builds from TestFlight never show it. It needs three crafting days, so it will most likely not appear during review.
+
+Also new in 1.0.4: the Live Activity buttons +1 and −1 on the Lock Screen now declare authenticationPolicy = .alwaysAllowed (App Intents), so a tap should count without unlocking the phone; no new screen, permission or data use. iOS decides.
 
 In-App Purchases (on "Today" tap the gear icon for Settings, then "Oczko Pro")
 - Free use: 5 crafting days per calendar month; a crafting day starts with the first row counted that day. Work in progress is never interrupted.
 - "Oczko Pro" removes the limit: Monthly and Yearly auto-renewing subscriptions, and a Lifetime non-consumable. Subscriptions have no introductory offer.
 - "Restore purchases" is on the same screen; "Manage subscription" appears after subscribing. Buying needs no limit reached.
-- The app is updated regularly; the one-time Lifetime unlock is the alternative to subscribing.
 
 Non-obvious features
 - Camera: only when the user taps to photograph a pattern, project or yarn label; the permission text explains it.
