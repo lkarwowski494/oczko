@@ -437,3 +437,6 @@ IM5 (812e3425, 1 commit noreply bez stopek): jedna linia w `Stuknij.swift` (bez 
 
 ## KO-301 (20.12.2026 16:23, właściciel / M9) — Apple Ads Basic po wydaniu 1.0.4, limit 100 USD
 Słowa właściciela: „Tak po 1.0.4” (na: Apple Ads Basic po wydaniu 1.0.4, budżet miesięczny 100 USD = kredyt dla nowego konta). Źródła odczytane 20.12: ads.apple.com/app-store („100 USD credit”), /promo-terms (wymagana metoda płatności, nadwyżkę płaci reklamodawca), /app-store/basic (płatność za instalację, budżet miesięczny, pauza), /countries-and-regions (PL, US, UK). Otwarte [DO USTALENIA]: wygaśnięcie kredytu, automatyczne zatrzymanie po kredycie. Kontrola: po starcie przypomnienie o pauzie przed wyczerpaniem 100 USD; pomiar: instalacje i retencja z reklamy vs FB (rola 11 przy starcie). Koszt stały: 0 zł, o ile budżet nie przekroczy kredytu.
+
+## KO-302 (20.12.2026 16:27, właściciel / M9) — 1302 pominięty słowami właściciela (P-1291 a)
+Pytanie: „Potwierdzasz: »1302 zastąpiony buildem 1311 z poprawką ekranu blokady — pomijam«?” Odpowiedź: „Potwierdzam pomijam 1302”. WY9 wpisuje jako pominięte w 71 wierszach 1302.md; kontrola 3 bramki dla 1311 zielona bez zmian kodu bramki.
