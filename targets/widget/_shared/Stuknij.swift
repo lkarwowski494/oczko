@@ -11,6 +11,7 @@ internal import OczkoDziennikPlus // jak ExpoModulesProvider.swift w aplikacji (
 struct OczkoStuknij: LiveActivityIntent {
   static var title: LocalizedStringResource = "Count a row"
   static var isDiscoverable: Bool = false
+  static var authenticationPolicy: IntentAuthenticationPolicy = .alwaysAllowed
 
   @Parameter(title: "Kind")
   var rodzaj: String
