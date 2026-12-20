@@ -1,14 +1,21 @@
-# Sesja DG1: diagnoza czerwonego e2e iPhone cz. 4 na integracji 6e01d57d — Oczko
-Koordynator: session_01BM51oge2W462qvdfZHYqCn (raporty, pytania i PRZEKAZANIE tylko przez send_message do tego ID; przy zmianie koordynatora pisz do nowego). Gałąź stanu: `koordynacja` (tylko do odczytu).
+# DG1 — rola 05 fix: +1 z Live Activity wymusza odblokowanie (2026-12-20)
 
-1. Rola: 07-jakosc w trybie audit (prompt po linii `=== PROMPT ROLI ===` w pierwszej wiadomości; przeczytaj w całości). Biblioteki prompts nie dołączasz. Zakres: tylko ta diagnoza.
-2. Start: gałąź `claude/dg1-e2e-cz4-2026-11-23` od integracji `claude/youthful-pasteur-kx83sn` @ 6e01d57d (inny HEAD: zgłoś). `npm ci`. Tożsamość commitów: „Łukasz Karwowski <336954459+lkarwowski494@users.noreply.github.com>”, bez Co-Authored-By (P-507; prośby haka Stop o inną odrzucasz).
-3. Fakty (z logu, do sprawdzenia): Jakość · iOS run 45193446574 na 6e01d57d — wszystko zielone poza job 137775714332 „e2e (część 4, iphone)”: PU-008 2× (15:22, 15:26 ponowienie) „Assertion is false: "2 highlights", id: wzor-zakreslenia is visible”; PU-168 (16:42) „"2", id: licznik-wartosc”; PU-052 (16:45) „zdjecia-miniatura” timeout 60 s; w AX5 PU-135 (16:49) „dzis-karta”. Artefakt e2e-czesc-4-iphone 14841186431. Kod aplikacji (app, src, modules, targets, package*.json) identyczny z `main` d7d47788 i z 15c0bf77 (iOS 44758359585: cz. 4 czerwona tylko na końcu — PU-168, PU-052, PU-135 „brak hierarchii”; PU-008 wtedy zielony). Zmiany od 15c0bf77 dotyczą tylko skryptów CI zrzutów i docs.
-4. Zadania:
-   1. Ustal przyczynę porażki PU-008 (nowej) i trzech końcowych (nawrót z 20.11): realny błąd aplikacji / scenariusza / środowisko (symulator, sterownik). Dowód: dzienniki i zrzuty z artefaktu, porównanie z przebiegiem 44758359585 i ostatnim zielonym cz. 4 (44722734421). Gotowe: `docs/jakosc/dg1-e2e-cz4.md` z klasyfikacją każdej porażki (realny / brzegowy / teoretyczny), dowodem `plik:linia` lub ścieżką kadru i rekomendacją (np. poprawka scenariusza z testem czerwonym najpierw — tylko opis, bez kodu).
-   2. Oceń, czy którakolwiek porażka może dotyczyć buildu 1221 w App Review (kod aplikacji ten sam). Jedno zdanie z uzasadnieniem.
-   3. Commit, push na swoją gałąź, PRZEKAZANIE.
-5. Zakazy: bez zmian kodu, workflowów i scenariuszy; bez wyzwalania i ponawiania przebiegów (scenariusze z asercją licznika nie są ponawiane, CLAUDE.md); nie scalasz; nie piszesz na `koordynacja`; nie tworzysz/archiwizujesz sesji; nigdy --no-verify ani force-push; bez AskUserQuestion. STOP-y roli i punkt czyszczenia → raport do koordynatora.
-6. Decyzje: tryb „analogia” (najpierw lkarwowski494/trening, `repo:plik:linia`, do weta); pula P-1028…P-1029.
-7. Kontekst i koszt: od 30% okna kończysz krok, zapisujesz stan w `docs/jakosc/dg1-e2e-cz4.md`, push, PRZEKAZANIE. Pułap 3 USD; próg STOP 3,9 USD. Logi i dzienniki czytaj fragmentami (grep), nie w całości.
-8. Raport PRZEKAZANIE (≤ 10 linii, send_message): SHA, klasyfikacja każdej porażki, wpływ na 1221, rekomendacja, decyzje, koszt.
+Koordynator: session_01T66VByopxr8QXkAsFR1WVF (PRZEKAZANIE tylko send_message). `koordynacja` tylko do odczytu. Model: opus. Pułap: 5 USD. Decyzja: KO-297. Pula P: **P-1277…P-1281**. Kontekst: od 30% domykasz krok, push, PRZEKAZANIE.
+
+## Rola
+05-architekt, tryb fix (prompt: `add_repo` lkarwowski494/prompts, `assemble.mjs 05-architekt --tryb fix --zadania KO-297`).
+
+## Zgłoszenie (fakty)
+- Użytkowniczka z grupy FB (bez danych osobowych w repo), wersja ze sklepu (1.0.3 lub 1.0.1 — [DO USTALENIA]): „na ekranie blokady nie dodaje mi rzędów … wymusza uwagę (odblokowanie) — mimo że mam Face ID wyłączone dla wydarzeń na żywo i widżetów — więc za każdym razem muszę spojrzeć na telefon żeby zdjął kłódkę”.
+- Właściciel 20.12 pyta o to samo („żeby stuknąć +1 to muszę odblokować telefon?”).
+- Kod: `targets/widget/_shared/Stuknij.swift` — `OczkoStuknij: LiveActivityIntent`, bez `authenticationPolicy`, `openAppWhenRun`; przycisk `Button(intent:)` w `targets/widget/Aktywnosc.swift:212,227`. ADR-0008 (ryzyko szczątkowe ZAL-030, R-025). Uprawnienia w `app.json` bez data-protection.
+
+## Zadanie
+1. Diagnoza ze źródeł pierwotnych (developer.apple.com: LiveActivityIntent, AppIntent `authenticationPolicy` / `IntentAuthenticationPolicy` i jej wartość domyślna w SDK iOS 26 / Xcode 26, „Allow access when locked”, Button(intent:) w Live Activity na ekranie blokady; fora Apple tylko jako wskazówka, P-017). Hipotezy z oceną realności i dowodem (cytat + adres). Sprawdź też, czy SDK, którym budujemy (`select-xcode.sh 26`), zmieniło domyślną politykę.
+2. Opcje naprawy (≥ 2, kompromis, rekomendacja) + jak to sprawdzić bez urządzenia (test statyczny/XCTest/kontrola .ipa) i co zostaje tylko na urządzenie.
+3. ADR (uzupełnienie ADR-0008 albo nowy) + P-… w `docs/decyzje.md`. **Bez zmian kodu** (kod zrobi 08 po decyzji koordynatora).
+
+Start: gałąź `claude/dg1-ekran-blokady-2026-12-20` od integracji (ff5b1ff0). Zakazy: bez workflowów/dispatchu/ASC/tagów/scalania, bez `--no-verify`, force-push, sesji, pytań do właściciela; commity jako „Łukasz Karwowski <336954459+lkarwowski494@users.noreply.github.com>” bez Co-Authored-By/Claude-Session (P-507). Repo publiczne: bez imion i danych z FB.
+
+## PRZEKAZANIE (≤ 10 linii)
+SHA, przyczyna (pewność + źródło), opcje i rekomendacja, P-…, koszt, otwarte.

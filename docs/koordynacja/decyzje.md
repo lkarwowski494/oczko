@@ -422,3 +422,6 @@ WY8 (ff5b1ff0, 1 commit noreply bez stopek, 1,66 USD, kontekst 40%): protokół 
 
 ## KO-296 (19.12.2026 04:55, M9) — tryb oczekiwania: jedna linia dziennie (wyjątek nazwany)
 Od 16.12 ~18:20 brak odpowiedzi właściciela (test F 1302, grupa EN); sesji ról 0. Opcje: (A) dalej dwie linie dziennie — powtarzana ta sama treść, szum dla właściciela; (B) tylko linia 05:00 do pierwszej wiadomości właściciela, linia 14:00 wstrzymana. **Wybór: B** — wyjątek od mandatu (dwie linie), tańsza kontrola: linia 05:00 sprawdza stan i przypomina jednym zdaniem; po wiadomości właściciela wracają obie linie. Build 1302 w TestFlight ważny 90 dni — bez presji czasu.
+
+## KO-297 (20.12.2026 15:26, M9) — +1 z ekranu blokady wymusza odblokowanie: diagnoza (05)
+Zgłoszenie z grupy FB (komentarz sprzed ok. 3 dni, zrzut od właściciela 20.12; dane osobowe poza repo) + pytanie właściciela. Realność: **realny** (główna funkcja 1.0.2/1.0.3 z opisu sklepu i posta). Kod ekranu blokady bez zmian w 1.0.4 → błąd także w sklepie. Opcje: (A) diagnoza 05 teraz, potem decyzja: poprawka w 1.0.4 (nowy build, ponowny test) albo 1.0.5; (B) wysłać 1.0.4 bez poprawki i diagnozować równolegle. **Wybór: A** — 1.0.4 i tak czeka na test właściciela; wysłanie wersji ze znanym błędem głównej funkcji bez wiedzy o przyczynie nie ma sensu. DG1 (05 fix, opus, 5 USD).
