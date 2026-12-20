@@ -207,3 +207,4 @@ Przegląd 28.11 11:35: sesje opus (ZK1 6,61, RS1 8,33, PR1 9,37, AR1 13,20) — 
 | IM4 | 08 fix | 6 | 3,20 | 60 | 14:48 → 14:48 → ~15:05 → — → 15:15 | 0 | kod drugiego momentu prośby o ocenę |
 | WY7 | 10 build | 6 | 4,52 | 71 | 18:07 → 18:27 → 18:30 | 0 | wersja 1.0.4, protokół 1301, What's New |
 | WY8 | 10 build | 4 | 1,66 | 40 | 18:01 → 18:18 → 18:20 | 0 | protokół 1302, dziennik 1.0.3, Etap |
+| DG1 | 05 fix | 5 | 3,90 | 41 | 15:26 → 15:33 → 15:34 | 0 | diagnoza +1 z ekranu blokady, ADR-0042 |
