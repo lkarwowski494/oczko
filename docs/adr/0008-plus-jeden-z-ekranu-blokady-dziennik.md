@@ -78,3 +78,7 @@ Reguły, których brakowało w kontrakcie intencji i scalania (zgłoszenie Z07-1
 ### A — zalety: brak drugiej kopii SQLite, krótki zapis, idempotencja · wady: opóźnione scalenie, logika limitu na ekranie blokady powielona w Swift.
 ### B — zalety: natychmiast w bazie · wady: natywne API `expo-sqlite` nie jest publicznym kontraktem; transakcja w procesie uruchomionym w tle zwiększa ryzyko `0xdead10cc`; klucze obce trzeba włączyć na kolejnym połączeniu.
 ### C — zalety: zero ryzyka zapisu · wady: F-11 traci +1 (odrzucone przez właściciela, P-070 (3b)).
+
+## Uzupełnienie 2026-12-20 (fix DG1 05: KO-297; P-1277–P-1279; decyzja A bez zmian)
+- **Zgłoszenie z rynku:** +1 z Live Activity na zablokowanym iPhonie czeka na Face ID (ZAL-030, R-025). Diagnoza, opcje i kontrole: ADR-0042 (proponowana: jawne `authenticationPolicy = .alwaysAllowed` w `OczkoStuknij`, plan awaryjny bez kodu). Kontrakt nazw z (4) bez zmian: deklaracja polityki to właściwość statyczna, nie nazwa typu ani parametru.
+- **Potwierdzenie (zmiana):** krok „scenariusz zablokowanego telefonu” z sekcji Potwierdzenie przestaje być niewykonywany — K4 z ADR-0042 (PU-126 z zasłoniętą kamerą TrueDepth) w teście F buildu z poprawką.
