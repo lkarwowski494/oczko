@@ -1,0 +1,10 @@
+npm run verify, 2026-12-20, gałąź claude/jk8-ekran-blokady-2026-12-20, kod 0
+
+Test Suites: 796 passed, 796 total
+Tests:       8861 passed, 8861 total
+Snapshots:   0 total
+Time:        220.545 s, estimated 238 s
+Ran all test suites.
+
+npm run test:akceptacja:
+testy: 5; asercja: 1, zielony-ok: 4

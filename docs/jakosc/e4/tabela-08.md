@@ -170,6 +170,7 @@ Wygenerowano: `node docs/jakosc/narzedzia/tabela-08.mjs --wynik docs/jakosc/e4/t
 | 2 dane: port bazy, migracje, repozytoria, archiwum, kopie | `tests/dane/zm27-kompozycja-aktywnosc.test.ts` | zielony (główny zestaw) | 9 | — | `src/dane/migracje/migruj`<br>`src/domena/porty`<br>`src/i18n/i18n`<br>`src/i18n/slowniki`<br>`src/kompozycja/licznik`<br>`src/konfiguracja` | Z07-22 |
 | 2 dane: port bazy, migracje, repozytoria, archiwum, kopie | `tests/dane/zm30-cel-oczek-zapis.test.ts` | zielony (główny zestaw) | 8 | — | `src/domena/porty`<br>`src/przypadki-uzycia/archiwum`<br>`src/przypadki-uzycia/licznik`<br>`src/przypadki-uzycia/projekt` | Z07-22 |
 | 2 dane: port bazy, migracje, repozytoria, archiwum, kopie | `tests/dane/zm30-migracja-0003.test.ts` | zielony (główny zestaw) | 8 | R-075 | `src/dane/baza/adapter-node`<br>`src/dane/migracje/migruj`<br>`src/dane/repozytoria/icloud` | Z07-22 |
+| 3 adaptery i Swift: kontrole natywne (plik w targets/, JK8) | `tests/akceptacja/kontrole/intencja-polityka-uwierzytelniania.test.ts` | oczekuje | 5 | — | `targets/widget/_shared/Stuknij.swift` | — |
 | 4 ekrany (po adapterach platformy, krok 3) | `tests/ekrany/aplikacja.test.tsx` | zielony (główny zestaw) | 8 | BR-DAN-012/S2, BR-LIC-001, BR-LIC-001/S1, KP-07, KP-08, KP-13, NFR-DAN-002, NFR-PIE-001, R-020, R-091 | `src/domena/porty`<br>`src/ekrany/Aplikacja`<br>`src/ekrany/wspolne` | ER-68, Z07-11, Z07-22 |
 | 4 ekrany (po adapterach platformy, krok 3) | `tests/ekrany/arkusz-formularza-ax5-trasa.test.tsx` | zielony (główny zestaw) | 7 | NFR-DOS-002, P-377 | `src/ekrany/motyw` | — |
 | 4 ekrany (po adapterach platformy, krok 3) | `tests/ekrany/arkusz-formularza.test.tsx` | zielony (główny zestaw) | 4 | P-262, P-271, P-275 | `src/ekrany/Arkusz`<br>`src/ekrany/Formularze`<br>`src/ekrany/FormularzeProjektu`<br>`src/ekrany/wspolne` | Z07-22 |
@@ -576,4 +577,4 @@ Wygenerowano: `node docs/jakosc/narzedzia/tabela-08.mjs --wynik docs/jakosc/e4/t
 | 9 ? | `tests/domena/zm27-aktywnosc.test.ts` | zielony (główny zestaw) | 3 | — | `src/konfiguracja` | — |
 | 9 ? | `tests/domena/zm30-stan-celu.test.ts` | zielony (główny zestaw) | 5 | — | `src/przypadki-uzycia/licznik` | Z07-22 |
 
-Razem plików testów: 572; zależnych od poprawek: 356.
+Razem plików testów: 573; zależnych od poprawek: 356.

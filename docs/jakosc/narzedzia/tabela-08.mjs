@@ -28,6 +28,7 @@ const KOLEJNOSC = [
   [/domena\/maszyny/, 1, 'domena: maszyny stanów'],
   [/domena\/luki/, 1, 'domena: funkcje dodane w E3 (Z07-22)'],
   [/dane\//, 2, 'dane: port bazy, migracje, repozytoria, archiwum, kopie'],
+  [/akceptacja\/kontrole\//, 3, 'adaptery i Swift: kontrole natywne (plik w targets/, JK8)'],
   [/ekrany\//, 4, 'ekrany (po adapterach platformy, krok 3)'],
 ];
 const wiersze = [];
@@ -41,6 +42,9 @@ for (const p of pliki.sort()) {
   const t = readFileSync(p, 'utf8');
   const rel = relative(KORZEN, p);
   const src = [...new Set([...t.matchAll(/from\s+['"]((?:\.\.\/)+src\/[^'"]+)['"]/g)].map((m) => relative(KORZEN, resolve(dirname(p), m[1]))))].sort();
+  // JK8 (ADR-0042): kontrola natywna (plik Swift w targets/ czytany jako tekst) nie ma pliku src do zaimportowania; wskazuje cel w komentarzu
+  // `// Do zmiany (08): targets/…` (tylko w tests/akceptacja/kontrole; tylko ścieżki istniejące w repo).
+  const celeNatywne = w(rel, 'tests/akceptacja/kontrole') ? [...t.matchAll(/^\/\/ Do zmiany \(08\): (targets\/\S+)/gm)].map((m) => m[1]).filter((x) => existsSync(join(KORZEN, x))) : [];
   // M1-127 (07-jakosc-519): deklaracja = `test(`/`it(` albo `test.each`/`it.each` (z nawiasem w danych przypadków, z typem `<…>`, z tablicą `\`…\``), każda raz;
   // `.test(` metody (np. `/re/.test(s)`) to nie test. Zgodne z AST TypeScript dla wszystkich plików tabeli (dowód M1-127).
   const testy = (t.match(/(?<![.\w$])(?:test|it)(?:\.each\b|\s*\()/g) ?? []).length;
@@ -49,8 +53,8 @@ for (const p of pliki.sort()) {
   const zPropozycji = src.some((s) => { const f = plikSrc(s); return f && /Z07-22/.test(readFileSync(f, 'utf8')); });
   const pop = [...new Set([...(t.match(POPRAWKI) ?? []), ...(zPropozycji ? ['Z07-22'] : [])])].sort();
   const [, nr, opis] = KOLEJNOSC.find(([re]) => re.test(rel)) ?? [null, 9, '?'];
-  if (!src.length) { bledy++; console.log(`BŁĄD ${rel}: nie importuje żadnego pliku src`); }
-  wiersze.push({ rel, src, testy, ids, pop, nr, opis, stan: stan(rel) });
+  if (!src.length && !celeNatywne.length) { bledy++; console.log(`BŁĄD ${rel}: nie importuje żadnego pliku src`); }
+  wiersze.push({ rel, src: [...src, ...celeNatywne], testy, ids, pop, nr, opis, stan: stan(rel) });
 }
 wiersze.sort((a, b) => a.nr - b.nr || a.rel.localeCompare(b.rel));
 const md = [

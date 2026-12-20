@@ -42,3 +42,13 @@ test('M1-127 (07-jakosc-519): test.each z nawiasem w danych, z typem <…> i z t
   expect(tabela).toContain('| `tests/dane/x.test.ts` | zielony (główny zestaw) | 4 | BR-DAN-001 |');
   expect(tabela).toContain('| `tests/dane/y.test.ts` | zielony (główny zestaw) | 1 | BR-DAN-001 |');
 });
+
+test('JK8: kontrola natywna w tests/akceptacja/kontrole bez importu src, ale z komentarzem „Do zmiany (08): targets/…” → kod 0, plik z targets/ w tabeli; bez komentarza i bez importu → kod 1', () => {
+  const ok = drzewo({ 'targets/widget/x.swift': 'struct X {}\n', 'tests/akceptacja/kontrole/k.test.ts': "// Do zmiany (08): targets/widget/x.swift\ntest('BR-DAN-001 k', () => expect(1).toBe(1));\n" });
+  expect(uruchom(ok).kod).toBe(0);
+  expect(readFileSync(join(ok, 'tabela.md'), 'utf8')).toContain('| `tests/akceptacja/kontrole/k.test.ts` | oczekuje | 1 | BR-DAN-001 | `targets/widget/x.swift` | — |');
+  const brak = drzewo({ 'tests/akceptacja/kontrole/k.test.ts': "test('BR-DAN-001 k', () => expect(1).toBe(1));\n" });
+  expect(uruchom(brak).kod).toBe(1);
+  const wskazanieNieistniejace = drzewo({ 'tests/akceptacja/kontrole/k.test.ts': "// Do zmiany (08): targets/widget/nie-ma.swift\ntest('BR-DAN-001 k', () => expect(1).toBe(1));\n" });
+  expect(uruchom(wskazanieNieistniejace).kod).toBe(1); // ścieżka musi istnieć w repo
+});
