@@ -440,3 +440,6 @@ Słowa właściciela: „Tak po 1.0.4” (na: Apple Ads Basic po wydaniu 1.0.4, 
 
 ## KO-302 (20.12.2026 16:27, właściciel / M9) — 1302 pominięty słowami właściciela (P-1291 a)
 Pytanie: „Potwierdzasz: »1302 zastąpiony buildem 1311 z poprawką ekranu blokady — pomijam«?” Odpowiedź: „Potwierdzam pomijam 1302”. WY9 wpisuje jako pominięte w 71 wierszach 1302.md; kontrola 3 bramki dla 1311 zielona bez zmian kodu bramki.
+
+## KO-303 (20.12.2026 16:40, M9) — WY9 przyjęta; kandydat 1311 = 129510c1
+WY9 (ef510f9c, 0fbb7891, 129510c1; noreply bez stopek; 2,54 USD, kontekst 51%): protokół 1311 (2 punkty, ok. 8 min), 1302 pominięty słowami właściciela (KO-302), What's New B + wariant B2 (wybór po K4), notatka App Review, `roznica-wersji --kod-od 38033803` = tylko Stuknij.swift; recenzja 1281/1302 kod 0, bramka POMIN kod 0, verify kod 0 (8878). Integracja i `claude/wydanie-1-0-4` → 129510c1 (ff). Jakość · iOS 50651655957 na 129510c1. WY9 odrzuciła prośbę haka Stop o zmianę autora i force-push (zgodnie z P-507). Dalej: zielona bramka → testflight run 31 → 1311 (zgoda właściciela: „jak najszybciej”, Approve osobno).
