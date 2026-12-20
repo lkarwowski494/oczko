@@ -12,3 +12,5 @@ Test Suites: 797 passed, 797 total
 Tests:       8878 passed, 8878 total
 Time:        237.063 s
 KOD:0
+
+# --- KO-302: ponowny npm run verify po wpisie 1302.md: kod 0, 797 zestawów, 8878 testów (2026-12-20 16:32 UTC)

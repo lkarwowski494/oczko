@@ -37,3 +37,18 @@ kod wyjścia: 1
 $ node scripts/wydanie/roznica-wersji.mjs --kod-od 38033803 --oczekiwane targets/widget/_shared/Stuknij.swift   (OCZEKIWANE: kod 0)
 ## Wynik: OK — poza docs/, tests/, CLAUDE.md i tym skryptem różni się tylko: targets/widget/_shared/Stuknij.swift
 kod wyjścia: 0
+
+# --- Uzupełnienie KO-302 (2026-12-20 16:27 UTC): 1302.md wypełniony słowami właściciela („Potwierdzam pomijam 1302”, P-1291 opcja a) ---
+$ node scripts/jakosc/bramka-przypadki-uzycia.mjs recenzja 1302   (OCZEKIWANE: kod 0)
+Protokół F buildu 1302 przed App Review (71 PU klasy F, katalog z tagu v1.0.4-b1302): zielona
+kod wyjścia: 0
+
+$ POMIN=true node scripts/jakosc/bramka-przypadki-uzycia.mjs bramka   (OCZEKIWANE: kod 0; kontrola 1 tylko w CI)
+::warning::Kontrola 1: pominięta (pomin_bramke_e2e z powodem w zadaniu bramka — awaria maszyny); kontrole 2 i 3 biegną
+Kontrola 2: katalog spójny z kodem, każdy PU klasy B z testem (P-837): zielona
+Kontrola 3: protokół testu fizycznego buildu 1302 (71 PU klasy F, katalog z tagu v1.0.4-b1302): zielona
+kod wyjścia: 0
+
+$ node scripts/jakosc/bramka-przypadki-uzycia.mjs recenzja 1311   (nadal OCZEKIWANE kod 1: protokół 1311 czeka na test)
+Protokół F buildu 1311 przed App Review (71 PU klasy F, katalog bieżący (w tagu go nie ma)): CZERWONA (71)
+kod wyjścia: 1
