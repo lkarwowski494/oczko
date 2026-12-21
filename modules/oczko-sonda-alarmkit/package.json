@@ -1,0 +1,7 @@
+{
+  "name": "oczko-sonda-alarmkit",
+  "version": "0.0.0",
+  "private": true,
+  "description": "SONDA ADR-0044 §2 (KO-309): kod jednorazowy, tylko gałąź claude/sonda-alarmkit-2026-12-21, nigdy do integracji ani App Store",
+  "main": "index.ts"
+}

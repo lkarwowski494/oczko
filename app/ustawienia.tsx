@@ -16,6 +16,7 @@ import { useAplikacja } from '../src/kompozycja/Kontekst';
 import { Bezpieczny } from '../src/kompozycja/Bezpieczny';
 import { stanListy } from '../src/kompozycja/projekty';
 import { systemAplikacji } from '../src/kompozycja/system';
+import { PanelSondy } from '../src/kompozycja/sonda/PanelSondy'; // SONDA ADR-0044 §2 (KO-309), kod jednorazowy
 import { E2E, paneleE2e } from '../src/platforma/tryb-e2e';
 import { udostepnijPlik, wybierzArchiwum } from '../src/platforma/system-plikow-uzytkownika';
 import { eksportuj, importuj } from '../src/przypadki-uzycia/archiwum';
@@ -161,7 +162,7 @@ export default function EkranUstawien(): React.ReactElement {
           naUsunWszystko: () => router.push('/usun-wszystko'), // arkusz potwierdzenia (P-266 (3))
         }}
         wynikDanych={wynikDanych}
-        panelE2e={panelE2e}
+        panelE2e={<>{panelE2e}<PanelSondy /></>}
       />
     </Bezpieczny>
   );

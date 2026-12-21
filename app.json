@@ -57,6 +57,7 @@
         "CFBundleAllowMixedLocalizations": true,
         "CFBundleDisplayName": "Oczko",
         "NSSupportsLiveActivities": true,
+        "NSAlarmKitUsageDescription": "SONDA (tekst roboczy): Oczko tests an alarm card with a row counter button on the lock screen.",
         "UTExportedTypeDeclarations": [
           {
             "UTTypeIdentifier": "com.apps4brew.knitting.archiwum",
