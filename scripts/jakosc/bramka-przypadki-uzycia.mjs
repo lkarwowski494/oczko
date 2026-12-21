@@ -15,6 +15,9 @@
 //   node scripts/jakosc/bramka-przypadki-uzycia.mjs recenzja <build> → przed „Submit for Review” (docs/wydanie/lista-1-0.md F1/F3): protokół F
 //                                                                     dokładnie tego buildu, bez wyjątków.
 //   node scripts/jakosc/bramka-przypadki-uzycia.mjs katalog         → tylko kontrola 2 (bez wymogu testów B), np. lokalnie.
+//   SONDA=true przy `bramka` (WY10, KO-309, P-1311; testflight.yml, wejście `sonda`): kontrola 3 czyta protokół SONDY (docs/jakosc/test-fizyczny/sonda-alarmkit.md,
+//                                                                     kroki S-0…S-4 ADR-0044 §2; wyniki jeszcze puste) zamiast protokołu poprzedniego tagu; kontrole 1 i 2 bez zmian.
+//   node scripts/jakosc/bramka-przypadki-uzycia.mjs sonda-wyniki    → protokół sondy z kompletem wyników (po teście właściciela, przed decyzją 05/koordynatora o ADR-0044).
 import fs from 'node:fs';
 import path from 'node:path';
 import { execFileSync } from 'node:child_process';
@@ -328,6 +331,34 @@ export function wierszeProtokolu(tekst) {
 export function czytajProtokol(tekst) {
   return Object.fromEntries(wierszeProtokolu(tekst));
 }
+// Protokół F sondy AlarmKit (WY10): wiersze `| S-N | wynik |`, N = 0…4 = kroki testu ADR-0044 §2. Nie jest protokołem builda wydania:
+// nie zastępuje klasy F katalogu PU, a tag sondy nie powstaje, więc kontrola 3 następnego wydania go nie widzi.
+export const SONDA_PROTOKOL = 'docs/jakosc/test-fizyczny/sonda-alarmkit.md';
+export const SONDA_KROKI = ['S-0', 'S-1', 'S-2', 'S-3', 'S-4'];
+/** Błędy protokołu sondy. Bez `wymagajWynikow` (bramka przed wysyłką) wynik może być pusty, ale wiersz każdego kroku musi być raz; z `wymagajWynikow` każdy
+ *  wynik to „zrobione: …” (≥ 2 litery lub cyfry) albo „pominięte: …” (≥ 8). Treść wyniku wpisuje właściciel przez koordynatora, nie agent. */
+export function kontrolaProtokoluSondy(tekst, { wymagajWynikow = false } = {}) {
+  if (tekst === null || tekst === undefined) return [`brak ${SONDA_PROTOKOL}`];
+  const bledy = [];
+  if (!/ADR-0044/.test(tekst)) bledy.push('protokół sondy nie odwołuje się do ADR-0044');
+  const wiersze = [];
+  for (const l of bezBlokowKodu(tekst).split('\n')) { const m = /^\| (S-\d) \|(.*)\|\s*$/.exec(l.trim()); if (m) wiersze.push([m[1], m[2].trim()]); }
+  for (const id of SONDA_KROKI) {
+    const n = wiersze.filter(([k]) => k === id).length;
+    if (n === 0) bledy.push(`${id}: brak wiersza w protokole sondy`);
+    else if (n > 1) bledy.push(`${id}: ${n} wiersze w protokole sondy (jeden wynik na krok)`);
+  }
+  for (const [k] of wiersze) if (!SONDA_KROKI.includes(k)) bledy.push(`${k}: krok spoza S-0…S-4`);
+  for (const [id, x] of wiersze) {
+    if (x === '') { if (wymagajWynikow) bledy.push(`${id}: wynik pusty`); continue; }
+    if (!/^(zrobione|pominięte): \S/.test(x)) bledy.push(`${id}: wynik „${x}” nie jest „zrobione: …” ani „pominięte: …”`);
+    else if (/<[^>]*>/.test(x)) bledy.push(`${id}: wynik „${x}” zawiera niewypełniony znacznik <…>`);
+    else if (x.startsWith('pominięte:') && znaki(x.slice('pominięte:'.length)) < MIN_ZNAKOW_POMINIECIA) bledy.push(`${id}: uzasadnienie pominięcia za krótkie (min. ${MIN_ZNAKOW_POMINIECIA} liter lub cyfr)`);
+    else if (x.startsWith('zrobione:') && znaki(x.slice('zrobione:'.length)) < 2) bledy.push(`${id}: „zrobione:” bez wyniku (litery lub cyfry)`);
+  }
+  return bledy;
+}
+
 /** Znaki informacyjne uzasadnienia: litery i cyfry (znaki zerowej szerokości, spacje i interpunkcja nie liczą się). */
 const znaki = (x) => (x.match(/[\p{L}\p{N}]/gu) ?? []).length;
 const MIN_ZNAKOW_POMINIECIA = 8; // „brak iPada” (9) przechodzi; „x”, „n/a”, „-” nie. Treść uzasadnienia ocenia człowiek, bramka tylko wyklucza puste formy.
@@ -401,6 +432,12 @@ async function main([cmd, ...a]) {
     wypisz(`Protokół F buildu ${build} przed App Review (${opis})`, bledy);
     return bledy.length ? 1 : 0;
   }
+  if (cmd === 'sonda-wyniki') {
+    const plik = path.join(root, SONDA_PROTOKOL);
+    const b = kontrolaProtokoluSondy(fs.existsSync(plik) ? fs.readFileSync(plik, 'utf8') : null, { wymagajWynikow: true });
+    wypisz('Protokół F sondy z wynikami', b);
+    return b.length ? 1 : 0;
+  }
   if (cmd !== 'bramka') { console.error('użycie: w nagłówku pliku'); return 2; }
   let czerwone = 0;
   podsumowanie('## Bramka przypadków użycia (KO-065)');
@@ -432,6 +469,16 @@ async function main([cmd, ...a]) {
   wypisz('Kontrola 2: katalog spójny z kodem, każdy PU klasy B z testem (P-837)', b2);
   podsumowanie(`- Kontrola 2 (katalog, B z testem): ${b2.length ? `czerwona (${b2.length}; w tym B bez testu: ${b2.filter((x) => /klasa B bez testu/.test(x)).length})` : 'zielona'}`);
   czerwone += b2.length;
+  // 3
+  if (env.SONDA === 'true') {
+    // Sonda (WY10): protokół sondy zamiast protokołu poprzedniego tagu; wyniki jeszcze puste (test po buildzie), struktura kroków S-0…S-4 wymagana
+    const plik = path.join(root, SONDA_PROTOKOL);
+    const b3 = kontrolaProtokoluSondy(fs.existsSync(plik) ? fs.readFileSync(plik, 'utf8') : null);
+    wypisz('Kontrola 3 (SONDA): protokół F sondy (zamiast protokołu poprzedniego tagu)', b3);
+    podsumowanie(`- Kontrola 3 (SONDA, ${SONDA_PROTOKOL}): ${b3.length ? `czerwona (${b3.length})` : 'zielona — struktura kroków S-0…S-4'}`);
+    czerwone += b3.length;
+    return czerwone ? 1 : 0;
+  }
   // 3
   const bw = kontrolaWyjatkow(wyjatkiPlik);
   let tagi = [];

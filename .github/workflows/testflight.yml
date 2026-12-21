@@ -10,6 +10,9 @@
 # Bramka: zielony „Jakość · iOS” (pakiet podstawowy, każde zadanie success/skipped) na TYM SAMYM commicie; sam commit dokumentacji go nie
 # uruchamia. Ścieżka awaryjna (awaria maszyny, nie kodu): pomin_bramke_e2e + powod. Przebieg dowodowy bez wysyłki i bez tagu: bez_wysylki.
 # Druga bramka bez wyłącznika: bramka-przypadki (KO-065) — zestaw przypadków użycia, katalog i protokół testu fizycznego poprzedniego buildu.
+# SONDA (WY10, KO-309, P-1310…P-1312; ADR-0044 §2): wejście `sonda` = wysyłka sondy AlarmKit do TestFlight BEZ tagu wydania — tylko z gałęzi `claude/sonda-*`
+# (strażnik w zadaniu bramka), z powodem; kontrola 3 bramki czyta protokół sondy zamiast protokołu poprzedniego tagu, a zadanie tag się pomija (tag sondy
+# zepsułby kontrolę 3 wydania 1.0.4, incydent 1302, P-1291). Przy sonda != true przebieg jest identyczny jak przed WY10. Wysyłka wymaga bez_wysylki=false.
 #
 # Sekrety środowiska `release` (Settings → Environments → release → Environment secrets) — nigdy w repo; instrukcja: docs/wydanie/sklep.md §1:
 #   ASC_KEY_ID     — identyfikator klucza API
@@ -31,9 +34,13 @@ on:
         type: boolean
         default: false
       powod:
-        description: 'Powód pominięcia bramki (obowiązkowy przy pomin_bramke_e2e; trafia do podsumowania przebiegu)'
+        description: 'Powód pominięcia bramki (obowiązkowy przy pomin_bramke_e2e; trafia do podsumowania przebiegu); przy sonda — powód sondy'
         required: false
         default: ''
+      sonda:
+        description: 'SONDA AlarmKit (ADR-0044 §2): bez tagu wydania, kontrola 3 = protokół sondy; tylko gałąź claude/sonda-*, wymaga pola powod; wysyłka dalej wymaga bez_wysylki=false'
+        type: boolean
+        default: false
 permissions:
   contents: read
 concurrency:
@@ -56,6 +63,11 @@ jobs:
       - uses: actions/setup-node@v5
         with:
           node-version: 22
+      - name: Sonda — tylko gałąź claude/sonda-* i z powodem (WY10; przy sonda != true krok jest pominięty)
+        if: ${{ inputs.sonda == true }}
+        env:
+          POWOD: ${{ inputs.powod }}
+        run: node scripts/wydanie/testflight.mjs sonda "$GITHUB_REF_NAME"
       - name: Zielony „Jakość · iOS” na tym commicie (albo awaryjne pominięcie z powodem)
         id: bramka
         env:
@@ -97,6 +109,7 @@ jobs:
           GH_TOKEN: ${{ github.token }}
           PRZEBIEG: ${{ needs.bramka.outputs.przebieg }}
           POMIN: ${{ inputs.pomin_bramke_e2e }}
+          SONDA: ${{ inputs.sonda }}
         run: node scripts/jakosc/bramka-przypadki-uzycia.mjs bramka
 
   build:
@@ -305,7 +318,7 @@ jobs:
 
   tag:
     needs: build
-    if: ${{ inputs.bez_wysylki != true }}
+    if: ${{ inputs.bez_wysylki != true && inputs.sonda != true }} # sonda (WY10) nie tworzy tagu v*-b*: kontrola 3 wydania czyta protokół najwyższego tagu (P-1291)
     runs-on: ubuntu-latest
     timeout-minutes: 10
     permissions:
