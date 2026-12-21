@@ -211,3 +211,4 @@ Przegląd 28.11 11:35: sesje opus (ZK1 6,61, RS1 8,33, PR1 9,37, AR1 13,20) — 
 | JK8 | 07 fix | 3 | 1,23 | 35 | 15:34 → 15:53 → 15:54 | 0 | testy przed kodem ADR-0042 |
 | IM5 | 08 fix | 3 | 0,51 | 25 | 15:54 → 16:06 → 16:08 | 0 | linia authenticationPolicy |
 | WY9 | 10 build | 4 | 2,54 | 51 | 16:07 → 16:26 → 16:40 | 0 | kandydat 1311, protokół, What's New B2 |
+| DG2 (05 fix) | ~3,5 (szac. sesji) | ? |
