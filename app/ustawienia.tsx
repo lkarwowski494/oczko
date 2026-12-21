@@ -162,7 +162,7 @@ export default function EkranUstawien(): React.ReactElement {
           naUsunWszystko: () => router.push('/usun-wszystko'), // arkusz potwierdzenia (P-266 (3))
         }}
         wynikDanych={wynikDanych}
-        panelE2e={<>{panelE2e}<PanelSondy /></>}
+        panelE2e={E2E ? panelE2e : <PanelSondy />} // SONDA: w buildzie E2E (też zrzutów) ekran Ustawień bez zmian — panel sondy tylko w zwykłym buildzie
       />
     </Bezpieczny>
   );
