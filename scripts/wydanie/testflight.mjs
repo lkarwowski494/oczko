@@ -6,6 +6,7 @@
 //   node scripts/wydanie/testflight.mjs bramka <właściciel/repo> <sha> → czeka na zielony „Jakość · iOS” tego commitu (env: GH_TOKEN); run=<id> do GITHUB_OUTPUT
 //   node scripts/wydanie/testflight.mjs ostatni-build <bundleId>       → najwyższy numer buildu aplikacji w App Store Connect (0, gdy brak)
 //   node scripts/wydanie/testflight.mjs czekaj-na-build <bundleId> <numer> [minuty] → czeka na processingState VALID (FAILED/INVALID = kod 1)
+//   node scripts/wydanie/testflight.mjs sonda <gałąź>                 → strażnik wejścia `sonda` (ADR-0044 §2, P-1310; env: POWOD): gałąź `claude/sonda-*` i powód (kod 1 inaczej)
 // App Store Connect: env ASC_KEY_ID, ASC_ISSUER_ID, ASC_KEY_PATH (plik .p8 w RUNNER_TEMP). Identyfikatory klucza nigdy nie trafiają na wyjście.
 // API (odczyt 2026-10-26, developer.apple.com/documentation/appstoreconnectapi): GET /v1/apps filter[bundleId]; GET /v1/builds filter[app],
 // filter[version], sort=-version; processingState: PROCESSING | FAILED | INVALID | VALID; token ES256, aud „appstoreconnect-v1”,
@@ -61,6 +62,16 @@ export function stanPrzetwarzania(odp) {
   return 'czekaj';
 }
 
+/** Wejście `sonda` (WY10, KO-309, P-1311): wysyłka do TestFlight BEZ tagu wydania i z protokołem F sondy zamiast protokołu poprzedniego tagu w kontroli 3.
+ *  Żeby to nie stało się furtką dla buildu wydania (bez tagu i bez protokołu), dopuszczona jest tylko gałąź `claude/sonda-*` (nigdy `main` ani gałąź
+ *  integracji i wydań) i obowiązkowy powód (min. 8 liter lub cyfr; trafia do podsumowania przebiegu). Zwraca listę błędów (pusta = można). */
+export function sprawdzSonde({ galaz, powod }) {
+  const bledy = [];
+  if (!/^claude\/sonda-[a-z0-9][a-z0-9-]*$/.test(String(galaz ?? ''))) bledy.push(`sonda: gałąź „${galaz ?? ''}” nie pasuje do claude/sonda-* (sonda nie idzie z main, z gałęzi integracji ani wydania)`);
+  if (((powod ?? '').match(/[\p{L}\p{N}]/gu) ?? []).length < 8) bledy.push('sonda: pole powod obowiązkowe (min. 8 liter lub cyfr)');
+  return bledy;
+}
+
 const spij = (s) => new Promise((r) => setTimeout(r, s * 1000));
 async function json(url, naglowki) {
   const odp = await fetch(url, { headers: naglowki });
@@ -104,6 +115,13 @@ async function main([cmd, ...a]) {
       console.log(`Bramka: ${w.wynik === 'czekaj' ? `czekam na #${w.przebieg}` : 'brak przebiegu'} (sprawdzenie ${n})`);
       await spij(okres);
     }
+  } else if (cmd === 'sonda') {
+    const bledy = sprawdzSonde({ galaz: a[0], powod: env.POWOD });
+    for (const b of bledy) console.log(`::error::${b}`);
+    if (bledy.length) return 1;
+    const wiersze = ['## SONDA (ADR-0044 §2): wysyłka do TestFlight bez tagu wydania', `Gałąź: ${a[0]}`, `Powód: ${env.POWOD}`, 'Kontrola 3 bramki czyta protokół sondy (docs/jakosc/test-fizyczny/sonda-alarmkit.md), nie protokół poprzedniego tagu.'];
+    if (env.GITHUB_STEP_SUMMARY) appendFileSync(env.GITHUB_STEP_SUMMARY, `${wiersze.join('\n')}\n`);
+    console.log(wiersze.join('\n'));
   } else if (cmd === 'ostatni-build') {
     const get = asc();
     const app = await idAplikacji(get, a[0]);
