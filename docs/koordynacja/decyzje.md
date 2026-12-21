@@ -487,3 +487,6 @@ Jakość · iOS 50763454532 attempt 2 na e9e62e60: build ✓ (AlarmKit, `if #ava
 
 ## KO-315 (21.12.2026 12:00, M9) — sonda: e2e część 4 czerwona; run 32 anulowany; poprawka przez IM7
 Jakość · iOS 50763454532 (e9e62e60): build ✓, swift-test ✓, e2e część 4 ✗ (BR-DAN-006/S1 `eksport-wynik` niewidoczny, PU-135 AX5, PU-066, PU-168); część 2 i ipad ✓. Te same scenariusze zielone na integracji d6630797 → przyczyna w sondzie [OCENA]: `PanelSondy` w slocie `panelE2e` Ustawień. Anulowane: CI sondy (wynik znany, zwalnia maszyny) i testflight run 32 (bramka i tak czerwona). Próba ominięcia bramki e2e (`pomin_bramke_e2e`) dla sondy — **zablokowana** przez kontrolę uprawnień; nie obchodzę. Droga: IM7 poprawia sondę tak, by w trybie e2e nie zmieniała Ustawień, potem CI → testflight (numer ≥ 1331). L2 50758544918: rerun-failed-jobs (e2e 2 „not acquired”, jedno ponowienie P-091).
+
+## KO-316 (21.12.2026 12:08, M9) — sonda 323254d7; CI + testflight run 33 (= 1331)
+IM7 323254d7 (noreply, bez stopek; tylko `app/ustawienia.tsx` 1 linia: `panelE2e={E2E ? panelE2e : <PanelSondy />}`; verify kod 0). PU-066/PU-168 nie wchodzą w Ustawienia — jeśli zostaną czerwone, przyczyna inna (maszyna albo moduł natywny) [DO USTALENIA z logu]. Jakość · iOS 50796880773 (dispatch) i testflight run 33 (50796938720, sonda, bramka czeka do 150 min) → build 1331.
