@@ -499,3 +499,6 @@ DG4 b5348ac1 (noreply, bez stopek, tylko docs, P-1314): PU-292 i PU-358 oczekuj�
 
 ## KO-319 (21.12.2026 21:54, właściciel / M9) — sonda: jeszcze jeden przebieg e2e (B)
 Właściciel na „Jak dalej z prototypem AlarmKit?” (A pominąć testy / B jeszcze jeden przebieg / C 1.0.4 bez AlarmKit): „B”. Ponowione tylko nieudane części (3 i 1 iphone) przebiegu 50843595315 na b5348ac1; wyjątek nazwany od P-091 (ponowienie po porażce scenariusza, nie maszyny) za decyzją właściciela, tylko dla sondy. Testflight run 34 (50908287685, sonda) = build 1341, bramka czeka do 150 min.
+
+## KO-320 (21.12.2026, właściciel / M9) — film promocyjny: A, rolka FB/IG ok. 20 s
+Właściciel wybrał „A” (rolka „Który to był rząd?”, dłonie + telefon) zamiast B (App Preview w App Store, same nagrania ekranu). Wykonanie: podagent koordynatora, Opus 5.6, wysiłek high — na polecenie właściciela (wyjątek nazwany od „pracę ról robią sesje”). Zakres: lista ujęć, napisy i posty PL/EN, próbny montaż, skrypt montażu. Bez obietnicy +1 z ekranu blokady (KO-307), bez cen, z limitem 5 dni. Nic nie jest publikowane bez właściciela.
