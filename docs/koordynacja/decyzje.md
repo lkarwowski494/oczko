@@ -502,3 +502,4 @@ Właściciel na „Jak dalej z prototypem AlarmKit?” (A pominąć testy / B je
 
 ## KO-320 (21.12.2026, właściciel / M9) — film promocyjny: A, rolka FB/IG ok. 20 s
 Właściciel wybrał „A” (rolka „Który to był rząd?”, dłonie + telefon) zamiast B (App Preview w App Store, same nagrania ekranu). Wykonanie: podagent koordynatora, Opus 5.6, wysiłek high — na polecenie właściciela (wyjątek nazwany od „pracę ról robią sesje”). Zakres: lista ujęć, napisy i posty PL/EN, próbny montaż, skrypt montażu. Bez obietnicy +1 z ekranu blokady (KO-307), bez cen, z limitem 5 dni. Nic nie jest publikowane bez właściciela.
+Dopisek KO-320 (21.12.2026): właściciel: „Nie zrozumieliśmy się. Zamknij zadanie. Jutro wrócę z innym”. Podagent zatrzymany, film zamknięty bez wyniku; nie wznawiać bez nowego zlecenia.
