@@ -507,6 +507,7 @@ Na innym koncie: sesje, przypomnienia i koszty ze starego konta nie są widoczne
 | 28.11 21:42 | ES2, M9 | ES2 zad. 1: 22 z 114 czerwonych w 1. podejściu (ES1: 97); iPad zielony; (a) 3, (b) R4 pasek Pro ucięty → FX3, (c) 2 maszyna/Word, (d) 6 wad scenariuszy; znane od DG3 102/108/111/120/121 w diagnozie. **Scen. 100 zielony; panel ZA1: rozjazd N=1 po cofnięciu → hipoteza ZA1 potwierdzona, obrona działa.** KO-256 → FX3. | ES2, FX3 |
 | 28.11 21:41 | M9 | **FX3 start** session_01T66VByPie69kH7xAXe7onp. Następny wolny: P-1171, KO-257. | ES2, FX3 |
 | 28.11 21:56 | FX3, M9 | **FX3 efdd079e przyjęta** (1 commit noreply; diff przeczytany: `flexWrap: duzyTekst ? nowrap : wrap` w pasku ofert; test 33/36 czerwone → 36/36; verify 8654 kod 0 wg sesji). **0,78 USD**. ES2 scala FX3 przed przekazaniem → jedno ff integracji i jeden przebieg iOS. | ES2 |
+| 21.12 08:35 | M9 | KO-309: DG3 przyjęta — „tylko test rozstrzyga”, raczej NIE. Sonda O1: IM7 (kod) + WY10 (build bez tagu) równolegle. IM6 kończy L2. | IM6, IM7, WY10 |
 | 21.12 08:25 | właściciel | „B”: 1.0.4 czeka na wynik AlarmKit (DG3). IM6 kończy L2, bez buildu do decyzji. | DG3, IM6 |
 | 21.12 08:20 | właściciel | K5 krok 6: minutnik Apple pauzuje bez Face ID. Właściciel: próba AlarmKit (KO-308). Start DG3 (05, wykonalność). | DG3 |
 | 21.12 08:05 | właściciel | K5 krok 4: +3 przy cichym Face ID, ekran blokady zostaje → H6 potwierdzona. IM6 w toku (session_01T66VBzkGg7BRUUKkS2TY4a), kontrola 09:04. | IM6 |
