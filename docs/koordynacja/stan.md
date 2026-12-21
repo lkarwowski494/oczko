@@ -507,6 +507,7 @@ Na innym koncie: sesje, przypomnienia i koszty ze starego konta nie są widoczne
 | 28.11 21:42 | ES2, M9 | ES2 zad. 1: 22 z 114 czerwonych w 1. podejściu (ES1: 97); iPad zielony; (a) 3, (b) R4 pasek Pro ucięty → FX3, (c) 2 maszyna/Word, (d) 6 wad scenariuszy; znane od DG3 102/108/111/120/121 w diagnozie. **Scen. 100 zielony; panel ZA1: rozjazd N=1 po cofnięciu → hipoteza ZA1 potwierdzona, obrona działa.** KO-256 → FX3. | ES2, FX3 |
 | 28.11 21:41 | M9 | **FX3 start** session_01T66VByPie69kH7xAXe7onp. Następny wolny: P-1171, KO-257. | ES2, FX3 |
 | 28.11 21:56 | FX3, M9 | **FX3 efdd079e przyjęta** (1 commit noreply; diff przeczytany: `flexWrap: duzyTekst ? nowrap : wrap` w pasku ofert; test 33/36 czerwone → 36/36; verify 8654 kod 0 wg sesji). **0,78 USD**. ES2 scala FX3 przed przekazaniem → jedno ff integracji i jeden przebieg iOS. | ES2 |
+| 21.12 04:55 | M9 | Linia 05:00: brak wyniku testu 1311 (właściciel zapowiedział rano). Bez ponaglania. Następna linia 14:00. | właściciel test |
 | 20.12 21:00 | właściciel | „Ok zrobię rano” — test 1311 (K4, PU-373 krok 1) rano 21.12; pytanie o pominięcie reszty F otwarte. Linie 05:00/14:00 odtworzone (trig_01T31…, trig_01P9…). | właściciel test |
 | 20.12 20:56 | M9 | **Build 1311 gotowy**: run 31 build ✓ (20:15–20:53), tag ✓; `v1.0.4-b1311` → 129510c1 (ls-remote). Właściciel: instalacja z TestFlight + test 2 punkty (1311.md: K4, PU-373 krok 1). | właściciel test |
 | 20.12 20:26 | właściciel | „Approved” — build 1311 (run 31) w toku od 20:15 (maszyna przydzielona). Kontrola 20:55. | M9 |
