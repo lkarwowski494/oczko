@@ -1,25 +1,22 @@
-# DG3 — rola 07 audit: diagnoza czerwonego Jakość · iOS na main 03708044 i integracji b5fd442a (2026-11-28)
+# DG3 — rola 05: wykonalność +1 z ekranu blokady przez AlarmKit (2026-12-21)
 
-Koordynator: session_01BM51ocmU7QhJeCxywemjAn (raporty, pytania i PRZEKAZANIE tylko przez send_message do tego ID). Gałąź stanu `koordynacja` tylko do odczytu.
-Model: sonnet (wyjątek nazwany jak DG1/DG2). Pułap: 3 USD (STOP 3,9). Decyzja: KO-227. Pula P: **P-1083…P-1084**. Kontekst: od 30% kończysz krok, stan w `docs/jakosc/dg3-e2e.md`, push, PRZEKAZANIE.
+Koordynator: session_01T66VByopxr8QXkAsFR1WVF (PRZEKAZANIE tylko send_message). `koordynacja` tylko do odczytu. Model: opus. Pułap: 4 USD. Decyzja: KO-308. Pula P: **P-1301…P-1305**. Kontekst: od 30% domykasz krok, push, PRZEKAZANIE.
 
 ## Rola
-07-jakosc, tryb audit. Prompt składasz sama (WG-30): `add_repo` lkarwowski494/prompts (odczyt), klon `--depth 1` do `/home/user/prompts`, `node /home/user/prompts/tools/assemble.mjs 07-jakosc --tryb audit --plik <scratchpad>/07-audit.md`; przeczytaj w całości.
+05-architekt, tryb fix (prompt: `add_repo` lkarwowski494/prompts, `assemble.mjs 05-architekt --tryb fix --zadania KO-308`).
 
-## Start
-Gałąź `claude/dg3-e2e-2026-11-28` od **b5fd442a** (`origin/claude/youthful-pasteur-kx83sn`). Wcześniejsze diagnozy: `docs/jakosc/dg2-e2e.md` (DG2), DG1 na `origin/claude/dg1-e2e-cz4-2026-11-23`.
+## Fakty
+- ADR-0042 + uzupełnienia DG2/DG2-b (H6 potwierdzona K5: zwykły przycisk Live Activity wymaga Face ID; intencja działa po uwierzytelnieniu). Rejestr Apple 24f (AlarmKit).
+- K5 krok 6 (właściciel, iOS 27.2.1): minutnik Apple „da się pauzować i anulować z widżetu przy zasłoniętej kamerze”.
+- Właściciel 21.12: „Spróbujmy zrobić oddzielną wersję z mechanizmem AlarmKit. Jak odrzucą, to zgłosimy tę, co mamy.”
 
-## Fakty (koordynator)
-1. Integracja **b5fd442a** (EB1: dziennik ekranu blokady — poczekalnia, scalenie także na AppState `inactive`, diagnostyka w „Zgłoś problem”; PE1: ponowienie tylko scenariuszy z awarią): Jakość · iOS **46078408606** failure — **e2e cz. 1 iPhone** job 140780605626, krok „Scenariusze” failure (23:22–01:24); pozostałe części i build zielone; eksperymenty-wzoru — informacyjne. Poprzedni przebieg integracji 9aa5ee44 (46017014366) — cały zielony. **Czy to regresja EB1?**
-2. `main` **03708044** (merge PR #5 = treść 9aa5ee44, która była zielona): Jakość · iOS **46062593787** failure — które joby, ustal sama.
+## Zadanie (bez kodu)
+1. Ze źródeł Apple (dokumentacja AlarmKit, WWDC25 „Wake up to the AlarmKit API”, przykładowy projekt Apple, nagłówki SDK): które przyciski Live Activity AlarmKit (pauza, wznowienie, stop, przycisk dodatkowy / `secondaryIntent`, własne `LiveActivityIntent` w widoku alarmu) wykonują się **bez uwierzytelnienia** na zablokowanym urządzeniu — rozróżnij „obsługuje system” od „intencja aplikacji”. Czy w Live Activity AlarmKit (stan odliczania/pauzy, nie dzwoniący alert) można umieścić własny przycisk „+1 rząd”, który działa bez Face ID? Każda teza z cytatem i adresem; czego nie da się ustalić ze źródeł — [DO USTALENIA na urządzeniu].
+2. Projekt minimalnego prototypu do sprawdzenia na urządzeniu (TestFlight, nie App Store): co dokładnie zbudować (np. sesja liczenia = odliczanie AlarmKit w pauzie, przycisk +1 jako …), wymagania (iOS 26+, `@available` przy celu iOS 18, `NSAlarmKitUsageDescription`, zgoda użytkownika), test urządzenia ≤ 5 min.
+3. Ryzyka: App Review (wytyczne 2.5.x, 4.x — cytuj punkt, jeśli istnieje; brak przepisu = [DO USTALENIA]), UX (prośba o zgodę na alarmy w aplikacji do dziergania, dźwięk/alert przy końcu odliczania), dane (ADR-0008, dziennik bez zmian).
+4. Werdykt: wykonalne / niewykonalne / tylko test rozstrzyga — z pewnością. Opcje (≥ 2) i rekomendacja. ADR-0044 (proponowana) + P-… w `docs/decyzje.md`.
 
-## Zadania
-1. Dla obu przebiegów: padłe scenariusze (junit/artefakty przez MCP, logi tylko końcówki), klasa przyczyny: regresja (zmiana EB1 9aa5ee44..b5fd442a), maszyna/sterownik, asercja niestabilna znana (DG1/DG2), limit czasu. Czy ponowienie PE1 zadziałało (podsumowanie kroku: „ponowione scenariusze”) — pierwszy dowód z produkcji.
-2. Przy podejrzeniu regresji: wskaż scenariusz, PU, zmianę `plik:linia` z diffu EB1 i mechanizm (np. scalenie na `inactive` w trakcie scenariusza). Bez poprawki kodu — rekomendacja z opcjami i kosztem (08 fix).
-3. `docs/jakosc/dg3-e2e.md`, P-1083…P-1084 w `docs/decyzje.md` (KO-227). verify kod 0 → `docs/jakosc/dg3-verify.txt` (podsumowanie i kod). Commit, push.
+Start: gałąź `claude/dg3-alarmkit-2026-12-21` od **9509a29f**. Zakazy: bez zmian kodu, workflowów, dispatchu, ASC, tagów, scalania, `--no-verify`, force-push, sesji, pytań do właściciela; commity jako „Łukasz Karwowski <336954459+lkarwowski494@users.noreply.github.com>” bez Co-Authored-By/Claude-Session (P-507). Repo publiczne: bez danych osobowych.
 
-## Zakazy
-Bez zmian kodu, scenariuszy i workflowów; bez dispatchu i ponowień; nie scalasz; nigdy `--no-verify` ani force-push; nie tworzysz/archiwizujesz sesji; nie piszesz na `koordynacja`; bez pytań do właściciela. Commity jako „Łukasz Karwowski <336954459+lkarwowski494@users.noreply.github.com>”, bez Co-Authored-By i Claude-Session (P-507). GitHub tylko przez MCP.
-
-## Raport (≤ 10 linii, send_message)
-PRZEKAZANIE: SHA, padłe scenariusze z klasą, regresja EB1 tak/nie z dowodem, działanie ponowienia PE1, rekomendacja, P-, koszt.
+## PRZEKAZANIE (≤ 10 linii)
+SHA, odpowiedź na pyt. 1 (pewność + źródło), prototyp i test, ryzyka, werdykt i rekomendacja, P-…, koszt, otwarte.
