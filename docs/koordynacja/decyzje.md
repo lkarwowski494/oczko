@@ -465,3 +465,4 @@ Dopisek KO-307 (21.12): K5 krok 6 (właściciel): minutnik Apple „da się pauz
 
 ## KO-308 (21.12.2026, właściciel / M9) — próba AlarmKit; start DG3 (wykonalność)
 Właściciel: „Spróbujmy zrobić oddzielną wersję z mechanizmem AlarmKit. Jak odrzucą, to zgłosimy tę, co mamy.” Przed kodem DG3 (05) sprawdza wykonalność techniczną (DG2-b: stop obsługuje system tylko w dzwoniącym alercie; intencja dodatkowa „only available after first unlock”) i projekt prototypu do testu w TestFlight. IM6 (L2) potrzebna w każdym wariancie — trwa. Otwarte u właściciela: czy 1.0.4 (L2 + F1) czeka na wynik AlarmKit, czy wychodzi teraz, a AlarmKit idzie jako 1.0.5.
+Dopisek KO-308 (21.12): właściciel na pytanie „1.0.4 z poprawką liczby wychodzi teraz czy czeka na wynik AlarmKit?” (A teraz / B czeka): „B”. 1.0.4 czeka na wynik DG3 i ewentualny prototyp AlarmKit; IM6 (L2) kończy się normalnie i czeka na integracji. Build dopiero po decyzji o AlarmKit.
