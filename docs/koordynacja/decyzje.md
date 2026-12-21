@@ -469,3 +469,6 @@ Dopisek KO-308 (21.12): właściciel na pytanie „1.0.4 z poprawką liczby wych
 
 ## KO-309 (21.12.2026, M9 wg P-087) — DG3 przyjęta (a48b278c); sonda AlarmKit O1: IM7 (kod) + WY10 (ścieżka buildu) równolegle
 DG3: a48b278c noreply, bez stopek, tylko docs (4 pliki, +85). Werdykt: tylko test rozstrzyga; w przykładzie Apple pauza/wznowienie w karcie AlarmKit to zwykłe `Button(intent:)` (ten sam mechanizm co nasze +1) — pewność średnia, że NIE zadziała bez Face ID. Ryzyko App Review 2.5.1 wysokie [OCENA]. Wybór O1 (sonda w TestFlight, bez recenzji) — zgodnie z decyzją właściciela KO-308. IM7: kod sondy na osobnej gałęzi (nigdy do integracji). WY10: wysyłka sondy bez tagu wydania (incydent 1302), protokół F sondy, iOS 27.2.1 do faktów. Koszt DG3 ~2–3 USD (szac.).
+
+## KO-310 (21.12.2026, M9) — IM6 przyjęta (d6630797); integracja ff 129510c1 → d6630797
+IM6: noreply, bez stopek; diff: `Aktywnosc.swift` +3/−3 (tylko `.lineLimit(1).minimumScaleFactor(0.5)` w EkranBlokady, compact trailing, minimal), test K-L1 (czerwony 3 → zielony 6/6), verify kod 0 (8884 testy), P-1298. Integracja `claude/youthful-pasteur-kx83sn` ff do d6630797 (zawiera DG2). Jakość · iOS 50758544918 — sprawdza kompilację Swift. Build 1.0.4 czeka na wynik sondy (KO-308). DG3 (a48b278c, tylko docs) do integracji później.
