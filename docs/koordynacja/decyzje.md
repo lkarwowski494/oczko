@@ -472,3 +472,6 @@ DG3: a48b278c noreply, bez stopek, tylko docs (4 pliki, +85). Werdykt: tylko tes
 
 ## KO-310 (21.12.2026, M9) — IM6 przyjęta (d6630797); integracja ff 129510c1 → d6630797
 IM6: noreply, bez stopek; diff: `Aktywnosc.swift` +3/−3 (tylko `.lineLimit(1).minimumScaleFactor(0.5)` w EkranBlokady, compact trailing, minimal), test K-L1 (czerwony 3 → zielony 6/6), verify kod 0 (8884 testy), P-1298. Integracja `claude/youthful-pasteur-kx83sn` ff do d6630797 (zawiera DG2). Jakość · iOS 50758544918 — sprawdza kompilację Swift. Build 1.0.4 czeka na wynik sondy (KO-308). DG3 (a48b278c, tylko docs) do integracji później.
+
+## KO-311 (21.12.2026, M9) — IM7 STOP: wyjątek i18n dla sondy (opcja A)
+IM7: `i18n:kod` czerwone na 3 roboczych tekstach panelu sondy. Wybór A: wpis `src/kompozycja/sonda` w `docs/lokalizacja/wyjatki-kodu.json` z uzasadnieniem — **wyjątek nazwany**, tylko na gałęzi `claude/sonda-alarmkit-2026-12-21` (nigdy do integracji, ADR-0044). B (klucze w 35 słownikach) odrzucona: szum dla kodu jednorazowego. Dodatkowo: sygnatury AlarmKit pisane „z pamięci” — IM7 sprawdza je w dokumentacji Apple przed pushem; kompilację potwierdzi CI.
