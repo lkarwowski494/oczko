@@ -25,9 +25,9 @@ struct OczkoAktywnosc: Widget {
       } compactLeading: {
         Image(systemName: "number") // znak kresek z ikony: zasób dla celu widżetu — zgłoszenie (partia 4, raport)
       } compactTrailing: {
-        Liczba(stan: kontekst.state.stan).monospacedDigit()
+        Liczba(stan: kontekst.state.stan).monospacedDigit().lineLimit(1).minimumScaleFactor(0.5)
       } minimal: {
-        Liczba(stan: kontekst.state.stan).monospacedDigit()
+        Liczba(stan: kontekst.state.stan).monospacedDigit().lineLimit(1).minimumScaleFactor(0.5)
       }
     }
     // Smart Stack zegarka i CarPlay (P-158, design-spec „Smart Stack”): własny widok małego rozmiaru zamiast złożenia z compact.
@@ -248,7 +248,7 @@ struct EkranBlokady: View {
       }
       HStack(alignment: .center, spacing: 12) {
         PrzyciskMinus(a: a)
-        Liczba(stan: s).font(.system(size: 48, weight: .semibold).monospacedDigit()).foregroundStyle(Color("tekst"))
+        Liczba(stan: s).font(.system(size: 48, weight: .semibold).monospacedDigit()).foregroundStyle(Color("tekst")).lineLimit(1).minimumScaleFactor(0.5) // ADR-0043 L2: jedna linia, zmniejszanie zamiast wielokropka
         Opis(a: a, zPodpisem: true, czesc: przyciskiWidoczne(a) ? .pierwszy : .calosc)
         Spacer(minLength: 0)
         Przycisk(a: a)
