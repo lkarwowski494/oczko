@@ -1,25 +1,23 @@
-# DG2 — rola 07 audit: diagnoza czerwonego e2e cz. 2 i cz. 4 iPhone na main af327fd7 (2026-11-27)
+# DG2 — rola 05 fix: +1 z Live Activity nadal wymaga Face ID po ADR-0042 A (2026-12-21)
 
-Koordynator: session_01BM51ocmU7QhJeCxywemjAn (raporty, pytania i PRZEKAZANIE tylko przez send_message do tego ID). Gałąź stanu `koordynacja` tylko do odczytu.
-Model: sonnet (wyjątek nazwany jak DG1: diagnoza z artefaktów, bez zmian kodu). Pułap: 3 USD (STOP 3,9). Decyzja: KO-221. Pula P: **P-1074…P-1075**. Kontekst: od 30% kończysz krok, stan w `docs/jakosc/dg2-e2e.md`, push, PRZEKAZANIE.
+Koordynator: session_01T66VByopxr8QXkAsFR1WVF (PRZEKAZANIE tylko send_message). `koordynacja` tylko do odczytu. Model: opus. Pułap: 5 USD. Decyzja: KO-304, KO-305. Pula P: **P-1293…P-1297**. Kontekst: od 30% domykasz krok, push, PRZEKAZANIE.
 
 ## Rola
-07-jakosc, tryb audit. Prompt składasz sama (WG-30): `add_repo` lkarwowski494/prompts (odczyt), klon `--depth 1` do `/home/user/prompts`, `node /home/user/prompts/tools/assemble.mjs 07-jakosc --tryb audit --plik <scratchpad>/07-audit.md`; przeczytaj w całości.
+05-architekt, tryb fix (prompt: `add_repo` lkarwowski494/prompts, `assemble.mjs 05-architekt --tryb fix --zadania KO-305`).
 
-## Start
-Gałąź `claude/dg2-e2e-main-2026-11-27` od **3cc0fa87** (`origin/claude/youthful-pasteur-kx83sn`). Poprzednia diagnoza: `docs/jakosc/dg1-e2e-cz4.md` na `origin/claude/dg1-e2e-cz4-2026-11-23` (df06bc60; nie scalona): cz. 4 = PU-052 „maszyna”, PU-008/168/135 informacyjne.
+## Fakty
+- ADR-0042 (opcja A: `static var authenticationPolicy: IntentAuthenticationPolicy = .alwaysAllowed` w `targets/widget/_shared/Stuknij.swift`) jest w buildzie 1311 (tag `v1.0.4-b1311` = 129510c1).
+- Test K4 właściciela na 1311, 21.12: „Gdy ekran zrobi sie czarny i sie w niego stuknie, pojawia sie widget ale po kliknieciu +1 dalej probuje wywolac face id”. Opcja A **nie działa**; H1 z ADR-0042 nierozstrzygnięta co do mechanizmu.
+- Właściciel 21.12: 1.0.4 czeka na poprawkę („Czekamy na poprawke”).
+- W `targets/` brak `widgetURL`, `Link(`, `openAppWhenRun` (git grep 21.12); przycisk `Button(intent:)` w `targets/widget/Aktywnosc.swift`.
 
-## Fakty (koordynator)
-Jakość · iOS **45971994915** na `main` af327fd7 (= integracja ef244693 + merge PR #4; kod aplikacji = 1.0.1): failure. Joby: e2e cz. 4 iphone 140459967620 — krok „Scenariusze” failure (10:55–12:36); e2e cz. 2 iphone 140459967781 — „Scenariusze” failure (11:07–13:30), potem krok AX5 **cancelled**; cz. 1 iphone, cz. 3 iphone, cz. 1 ipad, build, swift-test, zegarek-ikona — success; eksperymenty-wzoru — failure (informacyjne, continue-on-error). Poprzednio na main edf07c5c (45558112022): tylko cz. 4.
+## Zadanie
+1. Nowe hipotezy ze źródeł pierwotnych (developer.apple.com, WWDC; fora tylko wskazówka, P-017), każda z oceną realności i dowodem. Sprawdź m.in. (to są pytania, nie ustalenia): w którym procesie wykonuje się `perform()` LiveActivityIntent i czy intencja musi być w celu aplikacji i rozszerzenia (członkostwo w targetach, `targets/widget` + plugin Expo); czy system traktuje stuknięcie jako otwarcie aplikacji (co wymaga odblokowania); `supportedModes` (iOS 26); polityka dla przycisków Live Activity vs widżetów ekranu blokady; ochrona danych pliku/App Group. Sprawdź też repo `lkarwowski494/trening` (P-315) — czy ma przycisk na ekranie blokady i jak działa.
+2. **Test rozróżniający na urządzeniu** (≤ 5 min dla właściciela), który wskaże przyczynę, np. +1 na ekranie blokady po cichym Face ID: czy licznik rośnie bez otwarcia aplikacji, czy aplikacja się otwiera.
+3. Opcje naprawy (≥ 2, kompromis, rekomendacja), w tym uczciwa opcja „ograniczenie iOS — nie da się” z dowodem, jeśli tak wychodzi. Jak sprawdzić bez urządzenia (statycznie / metadane xcarchive) i co tylko na urządzeniu.
+4. Uzupełnienie ADR-0042 (albo nowy ADR) + P-… w `docs/decyzje.md`. **Bez zmian kodu** (kod zrobi 08 po decyzji koordynatora).
 
-## Zadania
-1. Dla cz. 2 i cz. 4: które scenariusze padły (junit/artefakty przebiegu — pobierz przez MCP; logi tylko końcówki), z jakim powodem; klasyfikacja: maszyna/sterownik (`scripts/ci/e2e-awaria-maszyny.mjs`, P-781 — czy ponowienie zadziałało i dlaczego nie wystarczyło), asercja (regresja), limit czasu (dlaczego cz. 2 trwała 2 h 22 min i AX5 anulowane — limit joba?), niestabilność znana (DG1).
-2. Porównanie z 45558112022 (edf07c5c) i z DG1: co nowe.
-3. Rekomendacja z opcjami (≥ 2) i kosztem: poprawka scenariusza/kodu (rola 08 fix z testem najpierw czerwonym), zmiana podziału części (ten sam zestaw kontroli — E7 pkt 2), ponowienie ręczne (P-091 10a: tylko przy awarii maszyny). Bez zmiany progów i limitów czasu bez słów właściciela.
-4. `docs/jakosc/dg2-e2e.md` (wynik, dowody: run/job/scenariusz/linia), P-1074…P-1075 w `docs/decyzje.md` (KO-221). verify kod 0 → `docs/jakosc/dg2-verify.txt` (podsumowanie i kod). Commit, push.
+Start: gałąź `claude/dg2-ekran-blokady-2026-12-21` od integracji (129510c1). Zakazy: bez workflowów/dispatchu/ASC/tagów/scalania, bez `--no-verify`, force-push, sesji, pytań do właściciela; commity jako „Łukasz Karwowski <336954459+lkarwowski494@users.noreply.github.com>” bez Co-Authored-By/Claude-Session (P-507). Repo publiczne: bez imion i danych z FB.
 
-## Zakazy
-Bez zmian kodu, scenariuszy i workflowów; bez dispatchu i ponowień przebiegów; nie scalasz; nigdy `--no-verify` ani force-push; nie tworzysz/archiwizujesz sesji; nie piszesz na `koordynacja`; bez pytań do właściciela. Commity jako „Łukasz Karwowski <336954459+lkarwowski494@users.noreply.github.com>”, bez Co-Authored-By i Claude-Session (P-507). GitHub tylko przez MCP.
-
-## Raport (≤ 10 linii, send_message)
-PRZEKAZANIE: SHA, scenariusze padłe z klasą przyczyny, co nowe względem DG1, rekomendacja z kosztem, P-, koszt.
+## PRZEKAZANIE (≤ 10 linii)
+SHA, hipotezy (pewność + źródło), test rozróżniający, opcje i rekomendacja, P-…, koszt, otwarte.
