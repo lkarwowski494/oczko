@@ -481,3 +481,6 @@ WY10: noreply, bez stopek; testflight.yml +17/−2 (nowe wejście `sonda`, stra�
 
 ## KO-313 (21.12.2026, M9) — IM7 przyjęta; sonda e9e62e60; Jakość · iOS dispatch
 IM7: 77bd10a3 (kod sondy wg ADR-0044 §2; sygnatury AlarmKit sprawdzone w dokumentacji JSON Apple i przykładzie; `Alert(title:stopButton:)` przestarzały od 26.1 — ostrzeżenie) + e9e62e60 (cherry-pick WY10). Oba noreply, bez stopek; verify kod 0 (8909). `inputs.sonda` w testflight.yml na gałęzi: 3 trafienia. Niepewne do CI: `if #available` w WidgetBundle przy celu 18.0, słabe łączenie AlarmKit w widżecie, generyk AlarmAttributes<OczkoSondaMeta>. Jakość · iOS 50763454532 (workflow_dispatch, P-1312) na e9e62e60. Zielony → testflight `sonda=true bez_wysylki=false powod=…` → Approve właściciela.
+
+## KO-314 (21.12.2026 10:05, M9) — sonda kompiluje się; testflight run 32 (sonda) = build 1321
+Jakość · iOS 50763454532 attempt 2 na e9e62e60: build ✓ (AlarmKit, `if #available` w WidgetBundle i słabe łączenie przy celu 18.0 kompilują się), swift-test ✓, zegarek-ikona ✓; e2e w kolejce (bramka testflight czeka do 150 min). Dispatch testflight run 32 (50775749457, numer przed: 31) `sonda=true bez_wysylki=false powod='sonda AlarmKit ADR-0044 KO-313'` → build 1321 (32×10+1+1000), bez tagu. Build 1.0.4 (L2) dostanie kolejny numer.
