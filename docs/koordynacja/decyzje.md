@@ -449,3 +449,4 @@ Właściciel na 1311: „1 Nie dziala. Gdy ekran zrobi sie czarny i sie w niego 
 
 ## KO-305 (21.12.2026, właściciel / M9) — 1.0.4 czeka na poprawkę ekranu blokady; start DG2
 Właściciel na pytanie „Wydajemy 1.0.4 z buildem 1311 teraz, bez poprawki ekranu blokady?”: „Czekamy na poprawke”. 1311 nie idzie do App Review. DG2 (rola 05 fix, polecenie `polecenia/DG2.md`): nowe hipotezy, test rozróżniający na urządzeniu, opcje. Apple Ads (KO-301) przesuwa się razem z 1.0.4.
+Dopisek (21.12): właściciel zgłosił drugi błąd na 1311 — „Do tego ucina liczbę powyżej 100” (Live Activity pokazuje „1…” przy rzędzie 100). Ocena: realny (zrzut z urządzenia). Dołączony do DG2 (pkt 5); poprawka razem z ekranem blokady w 1.0.4.
