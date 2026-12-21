@@ -1,22 +1,22 @@
-# DG4 — rola 07 audit: diagnoza czerwonego Jakość · iOS 46132804091 (integracja a19146b8), e2e cz. 4 iPhone (2026-11-28)
+# DG4 — rola 08 fix: dlaczego e2e sondy AlarmKit jest czerwone (2026-12-21)
 
-Koordynator: session_01T66VBxcqeZKZFWMBDtpDFM (raporty i PRZEKAZANIE tylko przez send_message do tego ID). Gałąź stanu `koordynacja` tylko do odczytu.
-Model: sonnet. Pułap: 3 USD (STOP 3,9). Decyzja: KO-240. Pula P: **P-1128…P-1129**. Kontekst: od 30% kończysz krok.
+Koordynator: session_01T66VByopxr8QXkAsFR1WVF (PRZEKAZANIE tylko send_message). `koordynacja` tylko do odczytu. Model: sonnet. Pułap: 4 USD. Decyzja: KO-317. Pula P: **P-1314…P-1317**. Kontekst: od 30% domykasz krok, push, PRZEKAZANIE.
 
 ## Rola
-07-jakosc, tryb audit. Prompt składasz sama (WG-30): `add_repo` lkarwowski494/prompts (odczyt), klon `--depth 1` do `/home/user/prompts`, `node /home/user/prompts/tools/assemble.mjs 07-jakosc --tryb audit --moduly e2e-mobilne --plik <scratchpad>/07-audit.md`; przeczytaj w całości.
+08-programista, tryb fix (prompt: `add_repo` lkarwowski494/prompts, `assemble.mjs 08-programista --tryb fix --zadania KO-317`).
 
-## Start
-Gałąź `claude/dg4-e2e-cz4-2026-11-28` od **9404a59a** (integracja; kod aplikacji = a19146b8). Wejście: run 46132804091, job 140948237483 (e2e cz. 4 iphone), artefakt `e2e-czesc-4-iphone` (ID 15262192594, zrzuty i commands.json), `docs/jakosc/dg2-e2e.md`, `docs/jakosc/dg3-e2e.md`, `docs/jakosc/eb1-stan.md` (EB1 b5fd442a: scalenie dziennika także przy `inactive`), P-091 9a, P-1076/P-1085.
+## Fakty
+- Gałąź sondy `claude/sonda-alarmkit-2026-12-21` (HEAD 323254d7; kod sondy ADR-0044 §2 z IM7 + WY10), baza a48b278c = kod 129510c1 (+ dokumenty). Na 129510c1 Jakość · iOS 50651655957 był w pełni zielony; na integracji d6630797 (L2) też.
+- Sonda, przebieg 50763454532 (e9e62e60, attempt 2), e2e część 4 iphone (job 156685513811) ✗: BR-DAN-006/S1 (`eksport-wynik`), PU-135 AX5, PU-066 („Tap a row to place your marker.” niewidoczne), PU-168 (licznik ≠ 3).
+- Po poprawce 323254d7 (`panelE2e={E2E ? panelE2e : <PanelSondy />}`) przebieg 50796880773: część 4 ✓, 2 ✓, ipad ✓; **część 3 iphone (job 156779636646) ✗**: PU-292 (`licznik-wzor` niewidoczny), PU-288 (`zdjecia-miniatura`, potem arkusz udostępniania), PU-358 (`licznik-plus` z „+2” niewidoczny); część 1 „not acquired”. Artefakty: `e2e-czesc-3-iphone` (17447315026), `oczko-sim-app` (17438371525).
+- Scenariusze z asercją licznika nie są ponawiane (P-091 10a) — nie „przepychamy” ponowieniem.
 
-## Pytania
-1. **PU-168** (gest od górnej krawędzi, potem „+1”; asercja „2” na `licznik-wartosc` nie przeszła): zgubione stuknięcie maszyny (jak DG2: backboardd) czy **regresja EB1** — scalenie dziennika przy `inactive`/`active` po powrocie z Centrum sterowania nadpisuje albo opóźnia stuknięcie? Porównaj z przebiegami przed EB1 (9aa5ee44: 46017014366 zielony) i po (b5fd442a: 46078408606), zrzut kroku 37, czas między powrotem a stuknięciem.
-2. **PU-008** (zakreślenie: po przeciągnięciu brak „2 highlights”): niestabilność gestu czy regresja (od 9aa5ee44 kod wzoru się nie zmieniał — sprawdź `git diff 9aa5ee44 a19146b8 -- src/ app/ modules/`).
-3. Czy klasyfikator KA1 zadziałał poprawnie (obie porażki to asercje → bez ponowienia, zgodnie z P-091 9a)?
-4. Wynik w `docs/jakosc/dg4-e2e.md`: werdykt per scenariusz (maszyna / niestabilny / regresja z dowodem), rekomendacja (np. 08 fix z testem najpierw czerwonym, jeśli regresja). verify kod 0 → `docs/jakosc/dg4-verify.txt` (tylko podsumowanie). Commit, push.
+## Zadanie
+1. Ustal przyczynę z logów i artefaktów (`gh api repos/lkarwowski494/oczko/actions/jobs/<id>/logs`, `.../actions/artifacts/<id>/zip`): zrzuty Maestro przy błędzie, kolejność scenariuszy, co różni build sondy od 129510c1 w trybie E2E (moduł natywny `oczko-sonda-alarmkit` w ExpoModulesProvider, `app.json`, Pakiet widżetu, czas startu, okna systemowe). Odróżnij: wina sondy / niestabilność maszyny-symulatora (dowód: te same scenariusze na innych przebiegach) — z pewnością i dowodem.
+2. Jeśli wina sondy: najmniejsza poprawka na gałęzi sondy (bez zmian scenariuszy i testów; nie osłabiasz), verify, push. Jeśli niestabilność: nic nie zmieniaj, opisz dowód.
+3. Wynik w PRZEKAZANIU; dokument krótki w `docs/programista/dg4-e2e-sondy.md` na gałęzi sondy.
 
-## Zakazy
-Tylko dokumenty; bez zmian kodu, testów i workflowów; bez dispatchu i ponowień przebiegów; nigdy `--no-verify` ani force-push; nie tworzysz ani nie archiwizujesz sesji; nie piszesz na `koordynacja`; bez pytań do właściciela. Commity jako „Łukasz Karwowski <336954459+lkarwowski494@users.noreply.github.com>”, bez Co-Authored-By i Claude-Session (P-507; `git config --local` przed pierwszym commitem). GitHub tylko przez MCP; logi czytasz końcówkami, artefakt pobierasz do scratchpada.
+Start: gałąź `claude/sonda-alarmkit-2026-12-21` (commit na niej). Zakazy: bez workflowów (dispatch/rerun robi koordynator), ASC, tagów, scalania, `--no-verify`, force-push, sesji, pytań do właściciela. Commity jako „Łukasz Karwowski <336954459+lkarwowski494@users.noreply.github.com>” bez Co-Authored-By/Claude-Session (P-507).
 
-## Raport (≤ 10 linii, send_message)
-PRZEKAZANIE: SHA, werdykt per scenariusz z dowodem, rekomendacja, koszt.
+## PRZEKAZANIE (≤ 8 linii)
+SHA, przyczyna (pewność + dowód: plik/linia logu/zrzut), poprawka (diff) albo „bez zmian”, verify, P-…, koszt, otwarte.

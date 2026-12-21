@@ -490,3 +490,6 @@ Jakość · iOS 50763454532 (e9e62e60): build ✓, swift-test ✓, e2e część 
 
 ## KO-316 (21.12.2026 12:08, M9) — sonda 323254d7; CI + testflight run 33 (= 1331)
 IM7 323254d7 (noreply, bez stopek; tylko `app/ustawienia.tsx` 1 linia: `panelE2e={E2E ? panelE2e : <PanelSondy />}`; verify kod 0). PU-066/PU-168 nie wchodzą w Ustawienia — jeśli zostaną czerwone, przyczyna inna (maszyna albo moduł natywny) [DO USTALENIA z logu]. Jakość · iOS 50796880773 (dispatch) i testflight run 33 (50796938720, sonda, bramka czeka do 150 min) → build 1331.
+
+## KO-317 (21.12.2026 14:50, właściciel / M9) — sonda: diagnoza e2e (opcja B); start DG4
+Właściciel na „Jak dalej z prototypem AlarmKit?” (A pominąć testy sondy / B zbadać / C 1.0.4 bez AlarmKit): „B”. DG4 (08 fix, `polecenia/DG4.md`): przyczyna czerwonych e2e sondy (część 3: PU-292, PU-288, PU-358; wcześniej część 4: PU-066, PU-168), poprawka na gałęzi sondy albo dowód niestabilności. IM7 zarchiwizowana (kontekst 39% > 35%, P-324; 2,17 USD).
