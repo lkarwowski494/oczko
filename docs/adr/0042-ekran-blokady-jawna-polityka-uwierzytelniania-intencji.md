@@ -45,3 +45,46 @@ D. **Kontrolka ekranu blokady (`ControlWidgetButton`, iOS 18)** zamiast przycisk
 ### B — zalety: zero kodu, uczciwy opis · wady: F-11 bez wartości dla osób z kodem blokady (większość), tekst w przewodniku i zmiana ZAL-030 przed sprawdzeniem tańszej poprawki.
 ### C — zalety: nowe API iOS 26 · wady: brak źródła łączącego tryb z uwierzytelnianiem; cel iOS 18.
 ### D — zalety: kontrolka ma własną powierzchnię na ekranie blokady · wady: poza zakresem, nowa praca 04/08, ta sama niewiadoma.
+
+## Uzupełnienie DG2 (2026-12-21, rola 05 fix, KO-305): A nie działa — nowe hipotezy, test rozróżniający, opcje
+Stan: test K4 właściciela na buildzie 1311 (`v1.0.4-b1311` = 129510c1, z A), 21.12: „po kliknieciu +1 dalej probuje wywolac face id”. **Opcja A obalona jako poprawka** (zostaje w kodzie: niczego nie psuje, patrz H9).
+
+### Nowe dowody
+- **Metadane builda (pomiar, rejestr 24e):** `OczkoStuknij` w `Oczko.app` i w `OczkoWidget.appex`, przed A (a45042a2) i z A (129510c1): `authenticationPolicy: 0`, `openAppWhenRun: false`, `supportedModes: 1`; A zmieniła tylko `isAuthPolExplicit`. System już przed A dostawał „bez uwierzytelnienia” i „nie otwieraj aplikacji”. To rozstrzyga H1 z części pierwszej: **nie brak deklaracji polityki**.
+- Intencja jest w celu aplikacji i w rozszerzeniu (metadane w obu, 24e), jak wymaga WidgetKit (24a); `perform()` działa w procesie aplikacji uruchamianym bez otwierania jej (24b).
+- WidgetKit wprost obejmuje Live Activities: „On a locked device, buttons and toggles are inactive and the system doesn’t perform actions unless a person authenticates and unlocks their device.” (23a, ponownie 21.12 — zdanie stoi w akapicie „Widgets and Live Activities can include buttons and toggles…”).
+- Trening (P-315): Live Activity przerwy bez przycisków (`targets/rest-widget/RestLiveActivity.swift`, `git grep Button\(intent` = 0 trafień, 21.12) — brak analogii.
+
+### Hipotezy (ekran blokady)
+| # | Hipoteza | Dowód | Realność / pewność |
+|---|---|---|---|
+| H6 | **Reguła systemu: przycisk Live Activity na zablokowanym iPhonie wymaga uwierzytelnienia niezależnie od intencji** (WidgetKit 23a). | Zdanie 23a obejmuje Live Activities; metadane czyste (24e), a Face ID i tak jest; dwa zgłoszenia (użytkowniczka, właściciel); PU-126 przechodziło tylko z cichym Face ID (H5). | **realny, najbardziej prawdopodobny**; pewność **średnia** — sprzeczne z 23b, rozstrzyga K5 krok 3 (i) i 4. |
+| H7 | Stuknięcie trafia poza przycisk i działa jako domyślne stuknięcie Live Activity = otwarcie aplikacji (wymaga odblokowania). | Brak `widgetURL`/`Link` (git grep 21.12), więc stuknięcie w kartę otwiera aplikację; przycisk „+1” ma min. 96 × 60 pt (`targets/widget/Aktywnosc.swift:227`), a wiersz jest ściśnięty (ADR-0043). | **brzegowy**; pewność niska; K5 krok 3 (ii) i 5. |
+| H8 | System traktuje intencję jako wymagającą pierwszego planu (tryb). | `supportedModes: 1` w metadanych; czy 1 = `background` — [DO USTALENIA]; `openAppWhenRun: false`. Brak źródła, że domyślny tryb wymaga pierwszego planu. | **teoretyczny**; K5 krok 3 (ii) i kontrola statyczna S1. |
+| H9 | Jawne `.alwaysAllowed` (A) zmienia zachowanie. | Metadane: wartość ta sama co bez A (24e). | **obalona** (pomiar). |
+| H10 | Ochrona danych / App Group. | Dziennik w Application Support aplikacji, bez App Group, klasa domyślna (dostęp po pierwszym odblokowaniu, 3a); błąd zapisu daje własny komunikat „Odblokuj…”, nie Face ID (H3). | **nie przyczyna** (jak H3). |
+| H11 | Wersja iOS / ustawienie „Zezwalaj na dostęp, gdy zablokowany” u właściciela. | Wersja iOS telefonu właściciela nieznana (brak w `docs/fakty-wlasciciela.md`); strona pomocy nie łączy ustawień z wykonywaniem intencji (23f). | **teoretyczny**; K5 krok 0 zapisuje oba. |
+
+### Test rozróżniający K5 (urządzenie, właściciel, ok. 4 min; zastępuje K4 w protokole następnego buildu, ten sam build 1311 wystarcza)
+0. Ustawienia → Ogólne → Informacje: zapisz wersję iOS. Ustawienia → Face ID i kod → „Zezwalaj na dostęp, gdy zablokowany”: zapisz stan pozycji o Live Activities i widżetach (nazwy w polskim iOS mogą się różnić).
+1. W Oczku licznik z Live Activity; zapisz liczbę N. Zablokuj telefon.
+2. Zasłoń dłonią górną krawędź (kamerę), stuknij w ekran, stuknij **+1 raz**. Zapisz: czy pojawiła się prośba o Face ID/kod.
+3. Odsłoń kamerę i spójrz (Face ID przechodzi), **nie przesuwaj w górę**; patrz 3 s. Zapisz jedno: **(i)** ekran blokady zostaje, liczba = N+1; **(ii)** otwiera się Oczko; **(iii)** nic się nie dzieje, liczba N.
+4. Zablokuj, patrząc na telefon (kłódka otwarta, bez przesuwania), stuknij +1 trzy razy: czy liczba rośnie o 3 bez otwierania Oczka.
+5. Zablokuj, zasłoń kamerę, stuknij w **nazwę** na Live Activity (nie w przycisk): zapisz, co się dzieje po Face ID (oczekiwane: otwiera się Oczko — wzorzec dla (ii)).
+6. (kontrola, 1 min) Zegar → Minutnik 1 min → zablokuj → zasłoń kamerę → stuknij pauzę na Live Activity minutnika: czy pauzuje bez Face ID. Aplikacja Apple może mieć uprawnienia, których nie mamy — wynik pomocniczy.
+
+Odczyt: 3 (i) + 4 tak → **H6** (reguła systemu; intencja działa, tylko po uwierzytelnieniu). 3 (ii) → **H7 albo H8** (porównaj z 5; przy (ii) w 3 i 4 → H8). 3 (iii) → błąd `perform()` (nowe znalezisko dla 08: diagnostyka). 6 bez Face ID przy 3 (i) → system pozwala Apple, a nie nam: H6 dalej, ale z niewiadomą (zgłoszenie do Apple przez Feedback Assistant — konto właściciela, osobna zgoda).
+
+### Co sprawdzić bez urządzenia
+- **S1 (statycznie, CI macOS, rola 08 z 07):** wariant z `@available(iOS 26, *) static var supportedModes: IntentModes { .background }` i porównanie `extract.actionsdata` z dzisiejszym (skrypt jak w 24e). Ta sama wartość `supportedModes` → H8 obalona bez urządzenia i opcja F2 odpada. Kompilowalność warunkowej deklaracji przy celu iOS 18 — [DO USTALENIA] w tym samym przebiegu.
+- **S2:** kontrola metadanych w każdym buildzie (`authenticationPolicy` 0, `openAppWhenRun` false) — dawne K3, teraz z nazwą pliku i pól potwierdzoną (24e).
+- Tylko na urządzeniu: czy system pyta o Face ID (H6, H7), wynik po Face ID (K5).
+
+### Opcje naprawy (po K5)
+- **F1 — „ograniczenie iOS, nie da się” (B z części pierwszej) — jeśli K5 = H6.** Dowód: 23a + czyste metadane (24e) + K5. Kod bez zmian (A zostaje, nie szkodzi); 04/06: tekst w przewodniku i opisie (PU-113) „Na iPhonie z kodem +1 z ekranu blokady działa po spojrzeniu na telefon (Face ID)”; 07: PU-126 oczekuje cichego Face ID i +1 bez otwierania aplikacji; ZAL-030 „obalona dla urządzeń z kodem”; „What’s New” 1.0.4 bez punktu o ekranie blokady (wariant bez B2, P-1290). Zalety: uczciwe, zero kodu, 1.0.4 może wyjść z poprawką ADR-0043. Wady: F-11 „bez sięgania po telefon” tylko dla patrzących na telefon i dla zegarka.
+- **F2 — jawne `supportedModes = .background` (iOS 26) — tylko jeśli K5 = H8 i S1 pokaże zmianę metadanych.** Zalety: jedna deklaracja. Wady: bez dowodu źródłowego; przy S1 bez zmiany = nic nie robi.
+- **F3 — większy obszar trafienia / układ (jeśli K5 = H7):** rozwiązanie z ADR-0043 (opcja L3) daje przyciskom stałe miejsce; decyzja 04.
+- **F4 — inna powierzchnia bez odblokowania (kontrolka `ControlWidgetButton`, przycisk czynności):** poza kontraktem zakresu (zasada 1 architekta), ta sama niewiadoma; tylko jako pozycja backlogu dla 03, jeśli K5 = H6.
+
+**Rekomendacja 05:** nie zmieniać kodu ekranu blokady przed K5; K5 na buildzie 1311 (ok. 4 min właściciela), równolegle S1 w CI tylko jeśli koordynator uzna H8 za wartą jednego przebiegu (koszt: minuty macOS). Przy H6 — F1 i wydanie 1.0.4 z ADR-0043. Status części DG2: **proponowana**, wybór: koordynator (P-087).
