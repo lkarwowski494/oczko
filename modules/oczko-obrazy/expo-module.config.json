@@ -1,0 +1,4 @@
+{
+  "platforms": ["apple"],
+  "apple": { "modules": ["OczkoObrazyModule"], "podspecPath": "OczkoObrazy.podspec" }
+}

@@ -32,6 +32,7 @@ modules/                  Swift (stan 2026-10-26, fix-4 05; P-129 Q2a, Q3a):
   oczko-dziennik-plus/    moduł Expo: jedyny pisarz dziennika +1, Live Activity (ActivityKit) i intencja ±1, SHA-256 plików (CryptoKit), łącze zegarka po stronie telefonu (WCSessionDelegate) — bez osobnego modułu zegarka i Live Activity
   oczko-czas-w-tle/       moduł Expo: beginBackgroundTask z sygnałem wygaśnięcia (CzasWTle)
   oczko-wzor/             moduł Expo (partia 6, fix-7): PDFKit + PencilKit (widok WidokWzoru), WebKit (WWW, Word → PDF), VisionKit (skaner), migawka projektów i skrzynka w App Group
+  oczko-obrazy/           moduł Expo (IM8, ADR-0045): przekodowanie zdjęcia do JPEG w pionie i bez metadanych (ImageIO), własna kolejka `.userInitiated`; rdzeń w Pakiet/ (`swift test`)
   oczko-icloud/           moduł Expo (partia 7, fix-7): CKSyncEngine, port Synchronizacja v2
 targets/                  cele @bacons/apple-targets: widget (Live Activity + LiveActivityIntent), watch, share
 ```

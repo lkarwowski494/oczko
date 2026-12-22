@@ -533,6 +533,7 @@ Wygenerowano: `node docs/jakosc/narzedzia/tabela-08.mjs --wynik docs/jakosc/e4/t
 | 9 ? | `tests/adaptery/live-activity.test.ts` | zielony (główny zestaw) | 9 | P-115, P-139 | `src/domena/porty`<br>`src/platforma/dziennik-plus`<br>`src/platforma/live-activity`<br>`src/platforma/zegarek` | Z07-22 |
 | 9 ? | `tests/adaptery/m1-077-id-dozywotniego.test.ts` | zielony (główny zestaw) | 3 | — | `src/kompozycja/dostep`<br>`src/platforma/sklep` | — |
 | 9 ? | `tests/adaptery/magazyn.test.ts` | zielony (główny zestaw) | 2 | P-130 | `src/dane/pliki/magazyn` | — |
+| 9 ? | `tests/adaptery/obrazy-przekodowanie.test.ts` | zielony (główny zestaw) | 7 | — | `src/platforma/obrazy` | — |
 | 9 ? | `tests/adaptery/platforma-proste.test.ts` | zielony (główny zestaw) | 3 | P-135, RD-16 | `src/platforma/ekran-aktywny`<br>`src/platforma/haptyka`<br>`src/platforma/zegar` | — |
 | 9 ? | `tests/adaptery/podzial-stron-word.test.ts` | zielony (główny zestaw) | 9 | P-906, P-972 | `src/domena/rodzaj-pliku` | — |
 | 9 ? | `tests/adaptery/pu-334-jezyk-do-zegarka.test.ts` | zielony (główny zestaw) | 1 | — | `src/dane/migracje/migruj`<br>`src/domena/porty`<br>`src/i18n/i18n`<br>`src/i18n/slowniki`<br>`src/kompozycja/licznik`<br>`src/platforma/zegarek` | Z07-22 |
@@ -555,7 +556,7 @@ Wygenerowano: `node docs/jakosc/narzedzia/tabela-08.mjs --wynik docs/jakosc/e4/t
 | 9 ? | `tests/domena/icloud/icloud-odwzorowanie.test.ts` | zielony (główny zestaw) | 11 | P-221, P-274 | `src/domena/icloud/kontrakt`<br>`src/domena/icloud/odwzorowanie` | — |
 | 9 ? | `tests/domena/icloud/wektory-swift.test.ts` | zielony (główny zestaw) | 3 | — | `src/domena/icloud/kontrakt`<br>`src/domena/icloud/odwzorowanie`<br>`src/domena/porty` | Z07-22 |
 | 9 ? | `tests/domena/licencje-dane.test.ts` | zielony (główny zestaw) | 3 | P-661 | `src/domena/licencje.generated` | — |
-| 9 ? | `tests/domena/licencje-natywne-expo.test.ts` | zielony (główny zestaw) | 2 | — | `src/domena/licencje.generated` | — |
+| 9 ? | `tests/domena/licencje-natywne-expo.test.ts` | zielony (główny zestaw) | 3 | — | `src/domena/licencje.generated` | — |
 | 9 ? | `tests/domena/nazwa-czesci.test.ts` | zielony (główny zestaw) | 2 | RD-16 | `src/domena/nazwa-czesci` | — |
 | 9 ? | `tests/domena/posiedzenie/posiedzenie.test.ts` | zielony (główny zestaw) | 10 | P-126 | `src/domena/posiedzenie`<br>`src/konfiguracja` | — |
 | 9 ? | `tests/domena/prosba-o-ocene.test.ts` | zielony (główny zestaw) | 7 | BR-DAN-012, BR-DAN-012/S10, BR-DAN-012/S12, BR-DAN-012/S13, BR-DAN-012/S14, BR-DAN-012/S15, BR-DAN-012/S16, BR-DAN-012/S4, BR-DAN-012/S5, BR-DAN-012/S6, BR-DAN-012/S7, BR-DAN-012/S8, BR-DAN-012/S9, P-150, P-156 | `src/domena/ocena`<br>`src/domena/zaslepka`<br>`src/konfiguracja` | — |
@@ -576,4 +577,4 @@ Wygenerowano: `node docs/jakosc/narzedzia/tabela-08.mjs --wynik docs/jakosc/e4/t
 | 9 ? | `tests/domena/zm27-aktywnosc.test.ts` | zielony (główny zestaw) | 3 | — | `src/konfiguracja` | — |
 | 9 ? | `tests/domena/zm30-stan-celu.test.ts` | zielony (główny zestaw) | 5 | — | `src/przypadki-uzycia/licznik` | Z07-22 |
 
-Razem plików testów: 572; zależnych od poprawek: 356.
+Razem plików testów: 573; zależnych od poprawek: 356.

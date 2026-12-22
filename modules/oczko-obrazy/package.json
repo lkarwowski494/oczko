@@ -1,0 +1,7 @@
+{
+  "name": "oczko-obrazy",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Przekodowanie zdjęcia do JPEG bez metadanych, w pionie, z priorytetem użytkownika (ADR-0045, P-219 2A)",
+  "main": "index.ts"
+}

@@ -1,4 +1,4 @@
-// JPEG bez metadanych (P-219 2A; druga kontrola po przekodowaniu natywnym expo-image-manipulator). Przechodzi przez segmenty nagłówka do SOS:
+// JPEG bez metadanych (P-219 2A; druga kontrola po przekodowaniu natywnym modułem oczko-obrazy). Przechodzi przez segmenty nagłówka do SOS:
 // usuwa APP1 i APP3–APP15 (Exif z GPS, XMP, MPF…) i COM; zostawia APP0 (JFIF), APP2 tylko z „ICC_PROFILE” (profil kolorów, bez danych osobowych)
 // i segmenty obrazu. Od SOS do końca bajty bez zmian. Nie-JPEG albo ucięty nagłówek → null (wołający nie zapisuje pliku).
 const ICC = [0x49, 0x43, 0x43, 0x5f, 0x50, 0x52, 0x4f, 0x46, 0x49, 0x4c, 0x45, 0x00]; // "ICC_PROFILE\0"

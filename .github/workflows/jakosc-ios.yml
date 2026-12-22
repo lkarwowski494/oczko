@@ -70,6 +70,12 @@ jobs:
           cd modules/oczko-icloud/Pakiet
           swift test 2>&1 | tee ../../../swift-test-icloud.log
           { echo "### swift test (iCloud)"; grep -E 'wykonano [0-9]+ z [0-9]+|Executed [0-9]+ tests' ../../../swift-test-icloud.log | sed 's/^/- /'; } >> "$GITHUB_STEP_SUMMARY"
+      - name: swift test — przekodowanie zdjęcia (modules/oczko-obrazy/Pakiet; IM8, ADR-0045)
+        run: |
+          set -o pipefail
+          cd modules/oczko-obrazy/Pakiet
+          swift test 2>&1 | tee ../../../swift-test-obrazy.log
+          { echo "### swift test (zdjęcia)"; grep -E 'wykonano [0-9]+ z [0-9]+|IM8 |Executed [0-9]+ tests' ../../../swift-test-obrazy.log | sed 's/^/- /'; } >> "$GITHUB_STEP_SUMMARY"
       - uses: actions/upload-artifact@v4
         if: always()
         with:

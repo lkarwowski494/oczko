@@ -297,7 +297,6 @@ export const PAKIETY_NPM: readonly WpisLicencji[] = [
   ["expo-haptics","57.0.3","MIT",["Copyright (c) 2015-present 650 Industries, Inc. (aka Expo)"]],
   ["expo-iap","5.8.1","MIT",["Copyright (c) 2025 hyochan"]],
   ["expo-image-loader","57.0.1","MIT",["Copyright (c) 2015-present 650 Industries, Inc. (aka Expo)"]],
-  ["expo-image-manipulator","57.0.21","MIT",["Copyright (c) 2015-present 650 Industries, Inc. (aka Expo)"]],
   ["expo-image-picker","57.0.20","MIT",["Copyright (c) 2015-present 650 Industries, Inc. (aka Expo)"]],
   ["expo-keep-awake","57.0.2","MIT",["Copyright (c) 2015-present 650 Industries, Inc. (aka Expo)"]],
   ["expo-linking","57.0.13","MIT",["Copyright (c) 2015-present 650 Industries, Inc. (aka Expo)"]],
@@ -590,9 +589,6 @@ export const NATYWNE_IOS: readonly WpisLicencji[] = [
   ["boost","1.84.0","BSL-1.0",[]],
   ["SocketRocket","0.7.1","BSD-3-Clause",["Copyright (c) 2016-present, Facebook, Inc."]],
   ["openiap","3.6.0","MIT",["Copyright (c) 2025 hyo.dev"]],
-  ["SDWebImage","5.21.1","MIT",["Copyright (c) 2009-2020 Olivier Poitrey rs@dailymotion.com"]],
-  ["SDWebImageWebPCoder","0.14.6","MIT",["Copyright (c) 2018 Bogdan Poplauschi"]],
-  ["libwebp","1.1.0","BSD-3-Clause",["Copyright (c) 2010, Google Inc. All rights reserved."]],
 ];
 
 /** Kroje dołączone do aplikacji: pełny tekst licencji razem z notą (OFL-1.1, warunek 2). */
