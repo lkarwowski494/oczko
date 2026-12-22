@@ -503,3 +503,6 @@ Właściciel na „Jak dalej z prototypem AlarmKit?” (A pominąć testy / B je
 ## KO-320 (21.12.2026, właściciel / M9) — film promocyjny: A, rolka FB/IG ok. 20 s
 Właściciel wybrał „A” (rolka „Który to był rząd?”, dłonie + telefon) zamiast B (App Preview w App Store, same nagrania ekranu). Wykonanie: podagent koordynatora, Opus 5.6, wysiłek high — na polecenie właściciela (wyjątek nazwany od „pracę ról robią sesje”). Zakres: lista ujęć, napisy i posty PL/EN, próbny montaż, skrypt montażu. Bez obietnicy +1 z ekranu blokady (KO-307), bez cen, z limitem 5 dni. Nic nie jest publikowane bez właściciela.
 Dopisek KO-320 (21.12.2026): właściciel: „Nie zrozumieliśmy się. Zamknij zadanie. Jutro wrócę z innym”. Podagent zatrzymany, film zamknięty bez wyniku; nie wznawiać bez nowego zlecenia.
+
+## KO-321 (22.12.2026, właściciel / M9) — sonda: zbadać PU-052 (B); start DG5
+Właściciel na A (pominąć testy sondy) / B (najpierw zbadać PU-052) / C (1.0.4 bez AlarmKit): „B”. DG5 (`polecenia/DG5.md`) sprawdza także, czy wada dodawania zdjęć nie istnieje w kodzie wydania 1.0.4. Wykonuje podagent koordynatora, Opus 5.6, wysiłek high — zgodnie ze słowami właściciela z 21.12 („przez swojego podagenta. Model Opus 5.6 high”), zamiast osobnej sesji roli.
