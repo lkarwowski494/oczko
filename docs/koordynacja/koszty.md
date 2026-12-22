@@ -217,3 +217,5 @@ Przegląd 28.11 11:35: sesje opus (ZK1 6,61, RS1 8,33, PR1 9,37, AR1 13,20) — 
 | WY10 | 1,45 | 40 |
 | IM7 | 2,17 | 39 |
 | DG4 | 1,07 | 35 |
+| DG5 (podagent, Opus 5.6 high) | ? (294 tys. tokenów) | — |
+| IM8 (podagent, Opus 5.6 high) | ? (271 tys. tokenów) | — |
