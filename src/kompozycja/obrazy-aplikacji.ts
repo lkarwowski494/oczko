@@ -1,4 +1,4 @@
-// Zależności `zdjecieBezMetadanych` w aplikacji (P-219 2A): przekodowanie natywne (expo-image-manipulator) i pliki przez expo-file-system.
+// Zależności `zdjecieBezMetadanych` w aplikacji (P-219 2A): przekodowanie natywne (moduł oczko-obrazy, ADR-0045) i pliki przez expo-file-system.
 // Osobny moduł: testy kompozycji nie ładują modułów natywnych.
 import { otworzDoCzytania, otworzDoZapisu, usunPlik } from '../dane/pliki/system';
 import { przekodujDoJpeg } from '../platforma/obrazy';

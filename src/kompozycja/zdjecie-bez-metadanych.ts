@@ -20,6 +20,6 @@ export async function zdjecieBezMetadanych(sciezka: string, o: ZaleznosciObrazu)
     o.zapisz(cel, czyste);
     return { sciezka: cel, rozszerzenie: 'jpg' };
   } finally {
-    if (jpeg !== sciezka) o.usun(jpeg); // plik pośredni z cache manipulatora
+    if (jpeg !== sciezka) o.usun(jpeg); // plik pośredni z cache modułu oczko-obrazy
   }
 }

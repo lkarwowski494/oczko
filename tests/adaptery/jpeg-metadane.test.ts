@@ -1,4 +1,4 @@
-// P-219 (2A): zdjęcia zapisane bez metadanych i GPS. Druga kontrola po przekodowaniu natywnym (expo-image-manipulator): z JPEG znikają
+// P-219 (2A): zdjęcia zapisane bez metadanych i GPS. Druga kontrola po przekodowaniu natywnym (moduł oczko-obrazy): z JPEG znikają
 // segmenty APP1 i APP3–APP15 (Exif z GPS, XMP, MPF i inne) oraz komentarze COM; zostaje APP0 (JFIF) i APP2 tylko z profilem kolorów
 // ICC_PROFILE (bez danych osobowych, bez niego kolory P3 by się przesunęły). Obraz (SOF, DQT, DHT, SOS i dane) bez zmian. Wzorzec: zdjęcie testowe buildu E2E z EXIF GPS (src/kompozycja/e2e-zdjecie.ts).
 import { readFileSync } from 'node:fs';

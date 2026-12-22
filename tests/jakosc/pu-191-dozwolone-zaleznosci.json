@@ -9,7 +9,6 @@
   "expo-file-system": "P-913 (2026-11-16): pliki lokalne",
   "expo-haptics": "P-913 (2026-11-16): wibracje",
   "expo-iap": "P-913 (2026-11-16): zakupy w aplikacji przez StoreKit",
-  "expo-image-manipulator": "P-913 (2026-11-16): przetwarzanie obrazów lokalnie",
   "expo-image-picker": "P-913 (2026-11-16): wybór zdjęć z biblioteki",
   "expo-keep-awake": "P-913 (2026-11-16): ekran nie gaśnie przy liczniku",
   "expo-linking": "P-913 (2026-11-16): obsługa linków",

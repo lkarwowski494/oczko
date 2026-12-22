@@ -1,11 +1,10 @@
-// Przekodowanie zdjęcia do JPEG z pikseli (P-219 2A): expo-image-manipulator 57.0.21 — `manipulate(uri).renderAsync()`, potem `saveAsync`
-// (iOS: `UIImage.jpegData`, ImageManipulatorUtils.swift:76 — nowe kodowanie, bez EXIF/GPS źródła; plik w cache/ImageManipulator).
+// Przekodowanie zdjęcia do JPEG z pikseli (P-219 2A): własny moduł `oczko-obrazy` (ImageIO, ADR-0045) — piksele w pionie, bez EXIF/GPS źródła,
+// praca z priorytetem użytkownika; plik w cache/OczkoObrazy usuwa wołający. Każdy błąd = odrzucona obietnica. Tylko iOS (moduł bez Androida).
 // Druga kontrola metadanych w JS (`usunMetadaneJpeg`) robi kompozycja. Jakość 0,9 — kompromis rozmiaru i wyglądu zdjęcia robótki.
-import { ImageManipulator, SaveFormat } from 'expo-image-manipulator';
+import { natywny as modul, type OczkoObrazyNatywny } from '../../modules/oczko-obrazy';
 
 const JAKOSC = 0.9;
-export async function przekodujDoJpeg(sciezka: string): Promise<string> {
-  const obraz = await ImageManipulator.manipulate(`file://${sciezka.split('/').map(encodeURIComponent).join('/')}`).renderAsync();
-  const w = await obraz.saveAsync({ format: SaveFormat.JPEG, compress: JAKOSC });
-  return decodeURIComponent(w.uri.replace(/^file:\/\//, ''));
+export async function przekodujDoJpeg(sciezka: string, natywny: OczkoObrazyNatywny | null = modul()): Promise<string> {
+  if (!natywny) throw new Error('brak modułu OczkoObrazy');
+  return natywny.przekodujDoJpeg(sciezka, JAKOSC);
 }
