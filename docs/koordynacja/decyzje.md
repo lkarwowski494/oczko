@@ -506,3 +506,8 @@ Dopisek KO-320 (21.12.2026): właściciel: „Nie zrozumieliśmy się. Zamknij z
 
 ## KO-321 (22.12.2026, właściciel / M9) — sonda: zbadać PU-052 (B); start DG5
 Właściciel na A (pominąć testy sondy) / B (najpierw zbadać PU-052) / C (1.0.4 bez AlarmKit): „B”. DG5 (`polecenia/DG5.md`) sprawdza także, czy wada dodawania zdjęć nie istnieje w kodzie wydania 1.0.4. Wykonuje podagent koordynatora, Opus 5.6, wysiłek high — zgodnie ze słowami właściciela z 21.12 („przez swojego podagenta. Model Opus 5.6 high”), zamiast osobnej sesji roli.
+
+## KO-322 (22.12.2026, M9) — DG5 przyjęta (348a0416): opóźnione przekodowanie zdjęcia, wada także w 1.0.4
+DG5: noreply, bez stopek, tylko docs (+47); verify wg podagenta kod 0. Sprawdzone przez koordynatora: `expo-image-manipulator` 57.0.21 `ImageManipulatorContext.swift:27,38,63` = `Task(priority: .background)`. Zdjęcie nie ginie — przekodowanie rusza po 62–88 s, po limicie testu. Opóźnienia ≥ 5 s także bez sondy (3 z 6; do 30,2 s), > 60 s tylko z sondą (4 z 12) — sonda nie jest konieczna, dodatkowe obciążenie niewykluczone. Mechanizm priorytetu ok. 90%, bez próby. P-1314 (DG4) w części „niestabilność usług systemowych” upada.
+Wydanie 1.0.4: ten sam kod. Realność: brzegowa (na iPhonie nie zmierzono); zamknięcie aplikacji w trakcie = utrata nowego zdjęcia z aparatu. Skutek uboczny: bramka wydania 1.0.4 może losowo paść na PU-052/PU-288. Kierunek: własne przekodowanie `.userInitiated`. Decyzja o zakresie 1.0.4 — właściciel.
+Incydent: push z worktree z `GIT_DIR` zmienił lokalnie `core.bare`; naprawione, sprawdzone (`false`, gałęzie zgodne ze zdalnymi). Do czasu poprawki dwóch testów (`bramka-przypadki-uzycia`, `roznica-wersji`) — bez pushu z worktree.
