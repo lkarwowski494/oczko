@@ -515,3 +515,6 @@ Incydent: push z worktree z `GIT_DIR` zmienił lokalnie `core.bare`; naprawione,
 ## KO-323 (22.12.2026, właściciel / M9) — dodawanie zdjęć: poprawka w 1.0.4 (A); start IM8
 Właściciel na „Naprawiamy dodawanie zdjęć w 1.0.4?” (A w 1.0.4 / B 1.0.5): „A”. IM8 (`polecenia/IM8.md`): własne przekodowanie z normalnym priorytetem, od d6630797. Kryterium po poprawce (DG5, eksperyment B): pełny przebieg + dwa ponowienia części 3 iphone, 0 z 9 opóźnień ≥ 5 s — ponowienia są tu pomiarem, nie przepychaniem czerwonego testu. Potem ta sama poprawka na gałąź sondy → build sondy bez pomijania testów.
 Hak pre-push (P-260) jest od dziś aktywny także w repo koordynatora (włączyło go `npm ci` podagenta); zostaje.
+
+## KO-324 (22.12.2026, M9) — IM8 przyjęta warunkowo (1f074cd6); CI macOS na gałęzi poprawki
+IM8: d7cb24cd (kopia pliku ADR-0044) + 1f074cd6 (moduł `oczko-obrazy`, ImageIO, własna kolejka `.userInitiated`, ADR-0045, P-1322…P-1326); noreply, bez stopek; verify kod 0 wg podagenta (8889 testów). Przejrzane przez koordynatora: kod natywny, zmiana workflow (jeden krok w `swift-test`), zmienione asercje (licencje usuniętych bibliotek — bez związku z e2e). `expo-image-manipulator` usunięty. Niesprawdzone: kompilacja i testy Swift na plikach — CI. Warunek scalenia: `swift-test` i build zielone oraz 0 z 9 opóźnień ≥ 5 s (KO-323). Przebieg: 51035071671 1f074cd6 queued.
