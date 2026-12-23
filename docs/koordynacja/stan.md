@@ -55,7 +55,13 @@ Na innym koncie: sesje, przypomnienia i koszty ze starego konta nie są widoczne
 - Środowisko: **od 28.11 09:30: environment_id env_01818MBb835J9t1EkbWbsdAD (nowe konto), model claude-opus-5-5, wysiłek high (mandat medium), permission_mode auto**; wcześniej environment_id env_0166YQoQYngJLGR5ViagvRAi (do 10.11 05:30: env_01GMJmLpW2GTvGdZ1nMituy9), model koordynatora claude-opus-5-5 od 10.11 ok. 12:45 (`/model` właściciela; zgodne z zaleceniem roli), wcześniej claude-fable-5-2 (wyjątek nazwany: właściciel 10.11 napisał „dalej” bez `/model opus`; zalecenie roli: opus; sesje podrzędne wg `--lista`), wysiłek medium, permission_mode auto, extra_allowed_tools —, repo sesji: lkarwowski494/oczko, lkarwowski494/oczko-warsztat (prywatne; zapis prosto na `main`), lkarwowski494/prompts (prywatne; `add_repo` bywa odrzucany przez klasyfikator — WG-03).
 - Gałąź robocza: `claude/youthful-pasteur-kx83sn` (integracja, P-559); gałąź stanu: `koordynacja`. Kopia zapasowa decyzji: `claude/kopia-koordynator-2026-11-08` (= integracja + docs; nowy następca może wpisy P-nnn prowadzić dalej tam albo przez sesje).
 
-## Teraz (14.12 13:15 UTC)
+## Teraz (23.12 14:00 UTC)
+- **Sonda AlarmKit** (719431ec, testflight 51260658375, oczekiwany build 1361): obie bramki zielone, `build` czeka na Approve właściciela od 07:32 UTC. Link i instrukcja testu (S-0…S-4, KO-329) wysłane.
+- **Integracja 1f074cd6** (L2 + IM8): Jakość · iOS, Jakość · Linux i Zrzuty sklepu `success`. Brak pracujących podagentów.
+- **Plan 24 h:** Approve → build → test właściciela → decyzja AlarmKit (O2) albo F1 → 1.0.4 (rola 10 podagentem). Bez Approve: czekamy, 1.0.4 wstrzymane słowami właściciela „B” (KO-308).
+- Przepływ doby: największa strata — kolejka maszyn macOS i ponowienia Jakość · iOS 51173478652 (22.12 21:23 → zielony przed 07:32 23.12, 7 podejść); teraz Approve, ok. 6,5 h.
+
+## Poprzednio: Teraz (14.12 13:15 UTC)
 - **1.0.3 (1281) wysłane do App Review** (zgoda właściciela 12:39, Submit ~12:42); wydanie automatyczne po akceptacji. Protokół 1281 kompletny (`recenzja 1281` kod 0, WY6). What's New zapisane (32 lokalizacje).
 - Po wydaniu: właściciel publikuje post FB-PL-1 (szkic i obrazek gotowe); rola 10 krok 17 (dziennik z zgodą 12:39, CLAUDE.md „Etap”, usunięcie reguły `claude/wydanie-1-0-3` w `release` — krok właściciela). Ryzyka nazwane P-1243 (A3/PU-371, ekran blokady 1.0.2) → zbierać sygnały FB.
 - +3 dni po wydaniu: jedna grupa zagraniczna (EN, kod OCZKOEN) — wybór i szkic M9.
