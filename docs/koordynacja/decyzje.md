@@ -540,3 +540,7 @@ Decyzja: naprawa scenariusza (panel E2E na ekranie projektu + przewinięcie) po 
 ## KO-329 (23.12.2026, M9) — sonda gotowa do Approve; dwie różnice wobec protokołu
 Jakość · iOS 51173478652 na 719431ec `success` (e2e iphone 1–4, ipad); testflight run 36 (51260658375): obie bramki ✓ bez pomijania, `build` czeka na właściciela; oczekiwany build 1361. Schemat danych 3 jak w 1.0.3 (sklep), więc ekran „dane z nowszej wersji” z powodu schematu nie wystąpi.
 Protokół `sonda-alarmkit.md` różni się od kodu (właściciel dostaje instrukcję z kodu): wejście jest w Ustawieniach („AlarmKit probe” → „Start probe”), nie na ekranie licznika; napisy są po angielsku („+1 (probe)”, „Resume”, „Pause”, „Stop”). Ważne przy teście: na ekranie blokady mogą być dwie karty — liczy się „+1 (probe)” na karcie „Oczko probe”.
+
+## KO-330 (23.12.2026, M9) — build sondy bez maszyny, ponowienie zadania
+Właściciel zatwierdził 23.12 ok. 15:31 UTC („Approved”). Zadanie `build` runu 51260658375 (podejście 1) przepadło 15:46 UTC: „not acquired by Runner”, żaden krok się nie wykonał, nic nie wysłano do Apple. Ponowione zadania z porażką (wyjątek KO-326); bramki zachowane, `build` znów czeka na Approve właściciela. Oczekiwany numer z podejścia 2: 1362 (nie 1361).
+Rekomendacja dla właściciela: Approve rano (po 23:00 UTC maszyn jest zwykle więcej, P-187), bo każde przepadnięcie po ok. 15 min wymaga nowego Approve.
