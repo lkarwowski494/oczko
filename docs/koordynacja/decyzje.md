@@ -527,3 +527,8 @@ Dopisek KO-324 (22.12.2026, 23:10 UTC): pomiar 3 z 3 (artefakt 17603841656, atte
 
 ## KO-326 (23.12.2026, M9) — wyjątek od „jednego ponowienia” (P-091) dla braku maszyn
 Sonda 51173478652: trzy próby bez przydziału maszyny (21:38, 23:21, 01:07 UTC), żaden krok się nie wykonał. Do 6 dalszych ponowień skryptem, tylko gdy adnotacja zadania brzmi „not acquired by Runner”; każdy inny wynik (kompilacja, test) zatrzymuje skrypt i idzie do analizy. Zakaz ponawiania czerwonych scenariuszy bez zmian.
+
+## KO-327 (23.12.2026, M9) — poprawka zdjęć w integracji (1f074cd6)
+Warunki KO-323/324 spełnione: 0 z 9 opóźnień ≥ 5 s; Jakość · iOS 51035071671 na 1f074cd6 `success` (build, swift-test, e2e iphone 1–4, ipad). ff `claude/youthful-pasteur-kx83sn` d6630797 → 1f074cd6. Informacyjne czerwone w części 1 (PU-071, PU-044, PU-290) mają te same asercje co na d6630797 — bez regresji.
+- Automatyczny przebieg po pushu (51226039894) anulowany: ten sam SHA jest już zielony, a zabierałby maszyny sondzie.
+- [OTWARTE] PU-290 („restart otwiera ostatnio wybrane zdjęcie”) jest czerwony także przed poprawką; nie wiemy, czy to wada scenariusza, czy aplikacji. Do sprawdzenia przed buildem 1.0.4.
