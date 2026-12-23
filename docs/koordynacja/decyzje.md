@@ -532,3 +532,7 @@ Sonda 51173478652: trzy próby bez przydziału maszyny (21:38, 23:21, 01:07 UTC)
 Warunki KO-323/324 spełnione: 0 z 9 opóźnień ≥ 5 s; Jakość · iOS 51035071671 na 1f074cd6 `success` (build, swift-test, e2e iphone 1–4, ipad). ff `claude/youthful-pasteur-kx83sn` d6630797 → 1f074cd6. Informacyjne czerwone w części 1 (PU-071, PU-044, PU-290) mają te same asercje co na d6630797 — bez regresji.
 - Automatyczny przebieg po pushu (51226039894) anulowany: ten sam SHA jest już zielony, a zabierałby maszyny sondzie.
 - [OTWARTE] PU-290 („restart otwiera ostatnio wybrane zdjęcie”) jest czerwony także przed poprawką; nie wiemy, czy to wada scenariusza, czy aplikacji. Do sprawdzenia przed buildem 1.0.4.
+
+## KO-328 (23.12.2026, M9) — PU-290: błąd scenariusza, nie aplikacji (DG6)
+Scenariusz pada przed dodaniem zdjęcia i przed restartem: szuka testowego przycisku, którego ekran projektu nie ma (jest tylko na `app/wzor.tsx`). O ponownym otwieraniu zdjęcia nic nie mówi. Scenariusz 22 (jedno zdjęcie → restart) zielony. Zamyka [OTWARTE] z KO-327.
+Decyzja: naprawa scenariusza (panel E2E na ekranie projektu + przewinięcie) po 1.0.4 — backlog 08/07; zamiast niej w protokole F 1.0.4 jeden wiersz ok. 3 min: projekt z PDF i zakreśleniem → „Add pattern” → zdjęcie (drugie alfabetycznie) → zamknąć aplikację → „Kontynuuj” → wraca zdjęcie; po przełączeniu na PDF jest zakreślenie. Powód: zmiana w `app/` tuż przed wydaniem kosztuje pełny przebieg i nie naprawia nic dla użytkownika.
