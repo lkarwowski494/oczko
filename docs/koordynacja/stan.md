@@ -56,9 +56,9 @@ Na innym koncie: sesje, przypomnienia i koszty ze starego konta nie są widoczne
 - Gałąź robocza: `claude/youthful-pasteur-kx83sn` (integracja, P-559); gałąź stanu: `koordynacja`. Kopia zapasowa decyzji: `claude/kopia-koordynator-2026-11-08` (= integracja + docs; nowy następca może wpisy P-nnn prowadzić dalej tam albo przez sesje).
 
 ## Teraz (23.12 14:00 UTC)
-- **Sonda AlarmKit** (719431ec, testflight 51260658375, oczekiwany build 1361): obie bramki zielone, `build` czeka na Approve właściciela od 07:32 UTC. Link i instrukcja testu (S-0…S-4, KO-329) wysłane.
+- **Sonda AlarmKit** (719431ec): build **1362** w TestFlight od 18:49 UTC (Apple: VALID; KO-331). Czeka na test właściciela S-0…S-4 (KO-329).
 - **Integracja 1f074cd6** (L2 + IM8): Jakość · iOS, Jakość · Linux i Zrzuty sklepu `success`. Brak pracujących podagentów.
-- **Plan 24 h:** Approve → build → test właściciela → decyzja AlarmKit (O2) albo F1 → 1.0.4 (rola 10 podagentem). Bez Approve: czekamy, 1.0.4 wstrzymane słowami właściciela „B” (KO-308).
+- **Plan 24 h:** test właściciela → decyzja AlarmKit (O2) albo F1 → 1.0.4 (rola 10 podagentem). Do wyniku testu 1.0.4 wstrzymane słowami właściciela „B” (KO-308).
 - Przepływ doby: największa strata — kolejka maszyn macOS i ponowienia Jakość · iOS 51173478652 (22.12 21:23 → zielony przed 07:32 23.12, 7 podejść); teraz Approve, ok. 6,5 h.
 
 ## Poprzednio: Teraz (14.12 13:15 UTC)

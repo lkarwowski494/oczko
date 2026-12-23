@@ -544,3 +544,7 @@ Protokół `sonda-alarmkit.md` różni się od kodu (właściciel dostaje instru
 ## KO-330 (23.12.2026, M9) — build sondy bez maszyny, ponowienie zadania
 Właściciel zatwierdził 23.12 ok. 15:31 UTC („Approved”). Zadanie `build` runu 51260658375 (podejście 1) przepadło 15:46 UTC: „not acquired by Runner”, żaden krok się nie wykonał, nic nie wysłano do Apple. Ponowione zadania z porażką (wyjątek KO-326); bramki zachowane, `build` znów czeka na Approve właściciela. Oczekiwany numer z podejścia 2: 1362 (nie 1361).
 Rekomendacja dla właściciela: Approve rano (po 23:00 UTC maszyn jest zwykle więcej, P-187), bo każde przepadnięcie po ok. 15 min wymaga nowego Approve.
+
+## KO-331 (23.12.2026, M9) — sonda AlarmKit w TestFlight: build 1362
+Run 51260658375, podejście 2, Approve właściciela 18:13 UTC („Ponowiłem”); `build` success 18:49 UTC, Apple: „Build 1362: VALID”, wersja 1.0.4 (1362), SHA 719431ec, bez tagu. Czeka: test właściciela S-0…S-4 (instrukcja wg KO-329).
+[BACKLOG] Ostrzeżenie Apple przy wysyłce: od kwietnia 2027 wysyłki wymagają SDK iOS 27 (Xcode 27); teraz budujemy z SDK 26.5. Zadanie dla 05/10 po 1.0.4.
