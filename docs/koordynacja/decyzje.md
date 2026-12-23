@@ -536,3 +536,7 @@ Warunki KO-323/324 spełnione: 0 z 9 opóźnień ≥ 5 s; Jakość · iOS 510350
 ## KO-328 (23.12.2026, M9) — PU-290: błąd scenariusza, nie aplikacji (DG6)
 Scenariusz pada przed dodaniem zdjęcia i przed restartem: szuka testowego przycisku, którego ekran projektu nie ma (jest tylko na `app/wzor.tsx`). O ponownym otwieraniu zdjęcia nic nie mówi. Scenariusz 22 (jedno zdjęcie → restart) zielony. Zamyka [OTWARTE] z KO-327.
 Decyzja: naprawa scenariusza (panel E2E na ekranie projektu + przewinięcie) po 1.0.4 — backlog 08/07; zamiast niej w protokole F 1.0.4 jeden wiersz ok. 3 min: projekt z PDF i zakreśleniem → „Add pattern” → zdjęcie (drugie alfabetycznie) → zamknąć aplikację → „Kontynuuj” → wraca zdjęcie; po przełączeniu na PDF jest zakreślenie. Powód: zmiana w `app/` tuż przed wydaniem kosztuje pełny przebieg i nie naprawia nic dla użytkownika.
+
+## KO-329 (23.12.2026, M9) — sonda gotowa do Approve; dwie różnice wobec protokołu
+Jakość · iOS 51173478652 na 719431ec `success` (e2e iphone 1–4, ipad); testflight run 36 (51260658375): obie bramki ✓ bez pomijania, `build` czeka na właściciela; oczekiwany build 1361. Schemat danych 3 jak w 1.0.3 (sklep), więc ekran „dane z nowszej wersji” z powodu schematu nie wystąpi.
+Protokół `sonda-alarmkit.md` różni się od kodu (właściciel dostaje instrukcję z kodu): wejście jest w Ustawieniach („AlarmKit probe” → „Start probe”), nie na ekranie licznika; napisy są po angielsku („+1 (probe)”, „Resume”, „Pause”, „Stop”). Ważne przy teście: na ekranie blokady mogą być dwie karty — liczy się „+1 (probe)” na karcie „Oczko probe”.
