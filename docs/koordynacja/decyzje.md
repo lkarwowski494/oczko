@@ -559,3 +559,8 @@ Odrzucone: przyciski odtwarzacza muzyki jako +1 (robią tak inne aplikacje) — 
 ## KO-333 (24.12.2026, M9) — 1.0.4 bez +1 przy blokadzie; zlecenie WY12
 Właściciel (24.12, dosłownie): „A” = wydajemy 1.0.4 bez +1 przy zablokowanym telefonie, kontrolkę sprawdzamy osobno. Zdejmuje wstrzymanie z KO-308. S-2 nadal bez odpowiedzi — nie blokuje wydania.
 Zakres 1.0.4 = integracja 1f074cd6 (druga chwila prośby o ocenę, L2, IM8). WY12 (rola 10, podagent): dokumenty wydania, protokół buildu 1371 (oczekiwany: run 37 podejście 1), What's New wariant B, notatka recenzji bez punktu o ekranie blokady. Kod aplikacji bez zmian. Potem: Jakość · iOS na tym SHA → testflight.yml → Approve właściciela. Wysyłka do App Review tylko za osobną zgodą.
+
+## KO-334 (24.12.2026, M9) — sonda 1362: bez Face ID, ale i bez +1
+Właściciel (24.12, dosłownie): „Nie poprosił ale nic się nie dodało” → S-2 = nie, S-4 = N. S-3 (Resume/Pause) nadal bez odpowiedzi. Według protokołu: nowe znalezisko, nie dowód niewykonalności. Różnica wobec naszej zwykłej karty: tam system prosił o Face ID, tu nie.
+Możliwe przyczyny (odczyt kodu 719431ec, `Wykonanie.swift`): (1) system po cichu ignoruje stuknięcie przy blokadzie; (2) intencja ruszyła, ale nie znalazła zwykłej Live Activity Oczka (`brakAktywnosci`, gdy sesja nie była włączona) — kończy się bez komunikatu; (3) limit albo blokada licznika. Którą — [OTWARTE].
+Test rozstrzygający na tym samym buildzie (ok. 2 min): sesja włączona i zwykła karta widoczna; „+1 (probe)” przy ODBLOKOWANYM telefonie, potem przy zablokowanym + „Resume”. Odblokowany dodaje, zablokowany nie → (1). Oba nie → błąd sondy. Decyzja „A” (KO-333) bez zmian: 1.0.4 nie czeka.
