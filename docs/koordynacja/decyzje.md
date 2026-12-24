@@ -555,3 +555,7 @@ Zwykły widżet: nie. Apple, WidgetKit „Adding interactivity to widgets and Li
 Kontrolka (F4: ekran blokady, Centrum sterowania, przycisk czynności; iOS 18): Apple pisze tylko, że dla prywatności można wymagać uwierzytelnienia przed akcją; nie mówi, że bez tego działa przy blokadzie. Relacje programistów sprzeczne; wpis na forum Apple dla iOS 27.2.1 (tylko streszczenie wyszukiwarki, wątku nie otworzyłem): 5 z 5 prób przy blokadzie z prośbą o uwierzytelnienie. [OTWARTE]
 Tani test przed kodem: właściciel sprawdza kontrolkę darmowej aplikacji-licznika na swoim iPhonie (bez buildu). Zadziała bez Face ID = dowód, że się da → F4 do roli 03. Nie zadziała = wskazówka przeciw, nie dowód (ich polityka intencji nieznana).
 Odrzucone: przyciski odtwarzacza muzyki jako +1 (robią tak inne aplikacje) — wymaga udawania odtwarzania i zabiera przyciski muzyce oraz audiobookom; ryzyko App Review [OCENA].
+
+## KO-333 (24.12.2026, M9) — 1.0.4 bez +1 przy blokadzie; zlecenie WY12
+Właściciel (24.12, dosłownie): „A” = wydajemy 1.0.4 bez +1 przy zablokowanym telefonie, kontrolkę sprawdzamy osobno. Zdejmuje wstrzymanie z KO-308. S-2 nadal bez odpowiedzi — nie blokuje wydania.
+Zakres 1.0.4 = integracja 1f074cd6 (druga chwila prośby o ocenę, L2, IM8). WY12 (rola 10, podagent): dokumenty wydania, protokół buildu 1371 (oczekiwany: run 37 podejście 1), What's New wariant B, notatka recenzji bez punktu o ekranie blokady. Kod aplikacji bez zmian. Potem: Jakość · iOS na tym SHA → testflight.yml → Approve właściciela. Wysyłka do App Review tylko za osobną zgodą.
