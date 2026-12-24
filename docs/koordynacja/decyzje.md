@@ -564,3 +564,8 @@ Zakres 1.0.4 = integracja 1f074cd6 (druga chwila prośby o ocenę, L2, IM8). WY1
 Właściciel (24.12, dosłownie): „Nie poprosił ale nic się nie dodało” → S-2 = nie, S-4 = N. S-3 (Resume/Pause) nadal bez odpowiedzi. Według protokołu: nowe znalezisko, nie dowód niewykonalności. Różnica wobec naszej zwykłej karty: tam system prosił o Face ID, tu nie.
 Możliwe przyczyny (odczyt kodu 719431ec, `Wykonanie.swift`): (1) system po cichu ignoruje stuknięcie przy blokadzie; (2) intencja ruszyła, ale nie znalazła zwykłej Live Activity Oczka (`brakAktywnosci`, gdy sesja nie była włączona) — kończy się bez komunikatu; (3) limit albo blokada licznika. Którą — [OTWARTE].
 Test rozstrzygający na tym samym buildzie (ok. 2 min): sesja włączona i zwykła karta widoczna; „+1 (probe)” przy ODBLOKOWANYM telefonie, potem przy zablokowanym + „Resume”. Odblokowany dodaje, zablokowany nie → (1). Oba nie → błąd sondy. Decyzja „A” (KO-333) bez zmian: 1.0.4 nie czeka.
+
+## KO-335 (24.12.2026, M9) — WY12 przyjęte; blokada: protokół 1311 bez słów właściciela
+Gałąź `claude/wy12-wydanie-1-0-4-2026-12-24` @ 45efc7fd, sprawdzona przeze mnie: diff względem 1f074cd6 = dokumenty, metadane i 1 test metadanych (asercja nieprawdziwego akapitu zastąpiona zakazem jego powrotu); tożsamość commitów zgodna, bez trailerów; verify kod 0 wg haka pre-push.
+Kontrola 3 czyta `1311.md` (najwyższy tag v1.0.4-b1311): 70 pustych pozycji. Pytanie do właściciela jak w KO-302. Po jego słowach: wpis → commit → ff `claude/wydanie-1-0-4` → Jakość · iOS na nowym SHA → testflight.yml (oczekiwany 1371).
+„What's New”: rekomendacja — dopisać zdanie o liczbach od 100 po „OK” właściciela w punkcie 1; o zdjęciach nie (czas na iPhonie niezmierzony).
