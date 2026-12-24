@@ -1,5 +1,5 @@
 # 0044. +1 z ekranu blokady przez AlarmKit: źródła nie dają przycisku bez Face ID — najpierw sonda TestFlight (5 min testu), dopiero potem osobna wersja
-Data: 2026-12-21 · Status: **proponowana** (DG3, KO-308; wybór: koordynator wg P-087; wysyłka do Apple: właściciel) · Rola: 05 (fix) · Dotyczy: ADR-0042 (H6, F1, F5), ADR-0008 (dziennik bez zmian), ADR-0006 (cel iOS 18), rejestr Apple 1a, 23a, 24a–24g
+Data: 2026-12-21 · Status: **proponowana** (DG3, KO-308; O1 wykonana: KO-309, build sondy 1362; przyczyna wyniku **[OTWARTE]**, patrz „Wynik sondy”; wysyłka do Apple: właściciel) · Rola: 05 (fix) · Dotyczy: ADR-0042 (H6, F1, F5), ADR-0008 (dziennik bez zmian), ADR-0006 (cel iOS 18), rejestr Apple 1a, 23a, 24a–24g
 
 ## Kontekst i problem
 Przycisk „+1” w Live Activity Oczka na zablokowanym iPhonie wywołuje systemowe Face ID przed akcją (ADR-0042, H6 — pewność wysoka po zrzucie DG2-b). W K5 krok 6 (iOS 27.2.1) minutnik Apple dał się pauzować i anulować z ekranu blokady przy zasłoniętej kamerze. Właściciel 21.12: „Spróbujmy zrobić oddzielną wersję z mechanizmem AlarmKit. Jak odrzucą, to zgłosimy tę, co mamy.” Pytanie: czy Live Activity AlarmKit (stan odliczania lub pauzy, nie dzwoniący alert) może mieć własny przycisk „+1 rząd”, który działa bez uwierzytelnienia.
@@ -64,6 +64,24 @@ Odczyt: 2 = nie i 4 = N+1 → **wykonalne** (+1 bez Face ID w karcie AlarmKit). 
 
 ### Konsekwencje
 - Dobre: decyzja o osobnej wersji oparta na pomiarze, nie na K5 krok 6 (aplikacja Apple). · Złe: koszt buildu sondy. · Od czego zależy: wynik testu sondy; kompilacja warunkowa przy celu iOS 18 (CI).
+
+### Wynik sondy (2026-12-24, build 1362, SHA 719431ec, bez tagu; KO-332…KO-334)
+Słowa właściciela z 24.12: „Nic się nie zmieniło z liczbą rzędów.” Potem, na pytanie o Face ID: „Nie poprosił ale nic się nie dodało”.
+
+| Krok | Wynik |
+|---|---|
+| S-2 („+1” na karcie sondy, telefon zablokowany) | prośby o Face ID nie było |
+| S-3 („Wznów” i „Pauza”) | bez odpowiedzi **[OTWARTE]** |
+| S-4 (liczba po odblokowaniu) | N — rząd się nie dodał |
+
+Odczyt według §2: „intencja nie wykonała się albo nie zapisała (nowe znalezisko dla 08)”. To **nie dowodzi**, że AlarmKit się nie nadaje. Różnica wobec naszej zwykłej karty: tam system prosi o Face ID (K5), tu nie poprosił. Przyczyna **[OTWARTE]**; możliwe trzy (KO-334, odczyt kodu 719431ec):
+1. system po cichu ignoruje stuknięcie na zablokowanym telefonie;
+2. intencja ruszyła, ale nie znalazła zwykłej Live Activity Oczka (`Blad.brakAktywnosci` w `modules/oczko-dziennik-plus/ios/Wykonanie.swift`, gdy sesja nie była włączona) i skończyła się bez komunikatu;
+3. licznik był zablokowany albo skończył się limit dni.
+
+Test, który je rozdzieli (ten sam build, ok. 2 min, sesja włączona i zwykła karta widoczna): „+1 (probe)” przy telefonie odblokowanym, potem przy zablokowanym, i „Resume”. Odblokowany dodaje, a zablokowany nie → (1). Oba nie dodają → błąd sondy albo (3).
+
+Decyzja właściciela z 24.12 (KO-333): 1.0.4 wychodzi bez +1 przy zablokowanym telefonie i nie czeka na ten wątek. Kod sondy nie wchodzi do integracji.
 
 ### Potwierdzenie
 - Sonda: protokół testu (punkt 2) z wynikami 2–4 w `docs/jakosc/test-fizyczny/` pliku buildu sondy (rola 07 dopisuje PU tylko przy O2).

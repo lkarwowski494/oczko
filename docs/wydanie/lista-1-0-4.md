@@ -1,4 +1,38 @@
-# Lista kroków właściciela do wydania 1.0.4 (rola 10 · WY7 · KO-289 · 2026-12-14; aktualizacja WY8 · KO-294 · 2026-12-16: build 1302 zrobiony; aktualizacja WY9 · KO-297…KO-300 · 2026-12-20: nowy kandydat 1311 z poprawką ekranu blokady)
+# Lista kroków właściciela do wydania 1.0.4 (rola 10 · WY7 · KO-289 · 2026-12-14; aktualizacja WY8 · KO-294 · 2026-12-16: build 1302 zrobiony; aktualizacja WY9 · KO-297…KO-300 · 2026-12-20: nowy kandydat 1311 z poprawką ekranu blokady; aktualizacja WY12 · KO-333 · 2026-12-24: nowy kandydat 1371, bez +1 przy zablokowanym telefonie)
+
+## Stan 2026-12-24 (WY12, KO-333, P-1327…P-1331) — obowiązuje; starsze stany i §1–§7 niżej to historia tam, gdzie mówią inaczej
+
+**Decyzja właściciela (24.12, KO-333, „A”):** 1.0.4 wychodzi bez +1 przy zablokowanym telefonie. iOS prosi o Face ID przed przyciskami Live Activity (ADR-0042 F1). Wątek AlarmKit trwa osobno (ADR-0044) i nie wstrzymuje wydania.
+
+**Co nowego względem 1.0.3 w sklepie** (dowód: `docs/wydanie/1-0-4-roznica-1371.md`, baza `v1.0.3-b1281`):
+1. druga chwila prośby o ocenę (IM4);
+2. liczby od 100 mieszczą się w Live Activity (IM6, ADR-0043 L2);
+3. zdjęcia przekodowuje własny moduł z priorytetem użytkownika, więc zapis nie czeka w tle (IM8, ADR-0045);
+4. linia `authenticationPolicy` w `Stuknij.swift` — bez skutku, zostaje (P-1293).
+
+**Kandydat:** kod `1f074cd6` (Jakość · iOS 51035071671 `success`) + dokumenty WY12. Build **1371** = `testflight.yml` run 37 podejście 1; ostatni przebieg to run 36 (odczyt 24.12). Protokół: `docs/jakosc/test-fizyczny/1371.md`, 4 punkty, ok. 13 min.
+
+**Kolejne kroki:**
+
+| # | Kto | Krok | Zgoda W |
+|---|---|---|---|
+| 1 | W | **Blokada buildu (P-1329):** słowa o 70 pozycjach protokołu 1311 bez odpowiedzi. Kontrola 3 czyta `1311.md`, bo `v1.0.4-b1311` to najwyższy tag. Propozycja pytania: „Potwierdzasz: »1311 zastąpiony buildem 1371 — pozostałe pozycje 1311 pomijam«?” | słowa W |
+| 2 | K | Wpisać te słowa dosłownie do `1311.md` jako `pominięte: …`, commit. **Przed krokiem 3**, bo każdy commit zmienia SHA i wymaga nowej zielonej bramki | — |
+| 3 | K | Ustawić `claude/wydanie-1-0-4` (dziś 129510c1, szybkie przewinięcie) na SHA kandydata i uruchomić „Jakość · iOS” (`jakosc-ios.yml`, `workflow_dispatch`). Push samych dokumentów jej nie uruchamia (filtr ścieżek) | — |
+| 4 | K | Zielono → `testflight.yml` z `ref=claude/wydanie-1-0-4`, `bez_wysylki=false`, `pomin_bramke_e2e=false`, `powod` puste. Tuż przed: ostatni `run_number` nadal 36 | — |
+| 5 | W | Approve środowiska `release` dla runu 37 | **tak** |
+| 6 | W | Instalacja 1371 i test: 4 punkty z `1371.md`, plus decyzja o pozostałych 68 pozycjach | — |
+| 7 | K | Wpisać słowa właściciela do `1371.md`; `recenzja 1371` kod 0 | — |
+| 8 | W | App Store Connect: wersja 1.0.4, notatka z `notatka-recenzja-1-0-4.txt`, **build 1371** (nie 1362: sonda ma tę samą wersję 1.0.4) — §5 kroki 6, 8–12 | — |
+| 9 | K, W | „What’s New” przez `asc-metadane` (`podglad`, potem `zapis`) — §5 krok 7 | **tak** (zapis) |
+| 10 | W | Zgoda na wysyłkę do recenzji i „Submit for Review” — §5 kroki 14–15 | **tak** |
+| 11 | W | Po wydaniu: wygasić w TestFlight 1302, 1311 i 1362 (1362 dopiero po zamknięciu wątku sondy) | — |
+
+**„What’s New”: wariant B** (jeden punkt o prośbie o ocenę), bez zmian w 33 lokalizacjach. B2 odrzucony (P-1327). **Notatka dla App Review:** akapit o liczeniu bez odblokowania usunięty, dopisane poprawki 2 i 3 oraz zdanie, że na zablokowanym telefonie iOS prosi o Face ID albo kod.
+
+**Tag `v1.0.4-b1311`:** nie przeszkadza w nadaniu numeru ani w nowym tagu (`v1.0.4-b1371`), ale to przez niego kontrola 3 czyta `1311.md`. Nie usuwać go (ślad buildu).
+
+## Historia (WY7–WY9)
 
 **Po co 1.0.4.** Jedna zmiana: **drugi moment prośby o ocenę** (OP-33, BR-DAN-012/S4–S16; projekt `docs/design/1-0-4.md`, decyzje P-1246, P-1250…P-1267): po co najmniej 3 różnych dniach z robótką (dziś włącznie) i 4 s spokojnego oglądania „Projektów” albo „Historii” po przełączeniu zakładki palcem aplikacja prosi **system** o jego standardowe okno oceny — nigdy w trakcie liczenia, przy płatnościach, w stanach pustych/błędu i przy otwartym arkuszu, menu lub oknie; najwyżej raz na wersję i 14 dni (wspólny limit z kartą ukończenia). Brak własnego okna, napisu i nagrody (App Review 5.6.1). Poza tym bez zmian: **brak migracji bazy, brak zmian w zegarku, widżecie, ekranie blokady, wzorach, liczniku** (`git diff v1.0.3-b1281..ee1ddd13` poza `docs/` i `tests/` = 10 plików tej jednej zmiany). Ta sesja zmieniła tylko pola wersji (1.0.3 → 1.0.4) i dokumenty wydania; dowód: `docs/wydanie/1-0-4-roznica.md` (skrypt `scripts/wydanie/roznica-wersji.mjs`, baza `ee1ddd13`).
 

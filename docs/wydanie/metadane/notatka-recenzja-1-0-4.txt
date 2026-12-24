@@ -12,7 +12,7 @@ Main flow
 
 New in this version (1.0.4): a second moment for the standard system rating dialog (SKStoreReviewController, requestReview). It can appear only after the user has crafted on at least 3 different days (today included) and then calmly looks at the "Projects" or "History" tab for about 4 seconds after switching to it by tapping the tab bar. It is never requested while counting, on "Today", in the counter, a pattern, "Tools", "Settings", the "Oczko Pro" screen or any purchase screen, in empty, loading or error states, or while a sheet, menu or alert is open; leaving the screen cancels it. At most once per app version and per 14 days. No own rating dialog, no custom text, no reward. The system decides whether the dialog is shown; builds from TestFlight never show it. It needs three crafting days, so it will most likely not appear during review.
 
-Also new in 1.0.4: the Live Activity buttons +1 and −1 on the Lock Screen now declare authenticationPolicy = .alwaysAllowed (App Intents), so a tap should count without unlocking the phone; no new screen, permission or data use. iOS decides.
+Fixes in 1.0.4: row counts of 100 and more now fit in the Live Activity; photos are converted with ImageIO instead of a third-party library. No new screen, permission or data use.
 
 In-App Purchases (on "Today" tap the gear icon for Settings, then "Oczko Pro")
 - Free use: 5 crafting days per calendar month; a crafting day starts with the first row counted that day. Work in progress is never interrupted.
@@ -21,7 +21,7 @@ In-App Purchases (on "Today" tap the gear icon for Settings, then "Oczko Pro")
 
 Non-obvious features
 - Camera: only when the user taps to photograph a pattern, project or yarn label; the permission text explains it.
-- Lock Screen / Dynamic Island: a Live Activity shows the active counter with +1 and −1 buttons while counting.
+- Lock Screen / Dynamic Island: a Live Activity shows the active counter with +1 and −1 buttons while counting. On a locked iPhone, iOS asks for Face ID or passcode before they act.
 - iCloud (CloudKit) entitlement: only for optional sync with the user's own private iCloud database. In this build the sync switch is hidden (enabled in a later update after device testing), so there is no sync traffic and no background modes. No push alerts; no notification permission is requested.
 - Apple Watch app: the same counter; optional.
 - "Add pattern" > "Web page link…": loads the entered address once in an off-screen web view, without cookies, and saves the page as a PDF pattern. Any address can be entered, so the age rating answers Unrestricted Web Access: Yes (16+).

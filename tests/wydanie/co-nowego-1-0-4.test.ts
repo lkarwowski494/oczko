@@ -60,7 +60,8 @@ describe('co-nowego-1-0-4.store.json (WY7)', () => {
     expect(n).toContain('New in this version (1.0.4)');
     for (const f of ['SKStoreReviewController', 'requestReview', 'Projects', 'History', 'never requested while counting', 'No own rating dialog', 'The system decides']) expect(n).toContain(f);
     expect(n).not.toMatch(/New in this version \(1\.0\.3 also carries/); // wpis 1.0.3 zastąpiony
-    for (const f of ['Also new in 1.0.4', 'authenticationPolicy = .alwaysAllowed', 'Lock Screen', 'iOS decides']) expect(n).toContain(f); // WY9 (P-1290): poprawka ekranu blokady (IM5, ADR-0042 A)
+    for (const f of ['Fixes in 1.0.4', '100 and more', 'ImageIO', 'iOS asks for Face ID or passcode before they act']) expect(n).toContain(f); // WY12 (P-1327): ADR-0043 L2, ADR-0045, wynik K5 (KO-307)
+    expect(n).not.toMatch(/authenticationPolicy|alwaysAllowed|without unlocking/i); // akapit WY9 nieprawdziwy: iOS prosi o Face ID przed +1 (K4, K5; KO-304, KO-307)
     expect(notatki['en-US'].releaseNotes).toContain('“Projects”');
     expect(notatki['en-US'].releaseNotes).toContain('“History”');
   });
