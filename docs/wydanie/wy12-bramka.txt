@@ -1,0 +1,80 @@
+# WY12 (KO-333): kontrole wydania dla kandydata 1371 — 2026-12-24 09:07 UTC, Linux, HEAD f07a843a (kod 1f074cd6 + dokumenty)
+
+$ git tag -l 'v*-b*' | sort -V | tail -4   (tagi)
+v1.0.2-b1261
+v1.0.3-b1281
+v1.0.4-b1302
+v1.0.4-b1311
+kod wyjścia: 0
+
+$ GITHUB_RUN_NUMBER=37 GITHUB_RUN_ATTEMPT=1 PRZESUNIECIE=1000 OSTATNI=1362 node scripts/wydanie/testflight.mjs numer   (OCZEKIWANE: 1371, większy od 1362 w App Store Connect)
+1371
+kod wyjścia: 0
+
+$ node scripts/jakosc/bramka-przypadki-uzycia.mjs katalog   (OCZEKIWANE: kod 0)
+Kontrola 2: zielona
+kod wyjścia: 0
+
+$ node scripts/jakosc/bramka-przypadki-uzycia.mjs recenzja 1281   (OCZEKIWANE: kod 0)
+Protokół F buildu 1281 przed App Review (70 PU klasy F, katalog z tagu v1.0.3-b1281): zielona
+kod wyjścia: 0
+
+$ node scripts/jakosc/bramka-przypadki-uzycia.mjs recenzja 1302   (OCZEKIWANE: kod 0)
+Protokół F buildu 1302 przed App Review (71 PU klasy F, katalog z tagu v1.0.4-b1302): zielona
+kod wyjścia: 0
+
+$ node scripts/jakosc/bramka-przypadki-uzycia.mjs recenzja 1311   (kod 1: 70 pozycji bez słów właściciela, P-1329)
+Protokół F buildu 1311 przed App Review (71 PU klasy F, katalog z tagu v1.0.4-b1311): CZERWONA (70)
+::error::Protokół F buildu 1311 przed App Review (71 PU klasy F, katalog z tagu v1.0.4-b1311): PU-001: wynik „” nie jest „zrobione: …” ani „pominięte: …”
+::error::Protokół F buildu 1311 przed App Review (71 PU klasy F, katalog z tagu v1.0.4-b1311): PU-002: wynik „” nie jest „zrobione: …” ani „pominięte: …”
+::error::Protokół F buildu 1311 przed App Review (71 PU klasy F, katalog z tagu v1.0.4-b1311): PU-006: wynik „” nie jest „zrobione: …” ani „pominięte: …”
+::error::Protokół F buildu 1311 przed App Review (71 PU klasy F, katalog z tagu v1.0.4-b1311): PU-009: wynik „” nie jest „zrobione: …” ani „pominięte: …”
+::error::Protokół F buildu 1311 przed App Review (71 PU klasy F, katalog z tagu v1.0.4-b1311): PU-010: wynik „” nie jest „zrobione: …” ani „pominięte: …”
+… (71 linii)
+kod wyjścia: 1
+
+$ node scripts/jakosc/bramka-przypadki-uzycia.mjs recenzja 1371   (OCZEKIWANE: kod 1 do testu właściciela)
+Protokół F buildu 1371 przed App Review (71 PU klasy F, katalog bieżący (w tagu go nie ma)): CZERWONA (71)
+::error::Protokół F buildu 1371 przed App Review (71 PU klasy F, katalog bieżący (w tagu go nie ma)): PU-001: wynik „” nie jest „zrobione: …” ani „pominięte: …”
+::error::Protokół F buildu 1371 przed App Review (71 PU klasy F, katalog bieżący (w tagu go nie ma)): PU-002: wynik „” nie jest „zrobione: …” ani „pominięte: …”
+::error::Protokół F buildu 1371 przed App Review (71 PU klasy F, katalog bieżący (w tagu go nie ma)): PU-006: wynik „” nie jest „zrobione: …” ani „pominięte: …”
+::error::Protokół F buildu 1371 przed App Review (71 PU klasy F, katalog bieżący (w tagu go nie ma)): PU-009: wynik „” nie jest „zrobione: …” ani „pominięte: …”
+::error::Protokół F buildu 1371 przed App Review (71 PU klasy F, katalog bieżący (w tagu go nie ma)): PU-010: wynik „” nie jest „zrobione: …” ani „pominięte: …”
+… (72 linii)
+kod wyjścia: 1
+
+$ POMIN=true node scripts/jakosc/bramka-przypadki-uzycia.mjs bramka   (kontrola 1 tylko w CI; kontrola 3 czyta 1311.md — BLOKUJE BUILD 1371 do słów właściciela, P-1329)
+::warning::Kontrola 1: pominięta (pomin_bramke_e2e z powodem w zadaniu bramka — awaria maszyny); kontrole 2 i 3 biegną
+Kontrola 2: katalog spójny z kodem, każdy PU klasy B z testem (P-837): zielona
+Kontrola 3: protokół testu fizycznego buildu 1311 (71 PU klasy F, katalog z tagu v1.0.4-b1311): CZERWONA (70)
+::error::Kontrola 3: protokół testu fizycznego buildu 1311 (71 PU klasy F, katalog z tagu v1.0.4-b1311): PU-001: wynik „” nie jest „zrobione: …” ani „pominięte: …”
+::error::Kontrola 3: protokół testu fizycznego buildu 1311 (71 PU klasy F, katalog z tagu v1.0.4-b1311): PU-002: wynik „” nie jest „zrobione: …” ani „pominięte: …”
+::error::Kontrola 3: protokół testu fizycznego buildu 1311 (71 PU klasy F, katalog z tagu v1.0.4-b1311): PU-006: wynik „” nie jest „zrobione: …” ani „pominięte: …”
+… (73 linii)
+kod wyjścia: 1
+
+# Próba na kopii poza repo: puste wiersze 1311.md wypełnione tekstem zastępczym, żeby sprawdzić, że poza słowami właściciela nic nie blokuje. To NIE są słowa właściciela.
+$ POMIN=true node scripts/jakosc/bramka-przypadki-uzycia.mjs bramka   (kopia, OCZEKIWANE: kod 0)
+::warning::Kontrola 1: pominięta (pomin_bramke_e2e z powodem w zadaniu bramka — awaria maszyny); kontrole 2 i 3 biegną
+Kontrola 2: katalog spójny z kodem, każdy PU klasy B z testem (P-837): zielona
+Kontrola 3: protokół testu fizycznego buildu 1311 (71 PU klasy F, katalog z tagu v1.0.4-b1311): zielona
+kod wyjścia: 0
+
+$ ocenBramke(przebieg 51035071671, zadania z Actions API)   (reguła zadania bramka na 1f074cd6)
+1f074cd6f2a8b92ed28ae8a372b2aa4e8e997d08 {"wynik":"ok","przebieg":51035071671}
+
+$ git diff --stat 1f074cd6..HEAD -- . ':!docs' ':!tests'   (OCZEKIWANE: pusto)
+kod wyjścia: 0
+
+$ git diff --stat 1f074cd6..HEAD -- tests   (jeden test metadanych, P-1327)
+ tests/wydanie/co-nowego-1-0-4.test.ts | 3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
+kod wyjścia: 0
+
+$ node -p "[require('./app.json').expo.version, require('./package.json').version, require('./package-lock.json').version].join(' ')"   (OCZEKIWANE: 1.0.4 1.0.4 1.0.4)
+1.0.4 1.0.4 1.0.4
+kod wyjścia: 0
+
+$ git grep -n 'import AlarmKit' -- '*.swift' | wc -l   (OCZEKIWANE: 0, kod sondy nie wszedł)
+0
+kod wyjścia: 0
