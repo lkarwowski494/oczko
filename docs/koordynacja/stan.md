@@ -55,7 +55,13 @@ Na innym koncie: sesje, przypomnienia i koszty ze starego konta nie są widoczne
 - Środowisko: **od 28.11 09:30: environment_id env_01818MBb835J9t1EkbWbsdAD (nowe konto), model claude-opus-5-5, wysiłek high (mandat medium), permission_mode auto**; wcześniej environment_id env_0166YQoQYngJLGR5ViagvRAi (do 10.11 05:30: env_01GMJmLpW2GTvGdZ1nMituy9), model koordynatora claude-opus-5-5 od 10.11 ok. 12:45 (`/model` właściciela; zgodne z zaleceniem roli), wcześniej claude-fable-5-2 (wyjątek nazwany: właściciel 10.11 napisał „dalej” bez `/model opus`; zalecenie roli: opus; sesje podrzędne wg `--lista`), wysiłek medium, permission_mode auto, extra_allowed_tools —, repo sesji: lkarwowski494/oczko, lkarwowski494/oczko-warsztat (prywatne; zapis prosto na `main`), lkarwowski494/prompts (prywatne; `add_repo` bywa odrzucany przez klasyfikator — WG-03).
 - Gałąź robocza: `claude/youthful-pasteur-kx83sn` (integracja, P-559); gałąź stanu: `koordynacja`. Kopia zapasowa decyzji: `claude/kopia-koordynator-2026-11-08` (= integracja + docs; nowy następca może wpisy P-nnn prowadzić dalej tam albo przez sesje).
 
-## Teraz (23.12 14:00 UTC)
+## Teraz (24.12 14:00 UTC)
+- **1.0.4** (KO-333, bez +1 przy blokadzie): WY12 gotowe — `claude/wy12-wydanie-1-0-4-2026-12-24` @ 45efc7fd (KO-335). **Blokada: słowa właściciela o 70 pozycjach 1311**, pytanie wysłane ok. 09:15 UTC.
+- **Po słowach:** wpis do 1311.md → ff `claude/wydanie-1-0-4` → Jakość · iOS na nowym SHA → testflight.yml (`bez_wysylki=false`, oczekiwany 1371) → Approve → test właściciela 13 min → „What's New” ze zdaniem o liczbach od 100 → ASC i wysyłka za osobną zgodą.
+- **AlarmKit** (KO-334): bez Face ID i bez +1, przyczyna [OTWARTE]; test 2 min na buildzie 1362 u właściciela. Kontrolka (KO-332): test u właściciela, nie blokuje 1.0.4.
+- Przepływ doby: największa strata — oczekiwanie na słowa o 1311 od ok. 09:15; pytanie powinno paść 23.12 razem z innymi (kontrola 3 dla 1311 była do sprawdzenia wcześniej).
+
+## Poprzednio: Teraz (23.12 14:00 UTC)
 - **Sonda AlarmKit** (719431ec): build **1362** w TestFlight od 18:49 UTC (Apple: VALID; KO-331). Czeka na test właściciela S-0…S-4 (KO-329).
 - **Integracja 1f074cd6** (L2 + IM8): Jakość · iOS, Jakość · Linux i Zrzuty sklepu `success`. Brak pracujących podagentów.
 - **Plan 24 h:** test właściciela → decyzja AlarmKit (O2) albo F1 → 1.0.4 (rola 10 podagentem). Do wyniku testu 1.0.4 wstrzymane słowami właściciela „B” (KO-308).
