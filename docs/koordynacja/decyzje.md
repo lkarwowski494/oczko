@@ -548,3 +548,10 @@ Rekomendacja dla właściciela: Approve rano (po 23:00 UTC maszyn jest zwykle wi
 ## KO-331 (23.12.2026, M9) — sonda AlarmKit w TestFlight: build 1362
 Run 51260658375, podejście 2, Approve właściciela 18:13 UTC („Ponowiłem”); `build` success 18:49 UTC, Apple: „Build 1362: VALID”, wersja 1.0.4 (1362), SHA 719431ec, bez tagu. Czeka: test właściciela S-0…S-4 (instrukcja wg KO-329).
 [BACKLOG] Ostrzeżenie Apple przy wysyłce: od kwietnia 2027 wysyłki wymagają SDK iOS 27 (Xcode 27); teraz budujemy z SDK 26.5. Zadanie dla 05/10 po 1.0.4.
+
+## KO-332 (24.12.2026, M9) — sonda 1362: liczba bez zmian; pytanie o zwykły widżet
+Właściciel (24.12, dosłownie): „Nic się nie zmieniło z liczbą rzędów. Czy na prawdę nie ma opcji żeby zrobić to normalnym widgetem ?” → S-4 = N. S-2 i S-3 (czy była prośba o Face ID) [OTWARTE], zapytany. S-2 tak = niewykonalne, F1 (ADR-0042). S-2 nie = intencja się nie wykonała albo nie zapisała, diagnoza 08.
+Zwykły widżet: nie. Apple, WidgetKit „Adding interactivity to widgets and Live Activities” (odczyt 24.12): na zablokowanym urządzeniu przyciski i przełączniki widżetów oraz Live Activity są nieaktywne do uwierzytelnienia i odblokowania.
+Kontrolka (F4: ekran blokady, Centrum sterowania, przycisk czynności; iOS 18): Apple pisze tylko, że dla prywatności można wymagać uwierzytelnienia przed akcją; nie mówi, że bez tego działa przy blokadzie. Relacje programistów sprzeczne; wpis na forum Apple dla iOS 27.2.1 (tylko streszczenie wyszukiwarki, wątku nie otworzyłem): 5 z 5 prób przy blokadzie z prośbą o uwierzytelnienie. [OTWARTE]
+Tani test przed kodem: właściciel sprawdza kontrolkę darmowej aplikacji-licznika na swoim iPhonie (bez buildu). Zadziała bez Face ID = dowód, że się da → F4 do roli 03. Nie zadziała = wskazówka przeciw, nie dowód (ich polityka intencji nieznana).
+Odrzucone: przyciski odtwarzacza muzyki jako +1 (robią tak inne aplikacje) — wymaga udawania odtwarzania i zabiera przyciski muzyce oraz audiobookom; ryzyko App Review [OCENA].
