@@ -572,3 +572,7 @@ Kontrola 3 czyta `1311.md` (najwyższy tag v1.0.4-b1311): 70 pustych pozycji. Py
 
 ## KO-336 (25.12.2026, M9) — 1311 pominięte słowami właściciela, kandydat f7308c3a
 Właściciel (25.12, dosłownie): „Potwierdzam pomijam 1311” → 70 pozycji w `1311.md` wypełnionych; recenzja 1281/1302/1311 i kontrole 2–3 zielone lokalnie; verify kod 0 (799 zestawów, 8889 testów). `claude/wydanie-1-0-4` ff 129510c1 → f7308c3a. Uruchomiona Jakość · iOS na tym SHA. Po zielonym: testflight.yml (`bez_wysylki=false`, bez pomijania bramek; oczekiwany 1371) → Approve właściciela. Brak przydziału maszyny: ponowienia wg KO-326.
+
+## KO-337 (25.12.2026, M9) — testy 1.0.4 zielone, build 1371 czeka na Approve
+Jakość · iOS 51815415093 na f7308c3a: success w podejściu 5; każda część e2e (4 × iPhone, iPad), build, swift-test i zegarek success, bez czerwonego scenariusza. Ponowienia 1–4 wyłącznie za brak przydziału maszyny (KO-326). `eksperymenty-wzoru` failure = znany brak dowiązania `PodzialStronWord` w pakiecie testowym (informacyjne, continue-on-error, tak samo w 51035071671; zaległość).
+TestFlight 51864337513 (run 37, ref `claude/wydanie-1-0-4`, `bez_wysylki=false`, bez pomijania bramek): obie bramki success, `build` w waiting od 25.12 23:30 UTC. Dalej: Approve właściciela → 1371 VALID → test z `1371.md`. Wysłanie do App Review: osobna zgoda.
