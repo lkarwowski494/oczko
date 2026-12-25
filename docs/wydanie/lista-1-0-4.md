@@ -16,8 +16,8 @@
 
 | # | Kto | Krok | Zgoda W |
 |---|---|---|---|
-| 1 | W | **Blokada buildu (P-1329):** słowa o 70 pozycjach protokołu 1311 bez odpowiedzi. Kontrola 3 czyta `1311.md`, bo `v1.0.4-b1311` to najwyższy tag. Propozycja pytania: „Potwierdzasz: »1311 zastąpiony buildem 1371 — pozostałe pozycje 1311 pomijam«?” | słowa W |
-| 2 | K | Wpisać te słowa dosłownie do `1311.md` jako `pominięte: …`, commit. **Przed krokiem 3**, bo każdy commit zmienia SHA i wymaga nowej zielonej bramki | — |
+| 1 | W | **[ZROBIONE 25.12, właściciel: „Potwierdzam pomijam 1311”] Blokada buildu (P-1329):** słowa o 70 pozycjach protokołu 1311 bez odpowiedzi. Kontrola 3 czyta `1311.md`, bo `v1.0.4-b1311` to najwyższy tag. Propozycja pytania: „Potwierdzasz: »1311 zastąpiony buildem 1371 — pozostałe pozycje 1311 pomijam«?” | słowa W |
+| 2 | K | **[ZROBIONE 25.12]** Wpisać te słowa dosłownie do `1311.md` jako `pominięte: …`, commit. **Przed krokiem 3**, bo każdy commit zmienia SHA i wymaga nowej zielonej bramki | — |
 | 3 | K | Ustawić `claude/wydanie-1-0-4` (dziś 129510c1, szybkie przewinięcie) na SHA kandydata i uruchomić „Jakość · iOS” (`jakosc-ios.yml`, `workflow_dispatch`). Push samych dokumentów jej nie uruchamia (filtr ścieżek) | — |
 | 4 | K | Zielono → `testflight.yml` z `ref=claude/wydanie-1-0-4`, `bez_wysylki=false`, `pomin_bramke_e2e=false`, `powod` puste. Tuż przed: ostatni `run_number` nadal 36 | — |
 | 5 | W | Approve środowiska `release` dla runu 37 | **tak** |
