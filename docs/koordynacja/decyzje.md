@@ -569,3 +569,6 @@ Test rozstrzygający na tym samym buildzie (ok. 2 min): sesja włączona i zwyk�
 Gałąź `claude/wy12-wydanie-1-0-4-2026-12-24` @ 45efc7fd, sprawdzona przeze mnie: diff względem 1f074cd6 = dokumenty, metadane i 1 test metadanych (asercja nieprawdziwego akapitu zastąpiona zakazem jego powrotu); tożsamość commitów zgodna, bez trailerów; verify kod 0 wg haka pre-push.
 Kontrola 3 czyta `1311.md` (najwyższy tag v1.0.4-b1311): 70 pustych pozycji. Pytanie do właściciela jak w KO-302. Po jego słowach: wpis → commit → ff `claude/wydanie-1-0-4` → Jakość · iOS na nowym SHA → testflight.yml (oczekiwany 1371).
 „What's New”: rekomendacja — dopisać zdanie o liczbach od 100 po „OK” właściciela w punkcie 1; o zdjęciach nie (czas na iPhonie niezmierzony).
+
+## KO-336 (25.12.2026, M9) — 1311 pominięte słowami właściciela, kandydat f7308c3a
+Właściciel (25.12, dosłownie): „Potwierdzam pomijam 1311” → 70 pozycji w `1311.md` wypełnionych; recenzja 1281/1302/1311 i kontrole 2–3 zielone lokalnie; verify kod 0 (799 zestawów, 8889 testów). `claude/wydanie-1-0-4` ff 129510c1 → f7308c3a. Uruchomiona Jakość · iOS na tym SHA. Po zielonym: testflight.yml (`bez_wysylki=false`, bez pomijania bramek; oczekiwany 1371) → Approve właściciela. Brak przydziału maszyny: ponowienia wg KO-326.
