@@ -55,8 +55,8 @@ Na innym koncie: sesje, przypomnienia i koszty ze starego konta nie są widoczne
 - Środowisko: **od 28.11 09:30: environment_id env_01818MBb835J9t1EkbWbsdAD (nowe konto), model claude-opus-5-5, wysiłek high (mandat medium), permission_mode auto**; wcześniej environment_id env_0166YQoQYngJLGR5ViagvRAi (do 10.11 05:30: env_01GMJmLpW2GTvGdZ1nMituy9), model koordynatora claude-opus-5-5 od 10.11 ok. 12:45 (`/model` właściciela; zgodne z zaleceniem roli), wcześniej claude-fable-5-2 (wyjątek nazwany: właściciel 10.11 napisał „dalej” bez `/model opus`; zalecenie roli: opus; sesje podrzędne wg `--lista`), wysiłek medium, permission_mode auto, extra_allowed_tools —, repo sesji: lkarwowski494/oczko, lkarwowski494/oczko-warsztat (prywatne; zapis prosto na `main`), lkarwowski494/prompts (prywatne; `add_repo` bywa odrzucany przez klasyfikator — WG-03).
 - Gałąź robocza: `claude/youthful-pasteur-kx83sn` (integracja, P-559); gałąź stanu: `koordynacja`. Kopia zapasowa decyzji: `claude/kopia-koordynator-2026-11-08` (= integracja + docs; nowy następca może wpisy P-nnn prowadzić dalej tam albo przez sesje).
 
-## Teraz (25.12 23:35 UTC)
-- 1.0.4: testy zielone na f7308c3a (51815415093), TestFlight 51864337513 czeka na Approve właściciela (KO-337); oczekiwany build 1371, potem test `docs/jakosc/test-fizyczny/1371.md`. Po „1 OK”: zdanie o liczbach od 100 w „What's New”.
+## Teraz (26.12 14:00 UTC)
+- 1.0.4: build 1371 VALID w TestFlight, tag `v1.0.4-b1371` = f7308c3a (KO-338). Czeka: wynik testu właściciela z `1371.md` i słowa o 68 pozycjach. Po „1 OK”: zdanie o liczbach od 100 w „What's New” (rola 10), potem kroki ASC; wysłanie za osobną zgodą.
 - Otwarte u właściciela, bez pośpiechu: test AlarmKit na 1362 (KO-334), kontrolka (KO-332).
 
 ## Poprzednio: Teraz (24.12 14:00 UTC)

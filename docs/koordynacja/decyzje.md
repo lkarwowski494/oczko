@@ -576,3 +576,6 @@ Właściciel (25.12, dosłownie): „Potwierdzam pomijam 1311” → 70 pozycji 
 ## KO-337 (25.12.2026, M9) — testy 1.0.4 zielone, build 1371 czeka na Approve
 Jakość · iOS 51815415093 na f7308c3a: success w podejściu 5; każda część e2e (4 × iPhone, iPad), build, swift-test i zegarek success, bez czerwonego scenariusza. Ponowienia 1–4 wyłącznie za brak przydziału maszyny (KO-326). `eksperymenty-wzoru` failure = znany brak dowiązania `PodzialStronWord` w pakiecie testowym (informacyjne, continue-on-error, tak samo w 51035071671; zaległość).
 TestFlight 51864337513 (run 37, ref `claude/wydanie-1-0-4`, `bez_wysylki=false`, bez pomijania bramek): obie bramki success, `build` w waiting od 25.12 23:30 UTC. Dalej: Approve właściciela → 1371 VALID → test z `1371.md`. Wysłanie do App Review: osobna zgoda.
+
+## KO-338 (26.12.2026, M9) — build 1371 w TestFlight
+TestFlight 51864337513 success w podejściu 1: `build` ruszył po Approve 26.12 07:11 UTC, kontrola .ipa 1.0.4 (1371), VALID 07:44 UTC, tag `v1.0.4-b1371` = f7308c3a. Właściciel dostał test z `1371.md` (4 punkty, ok. 13 min) i pytanie o pozostałe 68 pozycji bez zmian od 1281. Zauważone dopiero o 13:55 UTC: nadzór nie działał od 01:30, czekał na słowo właściciela. Na przyszłość: przy `waiting` nadzór wznawiać także po limicie 2 h.
